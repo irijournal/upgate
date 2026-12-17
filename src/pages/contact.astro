@@ -7,7 +7,7 @@ import { SITE } from '../config/site';
 import { breadcrumbs } from '../lib/schema';
 import { art } from '../lib/url';
 
-const budgets = ['Under ₹50k', '₹50k – ₹1.5L', '₹1.5L – ₹3L', '₹3L+', 'Not sure yet'];
+const starts = ['A live demo call', 'Chat on WhatsApp', 'Email first'];
 const timelines = ['As soon as possible', 'Within a month', 'In 1–3 months', 'Just exploring'];
 const contactVia = ['Email', 'WhatsApp', 'A call'];
 const heard = ['Google search', 'Instagram', 'LinkedIn', 'A friend or client', 'ChatGPT / an AI assistant', 'Somewhere else'];
@@ -64,16 +64,16 @@ const prompts = ['What do you do / sell?', 'Who is it for?', 'What isn’t worki
                 {prompts.map((p) => <button type="button" class="prompt" data-prompt={p}>+ {p}</button>)}
               </div>
             </div>
-            <input type="hidden" name="estimate" data-label="Estimate" />
+            <input type="hidden" name="plan" data-label="Brief" />
             <div class="step__nav"><button type="button" class="btn btn--ghost" data-back><span>Back</span><span class="btn__chip"><Icon name="arrow-left" size={18} /></span></button><button type="button" class="btn btn--dark" data-next><span>Next</span><span class="btn__chip"><Icon name="arrow-right" size={18} /></span></button></div>
           </fieldset>
 
-          <fieldset class="step" data-step data-title="Budget & timing" hidden>
-            <legend class="step__q" tabindex="-1" data-step-title>Budget &amp; timing</legend>
-            <div class="field" data-group data-required data-msg="Pick the closest one — “Not sure yet” is fine." data-label="Budget">
-              <span class="label">Rough budget</span>
-              <div class="chips">{budgets.map((b) => <label class="choice"><input type="radio" name="budget" value={b} /><span>{b}</span></label>)}</div>
-              <p class="step__hint">Outside India? We happily quote in USD, GBP or EUR.</p>
+          <fieldset class="step" data-step data-title="How to start" hidden>
+            <legend class="step__q" tabindex="-1" data-step-title>How shall we start?</legend>
+            <div class="field" data-group data-required data-msg="Pick one — you can change your mind later." data-label="Start with">
+              <span class="label">First step</span>
+              <div class="chips">{starts.map((b) => <label class="choice"><input type="radio" name="start_with" value={b} /><span>{b}</span></label>)}</div>
+              <p class="step__hint">No price lists, no pressure: we show you real work first, then send a written proposal.</p>
             </div>
             <div class="field" data-group data-required data-msg="When would you like to start?" data-label="Timeline">
               <span class="label">Timeline</span>
@@ -116,7 +116,7 @@ const prompts = ['What do you do / sell?', 'Who is it for?', 'What isn’t worki
           <li><b>We read it.</b> A person, not a bot.</li>
           <li><b>We reply {SITE.replyPromise}</b> with questions or a call slot.</li>
           <li><b>A free 30-minute call</b> on Google Meet or WhatsApp.</li>
-          <li><b>A fixed, written quote.</b> No pressure, no hourly surprises.</li>
+          <li><b>A written proposal.</b> Scope and timeline, no pressure.</li>
         </ol>
         <p class="ct__mail">Prefer email? <a class="link-u" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       </aside>

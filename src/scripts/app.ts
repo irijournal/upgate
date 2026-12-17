@@ -241,7 +241,7 @@ const modules: [string, () => Promise<unknown>][] = [
   ['[data-process]', () => import('./process')],
   ['[data-playground]', () => import('./playground')],
   ['[data-form]', () => import('./forms')],
-  ['[data-estimator]', () => import('./estimator')],
+  ['[data-planner]', () => import('./planner')],
   ['[data-audit]', () => import('./audit')],
   ['[data-hscroll]', () => import('./hscroll')],
 ];

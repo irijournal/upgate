@@ -3,11 +3,11 @@
 > Upgate is an independent design & technology studio from India (remote, IST). It designs and builds websites, 3D/animated sites, online stores, brand identities, UI/UX, web apps/SaaS MVPs, AI assistants & automation, and offers care & growth plans for small businesses in India and worldwide. Contact: upgate.in@gmail.com. Replies within one working day. Every project gets a fixed written quote.
 
 ## Key pages
-- [Services](https://upgate.in/services/): all services with indicative INR price ranges and timelines
+- [Services](https://upgate.in/services/): all services with deliverables, process and typical timelines (no price lists; every project starts with a free demo call)
 - [Work](https://upgate.in/work/): concept projects (fictional brands, clearly labelled) with case studies and live demos
-- [Cost estimator](https://upgate.in/estimate/): interactive price estimate
+- [Project planner](https://upgate.in/plan/): build a project brief in two minutes and book a demo call
 - [Free website audit](https://upgate.in/audit/): Lighthouse-based check + free human video review
-- [Journal](https://upgate.in/journal/): guides on website costs, small-business websites and hiring a designer
+- [Journal](https://upgate.in/journal/): guides on planning a website, small-business websites and hiring a designer
 - [FAQ](https://upgate.in/faq/)
 - [Start a project](https://upgate.in/contact/)
 

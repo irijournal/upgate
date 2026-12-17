@@ -51,12 +51,6 @@ export const SITE = {
   pagespeedApiKey: '',
 } as const;
 
-/** Indicative price ranges (INR). These power the services pages and the estimator. Adjust freely. */
-export const PRICING = {
-  currency: '₹',
-  note: 'Indicative ranges, not fixed quotes. Final price depends on scope — you get a written, fixed quote after the first call.',
-} as const;
-
 export const NAV = [
   { label: 'Work', href: 'work/', emoji: 'gem' },
   { label: 'Services', href: 'services/', emoji: 'palette' },

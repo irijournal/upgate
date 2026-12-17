@@ -31,7 +31,6 @@ export function orgGraph(site?: URL): Json[] {
         'Website design', 'Web development', 'Brand identity', 'E-commerce', 'Shopify', 'UI/UX design',
         'Web applications', 'SaaS MVP development', 'AI chatbots', 'WhatsApp automation', '3D websites', 'GSAP', 'Three.js', 'SEO',
       ],
-      priceRange: '₹₹',
       parentOrganization: { '@id': `${home}#org` },
     },
     {

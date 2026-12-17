@@ -4,8 +4,8 @@ export const FAQS: { q: string; a: string }[] = [
     a: 'Upgate is a remote design & technology studio. We design and build websites, brand identities, online stores, web apps and AI assistants — and stay after launch to keep them fast and growing.',
   },
   {
-    q: 'How much does a project cost?',
-    a: 'Every project gets a fixed written quote after a short call. As a rough guide: landing pages from ₹15,000, business websites ₹35,000–₹1,20,000, online stores ₹50,000–₹2,50,000 and brand identities ₹25,000–₹1,50,000. Try the estimator for a ballpark in two minutes.',
+    q: 'How do you price projects?',
+    a: 'We don’t publish price lists — every business needs something different. Every project starts with a free demo call: we show you work that fits, talk through your goals, then send a written proposal with scope, timeline and payment milestones. No hourly surprises.',
   },
   {
     q: 'How long does a website take?',

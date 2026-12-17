@@ -4,8 +4,6 @@ export type Service = {
   short: string;
   emoji: string;
   color: string;
-  price: [number, number] | null;
-  priceSuffix?: string;
   timeline: string;
   seo: { title: string; description: string; h1: string };
   intro: string;
@@ -25,12 +23,11 @@ export const SERVICES: Service[] = [
     short: 'Fast, good-looking business websites that turn visitors into enquiries — designed, written for and built in-house.',
     emoji: 'laptop',
     color: 'var(--blue)',
-    price: [35000, 120000],
     timeline: '3–6 weeks',
     seo: {
       title: 'Website Design & Development Studio in India',
       description:
-        'Custom business websites designed and coded by Upgate — fast, mobile-first, SEO-ready and built to bring you enquiries. India & worldwide, fixed quotes.',
+        'Custom business websites designed and coded by Upgate — fast, mobile-first, SEO-ready and built to bring you enquiries. India & worldwide, free demo call.',
       h1: 'Website design & development that brings you enquiries',
     },
     intro:
@@ -66,8 +63,8 @@ export const SERVICES: Service[] = [
     stack: ['Astro / Next.js', 'GSAP', 'Headless CMS', 'Vercel / Netlify', 'GA4 + Search Console'],
     faqs: [
       {
-        q: 'How much does a website cost with Upgate?',
-        a: 'Most business websites land between ₹35,000 and ₹1,20,000 depending on the number of pages, copywriting, animation and integrations. After a short call you get a fixed written quote — no hourly surprises.',
+        q: 'How do you price a website?',
+        a: 'We don’t publish price lists, because no two businesses need the same site. It starts with a free demo call: we show you relevant work, understand your goals and then send a written proposal with scope and timeline — no hourly surprises.',
       },
       {
         q: 'Will I be able to update the website myself?',
@@ -90,7 +87,6 @@ export const SERVICES: Service[] = [
     short: 'Scroll stories, 3D scenes and micro-interactions that make people stop, play and remember you.',
     emoji: 'sparkles',
     color: 'var(--orchid)',
-    price: [80000, 300000],
     timeline: '4–8 weeks',
     seo: {
       title: '3D & Animated Website Design (GSAP, Three.js)',
@@ -149,7 +145,6 @@ export const SERVICES: Service[] = [
     short: 'Shopify, WooCommerce or custom stores with product pages that sell and a checkout that doesn’t lose people.',
     emoji: 'bags',
     color: 'var(--coral)',
-    price: [50000, 250000],
     timeline: '4–8 weeks',
     seo: {
       title: 'E-commerce Website & Shopify Store Development',
@@ -209,7 +204,6 @@ export const SERVICES: Service[] = [
     short: 'Names, logos, colours, type and a voice — a whole brand world you can actually use on Tuesday.',
     emoji: 'palette',
     color: 'var(--mustard)',
-    price: [25000, 150000],
     timeline: '2–5 weeks',
     seo: {
       title: 'Brand Identity & Logo Design Studio',
@@ -269,7 +263,6 @@ export const SERVICES: Service[] = [
     short: 'Research-led interfaces for apps and dashboards that feel obvious to use — plus design systems that scale.',
     emoji: 'phone',
     color: 'var(--p)',
-    price: [60000, 300000],
     timeline: '3–8 weeks',
     seo: {
       title: 'UI/UX & Mobile App Design Agency',
@@ -324,7 +317,6 @@ export const SERVICES: Service[] = [
     short: 'MVPs, dashboards, portals and internal tools — scoped tightly, built properly and shipped in weeks.',
     emoji: 'puzzle',
     color: 'var(--sage)',
-    price: [150000, 800000],
     timeline: '6–16 weeks',
     seo: {
       title: 'Web App & SaaS MVP Development',
@@ -379,7 +371,6 @@ export const SERVICES: Service[] = [
     short: 'Website and WhatsApp assistants that answer, qualify and book — plus automations that kill repetitive work.',
     emoji: 'robot',
     color: 'var(--blue)',
-    price: [30000, 200000],
     timeline: '2–6 weeks',
     seo: {
       title: 'AI Chatbot & WhatsApp Automation Services',
@@ -438,8 +429,6 @@ export const SERVICES: Service[] = [
     short: 'We stay after launch: updates, speed, security, SEO content and monthly improvements.',
     emoji: 'chart',
     color: 'var(--sage)',
-    price: [3000, 15000],
-    priceSuffix: '/month',
     timeline: 'Monthly, cancel anytime',
     seo: {
       title: 'Website Maintenance, SEO & Care Plans',
@@ -492,6 +481,3 @@ export const SERVICES: Service[] = [
 
 export const serviceBySlug = (slug: string) => SERVICES.find((s) => s.slug === slug);
 
-export const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
-export const priceRange = (s: Service) =>
-  s.price ? `${inr(s.price[0])} – ${inr(s.price[1])}${s.priceSuffix ?? ''}` : 'Custom quote';

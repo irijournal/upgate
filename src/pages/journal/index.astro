@@ -10,7 +10,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 
 const listLd = { '@type': 'Blog', name: 'Upgate Journal', url: absolute('journal/', Astro.site), blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: absolute(`journal/${p.id}/`, Astro.site), datePublished: p.data.date.toISOString() })) };
 ---
 
-<Base title="Journal — websites, branding & growth for small businesses | Upgate" description="Practical, honest notes on website costs, branding, online stores, SEO and AI for small businesses in India and worldwide." path="journal/" schema={[listLd, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }], Astro.site)]}>
+<Base title="Journal — websites, branding & growth for small businesses | Upgate Creative" description="Practical, honest notes on planning a website, branding, online stores, SEO and AI for small businesses in India and worldwide." path="journal/" schema={[listLd, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }], Astro.site)]}>
   <PageHero eyebrow="The journal" title={`Notes from <span class="serif">the studio.</span>`} lead="Useful, honest writing about websites, brands and growing a small business online. No fluff, no listicles about listicles." crumbs={[{ name: 'Journal', path: 'journal/' }]} stickers={['books', 'pencil', 'bulb']} />
   <section class="section--tight">
     <div class="wrap jl">

@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Sticker from '../components/Sticker.astro';
+import { SERVICES } from '../data/services';
+import { PROJECTS } from '../data/work';
+import { GOALS, SCOPES, FEATURES, TIMINGS } from '../data/planner';
+import { breadcrumbs } from '../lib/schema';
+import { url } from '../lib/url';
+const svc = SERVICES.map((s) => ({ slug: s.slug, name: s.name, emoji: s.emoji, timeline: s.timeline }));
+const demos = PROJECTS.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagline, services: p.services, href: url(`work/${p.slug}/`) }));
+---
+
+<Base title="Plan your project in 2 minutes — Upgate Creative" description="Plan your website, online store, brand, web app or AI assistant in two minutes. Get a clear project brief and the demos we would show you, then book a free demo call." path="plan/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Project planner', path: 'plan/' }], Astro.site)]}>
+  <PageHero eyebrow="Free tool · 2 minutes" title={`Plan it in two minutes. <span class="serif">Discuss it over a demo.</span>`} lead="No price lists, no pressure. Pick what you need and you’ll get a clear brief, the demos we’d show you, and a one-click way to book a free demo call." crumbs={[{ name: 'Project planner', path: 'plan/' }]} stickers={['compass', 'calendar', 'target']} />
+
+  <section class="section--tight pl" data-planner data-svc={JSON.stringify(svc)} data-demos={JSON.stringify(demos)}>
+    <div class="wrap pl__wrap">
+      <div class="pl__steps">
+        <fieldset class="pl__block">
+          <legend class="pl__q"><span class="idx">01</span> What are we making? <small>Pick one or more</small></legend>
+          <div class="pl__tiles">
+            {svc.map((s, i) => (
+              <label class="tile"><input type="checkbox" name="p_service" value={s.slug} checked={i === 0} /><span><Sticker name={s.emoji} size={38} rotate={0} outline={false} /> {s.name}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="pl__block">
+          <legend class="pl__q"><span class="idx">02</span> What should it achieve?</legend>
+          <div class="chips">{GOALS.map((g, i) => <label class="choice"><input type="radio" name="p_goal" value={g} checked={i === 0} /><span>{g}</span></label>)}</div>
+        </fieldset>
+        <fieldset class="pl__block">
+          <legend class="pl__q"><span class="idx">03</span> How far should we take it?</legend>
+          <div class="pl__scopes">
+            {SCOPES.map((s) => (
+              <label class="tile tile--tall"><input type="radio" name="p_scope" value={s.label} checked={s.id === 'standard'} /><span><b>{s.label}</b><small>{s.note}</small></span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="pl__block">
+          <legend class="pl__q"><span class="idx">04</span> Must-haves</legend>
+          <div class="pl__feats">
+            {FEATURES.map((a) => (
+              <label class="feat"><input type="checkbox" name="p_feature" value={a.label} /><span>{a.label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="pl__block">
+          <legend class="pl__q"><span class="idx">05</span> Timing</legend>
+          <div class="chips">{TIMINGS.map((t, i) => <label class="choice"><input type="radio" name="p_time" value={t} checked={i === 0} /><span>{t}</span></label>)}</div>
+        </fieldset>
+      </div>
+
+      <aside class="pl__result" aria-live="polite">
+        <span class="museum-label">Your project brief</span>
+        <p class="pl__title" data-pl-title>—</p>
+        <ul class="pl__lines" data-pl-lines role="list"></ul>
+        <div class="pl__demos">
+          <p class="pl__sub">In your demo call we’d show you</p>
+          <ul data-pl-demos role="list"></ul>
+        </div>
+        <a class="btn btn--dark pl__go" data-pl-go href={url('contact/')}><span>Book a free demo call</span><span class="btn__chip"><Icon name="arrow-up-right" size={18} /></span></a>
+        <form class="pl__mail" data-form="plan" data-success="inline" data-success-text="Sent! Check your inbox for your brief." action="#" method="post">
+          <p class="pl__mail-t">Email me this brief</p>
+          <div class="hp" aria-hidden="true"><input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></div>
+          <input type="hidden" name="plan" data-label="Brief" />
+          <input type="hidden" name="services" data-label="Services" />
+          <input type="hidden" name="goal" data-label="Goal" />
+          <input type="hidden" name="timeline" data-label="Timing" />
+          <input type="hidden" name="message" data-label="Selections" />
+          <div class="pl__mail-row">
+            <input class="input" name="name" placeholder="Name" required autocomplete="name" data-label="Name" aria-label="Your name" />
+            <input class="input" name="email" type="email" placeholder="Email" required autocomplete="email" data-label="Email" aria-label="Your email" />
+          </div>
+          <button type="submit" class="btn btn--ghost"><span>Send it to me</span><span class="btn__chip"><Icon name="envelope-simple" size={18} /></span></button>
+          <p class="pl__status" data-form-status aria-live="polite"></p>
+        </form>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/planner';
+  import '../scripts/forms';
+</script>
+
+<style>
+  .pl__wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr); gap: clamp(26px, 4vw, 60px); align-items: start; }
+  .pl__steps { display: grid; gap: 34px; }
+  .pl__block { border: 0; padding: 0; margin: 0; display: grid; gap: 14px; min-width: 0; }
+  .pl__q { font-family: var(--f-display); font-size: clamp(24px, 2.2vw, 34px); font-weight: 400; letter-spacing: -0.02em; display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; padding: 0; }
+  .pl__q small { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .pl__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .pl__scopes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { position: relative; }
+  .tile input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .tile span { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--line-2); border-radius: 4px; font-weight: 600; background: var(--white); transition: all 0.25s var(--ease); cursor: pointer; height: 100%; }
+  .tile--tall span { display: grid; gap: 4px; padding: 16px; }
+  .tile small { font-weight: 400; color: var(--muted); font-size: 14px; }
+  .tile input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .tile input:checked + span small { color: var(--on-ink-muted, #c4bdab); }
+  .tile input:focus-visible + span { outline: 2.5px solid var(--p); outline-offset: 2px; }
+  .pl__feats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .feat { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; padding: 12px 14px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); cursor: pointer; font-size: 15px; }
+  .feat input { width: 18px; height: 18px; accent-color: var(--p); }
+  .feat:has(input:checked) { box-shadow: 0 0 0 1.5px var(--ink); }
+  .pl__result { position: sticky; top: calc(var(--header-h) + 20px); display: grid; gap: 14px; padding: clamp(22px, 3vw, 34px); background: var(--ink); color: var(--paper); box-shadow: 0 40px 60px -40px rgba(20, 18, 50, 0.6); }
+  .pl__result .museum-label { color: var(--on-ink-muted, #a9a392); text-transform: uppercase; letter-spacing: 0.08em; }
+  .pl__title { font-family: var(--f-display); font-weight: 400; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.05; letter-spacing: -0.02em; color: var(--mustard); }
+  .pl__lines { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--line-dark); display: grid; gap: 6px; font-size: 14px; color: var(--on-ink-muted, #c4bdab); }
+  .pl__lines :global(li) { display: flex; justify-content: space-between; gap: 14px; }
+  .pl__lines :global(li span:last-child) { text-align: right; color: var(--paper); }
+  .pl__sub { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--on-ink-muted, #a9a392); margin-bottom: 8px; }
+  .pl__demos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .pl__demos :global(a) { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line-dark); transition: background 0.25s var(--ease); }
+  .pl__demos :global(a:hover) { background: rgba(255, 255, 255, 0.06); }
+  .pl__demos :global(b) { font-weight: 600; }
+  .pl__demos :global(small) { color: var(--on-ink-muted, #a9a392); font-size: 13px; }
+  .pl__go { justify-self: start; --bg: var(--paper); --fg: var(--ink); }
+  .pl__mail { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line-dark); }
+  .pl__mail-t { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--on-ink-muted, #a9a392); }
+  .pl__mail-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pl__mail .input { padding: 11px 12px; font-size: 15px; }
+  .pl__mail .btn { --fg: var(--paper); justify-self: start; box-shadow: inset 0 0 0 1.5px var(--line-dark); }
+  .pl__status { font-size: 14px; color: var(--on-ink-muted, #c4bdab); min-height: 1.2em; }
+  .pl__mail :global(.field__err) { color: var(--p-light); }
+  @media (max-width: 960px) { .pl__wrap { grid-template-columns: 1fr; } .pl__result { position: static; } .pl__scopes, .pl__feats { grid-template-columns: 1fr; } }
+</style>

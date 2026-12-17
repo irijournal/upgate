@@ -1,14 +1,14 @@
 /**
- * UPGATE — lead backend (Google Apps Script web app)
+ * UPGATE CREATIVE — lead backend (Google Apps Script web app)
  * ────────────────────────────────────────────────────────────────────
- * Receives every website form (enquiry, estimate, audit, newsletter) and:
+ * Receives every website form (enquiry, plan, audit, newsletter) and:
  *   1. validates + cleans the data (and blocks spreadsheet formula injection)
  *   2. filters spam (honeypot, time-trap, link spam, keywords) → "Spam" tab, never lost
  *   3. rate-limits floods (per email + global)
- *   4. scores the lead (budget, timeline, detail, intent) → Hot / Warm / Cool
+ *   4. scores the lead (how they want to start, timeline, detail, intent) → Hot / Warm / Cool
  *   5. saves it to the "Leads" sheet (your CRM: Status, Notes, Next step)
  *   6. emails YOU a summary with one-tap Reply / WhatsApp buttons
- *   7. emails the CLIENT a warm confirmation (+ their estimate, if any)
+ *   7. emails the CLIENT a warm confirmation (+ their project brief, if any)
  *   8. sends a daily digest + follow-up reminders for leads nobody answered
  *   9. serves a private dashboard: <web-app-url>?view=dashboard&key=<DASHBOARD_KEY>
  * Setup: see backend/SETUP.md (≈10 minutes, no coding).
@@ -16,15 +16,15 @@
 
 var DEFAULTS = {
   OWNER_EMAIL: 'upgate.in@gmail.com',
-  STUDIO_NAME: 'Upgate',
+  STUDIO_NAME: 'Upgate Creative',
   SITE_URL: 'https://upgate.in/',
   REPLY_PROMISE: 'within one working day',
   TZ: 'Asia/Kolkata',
 };
-var STATUSES = ['New', 'Replied', 'Call booked', 'Quoted', 'Won', 'Lost', 'Spam'];
-var COLUMNS = ['ID', 'Received (IST)', 'Type', 'Status', 'Score', 'Tier', 'Name', 'Email', 'Phone', 'Contact via', 'Company', 'Website', 'Services', 'Budget', 'Timeline', 'Message', 'Estimate', 'Audit scores', 'Goal', 'Found us via', 'UTM source', 'UTM medium', 'UTM campaign', 'Referrer', 'Landing page', 'Journey', 'Pageviews', 'Device', 'Time zone', 'Language', 'Form page', 'Seconds to submit', 'Spam reasons', 'Next step', 'Notes'];
-var FIELD_OF = { 'Name': 'name', 'Email': 'email', 'Phone': 'phone', 'Contact via': 'contact_via', 'Company': 'company', 'Website': 'url', 'Services': 'services', 'Budget': 'budget', 'Timeline': 'timeline', 'Message': 'message', 'Estimate': 'estimate', 'Audit scores': 'audit_scores', 'Goal': 'goal', 'Found us via': 'heard', 'UTM source': 'utm_source', 'UTM medium': 'utm_medium', 'UTM campaign': 'utm_campaign', 'Referrer': 'referrer', 'Landing page': 'landing', 'Journey': 'journey', 'Pageviews': 'pageviews', 'Device': 'device', 'Time zone': 'tz', 'Language': 'lang', 'Form page': 'page' };
-var REQUIRED = { enquiry: ['name', 'email', 'message'], estimate: ['name', 'email'], audit: ['name', 'email', 'url'], newsletter: ['email'] };
+var STATUSES = ['New', 'Replied', 'Demo booked', 'Demo done', 'Proposal sent', 'Won', 'Lost', 'Spam'];
+var COLUMNS = ['ID', 'Received (IST)', 'Type', 'Status', 'Score', 'Tier', 'Name', 'Email', 'Phone', 'Contact via', 'Company', 'Website', 'Services', 'Start with', 'Timeline', 'Message', 'Plan', 'Audit scores', 'Goal', 'Found us via', 'UTM source', 'UTM medium', 'UTM campaign', 'Referrer', 'Landing page', 'Journey', 'Pageviews', 'Device', 'Time zone', 'Language', 'Form page', 'Seconds to submit', 'Spam reasons', 'Next step', 'Notes'];
+var FIELD_OF = { 'Name': 'name', 'Email': 'email', 'Phone': 'phone', 'Contact via': 'contact_via', 'Company': 'company', 'Website': 'url', 'Services': 'services', 'Start with': 'start_with', 'Timeline': 'timeline', 'Message': 'message', 'Plan': 'plan', 'Audit scores': 'audit_scores', 'Goal': 'goal', 'Found us via': 'heard', 'UTM source': 'utm_source', 'UTM medium': 'utm_medium', 'UTM campaign': 'utm_campaign', 'Referrer': 'referrer', 'Landing page': 'landing', 'Journey': 'journey', 'Pageviews': 'pageviews', 'Device': 'device', 'Time zone': 'tz', 'Language': 'lang', 'Form page': 'page' };
+var REQUIRED = { enquiry: ['name', 'email', 'message'], plan: ['name', 'email'], audit: ['name', 'email', 'url'], newsletter: ['email'] };
 var LIMITS = { message: 4000, journey: 600, default: 300 };
 var SPAM_WORDS = /(crypto|bitcoin|casino|backlinks?|guest post|seo services? (at )?cheap|loan offer|viagra|forex|investment opportunity|rank (you|your site) #?1)/i;
 var DISPOSABLE = /@(mailinator|guerrillamail|10minutemail|tempmail|yopmail|trashmail|sharklasers|getnada)\./i;
@@ -122,8 +122,8 @@ function rateLimited_(d) {
 
 function score_(d) {
   var s = 0;
-  var b = d.budget || '';
-  if (/3L\+/.test(b)) s += 30; else if (/1\.5L – ₹3L|1\.5L - ₹3L/.test(b)) s += 22; else if (/50k – ₹1\.5L|50k - ₹1\.5L/.test(b)) s += 14; else if (/Under/.test(b)) s += 6; else if (b) s += 8;
+  var w = d.start_with || '';
+  if (/demo/i.test(w)) s += 22; else if (/whatsapp|call/i.test(w)) s += 16; else if (/email/i.test(w)) s += 8; else if (w) s += 6;
   var t = d.timeline || '';
   if (/soon/i.test(t)) s += 15; else if (/month/i.test(t) && !/1–3/.test(t)) s += 12; else if (/1–3/.test(t)) s += 8; else if (t) s += 2;
   if (/Web apps|AI|3D|Online stores/i.test(d.services || '')) s += 8;
@@ -131,7 +131,7 @@ function score_(d) {
   if (d.phone) s += 6;
   if (d.url) s += 3;
   if (d.company) s += 3;
-  if (d.estimate) s += 6;
+  if (d.plan) s += 8;
   if (d.form_type === 'audit') s += 10;
   if (d.gclid || d.utm_campaign) s += 3;
   if (Number(d.pageviews || 0) >= 4) s += 4;
@@ -247,7 +247,7 @@ function table_(d, keys) {
   }).join('') + '</table>';
 }
 
-var SUMMARY_KEYS = [['Services', 'services'], ['Budget', 'budget'], ['Timeline', 'timeline'], ['Estimate', 'estimate'], ['Business', 'company'], ['Website', 'url'], ['Goal', 'goal'], ['Message', 'message'], ['Phone', 'phone'], ['Prefers', 'contact_via'], ['Audit scores', 'audit_scores']];
+var SUMMARY_KEYS = [['Services', 'services'], ['Wants to start with', 'start_with'], ['Timeline', 'timeline'], ['Project brief', 'plan'], ['Business', 'company'], ['Website', 'url'], ['Goal', 'goal'], ['Message', 'message'], ['Phone', 'phone'], ['Prefers', 'contact_via'], ['Audit scores', 'audit_scores']];
 
 function notifyOwner_(id, d, sc) {
   var first = (d.name || 'there').split(' ')[0];
@@ -277,10 +277,10 @@ function confirmClient_(id, d) {
   var first = esc_((d.name || '').split(' ')[0] || 'there');
   var site = cfg_('SITE_URL');
   var bodies = {
-    enquiry: '<p>We’ve got your note — thank you. A real person at ' + esc_(cfg_('STUDIO_NAME')) + ' will read it and reply <b>' + esc_(cfg_('REPLY_PROMISE')) + '</b>, usually with a couple of questions or a time for a free 30-minute call.</p><p>Here’s a copy of what you sent:</p>' + table_(d, SUMMARY_KEYS),
-    estimate: '<p>Here’s the estimate you put together on our site:</p><p style="font-size:28px;margin:6px 0;color:#D9573B">' + esc_(d.estimate || '') + '</p>' + table_(d, [['Service', 'services'], ['Selections', 'message']]) + '<p>It’s a ballpark from our public prices. If you’d like a <b>fixed, written quote</b>, just reply to this email with a few lines about the project, or <a href="' + site + 'contact/" style="color:#D9573B">start a project here</a>.</p>',
+    enquiry: '<p>We’ve got your note — thank you. A real person at ' + esc_(cfg_('STUDIO_NAME')) + ' will read it and reply <b>' + esc_(cfg_('REPLY_PROMISE')) + '</b>, usually with a couple of questions and a time for a free demo call.</p><p>Here’s a copy of what you sent:</p>' + table_(d, SUMMARY_KEYS),
+    plan: '<p>Here’s the project brief you put together on our site:</p>' + table_(d, [['Brief', 'plan'], ['Services', 'services'], ['Selections', 'message']]) + '<p><b>Next step: a free demo call.</b> We show you work that fits, talk through your goals and then send a written proposal. Reply with two times that suit you, or <a href="' + site + 'contact/" style="color:#D9573B">book it here</a>.</p>',
     audit: '<p>Your free website review is in the queue. We’ll look at <b>' + esc_(d.url || 'your site') + '</b> ourselves and send a short video walkthrough — what works, what’s costing you enquiries and three fixes in priority order — within two working days.</p>',
-    newsletter: '<p>You’re on the list for the Upgate journal: practical notes on websites, brands and growth. One email when there’s something worth reading. Unsubscribe any time by replying “stop”.</p>',
+    newsletter: '<p>You’re on the list for the ' + esc_(cfg_('STUDIO_NAME')) + ' journal: practical notes on websites, brands and growth. One email when there’s something worth reading. Unsubscribe any time by replying “stop”.</p>',
   };
   var html = shell_(
     '<h1 style="font-weight:400;font-size:28px;margin:0 0 14px">Thank you, ' + first + '.</h1>' +
@@ -289,7 +289,7 @@ function confirmClient_(id, d) {
   );
   MailApp.sendEmail({
     to: d.email,
-    subject: d.form_type === 'estimate' ? 'Your ' + cfg_('STUDIO_NAME') + ' estimate: ' + (d.estimate || '') : 'We’ve got your message — ' + cfg_('STUDIO_NAME'),
+    subject: d.form_type === 'plan' ? 'Your project brief — ' + cfg_('STUDIO_NAME') : 'We’ve got your message — ' + cfg_('STUDIO_NAME'),
     htmlBody: html,
     body: 'Thank you, ' + (d.name || '') + '. We reply ' + cfg_('REPLY_PROMISE') + '. Reference: ' + id,
     replyTo: cfg_('OWNER_EMAIL'),
@@ -316,7 +316,7 @@ function dailyDigest() {
   var fresh = all.filter(function (o) { return ageHours_(o) <= 24; });
   var waiting = all.filter(function (o) { return o.Status === 'New' && ageHours_(o) > 24; });
   if (!fresh.length && !waiting.length) return;
-  var li = function (o) { return '<li>' + esc_(o.Tier) + ' · <b>' + esc_(o.Name) + '</b> — ' + esc_(o.Services || o.Type) + ' (' + esc_(o.Budget || 'no budget') + ') · ' + esc_(o.ID) + '</li>'; };
+  var li = function (o) { return '<li>' + esc_(o.Tier) + ' · <b>' + esc_(o.Name) + '</b> — ' + esc_(o.Services || o.Type) + ' (' + esc_(o['Start with'] || 'no preference') + ') · ' + esc_(o.ID) + '</li>'; };
   MailApp.sendEmail({
     to: cfg_('OWNER_EMAIL'),
     subject: '[' + cfg_('STUDIO_NAME') + '] Daily digest: ' + fresh.length + ' new, ' + waiting.length + ' waiting for a reply',
@@ -347,10 +347,10 @@ function dashboard_() {
   var latest = all.slice(-15).reverse().map(function (o) { return '<tr><td>' + esc_(o['Received (IST)']) + '</td><td>' + esc_(o.Tier) + '</td><td>' + esc_(o.Name) + '</td><td>' + esc_(o.Services || o.Type) + '</td><td>' + esc_(o.Status) + '</td></tr>'; }).join('');
   var kpi = function (n, l) { return '<div class="k"><b>' + n + '</b><span>' + l + '</span></div>'; };
   var html = '<style>body{font:15px system-ui;background:#F1EBDD;color:#191A17;margin:0;padding:24px}h1{font:400 34px Georgia,serif;margin:0 0 18px}.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}.k{background:#FBF8F0;padding:16px;border:1px solid #d8cfbb}.k b{display:block;font:400 34px Georgia,serif}.k span{font:12px monospace;text-transform:uppercase;color:#6e695c}table{width:100%;border-collapse:collapse;background:#FBF8F0;margin-bottom:20px}td{padding:8px;border-bottom:1px solid #e6dcc7}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}h2{font:12px monospace;text-transform:uppercase;letter-spacing:.1em;color:#D9573B}</style>' +
-    '<h1>Upgate · leads</h1><div class="ks">' + kpi(all.length, 'all leads') + kpi(week, 'this week') + kpi(count(function (o) { return o.Tier === 'Hot'; }), 'hot') + kpi(count(function (o) { return o.Status === 'New'; }), 'waiting') + kpi(count(function (o) { return o.Status === 'Won'; }), 'won') + '</div>' +
-    '<div class="g"><div><h2>By service</h2><table>' + by('Services') + '</table></div><div><h2>By source</h2><table>' + by('UTM source') + '</table></div><div><h2>By budget</h2><table>' + by('Budget') + '</table></div></div>' +
+    '<h1>' + esc_(cfg_('STUDIO_NAME')) + ' · leads</h1><div class="ks">' + kpi(all.length, 'all leads') + kpi(week, 'this week') + kpi(count(function (o) { return o.Tier === 'Hot'; }), 'hot') + kpi(count(function (o) { return o.Status === 'New'; }), 'waiting') + kpi(count(function (o) { return o.Status === 'Won'; }), 'won') + '</div>' +
+    '<div class="g"><div><h2>By service</h2><table>' + by('Services') + '</table></div><div><h2>By source</h2><table>' + by('UTM source') + '</table></div><div><h2>How they want to start</h2><table>' + by('Start with') + '</table></div></div>' +
     '<h2>Latest</h2><table>' + latest + '</table><p><a href="' + book_().getUrl() + '">Open the sheet →</a></p>';
-  return HtmlService.createHtmlOutput(html).setTitle('Upgate leads').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  return HtmlService.createHtmlOutput(html).setTitle(cfg_('STUDIO_NAME') + ' leads').addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
 /* ───────── one-time setup (run from the editor) ───────── */
@@ -368,7 +368,7 @@ function setup() {
 
 /** Run from the editor to send yourself a test lead (checks sheet + both emails). */
 function sendTestLead() {
-  return handle_({ form_type: 'enquiry', name: 'Test Lead', email: cfg_('OWNER_EMAIL'), message: 'This is a test enquiry from setup. Safe to delete.', services: 'Websites', budget: '₹50k – ₹1.5L', timeline: 'Within a month', _elapsed_ms: '60000' });
+  return handle_({ form_type: 'enquiry', name: 'Test Lead', email: cfg_('OWNER_EMAIL'), message: 'This is a test enquiry from setup. Safe to delete.', services: 'Websites', start_with: 'Live demo call', timeline: 'Within a month', _elapsed_ms: '60000' });
 }
 
 function json_(o) {

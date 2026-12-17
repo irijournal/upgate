@@ -5,13 +5,12 @@ import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBig from '../../components/CtaBig.astro';
-import { SERVICES, priceRange } from '../../data/services';
+import { SERVICES } from '../../data/services';
 import { FAQS } from '../../data/faqs';
-import { PRICING } from '../../config/site';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
 import { url, emoji, absolute } from '../../lib/url';
 
-const faqs = FAQS.filter((f) => /cost|long|pay|own|outside|who/i.test(f.q));
+const faqs = FAQS.filter((f) => /price|long|pay|own|outside|who|demo/i.test(f.q));
 const itemList = {
   '@type': 'ItemList',
   name: 'Upgate services',
@@ -21,20 +20,20 @@ const itemList = {
 
 <Base
   title="Services — Websites, Branding, E-commerce, Apps & AI | Upgate"
-  description="Website design & development, 3D websites, online stores, brand identity, UI/UX, web apps and AI assistants — fixed quotes, weekly demos, remote across India and worldwide."
+  description="Website design & development, 3D websites, online stores, brand identity, UI/UX, web apps and AI assistants — free demo calls, weekly progress demos, remote across India and worldwide."
   path="services/"
   schema={[itemList, faqSchema(faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Services', path: 'services/' }], Astro.site)]}
 >
   <PageHero
     eyebrow="Services"
     title='Everything you need <span class="serif">to go up.</span>'
-    lead="Strategy, design, code and care under one roof. Pick a single service or let us run the whole thing — every project starts with a free call and a fixed written quote."
+    lead="Strategy, design, code and care under one roof. Pick a single service or let us run the whole thing — every project starts with a free demo call and a written proposal."
     crumbs={[{ name: 'Services', path: 'services/' }]}
     stickers={['tools', 'laptop', 'sparkles']}
   >
     <div class="sv-ctas">
-      <Button href="contact/" variant="dark" cursor="let's talk">Get a fixed quote</Button>
-      <Button href="estimate/" variant="ghost" icon="calculator">Estimate in 2 minutes</Button>
+      <Button href="contact/" variant="dark" cursor="let's talk">Book a free demo</Button>
+      <Button href="plan/" variant="ghost" icon="compass">Plan in 2 minutes</Button>
     </div>
   </PageHero>
 
@@ -49,17 +48,17 @@ const itemList = {
             <p class="sv-card__d">{s.short}</p>
             <ul class="sv-card__l" role="list">{s.deliverables.slice(0, 3).map((d) => <li>{d}</li>)}</ul>
             <div class="sv-card__f">
-              <span><b>{priceRange(s)}</b><small>{s.timeline}</small></span>
+              <span><b>{s.timeline}</b><small>typical build time</small></span>
               <span class="sv-card__go"><Icon name="arrow-up-right" size={20} /></span>
             </div>
           </a>
         ))
       }
     </div>
-    <p class="wrap sv-note muted">{PRICING.note}</p>
+    <p class="wrap sv-note muted">No price lists — every project is different. We start with a free demo call, then send a written proposal.</p>
   </section>
 
-  <Faq items={faqs} title='Money, time <span class="serif">&amp; trust</span>' />
+  <Faq items={faqs} title='Time, process <span class="serif">&amp; trust</span>' />
   <CtaBig />
 </Base>
 

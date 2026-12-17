@@ -6,9 +6,9 @@ import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import WorkCard from '../../components/work/WorkCard.astro';
-import { SERVICES, priceRange, type Service } from '../../data/services';
+import { SERVICES, type Service } from '../../data/services';
 import { PROJECTS } from '../../data/work';
-import { SITE, PRICING } from '../../config/site';
+import { SITE } from '../../config/site';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
 import { url, absolute } from '../../lib/url';
 
@@ -29,16 +29,6 @@ const serviceLd = {
   url: absolute(`services/${s.slug}/`, Astro.site),
   provider: { '@id': `${home}#studio` },
   areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
-  ...(s.price
-    ? {
-        offers: {
-          '@type': 'Offer',
-          priceCurrency: 'INR',
-          priceSpecification: { '@type': 'PriceSpecification', minPrice: s.price[0], maxPrice: s.price[1], priceCurrency: 'INR' },
-          availability: 'https://schema.org/InStock',
-        },
-      }
-    : {}),
 };
 ---
 
@@ -58,13 +48,12 @@ const serviceLd = {
         <h1 class="h1 sd-title" data-split>{s.seo.h1}</h1>
         <p class="lead">{s.intro}</p>
         <div class="sd-facts">
-          <span class="pill"><Icon name="currency-inr" size={16} /> {priceRange(s)}</span>
           <span class="pill"><Icon name="clock" size={16} /> {s.timeline}</span>
           <span class="pill"><Icon name="globe-hemisphere-east" size={16} /> India &amp; worldwide</span>
         </div>
         <div class="sd-ctas">
-          <Button href={`contact/?service=${s.slug}`} variant="dark" size="lg" cursor="let's talk">Get a fixed quote</Button>
-          <Button href={`estimate/?service=${s.slug}`} variant="ghost" icon="calculator">Estimate the cost</Button>
+          <Button href={`contact/?service=${s.slug}`} variant="dark" size="lg" cursor="let's talk">Book a free demo</Button>
+          <Button href={`plan/?service=${s.slug}`} variant="ghost" icon="compass">Plan your project</Button>
         </div>
       </div>
       <div class="sd-hero__art" aria-hidden="true">
@@ -139,7 +128,7 @@ const serviceLd = {
       <ul class="sd-others" role="list">
         {others.map((o) => <li><a href={url(`services/${o.slug}/`)} class="link-arrow">{o.name} <Icon name="arrow-up-right" size={16} /></a></li>)}
       </ul>
-      <p class="muted sd-note">{PRICING.note} Questions? <a class="link-u" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <p class="muted sd-note">Every project starts with a free demo call. Questions? <a class="link-u" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
     </div>
   </section>
 

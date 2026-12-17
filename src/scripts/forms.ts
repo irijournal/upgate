@@ -15,7 +15,7 @@ import { url } from '../lib/url';
 type Data = Record<string, string>;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TYPE_LABEL: Record<string, string> = { enquiry: 'New project enquiry', estimate: 'Estimate request', audit: 'Website audit request', newsletter: 'Journal signup' };
+const TYPE_LABEL: Record<string, string> = { enquiry: 'New project enquiry', plan: 'Project brief', audit: 'Website audit request', newsletter: 'Journal signup' };
 
 function fields(scope: ParentNode) {
   return Array.from(scope.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input, textarea, select')).filter(
@@ -227,7 +227,7 @@ function prefill(form: HTMLFormElement) {
   const q = new URLSearchParams(location.search);
   const svc = q.get('service');
   if (svc) form.querySelectorAll<HTMLInputElement>(`[data-slug="${CSS.escape(svc)}"]`).forEach((el) => (el.checked = true));
-  ['estimate', 'url', 'message', 'budget'].forEach((k) => {
+  ['plan', 'url', 'message'].forEach((k) => {
     const v = q.get(k);
     const el = form.querySelector<HTMLInputElement>(`[name="${k}"]`);
     if (v && el && !el.value && el.type !== 'radio') el.value = v.slice(0, 500);

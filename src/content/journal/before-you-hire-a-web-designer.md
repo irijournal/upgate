@@ -1,6 +1,6 @@
 ---
 title: 'Before you hire a web designer: a 15-minute checklist'
-description: 'Ten questions to answer before you talk to any studio — so you get better quotes, a faster project and a website that actually brings enquiries.'
+description: 'Ten questions to answer before you talk to any studio — so you get better proposals, a faster project and a website that actually brings enquiries.'
 date: 2026-11-26
 tags: ['process', 'checklist']
 art: 'hare'
@@ -18,12 +18,12 @@ A good brief saves weeks. You don’t need a 20-page document — just honest an
 6. **What do you have already?** Logo, photos, text, domain, hosting logins.
 7. **Who will update the site later?** You, your team, or the studio on a care plan?
 8. **Must-have integrations?** Payments, bookings, WhatsApp, CRM, newsletter.
-9. **Budget range.** A range helps a studio suggest the right scope instead of guessing.
+9. **What you are comfortable investing.** Saying it out loud in the first call helps a studio suggest the right scope instead of guessing.
 10. **Deadline — and why.** A launch event is a real deadline; “soon” isn’t.
 
 ## Questions to ask the studio
 
-- Will I get a fixed, written quote and a timeline?
+- Will I get a written proposal and a timeline?
 - Who exactly will design and build my site?
 - Do I own the code, design files and all accounts?
 - How do revisions work, and how many are included?

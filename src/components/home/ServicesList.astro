@@ -1,10 +1,9 @@
 ---
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
-import { SERVICES, inr } from '../../data/services';
+import { SERVICES } from '../../data/services';
 import { url, emoji } from '../../lib/url';
 
-const k = (n: number) => (n >= 100000 ? `₹${(n / 100000).toLocaleString('en-IN', { maximumFractionDigits: 1 })}L` : `₹${Math.round(n / 1000)}k`);
 ---
 
 <section class="svc section" id="services" aria-labelledby="svc-title">
@@ -15,7 +14,7 @@ const k = (n: number) => (n >= 100000 ? `₹${(n / 100000).toLocaleString('en-IN
         <h2 id="svc-title" class="h2 svc__title" data-split>Things we do <span class="serif">for&nbsp;you</span></h2>
       </div>
       <div class="svc__aside">
-        <p class="lead">Pick one, or let us join the dots. Every project gets a fixed written quote after a short call — no surprise invoices.</p>
+        <p class="lead">Pick one, or let us join the dots. Every project starts with a free demo call — you see real work before you decide anything.</p>
         <Button href="services/" variant="soft" icon="arrow-up-right">All services</Button>
       </div>
     </div>
@@ -29,8 +28,8 @@ const k = (n: number) => (n >= 100000 ? `₹${(n / 100000).toLocaleString('en-IN
               <span class="svc__name">{s.name}</span>
               <span class="svc__short">{s.short}</span>
               <span class="svc__meta">
-                {s.price ? <span>from {s.priceSuffix ? inr(s.price[0]) : k(s.price[0])}{s.priceSuffix ?? ''}</span> : <span>custom</span>}
-                <span class="muted">{s.timeline}</span>
+                <span>{s.timeline}</span>
+                <span class="muted">typical build time</span>
               </span>
               <span class="svc__go" aria-hidden="true"><Icon name="arrow-up-right" size={22} /></span>
               <img class="svc__mob-emoji" src={emoji(s.emoji)} alt="" width="256" height="256" loading="lazy" />

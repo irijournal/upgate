@@ -40,7 +40,7 @@ const socials = Object.entries(SITE.socials).filter(([, v]) => v);
           <p class="ftr__h">Start</p>
           <ul role="list">
             <li><a href={url('contact/')}>Start a project</a></li>
-            <li><a href={url('estimate/')}>Cost estimator</a></li>
+            <li><a href={url('plan/')}>Project planner</a></li>
             <li><a href={url('audit/')}>Free website audit</a></li>
             {SITE.whatsapp && <li><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></li>}
             {socials.map(([k, v]) => <li><a href={v} target="_blank" rel="noopener" class="cap">{k}</a></li>)}

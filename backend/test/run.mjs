@@ -37,7 +37,7 @@ vm.createContext(ctx);
 vm.runInContext(readFileSync(new URL('../apps-script/Code.gs', import.meta.url), 'utf8'), ctx);
 const post = (o) => JSON.parse(ctx.doPost({ postData: { contents: JSON.stringify(o) } }).t);
 
-const good = { form_type: 'enquiry', name: 'Asha Rao', email: 'asha@example.com', message: 'We need a new website for our bakery with online orders and a menu.', services: 'Websites, Online stores', budget: '₹1.5L – ₹3L', timeline: 'As soon as possible', phone: '9876543210', _elapsed_ms: '95000', utm_source: 'google' };
+const good = { form_type: 'enquiry', name: 'Asha Rao', email: 'asha@example.com', message: 'We need a new website for our bakery with online orders and a menu.', services: 'Websites, Online stores', start_with: 'Live demo call', timeline: 'As soon as possible', phone: '9876543210', _elapsed_ms: '95000', utm_source: 'google' };
 
 let r = post(good);
 assert.equal(r.ok, true); assert.match(r.id, /^UPG-/);
@@ -67,15 +67,15 @@ for (let i = 0; i < 4; i++) r = post({ ...good, email: 'flood@example.com' });
 r = post({ ...good, email: 'flood@example.com' });
 assert.deepEqual(r, { ok: false, error: 'rate_limited' }); console.log('✓ per-email rate limit');
 
-r = post({ form_type: 'estimate', name: 'Ravi', email: 'ravi@example.com', estimate: '₹45,000 – ₹1,10,000', services: 'Websites', _elapsed_ms: '30000' });
-assert.equal(r.ok, true); assert.match(sent.at(-1).subject, /estimate/i); console.log('✓ estimate → client gets their range');
+r = post({ form_type: 'plan', name: 'Ravi', email: 'ravi@example.com', plan: 'Websites · Standard · No rush', services: 'Websites', _elapsed_ms: '30000' });
+assert.equal(r.ok, true); assert.match(sent.at(-1).subject, /project brief/i); assert.ok(!/₹/.test(sent.at(-1).htmlBody), 'no prices in emails'); console.log('✓ plan → client gets their brief, no prices');
 
 r = post({ form_type: 'enquiry', email: 'x@example.com' });
 assert.equal(r.ok, false); assert.match(r.error, /missing/); console.log('✓ missing fields rejected');
 
 assert.match(ctx.setup(), /docs\.google/); assert.ok(props.DASHBOARD_KEY); console.log('✓ setup creates sheet + dashboard key');
 const dash = ctx.doGet({ parameter: { view: 'dashboard', key: props.DASHBOARD_KEY } });
-assert.ok(dash.h.includes('Upgate · leads')); assert.ok(ctx.doGet({ parameter: { view: 'dashboard', key: 'nope' } }).h.includes('Not authorised'));
+assert.ok(dash.h.includes('Upgate Creative · leads')); assert.ok(ctx.doGet({ parameter: { view: 'dashboard', key: 'nope' } }).h.includes('Not authorised'));
 console.log('✓ dashboard is key-protected');
 ctx.dailyDigest(); assert.match(sent.at(-1).subject, /Daily digest/); console.log('✓ daily digest');
 console.log('\nAll backend tests passed.');
