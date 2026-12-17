@@ -1,0 +1,36 @@
+---
+/** "The museum we work in" — a drag-to-explore dome of public-domain artworks (React Bits DomeGallery). */
+import DomeGallery from '../reactbits/DomeGallery';
+import { ART } from '../../data/art';
+import { art, url } from '../../lib/url';
+const images = ART.map((a) => ({ src: art(a.key, 'm'), alt: `${a.title}, ${a.artist}, ${a.year}` }));
+---
+
+<section class="coll dark" id="collection" aria-labelledby="coll-title">
+  <div class="wrap coll__head">
+    <div>
+      <span class="eyebrow">The Upgate collection</span>
+      <h2 id="coll-title" class="h2" data-split>The museum <span class="serif">we work in.</span></h2>
+    </div>
+    <p class="lead">We borrow from six centuries of image-making — Vermeer’s light, Hokusai’s rhythm, Mondrian’s grid. <b>Drag the dome.</b> Click a work to look closer.</p>
+  </div>
+  <div class="coll__dome" data-cursor="drag">
+    <DomeGallery client:only="react" images={images} grayscale={false} overlayBlurColor="#191a17" imageBorderRadius="3px" openedImageBorderRadius="4px" openedImageWidth="min(560px, 82vw)" openedImageHeight="min(560px, 72vh)" fit={0.62} minRadius={520} segments={30} dragDampening={2.4} />
+  </div>
+  <div class="wrap coll__foot">
+    <p class="museum-label"><b>On the walls</b>14 public-domain works via Wikimedia Commons · Van Gogh, Hokusai, Vermeer, Monet, Dürer, Mondrian, Kandinsky, Bruegel, Haeckel, Raja Ravi Varma.</p>
+    <a class="link-arrow" href={url('credits/')}>Read the wall labels →</a>
+  </div>
+</section>
+
+<style>
+  .coll { padding: clamp(80px, 10vw, 150px) 0 clamp(50px, 6vw, 80px); overflow: hidden; }
+  .coll__head { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: end; }
+  .coll__head .lead { justify-self: end; }
+  .coll__head .lead b { color: var(--paper); font-weight: 600; }
+  .coll__dome { position: relative; height: min(88vh, 860px); margin-top: clamp(10px, 3vw, 40px); }
+  .coll__foot { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+  .coll__foot .museum-label { max-width: 62ch; }
+  .coll__foot a { color: var(--mustard); }
+  @media (max-width: 900px) { .coll__head { grid-template-columns: 1fr; } .coll__head .lead { justify-self: start; } .coll__dome { height: 72vh; } }
+</style>

@@ -1,16 +1,9 @@
 ---
 import Button from '../Button.astro';
 import { SITE } from '../../config/site';
-import { BASE, emoji } from '../../lib/url';
+import { BASE, art } from '../../lib/url';
 
-const posterEmoji = [
-  { n: 'rocket', x: 58, y: 18, s: 26, r: -18 },
-  { n: 'cloud', x: 8, y: 30, s: 34, r: 0 },
-  { n: 'gem', x: 22, y: 58, s: 20, r: 10 },
-  { n: 'palette', x: 62, y: 62, s: 22, r: -8 },
-  { n: 'sparkles', x: 34, y: 8, s: 18, r: 0 },
-  { n: 'robot', x: 40, y: 78, s: 20, r: 6 },
-];
+
 ---
 
 <section class="hero" data-hero-gate data-base={BASE} aria-labelledby="hero-title">
@@ -20,7 +13,7 @@ const posterEmoji = [
       <div class="hero__poster" aria-hidden="true">
         <div class="pgate">
           <div class="pgate__sky">
-            {posterEmoji.map((e) => <img src={emoji(e.n)} alt="" width="256" height="256" style={`left:${e.x}%;top:${e.y}%;width:${e.s}%;rotate:${e.r}deg`} />)}
+            <img class="pgate__art" src={art('starry', 'm')} alt="" width="640" height="507" />
           </div>
         </div>
       </div>
@@ -36,10 +29,10 @@ const posterEmoji = [
       <div class="hero__content wrap" data-hero-fly="0">
         <span class="pill hero__pill"><span class="dot"></span>{SITE.availability}</span>
         <h1 id="hero-title" class="hero__h1 balance">
-          Websites, brands &amp; AI <span class="serif">for businesses ready to go&nbsp;up.</span>
+          The internet could be <span class="serif">more interesting.</span>
         </h1>
         <p class="hero__sub">
-          Upgate is a remote design &amp; technology studio from India. We plan, design and build the thing that takes your business to its next level — then stay to help it grow.
+          Upgate is an independent design &amp; technology studio from India. We design and build websites, brands, online stores and AI tools — where art, technology and business meet.
         </p>
         <div class="hero__ctas">
           <Button href="contact/" variant="dark" size="lg" cursor="let's go">Start a project</Button>
@@ -47,16 +40,17 @@ const posterEmoji = [
         </div>
       </div>
 
-      <p class="hero__hint hand" data-hero-fly="0" aria-hidden="true">scroll to step through the gate ↓</p>
+      <p class="hero__hint hand" data-hero-fly="0" aria-hidden="true">scroll to step into the painting ↓</p>
+      <p class="hero__label museum-label" data-hero-fly="0"><b>The Starry Night</b>Vincent van Gogh, 1889 · oil on canvas<br />public domain · re-animated by Upgate, 2026</p>
       <p class="hero__drag hand" data-hero-fly="0" aria-hidden="true">← drag me</p>
 
       <div class="hero__inside" data-hero-inside>
-        <span class="eyebrow">Inside the gate</span>
+        <span class="eyebrow">Inside the gate · after Van Gogh</span>
         <p class="hero__statement balance">
-          <span class="serif">Every brand starts small.</span><br />The leap is designed.
+          <span class="serif">Not another digital agency.</span><br />A studio with a point of view.
         </p>
         <p class="hero__statement-sub pretty">
-          Clear strategy, honest timelines and craft you can feel — from the first call to launch day and every month after.
+          Thoughtful design and honest engineering, made to be explored, used and remembered — from the first sketch to the final pixel.
         </p>
       </div>
     </div>
@@ -64,6 +58,9 @@ const posterEmoji = [
 </section>
 
 <style>
+  .hero__label { position: absolute; right: var(--pad); bottom: 26px; z-index: 3; max-width: 260px; text-align: right; }
+  .pgate__sky .pgate__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 35%; }
+  @media (max-width: 900px) { .hero__label { display: none; } }
   .hero { position: relative; z-index: 2; }
   .hero__track { height: 240vh; position: relative; }
   .hero__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
@@ -75,7 +72,7 @@ const posterEmoji = [
   /* words */
   .hero__words { position: absolute; left: 0; right: 0; top: calc(var(--header-h) + 2.5vh); z-index: 1; display: flex; flex-direction: column; align-items: flex-start; pointer-events: none; }
   .hero__word {
-    font-family: var(--f-display); font-weight: 800; text-transform: uppercase; line-height: 0.8; letter-spacing: -0.02em;
+    font-family: var(--f-display); font-weight: 400; text-transform: uppercase; line-height: 0.8; letter-spacing: -0.02em;
     font-size: clamp(64px, 9.4vw, 188px); color: var(--ink); will-change: transform;
   }
   .hero__word--up { color: var(--p); }
@@ -93,7 +90,7 @@ const posterEmoji = [
   .hero__sub { max-width: 44ch; color: var(--muted-2); font-size: clamp(16px, 1.15vw, 19px); }
   .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 
-  .hero__hint { position: absolute; z-index: 3; right: var(--pad); bottom: clamp(26px, 5vh, 60px); font-size: clamp(18px, 1.5vw, 24px); color: var(--p2); rotate: -4deg; }
+  .hero__hint { position: absolute; z-index: 3; right: var(--pad); bottom: clamp(96px, 13vh, 130px); font-size: clamp(18px, 1.5vw, 24px); color: var(--p2); rotate: -4deg; }
   .hero__drag { position: absolute; z-index: 3; right: calc(var(--pad) + 1vw); top: 47%; font-size: 22px; color: var(--muted-2); rotate: 6deg; }
 
   /* inside */
@@ -102,7 +99,7 @@ const posterEmoji = [
     padding: 0 var(--pad); color: #fff; pointer-events: none; opacity: 0;
   }
   .hero__inside .eyebrow { color: var(--cream); }
-  .hero__statement { font-family: var(--f-sans); font-weight: 700; font-size: clamp(40px, 7vw, 120px); line-height: 0.95; letter-spacing: -0.045em; text-shadow: 0 10px 40px rgba(15, 10, 42, 0.35); }
+  .hero__statement { font-family: var(--f-sans); font-weight: 700; font-size: clamp(40px, 7vw, 120px); line-height: 0.95; letter-spacing: -0.045em; text-shadow: 0 10px 40px rgba(16, 17, 15, 0.35); }
   .hero__statement .serif { font-size: 1.1em; color: var(--cream); }
   .hero__statement-sub { max-width: 46ch; font-size: clamp(17px, 1.4vw, 22px); color: rgba(255, 255, 255, 0.86); }
   .hero.is-inside .hero__inside { pointer-events: auto; }
@@ -113,13 +110,13 @@ const posterEmoji = [
   .pgate {
     position: absolute; left: 63%; top: 48%; translate: -50% -50%;
     height: 62vh; aspect-ratio: 2.4 / 3.3; border-radius: 50% 50% 14px 14px / 36.4% 36.4% 14px 14px;
-    background: linear-gradient(140deg, #a58fd0, #7b5ea7 45%, #5b3f8a);
-    box-shadow: inset 0 6px 14px rgba(255, 255, 255, 0.35), inset 0 -10px 24px rgba(26, 16, 64, 0.35), 0 40px 60px -30px rgba(26, 16, 64, 0.55);
+    background: linear-gradient(140deg, #7f8fc4, #d9573b 45%, #b8432a);
+    box-shadow: inset 0 6px 14px rgba(255, 255, 255, 0.35), inset 0 -10px 24px rgba(25, 26, 23, 0.35), 0 40px 60px -30px rgba(25, 26, 23, 0.55);
   }
   .pgate__sky {
     position: absolute; left: 16.2%; right: 16.2%; top: 11.8%; bottom: 0; overflow: hidden;
     border-radius: 50% 50% 0 0 / 31% 31% 0 0; background: var(--sunrise);
-    box-shadow: inset 0 10px 24px rgba(15, 10, 42, 0.5);
+    box-shadow: inset 0 10px 24px rgba(16, 17, 15, 0.5);
   }
   .pgate__sky img { position: absolute; height: auto; }
 

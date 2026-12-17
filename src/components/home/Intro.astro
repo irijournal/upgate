@@ -1,24 +1,31 @@
 ---
 import Sticker from '../Sticker.astro';
+import ImageTrail from '../reactbits/ImageTrail';
+import { ART } from '../../data/art';
+import { art } from '../../lib/url';
+const trail = ART.map((a) => art(a.key, 'm'));
 import { SITE } from '../../config/site';
 ---
 
-<section class="intro section" aria-labelledby="intro-title">
+<section class="intro section" aria-labelledby="intro-title" data-trail-zone>
+  <div class="intro__trail" aria-hidden="true">
+    <ImageTrail client:only="react" items={trail} size={168} aspectRatio={0.8} radius={2} threshold={95} lifetime={0.7} rotation={7} sizeVariance={0.35} exitScale={0.4} />
+  </div>
   <div class="wrap intro__wrap">
-    <span class="eyebrow">Hello, we’re Upgate</span>
+    <span class="eyebrow">02 — The studio</span>
     <h2 id="intro-title" class="intro__text" data-words>
-      A small, senior studio
-      <Sticker name="wave" size={0} class="inl" rotate={-8} /> that designs
-      <Sticker name="palette" size={0} class="inl" rotate={10} /> and builds
-      <Sticker name="tools" size={0} class="inl" rotate={-6} /> websites, brands and AI&nbsp;tools
-      <Sticker name="robot" size={0} class="inl" rotate={8} /> for founders who are ready to go&nbsp;up.
+      Not another digital agency.
+      <Sticker name="palette" size={0} class="inl" rotate={-8} /> We bring thoughtful design
+      <Sticker name="wave" size={0} class="inl" rotate={10} /> and technology together to make things people want to explore,
+      <Sticker name="phone" size={0} class="inl" rotate={-6} /> use and remember
+      <Sticker name="star" size={0} class="inl" rotate={8} /> — websites, brands and AI&nbsp;tools for founders ready to go&nbsp;up.
       <Sticker name="rocket" size={0} class="inl" rotate={-14} />
     </h2>
 
-    <p class="intro__note hand" aria-hidden="true">no templates. no jargon.<br />no ghosting. ✌︎</p>
+    <p class="intro__note hand" aria-hidden="true">psst — move your cursor<br />through this paragraph ↝</p>
 
     <div class="intro__art" aria-hidden="true">
-      <span class="intro__arch"></span>
+      <span class="intro__arch" style={`--intro-art:url(${art('pearl', 'm')})`}></span>
       <Sticker name="laptop" size={190} rotate={-8} class="intro__a1" data-parallax="22" />
       <Sticker name="palette" size={120} rotate={14} class="intro__a2" data-parallax="40" />
       <Sticker name="gem" size={96} rotate={-10} class="intro__a3" data-parallax="60" />
@@ -44,9 +51,12 @@ import { SITE } from '../../config/site';
 
 <style>
   .intro { padding-top: clamp(70px, 9vw, 140px); }
-  .intro__wrap { position: relative; }
+  .intro__wrap { position: relative; z-index: 1; }
+  .intro__trail { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .intro__trail :global(.rb-trail) { z-index: 0; }
+  .intro__trail :global(.rb-trail__img) { box-shadow: 0 0 0 6px #fbf8f0, 0 18px 30px -12px rgba(25, 26, 23, 0.45); }
   .intro__text {
-    margin-top: 28px; font-family: var(--f-sans); font-weight: 700; letter-spacing: -0.035em; line-height: 1.04;
+    margin-top: 28px; font-family: var(--f-display); font-weight: 380; font-variation-settings: 'opsz' 144, 'SOFT' 30, 'WONK' 1; letter-spacing: -0.03em; line-height: 1.04;
     font-size: clamp(34px, 5.1vw, 86px); max-width: 19ch; text-wrap: pretty;
   }
   .intro__text :global(.inl) { --s: 1.05em !important; width: 1.05em; height: 1.05em; vertical-align: -0.16em; margin: 0 0.04em; }
@@ -55,8 +65,8 @@ import { SITE } from '../../config/site';
   }
   .intro__art { position: absolute; right: var(--pad); top: 90px; width: min(27vw, 360px); aspect-ratio: 0.9; pointer-events: none; }
   .intro__arch {
-    position: absolute; inset: 8% 14% 0 14%; border-radius: 999px 999px 26px 26px; background: var(--sunrise); opacity: 0.9;
-    box-shadow: inset 0 0 0 14px var(--p-light), 0 40px 60px -30px rgba(26, 16, 64, 0.45);
+    position: absolute; inset: 8% 14% 0 14%; border-radius: 999px 999px 6px 6px; background: var(--ink) var(--intro-art) 50% 30% / cover;
+    box-shadow: inset 0 0 0 12px #fbf8f0, 0 0 0 1px rgba(25, 26, 23, 0.15), 0 40px 60px -30px rgba(25, 26, 23, 0.55);
   }
   .intro__art :global(.sticker) { position: absolute; }
   .intro__art :global(.intro__a1) { left: 18%; top: 34%; }
@@ -65,7 +75,7 @@ import { SITE } from '../../config/site';
   .intro__art :global(.intro__a4) { right: 10%; bottom: 8%; }
   .intro__facts { list-style: none; margin: clamp(56px, 7vw, 100px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line-2); }
   .intro__facts li { display: grid; gap: 10px; padding: 26px 28px 0 0; color: var(--muted-2); font-size: 17px; max-width: 34ch; }
-  .intro__num { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 3vw, 46px); color: var(--ink); line-height: 1; text-transform: uppercase; }
+  .intro__num { font-family: var(--f-display); font-weight: 400; font-size: clamp(30px, 3vw, 46px); color: var(--ink); line-height: 1; text-transform: none; }
   @media (max-width: 1100px) { .intro__art { display: none; } }
   @media (max-width: 900px) {
     .intro__note { position: static; display: block; margin-top: 22px; }

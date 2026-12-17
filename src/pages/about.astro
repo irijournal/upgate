@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBig from '../components/CtaBig.astro';
+import { SITE } from '../config/site';
+import { breadcrumbs } from '../lib/schema';
+import { art } from '../lib/url';
+
+const beliefs = [
+  { k: 'pearl', t: 'Point of view over templates', d: 'Every project gets its own art direction. If it could belong to anyone, it isn’t finished.' },
+  { k: 'mondrian', t: 'Clarity is a design feature', d: 'Five seconds to understand what you do. Grids, hierarchy, restraint — then the fun.' },
+  { k: 'wave', t: 'Motion with a reason', d: 'One extraordinary moment beats fifteen competing effects. Animation should guide, not shout.' },
+  { k: 'babel', t: 'Scope before scaffolding', d: 'Fixed written quotes, agreed sitemaps, weekly demos. Nobody builds a tower without a plan.' },
+  { k: 'hare', t: 'Detail, on purpose', d: 'Fast pages, accessible forms, real SEO, tidy code. The parts nobody sees are the ones that work.' },
+  { k: 'lilies', t: 'We stay after launch', d: 'Care plans, small improvements every month, honest reports. Monet painted one pond for 30 years.' },
+];
+const notFor = ['You need the cheapest possible template by Friday.', 'You want us to copy a competitor’s site pixel for pixel.', 'You’d rather not be involved at all — good work needs a few of your decisions.'];
+---
+
+<Base
+  title="About Upgate — independent design & technology studio from India"
+  description="Upgate is an independent creative technology studio from India: design, development and experiments for businesses in India and worldwide. Art × internet × technology."
+  path="about/"
+  schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'About', path: 'about/' }], Astro.site)]}
+>
+  <PageHero eyebrow="Independent creative technology studio" title={`Digital things, <span class="serif">differently.</span>`} lead="Upgate sits where art, the internet and technology meet. We design and build websites, brands, stores, apps and AI tools for businesses that would rather be remembered than blend in." crumbs={[{ name: 'About', path: 'about/' }]} stickers={['palette', 'star', 'wave']} />
+
+  <section class="section--tight">
+    <div class="wrap ab-story">
+      <figure class="art-frame ab-story__art" data-tilt>
+        <img src={art('melencolia', 'm')} alt="Melencolia I, engraving by Albrecht Dürer, 1514" width="640" height="814" loading="lazy" />
+        <figcaption class="museum-label"><b>Melencolia I</b>Albrecht Dürer, 1514 · a genius surrounded by tools, thinking first</figcaption>
+      </figure>
+      <div class="ab-story__copy">
+        <h2 class="h2" data-split>Why <span class="serif">“Upgate”?</span></h2>
+        <p class="lead">A gate is a threshold — the step between where a business is and where it could be. We build that step.</p>
+        <p>Most agency websites look like they came from the same template, because they did. We think the internet could be more interesting. So we borrow from six centuries of image-making — Vermeer’s light, Hokusai’s rhythm, Mondrian’s grid — and pair it with modern engineering: fast, accessible, search-friendly sites that bring real enquiries.</p>
+        <p>We are remote-first, based in India ({SITE.timezone}), and work with founders across India and worldwide. You talk directly to the people designing and building your project. No account managers in the middle.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">What we believe</span>
+      <h2 class="h2 ab-h2" data-split>Six beliefs, <span class="serif">hung on the wall.</span></h2>
+      <ol class="ab-grid" role="list">
+        {beliefs.map((b, i) => (
+          <li class="ab-card" data-reveal>
+            <img src={art(b.k, 'm')} alt="" width="640" height="480" loading="lazy" />
+            <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h3">{b.t}</h3>
+            <p>{b.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap ab-two">
+      <div class="ab-box">
+        <h2 class="h3">We’re a good fit if…</h2>
+        <ul role="list">
+          <li>You care how your business looks and feels, not just that it “has a website”.</li>
+          <li>You want enquiries, sales or sign-ups — and to measure them.</li>
+          <li>You like clear plans, weekly progress and plain language.</li>
+        </ul>
+      </div>
+      <div class="ab-box ab-box--warm">
+        <h2 class="h3">We’re probably not, if…</h2>
+        <ul role="list">{notFor.map((n) => <li>{n}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap ab-honest">
+      <span class="eyebrow">Honesty note</span>
+      <p class="lead">Upgate is a young studio. The brands in our portfolio are self-initiated <b>concept projects</b> — fictional businesses we designed and built to show our range — and they are labelled that way everywhere. Client testimonials will appear here only when real clients write them.</p>
+    </div>
+  </section>
+
+  <CtaBig />
+</Base>
+
+<style>
+  .ab-story { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+  .ab-story__art { margin: 0; transform: rotate(-1.5deg); }
+  .ab-story__art figcaption { padding-top: 10px; }
+  .ab-story__copy { display: grid; gap: 18px; }
+  .ab-story__copy p:not(.lead) { color: var(--muted-2); max-width: 62ch; }
+  .ab-h2 { margin: 16px 0 34px; }
+  .ab-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ab-card { display: grid; gap: 10px; align-content: start; padding: 14px 14px 22px; background: var(--white); box-shadow: 0 0 0 1px var(--line), 0 30px 40px -34px rgba(25, 26, 23, 0.5); }
+  .ab-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 6px; }
+  .ab-card p { color: var(--muted-2); font-size: 16px; }
+  .ab-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .ab-box { padding: clamp(24px, 3vw, 40px); background: var(--white); box-shadow: 0 0 0 1px var(--line); display: grid; gap: 14px; }
+  .ab-box--warm { background: var(--cream); }
+  .ab-box ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--muted-2); }
+  .ab-honest { display: grid; gap: 14px; max-width: 900px; }
+  .ab-honest b { color: var(--ink); }
+  @media (max-width: 900px) { .ab-story, .ab-two { grid-template-columns: 1fr; } .ab-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .ab-grid { grid-template-columns: 1fr; } }
+</style>

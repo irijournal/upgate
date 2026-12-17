@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import { SITE } from '../config/site';
+import { art } from '../lib/url';
+---
+
+<Base title="Thank you — Upgate" description="Your message reached Upgate." path="thank-you/" noindex>
+  <section class="ty">
+    <div class="wrap ty__wrap">
+      <figure class="ty__art art-frame">
+        <img src={art('almond', 'm')} alt="Almond Blossom by Vincent van Gogh, 1890" width="640" height="506" />
+        <figcaption class="museum-label"><b>Almond Blossom</b>Vincent van Gogh, 1890 · painted for a new beginning</figcaption>
+      </figure>
+      <div class="ty__copy">
+        <span class="eyebrow">Message received</span>
+        <h1 class="h1">Thank you<span data-ty-name></span>. <span class="serif">Talk soon.</span></h1>
+        <p class="lead">Your note is in our inbox (and a copy is on its way to yours). A human reads every message and replies {SITE.replyPromise}.</p>
+        <p class="muted ty__ref" data-ty-ref hidden>Reference: <code></code></p>
+        <ol class="ty__next" role="list">
+          <li><b>Today</b> — we read it and look at your current site or socials.</li>
+          <li><b>Within a working day</b> — a reply with questions or a call slot.</li>
+          <li><b>After the call</b> — a fixed, written quote. No pressure.</li>
+        </ol>
+        <div class="ty__ctas">
+          <Button href="work/" variant="dark">Browse the concept work</Button>
+          <Button href="journal/" variant="ghost">Read the journal</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const n = (q.get('n') || '').replace(/[^\p{L}\p{M}' -]/gu, '').slice(0, 40);
+  const nameEl = document.querySelector('[data-ty-name]');
+  if (n && nameEl) nameEl.textContent = `, ${n}`;
+  const ref = (q.get('ref') || '').replace(/[^A-Z0-9-]/gi, '').slice(0, 24);
+  const refEl = document.querySelector<HTMLElement>('[data-ty-ref]');
+  if (ref && refEl) { refEl.hidden = false; refEl.querySelector('code')!.textContent = ref; }
+</script>
+
+<style>
+  .ty { padding: calc(var(--header-h) + clamp(40px, 7vw, 110px)) 0 clamp(70px, 9vw, 130px); }
+  .ty__wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+  .ty__art { margin: 0; transform: rotate(-2deg); }
+  .ty__art img { aspect-ratio: 1.26; }
+  .ty__art figcaption { padding-top: 10px; }
+  .ty__copy { display: grid; gap: 20px; justify-items: start; }
+  .ty__next { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; color: var(--muted-2); }
+  .ty__next b { color: var(--ink); }
+  .ty__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 900px) { .ty__wrap { grid-template-columns: 1fr; } }
+</style>

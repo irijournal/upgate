@@ -42,7 +42,7 @@ function init(root: HTMLElement) {
   const key = new THREE.DirectionalLight(0xfff1dc, 1.6);
   key.position.set(4, 6, 7);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xc26faf, 1.2);
+  const rim = new THREE.DirectionalLight(0xd7a94d, 1.1);
   rim.position.set(-6, 2, -3);
   scene.add(rim);
 
@@ -69,9 +69,9 @@ function init(root: HTMLElement) {
   frameGeo.computeVertexNormals();
 
   const frameMat = new THREE.MeshPhysicalMaterial({
-    color: 0x7b5ea7, roughness: 0.3, metalness: 0.02, clearcoat: 1, clearcoatRoughness: 0.14,
-    sheen: 0.35, sheenColor: new THREE.Color(0xc4b0e0), sheenRoughness: 0.45, iridescence: 0.12, iridescenceIOR: 1.25,
-    envMapIntensity: 0.9,
+    color: 0xc0401f, roughness: 0.48, metalness: 0.0, clearcoat: 0.7, clearcoatRoughness: 0.2,
+    sheen: 0.1, sheenColor: new THREE.Color(0xf1ebdd), sheenRoughness: 0.5, iridescence: 0.0, iridescenceIOR: 1.25,
+    envMapIntensity: 0.5,
   });
   const gate = new THREE.Group();
   const frame = new THREE.Mesh(frameGeo, frameMat);
@@ -130,40 +130,53 @@ function init(root: HTMLElement) {
     return m;
   };
 
+  /* ── the living painting behind the gate: Van Gogh, The Starry Night (1889, public domain) ── */
+  const loader = new THREE.TextureLoader();
+  const paintTex = loader.load(`${base}art/starry.webp`);
+  paintTex.colorSpace = THREE.SRGBColorSpace;
+  paintTex.anisotropy = 8;
+  const PW = 26, PH = PW / 1.262; // painting aspect
   const skyMat = stencilled(
     new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 } },
+      uniforms: { uTime: { value: 0 }, uTex: { value: paintTex }, uMouse: { value: new THREE.Vector2(0.45, 0.6) }, uStir: { value: 0 } },
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
       fragmentShader: `
-        varying vec2 vUv; uniform float uTime;
-        vec3 c0 = vec3(0.059,0.039,0.165); vec3 c1 = vec3(0.239,0.141,0.439); vec3 c2 = vec3(0.482,0.369,0.655);
-        vec3 c3 = vec3(0.761,0.435,0.686); vec3 c4 = vec3(0.898,0.439,0.298); vec3 c5 = vec3(0.914,0.722,0.271);
-        float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
+        varying vec2 vUv; uniform float uTime; uniform sampler2D uTex; uniform vec2 uMouse; uniform float uStir;
+        float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+        float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
+          return mix(mix(hash(i), hash(i+vec2(1.0,0.0)), u.x), mix(hash(i+vec2(0.0,1.0)), hash(i+vec2(1.0,1.0)), u.x), u.y); }
         void main(){
-          float y = vUv.y + 0.035*sin(vUv.x*6.0 + uTime*0.25);
-          vec3 col = mix(c5, c4, smoothstep(0.0, 0.22, y));
-          col = mix(col, c3, smoothstep(0.18, 0.42, y));
-          col = mix(col, c2, smoothstep(0.38, 0.6, y));
-          col = mix(col, c1, smoothstep(0.55, 0.8, y));
-          col = mix(col, c0, smoothstep(0.78, 1.0, y));
-          float sun = smoothstep(0.24, 0.0, distance(vec2(vUv.x*1.6, vUv.y), vec2(0.8, 0.16)));
-          col += vec3(1.0,0.85,0.5) * sun * 0.55;
-          float stars = step(0.9965, hash(floor(vUv*vec2(320.0,220.0)))) * smoothstep(0.55, 0.9, vUv.y);
-          col += stars * (0.6 + 0.4*sin(uTime*2.0 + vUv.x*40.0));
+          vec2 uv = vUv;
+          float t = uTime * 0.05;
+          // brushstrokes drift like wind: layered noise displacement
+          vec2 q = uv * 5.0;
+          vec2 flow = vec2(noise(q + vec2(t, -t)) - 0.5, noise(q * 1.6 + vec2(-t * 1.4, t) + 7.0) - 0.5) * 0.010;
+          // the great spiral keeps turning
+          vec2 d = uv - vec2(0.43, 0.6); float r = length(d);
+          flow += vec2(-d.y, d.x) * (0.06 + 0.04 * sin(uTime * 0.3)) * exp(-r * 7.0);
+          // the moon breathes
+          vec2 dm = uv - vec2(0.87, 0.86);
+          flow += dm * 0.05 * sin(uTime * 0.7) * exp(-length(dm) * 14.0);
+          // your cursor stirs the paint
+          vec2 dc = uv - uMouse; float md = length(dc);
+          flow += (dc / (md + 0.001)) * (0.006 + 0.01 * uStir) * sin(md * 90.0 - uTime * 3.5) * exp(-md * 14.0);
+          vec3 col = texture2D(uTex, uv + flow).rgb;
+          float lum = dot(col, vec3(0.299, 0.587, 0.114));
+          float star = smoothstep(0.6, 0.88, lum) * smoothstep(0.45, 0.75, uv.y);
+          col += col * star * 0.45 * (0.5 + 0.5 * sin(uTime * 2.0 + uv.x * 37.0 + uv.y * 21.0));
           gl_FragColor = vec4(col, 1.0);
         }`,
       depthWrite: false,
       toneMapped: false,
     })
   );
-  const sky = new THREE.Mesh(new THREE.PlaneGeometry(64, 40), skyMat);
-  sky.position.set(0, 2, -16);
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), skyMat);
+  sky.position.set(0, 1.2, -16);
   sky.renderOrder = 2;
   scene.add(sky);
 
-  const loader = new THREE.TextureLoader();
   const tex = (name: string) => {
-    const t = loader.load(`${base}emoji/${name}.webp`);
+    const t = loader.load(`${base}art/s/${name}.webp`);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 4;
     return t;
@@ -173,7 +186,7 @@ function init(root: HTMLElement) {
   const floaters: Floater[] = [];
   const isSmall = window.matchMedia('(max-width: 760px)').matches;
   const innerNames = ['rocket', 'sparkles', 'gem', 'laptop', 'palette', 'robot', 'bulb', 'bags', 'phone', 'chart', 'planet', 'key', 'balloon', 'star', 'cloud', 'kite', 'puzzle', 'crystal-ball', 'heart-purple', 'cloud'];
-  const count = isSmall ? 16 : 26;
+  const count = 0; // one extraordinary artwork, no competing effects
   for (let i = 0; i < count; i++) {
     const name = innerNames[i % innerNames.length];
     const m = stencilled(new THREE.SpriteMaterial({ map: tex(name), transparent: true, depthWrite: false, toneMapped: false }));
@@ -200,10 +213,11 @@ function init(root: HTMLElement) {
     gate.add(s);
     escapees.push({ s, base: s.position.clone(), phase: Math.random() * 6.28, amp: 0.06 + Math.random() * 0.05 });
   };
-  addEscapee('rocket', 1.25, 1.2, 0.75, 0.95, -0.35);
-  addEscapee('sparkles', -1.3, 1.45, 0.6, 0.62, 0.2);
-  addEscapee('balloon', -1.45, -0.55, 0.9, 0.7, 0.15);
-  addEscapee('star', 1.5, -1.05, 0.5, 0.42, 0.4);
+  // fragments escaping the painting (public-domain art cut-outs)
+  addEscapee('moon', 1.22, 1.25, 0.75, 0.62, -0.2);
+  addEscapee('palette', -1.32, 1.3, 0.6, 0.7, 0.16);
+  addEscapee('wave', -1.42, -0.62, 0.9, 0.62, 0.1);
+  addEscapee('phone', 1.45, -0.95, 0.5, 0.5, 0.3);
 
   /* ── layout ── */
   let gateX = 0, gateY = 0, camZ0 = 9.5;
@@ -237,6 +251,10 @@ function init(root: HTMLElement) {
       gateY = -0.1;
     }
     gate.position.set(gateX, gateY, 0);
+    // frame Van Gogh's great spiral inside the opening
+    const k = (camZ0 + 16) / camZ0;
+    sky.position.x = gateX * k + 0.07 * PW;
+    sky.position.y = 0.15 + (gateY - 0.15) * k - 0.1 * PH;
     camera.updateProjectionMatrix();
   };
   layout();
@@ -304,6 +322,9 @@ function init(root: HTMLElement) {
   let first = true;
   new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0 }).observe(sticky);
 
+  let stir = 0;
+  let lastPX = 0, lastPY = 0;
+  window.addEventListener('pointermove', (e) => { stir = Math.min(1, stir + (Math.abs(e.clientX - lastPX) + Math.abs(e.clientY - lastPY)) / 600); lastPX = e.clientX; lastPY = e.clientY; }, { passive: true });
   const frameFn = () => {
     if (!visible || document.hidden) return;
     clock.update();
@@ -340,7 +361,16 @@ function init(root: HTMLElement) {
       e.s.position.y = e.base.y + Math.sin(t * 1.1 + e.phase) * e.amp;
       e.s.position.x = e.base.x + Math.cos(t * 0.7 + i) * e.amp * 0.6;
     });
-    (skyMat as THREE.ShaderMaterial).uniforms.uTime.value = t;
+    const u = (skyMat as THREE.ShaderMaterial).uniforms;
+    u.uTime.value = t;
+    // map the pointer onto the part of the painting seen through the gate
+    const kk = (camZ0 + 16) / camZ0;
+    const tx = 0.5 + (gateX * kk - sky.position.x) / PW + pointer.x * 0.07;
+    const ty = 0.5 + (0.15 + (gateY - 0.15) * kk - sky.position.y) / PH - pointer.y * 0.06;
+    u.uMouse.value.x += (tx - u.uMouse.value.x) * 0.08;
+    u.uMouse.value.y += (ty - u.uMouse.value.y) * 0.08;
+    stir = Math.max(0, stir - dt * 0.6);
+    u.uStir.value = stir;
 
     renderer.render(scene, camera);
     if (first) {

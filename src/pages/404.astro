@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import { art } from '../lib/url';
+---
+
+<Base title="Page not found — Upgate" description="This gate leads nowhere." path="404/" noindex>
+  <section class="nf">
+    <div class="wrap nf__wrap">
+      <div>
+        <span class="eyebrow">Error 404</span>
+        <h1 class="h1">This gate <span class="serif">leads nowhere.</span></h1>
+        <p class="lead">Even Bruegel’s tower had a few unfinished floors. The page you wanted moved, or never existed.</p>
+        <div class="nf__ctas">
+          <Button href="" variant="dark">Back to the entrance</Button>
+          <Button href="work/" variant="ghost">See the work</Button>
+          <Button href="contact/" variant="ghost">Start a project</Button>
+        </div>
+      </div>
+      <figure class="art-frame nf__art">
+        <img src={art('babel', 'm')} alt="The Tower of Babel by Pieter Bruegel the Elder, 1563" width="640" height="468" />
+        <figcaption class="museum-label"><b>The Tower of Babel</b>Pieter Bruegel the Elder, 1563 · still under construction</figcaption>
+      </figure>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { padding: calc(var(--header-h) + clamp(50px, 8vw, 120px)) 0 clamp(70px, 9vw, 130px); }
+  .nf__wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+  .nf__wrap > div { display: grid; gap: 20px; justify-items: start; }
+  .nf__ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .nf__art { margin: 0; transform: rotate(2deg); }
+  .nf__art figcaption { padding-top: 10px; }
+  @media (max-width: 900px) { .nf__wrap { grid-template-columns: 1fr; } }
+</style>

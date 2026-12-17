@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { ART } from '../data/art';
+import { art } from '../lib/url';
+---
+
+<Base title="Wall labels & credits — Upgate" description="Every artwork on the Upgate website is in the public domain. Here are the wall labels, sources and the open-source tools we build with." path="credits/">
+  <PageHero eyebrow="Wall labels" title={`The collection, <span class="serif">credited.</span>`} lead="Every painting on this site is in the public domain, reproduced from Wikimedia Commons. Here is what hangs where — and why we chose it." crumbs={[{ name: 'Credits', path: 'credits/' }]} />
+  <section class="section--tight">
+    <div class="wrap">
+      <ol class="labels" role="list">
+        {ART.map((a, i) => (
+          <li class="label" data-reveal>
+            <figure class="art-frame"><img src={art(a.key, 'm')} alt={`${a.title} by ${a.artist}`} width="640" height="480" loading={i < 3 ? 'eager' : 'lazy'} /></figure>
+            <div class="label__card">
+              <span class="idx">No. {String(i + 1).padStart(3, '0')}</span>
+              <h2 class="label__t">{a.title}</h2>
+              <p class="museum-label">{a.artist}, {a.year}<br />{a.medium} · {a.place}</p>
+              <p class="label__note">{a.note}</p>
+              <a class="link-u label__src" href={a.file} rel="noopener" target="_blank">Source & licence (public domain) ↗</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="oss">
+        <h2 class="h3">Built with open source</h2>
+        <p>Astro · GSAP (ScrollTrigger, SplitText) · Lenis · Three.js · matter-js · React · <a class="link-u" href="https://github.com/DavidHDev/react-bits" rel="noopener" target="_blank">React Bits</a> (ImageTrail, DomeGallery — MIT + Commons Clause, © David Haz) · Phosphor Icons (MIT) · Microsoft Fluent Emoji (MIT, used in the concept demos) · Fonts: Fraunces, Familjen Grotesk, IBM Plex Mono, Mansalva (SIL Open Font License).</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .labels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(30px, 5vw, 70px) clamp(20px, 4vw, 60px); }
+  .label { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 22px; align-items: start; }
+  .label .art-frame { margin: 0; }
+  .label img { aspect-ratio: 4 / 3; }
+  .label__card { display: grid; gap: 8px; padding: 14px 16px; background: #fbf8f0; box-shadow: 0 0 0 1px var(--line-2); }
+  .label__t { font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: 22px; line-height: 1.15; }
+  .label__note { font-size: 15px; color: var(--muted-2); }
+  .label__src { font-size: 13px; font-family: var(--f-mono); }
+  .oss { margin-top: clamp(50px, 7vw, 100px); display: grid; gap: 12px; max-width: 900px; color: var(--muted-2); }
+  @media (max-width: 1000px) { .labels { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .label { grid-template-columns: 1fr; } }
+</style>

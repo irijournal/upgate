@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Sticker from '../components/Sticker.astro';
+import { SERVICES } from '../data/services';
+import { SCOPES, ADDONS, RUSH } from '../data/estimator';
+import { PRICING } from '../config/site';
+import { breadcrumbs } from '../lib/schema';
+const svc = SERVICES.filter((s) => s.price).map((s) => ({ slug: s.slug, name: s.name, emoji: s.emoji, min: s.price![0], max: s.price![1], suffix: s.priceSuffix || '', timeline: s.timeline }));
+---
+
+<Base title="Website & app cost estimator (India) — Upgate" description="Estimate what your website, online store, brand identity, web app or AI assistant could cost in India. Pick a service, scope and add-ons — get an honest range in two minutes." path="estimate/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Cost estimator', path: 'estimate/' }], Astro.site)]}>
+  <PageHero eyebrow="Free tool · 2 minutes" title={`What would it <span class="serif">cost?</span>`} lead="Pick what you need and how far you want to take it. You’ll get an honest range from our public prices — then, if you like, a fixed written quote." crumbs={[{ name: 'Cost estimator', path: 'estimate/' }]} stickers={['money-bag', 'calendar', 'target']} />
+
+  <section class="section--tight est" data-estimator data-rush={RUSH} data-svc={JSON.stringify(svc)}>
+    <div class="wrap est__wrap">
+      <div class="est__steps">
+        <fieldset class="est__block">
+          <legend class="est__q"><span class="idx">01</span> What are we making?</legend>
+          <div class="est__tiles">
+            {svc.map((s, i) => (
+              <label class="tile"><input type="radio" name="e_service" value={s.slug} checked={i === 0} /><span><Sticker name={s.emoji} size={38} rotate={0} outline={false} /> {s.name}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="est__block">
+          <legend class="est__q"><span class="idx">02</span> How far should we take it?</legend>
+          <div class="est__scopes">
+            {SCOPES.map((s) => (
+              <label class="tile tile--tall"><input type="radio" name="e_scope" value={s.id} data-mult={s.mult} checked={s.id === 'standard'} /><span><b>{s.label}</b><small>{s.note}</small></span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="est__block">
+          <legend class="est__q"><span class="idx">03</span> Any extras?</legend>
+          <div class="est__addons">
+            {ADDONS.map((a) => (
+              <label class="addon"><input type="checkbox" name="e_addon" value={a.id} data-min={a.min} data-max={a.max} data-label={a.label} /><span>{a.label}</span><em>+₹{(a.min / 1000).toFixed(0)}k–{(a.max / 1000).toFixed(0)}k</em></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="est__block">
+          <legend class="est__q"><span class="idx">04</span> Timing</legend>
+          <div class="chips">
+            <label class="choice"><input type="radio" name="e_rush" value="0" checked /><span>Normal pace</span></label>
+            <label class="choice"><input type="radio" name="e_rush" value="1" /><span>Rush it (+{RUSH * 100}%)</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="est__result" aria-live="polite">
+        <span class="museum-label">Your estimate</span>
+        <p class="est__range" data-est-range>₹—</p>
+        <p class="est__time"><Icon name="clock" size={16} /> <span data-est-time>—</span></p>
+        <ul class="est__lines" data-est-lines role="list"></ul>
+        <p class="est__note">{PRICING.note}</p>
+        <a class="btn btn--dark est__go" data-est-go href="../contact/"><span>Get a fixed quote</span><span class="btn__chip"><Icon name="arrow-up-right" size={18} /></span></a>
+        <form class="est__mail" data-form="estimate" data-success="inline" data-success-text="Sent! Check your inbox for the estimate." action="#" method="post">
+          <p class="est__mail-t">Email me this estimate</p>
+          <div class="hp" aria-hidden="true"><input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></div>
+          <input type="hidden" name="estimate" data-label="Estimate" />
+          <input type="hidden" name="services" data-label="Service" />
+          <input type="hidden" name="message" data-label="Selections" />
+          <div class="est__mail-row">
+            <input class="input" name="name" placeholder="Name" required autocomplete="name" data-label="Name" aria-label="Your name" />
+            <input class="input" name="email" type="email" placeholder="Email" required autocomplete="email" data-label="Email" aria-label="Your email" />
+          </div>
+          <button type="submit" class="btn btn--ghost"><span>Send it to me</span><span class="btn__chip"><Icon name="envelope-simple" size={18} /></span></button>
+          <p class="est__status" data-form-status aria-live="polite"></p>
+        </form>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/estimator';
+  import '../scripts/forms';
+</script>
+
+<style>
+  .est__wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr); gap: clamp(26px, 4vw, 60px); align-items: start; }
+  .est__steps { display: grid; gap: 34px; }
+  .est__block { border: 0; padding: 0; margin: 0; display: grid; gap: 14px; min-width: 0; }
+  .est__q { font-family: var(--f-display); font-size: clamp(24px, 2.2vw, 34px); font-weight: 400; letter-spacing: -0.02em; display: flex; gap: 12px; align-items: baseline; padding: 0; }
+  .est__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .est__scopes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { position: relative; }
+  .tile input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .tile span { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--line-2); border-radius: 4px; font-weight: 600; background: var(--white); transition: all 0.25s var(--ease); cursor: pointer; height: 100%; }
+  .tile--tall span { display: grid; gap: 4px; padding: 16px; }
+  .tile small { font-weight: 400; color: var(--muted); font-size: 14px; }
+  .tile input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .tile input:checked + span small { color: #c4bdab; }
+  .tile input:focus-visible + span { outline: 2.5px solid var(--p); outline-offset: 2px; }
+  .est__addons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .addon { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 12px 14px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); cursor: pointer; font-size: 15px; }
+  .addon input { width: 18px; height: 18px; accent-color: var(--p); }
+  .addon em { font-style: normal; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+  .addon:has(input:checked) { box-shadow: 0 0 0 1.5px var(--ink); }
+  .est__result { position: sticky; top: calc(var(--header-h) + 20px); display: grid; gap: 14px; padding: clamp(22px, 3vw, 34px); background: var(--ink); color: var(--paper); box-shadow: 0 40px 60px -40px rgba(25, 26, 23, 0.6); }
+  .est__result .museum-label { color: #a9a392; text-transform: uppercase; letter-spacing: 0.08em; }
+  .est__range { font-family: var(--f-display); font-weight: 400; font-size: clamp(34px, 3.4vw, 54px); line-height: 1; letter-spacing: -0.02em; color: var(--mustard); }
+  .est__time { display: flex; gap: 8px; align-items: center; color: #c4bdab; }
+  .est__lines { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--line-dark); display: grid; gap: 6px; font-size: 14px; color: #c4bdab; }
+  .est__lines :global(li) { display: flex; justify-content: space-between; gap: 10px; }
+  .est__note { font-size: 13px; color: #948d7c; }
+  .est__go { justify-self: start; --bg: var(--paper); --fg: var(--ink); }
+  .est__mail { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line-dark); }
+  .est__mail-t { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #a9a392; }
+  .est__mail-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .est__mail .input { padding: 11px 12px; font-size: 15px; }
+  .est__mail .btn { --fg: var(--paper); justify-self: start; box-shadow: inset 0 0 0 1.5px var(--line-dark); }
+  .est__status { font-size: 14px; color: #c4bdab; min-height: 1.2em; }
+  .est__mail :global(.field__err) { color: #ecc9b4; }
+  @media (max-width: 960px) { .est__wrap { grid-template-columns: 1fr; } .est__result { position: static; } .est__scopes, .est__addons { grid-template-columns: 1fr; } }
+</style>

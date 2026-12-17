@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import { breadcrumbs } from '../../lib/schema';
+import { art, url, absolute } from '../../lib/url';
+const posts = (await getCollection('journal', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const listLd = { '@type': 'Blog', name: 'Upgate Journal', url: absolute('journal/', Astro.site), blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: absolute(`journal/${p.id}/`, Astro.site), datePublished: p.data.date.toISOString() })) };
+---
+
+<Base title="Journal — websites, branding & growth for small businesses | Upgate" description="Practical, honest notes on website costs, branding, online stores, SEO and AI for small businesses in India and worldwide." path="journal/" schema={[listLd, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }], Astro.site)]}>
+  <PageHero eyebrow="The journal" title={`Notes from <span class="serif">the studio.</span>`} lead="Useful, honest writing about websites, brands and growing a small business online. No fluff, no listicles about listicles." crumbs={[{ name: 'Journal', path: 'journal/' }]} stickers={['books', 'pencil', 'bulb']} />
+  <section class="section--tight">
+    <div class="wrap jl">
+      {posts.map((p, i) => (
+        <a class:list={['jl-card', i === 0 && 'jl-card--big']} href={url(`journal/${p.id}/`)} data-reveal>
+          <figure class="art-frame"><img src={art(p.data.art, 'm')} alt="" width="640" height="480" loading={i < 2 ? 'eager' : 'lazy'} /></figure>
+          <div class="jl-card__body">
+            <span class="museum-label">{fmt(p.data.date)} · {p.data.tags.join(' · ')}</span>
+            <h2 class="jl-card__t">{p.data.title}</h2>
+            <p>{p.data.description}</p>
+            <span class="link-arrow">Read →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBig />
+</Base>
+
+<style>
+  .jl { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 50px); }
+  .jl-card { display: grid; gap: 16px; align-content: start; }
+  .jl-card--big { grid-column: 1 / -1; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: clamp(24px, 4vw, 60px); }
+  .jl-card figure { margin: 0; overflow: hidden; }
+  .jl-card img { aspect-ratio: 16 / 10; transition: transform 0.8s var(--ease-out); }
+  .jl-card:hover img { transform: scale(1.04); }
+  .jl-card__body { display: grid; gap: 10px; }
+  .jl-card__t { font-family: var(--f-display); font-weight: 400; font-size: clamp(24px, 2.4vw, 38px); line-height: 1.08; letter-spacing: -0.02em; }
+  .jl-card--big .jl-card__t { font-size: clamp(30px, 3.6vw, 58px); }
+  .jl-card p { color: var(--muted-2); }
+  @media (max-width: 900px) { .jl, .jl-card--big { grid-template-columns: 1fr; } }
+</style>
