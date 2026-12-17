@@ -1,17 +1,21 @@
 ---
 import Button from '../Button.astro';
 import { SITE } from '../../config/site';
-import { BASE, art } from '../../lib/url';
+import { BASE, art, url } from '../../lib/url';
 
-const starry = `url(${art('starry')})`;
+const vars = [
+  `--starry:url(${art('starry')})`,
+  `--sky-l:url(${url('hero/sky-l-s.webp')})`,
+  `--sky-p:url(${url('hero/sky-p-s.webp')})`,
+].join(';');
 ---
 
-<section class="hero" data-hero-gate data-base={BASE} aria-labelledby="hero-title" style={`--starry:${starry}`}>
+<section class="hero" data-hero-gate data-base={BASE} aria-labelledby="hero-title" style={vars}>
   <div class="hero__track">
     <div class="hero__sticky">
-      <!-- loading / no-WebGL poster: a soft arch of light in the sky -->
+      <!-- loading / no-WebGL poster: the white window in the dusk sky -->
       <div class="hero__poster" aria-hidden="true">
-        <div class="pgate"></div>
+        <img class="pwin" src={url('hero/window-s.webp')} alt="" width="1286" height="1382" decoding="async" fetchpriority="high" />
       </div>
 
       <canvas class="hero__canvas" aria-hidden="true" data-cursor="drag"></canvas>
@@ -30,13 +34,13 @@ const starry = `url(${art('starry')})`;
         </div>
       </div>
 
-      <p class="hero__hint hand" data-hero-fly="0" aria-hidden="true">scroll — step through the clouds ↓</p>
+      <p class="hero__hint hand" data-hero-fly="0" aria-hidden="true">scroll — step through the window ↓</p>
       <p class="hero__drag hand" data-hero-fly="0" aria-hidden="true">← drag me</p>
     </div>
 
-    <!-- shown below the gate without the fly-through; hero-gate.ts moves it over the painting -->
+    <!-- shown below the window without the fly-through; hero-gate.ts moves it over the painting -->
     <div class="hero__inside" data-hero-inside>
-      <span class="eyebrow">Through the gate · after Van Gogh</span>
+      <span class="eyebrow">Through the window · after Van Gogh</span>
       <p class="hero__statement balance">
         <span class="serif">Welcome to the other side.</span><br />Where good ideas go up.
       </p>
@@ -50,14 +54,11 @@ const starry = `url(${art('starry')})`;
 
 <style>
   .hero { position: relative; z-index: 2; }
-  .hero__track { height: 470vh; position: relative; }
+  .hero__track { height: 560vh; position: relative; }
   .hero__sticky {
     position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
-    /* the sky: a glow behind the gate, periwinkle overhead, fading into the page */
-    background:
-      radial-gradient(circle at var(--gx, 66%) var(--gy, 48%), rgba(255, 255, 255, 0.9) 0, rgba(255, 255, 255, 0.45) 13%, rgba(255, 255, 255, 0) 36%),
-      radial-gradient(120% 70% at 15% 0%, rgba(179, 90, 168, 0.16), rgba(179, 90, 168, 0) 60%),
-      linear-gradient(180deg, #8c9fec 0%, #aab5f1 30%, #cfd0f6 62%, #ebe6f8 84%, #f5f2fa 100%);
+    /* the dusk sky (the canvas paints the same sky, alive, once it is ready) */
+    background: #a99ce1 var(--sky-l) 46% 40% / cover no-repeat;
   }
   .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; touch-action: pan-y; opacity: 0; transition: opacity 0.9s var(--ease); cursor: grab; }
   .hero.is-ready .hero__canvas { opacity: 1; }
@@ -70,6 +71,12 @@ const starry = `url(${art('starry')})`;
     display: grid; gap: 18px; justify-items: start; pointer-events: none;
   }
   .hero__content > * { pointer-events: auto; }
+  /* a soft veil of light behind the words, so they read on any cloud */
+  .hero__content::before {
+    content: ''; position: absolute; z-index: -1; pointer-events: none;
+    left: calc(var(--pad) - 9vw); top: -14vh; width: min(58vw, 860px); bottom: -14vh;
+    background: radial-gradient(closest-side, rgba(250, 246, 255, 0.78), rgba(250, 246, 255, 0.5) 55%, rgba(250, 246, 255, 0) 100%);
+  }
   .hero__h1 {
     font-family: var(--f-sans); font-weight: 700; font-size: clamp(40px, 4.3vw, 76px); line-height: 0.98; letter-spacing: -0.04em;
     max-width: 12ch; color: var(--ink);
@@ -78,10 +85,10 @@ const starry = `url(${art('starry')})`;
   .hero__sub { max-width: 40ch; color: var(--muted-2); font-size: clamp(16px, 1.15vw, 19px); }
   .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 
-  .hero__hint { position: absolute; z-index: 3; right: var(--pad); bottom: 3vh; font-size: clamp(18px, 1.4vw, 22px); color: var(--p3); rotate: -3deg; white-space: nowrap; }
-  .hero__drag { position: absolute; z-index: 3; right: calc(var(--pad) + 1vw); top: 47%; font-size: 22px; color: var(--ink-3); rotate: 6deg; white-space: nowrap; }
+  .hero__hint { position: absolute; z-index: 3; right: var(--pad); bottom: 3vh; font-size: clamp(18px, 1.4vw, 22px); color: #fff; text-shadow: 0 1px 12px rgba(40, 30, 90, 0.55); rotate: -3deg; white-space: nowrap; }
+  .hero__drag { position: absolute; z-index: 3; right: calc(var(--pad) + 1vw); top: 47%; font-size: 22px; color: #fff; text-shadow: 0 1px 12px rgba(40, 30, 90, 0.55); rotate: 6deg; white-space: nowrap; }
 
-  /* inside: white words over the painting. Static (below the gate) by default… */
+  /* inside: white words over the painting. Static (below the window) by default… */
   .hero__inside {
     position: relative; display: grid; place-content: center; justify-items: center; text-align: center; gap: 22px;
     padding: 110px var(--pad) 170px; color: #fff; text-shadow: 0 2px 24px rgba(10, 12, 40, 0.55);
@@ -104,20 +111,21 @@ const starry = `url(${art('starry')})`;
   /* poster */
   .hero__poster { position: absolute; inset: 0; z-index: 0; transition: opacity 0.8s var(--ease); }
   .hero.is-ready .hero__poster { opacity: 0; }
-  .pgate {
-    position: absolute; left: var(--gx, 66%); top: var(--gy, 50%); translate: -50% -50%;
-    height: 52vh; aspect-ratio: 1.7 / 2.6; border-radius: 50% 50% 0 0 / 32.7% 32.7% 0 0;
-    background: radial-gradient(ellipse at 50% 62%, #ffffff 0%, #f1ecfb 45%, #d9cff3 100%);
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 46px 22px rgba(255, 255, 255, 0.8), 0 0 140px 70px rgba(255, 255, 255, 0.4);
+  .pwin {
+    position: absolute; left: var(--gx, 70%); top: var(--gy, 52%); translate: -50% -50%;
+    height: var(--gh, 60vh); width: auto; max-width: none;
+    filter: drop-shadow(0 18px 30px rgba(52, 36, 110, 0.25));
   }
 
   @media (max-height: 780px) and (min-width: 901px) {
     .hero__sub { display: none; }
   }
   @media (max-width: 900px) {
-    .hero__track { height: 400vh; }
+    .hero__track { height: 480vh; }
+    .hero__sticky { background-image: var(--sky-p); background-position: 60% 30%; }
     .hero__content { top: auto; bottom: clamp(22px, 5vh, 56px); translate: none; gap: 12px; }
-    .pgate { height: 36vh; }
+    .hero__content::before { left: -10vw; right: -10vw; width: auto; top: -6vh; bottom: -8vh; background: radial-gradient(closest-side, rgba(250, 246, 255, 0.82), rgba(250, 246, 255, 0.5) 60%, rgba(250, 246, 255, 0) 100%); }
+    .pwin { --gx: 50%; --gy: 36%; height: 40vh; }
     .hero__pill { display: none; }
     .hero__sub { display: none; }
     .hero__drag { display: none; }
@@ -129,7 +137,7 @@ const starry = `url(${art('starry')})`;
     .hero__label { right: auto; left: var(--pad); bottom: 84px; font-size: 10px; }
   }
 
-  /* reduced motion / no WebGL / no JS: no fly-through; the gate, then the painting and its statement below */
+  /* reduced motion / no WebGL / no JS: no fly-through; the window, then the painting and its statement below */
   .hero.is-static .hero__track,
   :global(html:not(.js)) .hero__track { height: auto; }
   .hero.is-static .hero__sticky,
