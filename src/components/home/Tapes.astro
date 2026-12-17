@@ -48,7 +48,9 @@ const b = ['Remote from India', 'Working worldwide', 'Free demo calls', 'Weekly 
   .tape--b { background: var(--mustard); color: var(--ink); rotate: 2.4deg; translate: 0 -30%; font-size: clamp(14px, 1.3vw, 19px); letter-spacing: 0.08em; padding: 11px 0; }
   .tape .marquee__track { gap: 0; padding-right: 0; }
   .tape__item { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; }
-  .tape__item img { width: 1.6em; height: 1.6em; margin: -0.4em 0; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.3)); }
+  .tape__item { flex: none; }
+  /* max-width:none — a %-max-width image counts as zero width inside inline-flex, so it would sit on the next word */
+  .tape__item img { width: 1.6em; height: 1.6em; max-width: none; flex: none; margin: -0.4em 0; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.3)); }
   .tape__item i { font-style: normal; color: var(--p3); }
   .tape--a .tape__item i { color: var(--mustard); }
   .tape--b .marquee__track { animation-direction: reverse; }
