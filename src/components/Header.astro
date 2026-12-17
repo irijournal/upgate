@@ -1,0 +1,92 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+
+const links = [
+  { label: 'Work', href: 'work/', n: '01' },
+  { label: 'Services', href: 'services/', n: '02' },
+  { label: 'About', href: 'about/', n: '03' },
+  { label: 'Journal', href: 'journal/', n: '04' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="hdr" data-header>
+  <div class="hdr__in wrap">
+    <a href={url('')} class="hdr__logo" aria-label="Upgate — home"><Logo /></a>
+
+    <nav class="hdr__nav" aria-label="Main">
+      {
+        links.map((l) => (
+          <a href={url(l.href)} class:list={['hdr__link', path.includes('/' + l.href) && 'is-active']}>
+            <span class="hdr__n">{l.n}</span>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hdr__right">
+      <button class="hdr__sound" type="button" data-sound-toggle aria-pressed="false" aria-label="Toggle sound">
+        <span class="hdr__sound-t">Sound</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <a href={url('contact/')} class="hdr__cta" data-magnetic>
+        Let’s talk <Icon name="arrow-up-right" size={15} />
+      </a>
+      <button class="hdr__menu" type="button" data-menu-open aria-expanded="false" aria-controls="menu">
+        <span class="hdr__menu-t">Menu</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 80; height: var(--header-h);
+    transition: transform 0.5s var(--ease), background 0.4s, color 0.4s, box-shadow 0.4s;
+  }
+  .hdr__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .hdr.is-scrolled { background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 var(--line); }
+  .hdr.is-hidden { transform: translateY(-110%); }
+  :global(.hdr.on-dark) { color: var(--p-xlight); }
+  :global(.hdr.on-dark.is-scrolled) { background: color-mix(in srgb, var(--ink-2) 78%, transparent); box-shadow: 0 1px 0 var(--line-dark); }
+
+  .hdr__nav { display: flex; gap: clamp(16px, 2.4vw, 40px); }
+  .hdr__link { position: relative; font-weight: 600; font-size: 16px; display: inline-flex; gap: 6px; align-items: flex-start; padding: 6px 0; }
+  .hdr__n { font-family: var(--f-display); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; opacity: 0.5; margin-top: -2px; }
+  .hdr__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--ease); }
+  .hdr__link:hover::after, .hdr__link.is-active::after { transform: scaleX(1); transform-origin: left; }
+
+  .hdr__right { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 28px); }
+  .hdr__sound { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 700; font-size: 12.5px; letter-spacing: 0.16em; text-transform: uppercase; }
+  .eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
+  .eq i { width: 3px; height: 4px; background: currentColor; border-radius: 2px; transition: height 0.3s; }
+  :global(.sound-on) .eq i { animation: eq 0.9s ease-in-out infinite; }
+  :global(.sound-on) .eq i:nth-child(2) { animation-delay: -0.3s; }
+  :global(.sound-on) .eq i:nth-child(3) { animation-delay: -0.55s; }
+  :global(.sound-on) .eq i:nth-child(4) { animation-delay: -0.15s; }
+  @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+
+  .hdr__cta {
+    display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 12px;
+    background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; transition: background 0.3s;
+  }
+  .hdr__cta:hover { background: var(--p3); }
+  :global(.hdr.on-dark) .hdr__cta { background: #fff; color: var(--ink); }
+
+  .hdr__menu { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 800; font-size: 18px; letter-spacing: 0.02em; text-transform: uppercase; }
+  .burger { display: grid; gap: 5px; width: 22px; }
+  .burger i { height: 2.5px; background: currentColor; border-radius: 2px; transition: transform 0.4s var(--ease); }
+  .hdr__menu:hover .burger i:first-child { transform: translateX(4px); }
+  .hdr__menu:hover .burger i:last-child { transform: translateX(-4px); }
+
+  @media (max-width: 1080px) { .hdr__nav { display: none; } }
+  @media (max-width: 640px) {
+    .hdr__cta { display: none; }
+    .hdr__sound-t { display: none; }
+    .hdr__menu-t { font-size: 16px; }
+  }
+</style>

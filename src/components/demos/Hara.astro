@@ -1,0 +1,154 @@
+---
+import { emoji } from '../../lib/url';
+---
+
+<header class="ha-nav d-wrap">
+  <a class="ha-logo" href="#top"><img src={emoji('seedling')} alt="" width="34" height="34" />hara</a>
+  <nav><a href="#match">Find my plant</a><a href="#care">Care calendar</a><a href="#plans">Plans</a></nav>
+  <a class="ha-btn ha-btn--sm" href="#plans">Start a plan</a>
+</header>
+
+<main id="top">
+  <section class="ha-hero d-wrap" id="match">
+    <div class="ha-hero__copy">
+      <h1>The right plant for your <em>actual</em> life.</h1>
+      <p class="ha-sub">Tell us about your light, your pets and your patience. We’ll match a plant that will thrive — and remind you how to keep it that way.</p>
+      <div class="ha-quiz" data-match>
+        <fieldset><legend>How much light?</legend>
+          <label><input type="radio" name="light" value="low" /><span><img src={emoji('moon')} alt="" width="26" height="26" />Low</span></label>
+          <label><input type="radio" name="light" value="mid" checked /><span><img src={emoji('sun-cloud')} alt="" width="26" height="26" />Some</span></label>
+          <label><input type="radio" name="light" value="bright" /><span><img src={emoji('sun')} alt="" width="26" height="26" />Bright</span></label>
+        </fieldset>
+        <fieldset><legend>Pets at home?</legend>
+          <label><input type="radio" name="pets" value="yes" /><span><img src={emoji('cat')} alt="" width="26" height="26" />Yes</span></label>
+          <label><input type="radio" name="pets" value="no" checked /><span><img src={emoji('check')} alt="" width="26" height="26" />No</span></label>
+        </fieldset>
+        <fieldset><legend>Your plant history?</legend>
+          <label><input type="radio" name="exp" value="new" checked /><span>First plant</span></label>
+          <label><input type="radio" name="exp" value="some" /><span>Kept a few alive</span></label>
+          <label><input type="radio" name="exp" value="pro" /><span>Plant parent pro</span></label>
+        </fieldset>
+      </div>
+    </div>
+    <article class="ha-result" aria-live="polite">
+      <p class="ha-result__k">Your match</p>
+      <img data-r-img src={emoji('potted-plant')} alt="" width="256" height="256" />
+      <h2 data-r-name>Golden pothos</h2>
+      <p data-r-why>Forgiving, fast-growing and happy in medium light.</p>
+      <ul class="ha-badges"><li data-r-diff>Easy</li><li data-r-pet>Not pet-safe</li><li data-r-water>Water weekly</li></ul>
+      <a class="ha-btn" href="#plans">Send me this plant</a>
+    </article>
+  </section>
+
+  <section class="ha-care" id="care">
+    <div class="d-wrap">
+      <h2>A care calendar that talks like a friend</h2>
+      <div class="ha-week">
+        {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, i) => (
+          <div class={`ha-day ${i === 2 ? 'is-today' : ''}`}><b>{d}</b>
+            {i === 0 && <span><img src={emoji('droplet')} alt="" width="22" height="22" />Water</span>}
+            {i === 2 && <span><img src={emoji('sun')} alt="" width="22" height="22" />Rotate</span>}
+            {i === 4 && <span><img src={emoji('droplet')} alt="" width="22" height="22" />Mist</span>}
+            {i === 6 && <span><img src={emoji('seedling')} alt="" width="22" height="22" />Feed</span>}
+          </div>
+        ))}
+      </div>
+      <p class="ha-note">“Hey! Your pothos is thirsty — the top inch of soil should feel dry. 💧” — a Wednesday reminder</p>
+    </div>
+  </section>
+
+  <section class="ha-plans d-wrap" id="plans">
+    <article><h3>Sprout</h3><p class="ha-amt">₹499<span>/mo</span></p><p>One easy plant every two months, pot included, care reminders.</p></article>
+    <article class="is-hot"><h3>Jungle</h3><p class="ha-amt">₹899<span>/mo</span></p><p>A new plant monthly, repotting kit, WhatsApp plant doctor (humans!).</p></article>
+  </section>
+  <footer class="ha-foot d-wrap">Hara is a fictional brand · subscription concept by Upgate · prices illustrative</footer>
+</main>
+
+<style is:global>
+  .demo--hara { --leafg: #3f7a4a; --sprout: #b9d86b; --pot: #e5704c; }
+  .demo--hara h1, .demo--hara h2, .demo--hara h3, .ha-logo { font-family: var(--display); font-variation-settings: 'SOFT' 100, 'WONK' 0; letter-spacing: -0.03em; font-weight: 650; }
+  .ha-nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .ha-logo { display: flex; align-items: center; gap: 8px; font-size: 32px; color: var(--leafg); }
+  .ha-logo img { width: 34px; height: 34px; }
+  .ha-nav nav { display: flex; gap: 26px; font-weight: 600; }
+  .ha-btn { display: inline-block; padding: 15px 22px; border-radius: 999px; background: var(--leafg); color: #fff8e7; font-weight: 700; }
+  .ha-btn--sm { padding: 10px 16px; }
+  .ha-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: start; padding: 30px 0 90px; }
+  .ha-hero h1 { font-size: clamp(50px, 6vw, 92px); line-height: .95; margin-bottom: 18px; }
+  .ha-hero h1 em { color: var(--leafg); }
+  .ha-sub { font-size: 19px; color: #4a5a48; max-width: 46ch; }
+  .ha-quiz { display: grid; gap: 18px; margin-top: 30px; }
+  .ha-quiz fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ha-quiz legend { font-weight: 700; margin-bottom: 8px; }
+  .ha-quiz label { position: relative; }
+  .ha-quiz input { position: absolute; opacity: 0; }
+  .ha-quiz span { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(31, 42, 31, .15); font-weight: 600; cursor: pointer; }
+  .ha-quiz span img { width: 26px; height: 26px; }
+  .ha-quiz input:checked + span { background: var(--leafg); color: #fff8e7; box-shadow: none; }
+  .ha-quiz input:focus-visible + span { outline: 2px solid var(--pot); outline-offset: 2px; }
+  .ha-result { position: sticky; top: 20px; background: var(--sprout); border-radius: 36px; padding: 30px; display: grid; justify-items: center; text-align: center; gap: 10px; box-shadow: 0 30px 60px -30px rgba(31, 42, 31, .5); }
+  .ha-result__k { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+  .ha-result img { width: 200px; height: 200px; filter: drop-shadow(0 20px 20px rgba(31, 42, 31, .3)); animation: habob 5s ease-in-out infinite; }
+  @keyframes habob { 50% { translate: 0 -10px; } }
+  .ha-result h2 { font-size: 44px; line-height: 1; }
+  .ha-badges { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0 10px; }
+  .ha-badges li { padding: 6px 12px; border-radius: 999px; background: #fff8e7; font-weight: 700; font-size: 14px; }
+  .ha-care { background: var(--leafg); color: #fff8e7; padding: 90px 0; }
+  .ha-care h2 { font-size: clamp(36px, 4.2vw, 62px); max-width: 18ch; margin-bottom: 30px; }
+  .ha-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  .ha-day { min-height: 150px; border-radius: 20px; padding: 14px; background: rgba(255, 248, 231, .08); display: grid; align-content: space-between; }
+  .ha-day.is-today { background: #fff8e7; color: var(--ink); }
+  .ha-day span { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-weight: 700; }
+  .ha-day img { width: 30px; height: 30px; }
+  .ha-note { margin-top: 24px; font-size: 19px; font-style: italic; color: #d9e8d6; }
+  .ha-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 90px 0 40px; }
+  .ha-plans article { padding: 30px; border-radius: 30px; box-shadow: inset 0 0 0 1.5px rgba(31, 42, 31, .15); }
+  .ha-plans .is-hot { background: var(--pot); color: #fff8e7; box-shadow: none; }
+  .ha-plans h3 { font-size: 30px; }
+  .ha-amt { font-family: var(--display); font-size: 58px; font-weight: 700; }
+  .ha-amt span { font-size: 20px; }
+  .ha-foot { padding: 10px 0 90px; color: #6c7a69; font-size: 14px; }
+  @media (max-width: 900px) {
+    .ha-nav nav { display: none; }
+    .ha-hero, .ha-plans { grid-template-columns: 1fr; }
+    .ha-result { position: static; }
+    .ha-week { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+
+<script>
+  const PLANTS = {
+    pothos: { name: 'Golden pothos', e: 'potted-plant', why: 'Forgiving, fast-growing and happy in medium light.', diff: 'Easy', pet: false, water: 'Water weekly' },
+    zz: { name: 'ZZ plant', e: 'plant-pot', why: 'Thrives on neglect and low light. Basically unkillable.', diff: 'Very easy', pet: false, water: 'Water every 2–3 weeks' },
+    calathea: { name: 'Calathea', e: 'herb', why: 'Gorgeous patterned leaves that fold up at night. Loves humidity.', diff: 'Tricky', pet: true, water: 'Keep soil lightly moist' },
+    spider: { name: 'Spider plant', e: 'seedling', why: 'Pet-safe, air-loving and throws out baby plants to share.', diff: 'Easy', pet: true, water: 'Water weekly' },
+    cactus: { name: 'Zebra haworthia', e: 'cactus', why: 'A small striped succulent that loves sun and hates soggy soil.', diff: 'Easy', pet: true, water: 'Water every 2–3 weeks' },
+    fig: { name: 'Fiddle-leaf fig', e: 'tree', why: 'A dramatic statement plant for bright rooms and steady hands.', diff: 'Advanced', pet: false, water: 'Water when top 2 inches are dry' },
+    palm: { name: 'Parlour palm', e: 'leaf', why: 'Soft, pet-safe fronds that cope with lower light.', diff: 'Easy', pet: true, water: 'Water weekly' },
+  } as const;
+  type Key = keyof typeof PLANTS;
+  const pick = (light: string, pets: string, exp: string): Key => {
+    if (pets === 'yes') {
+      if (light === 'bright') return exp === 'new' ? 'spider' : 'cactus';
+      if (light === 'low') return 'palm';
+      return exp === 'pro' ? 'calathea' : 'spider';
+    }
+    if (light === 'low') return 'zz';
+    if (light === 'bright') return exp === 'pro' ? 'fig' : 'cactus';
+    return exp === 'pro' ? 'calathea' : 'pothos';
+  };
+  const base = (document.querySelector('[data-r-img]') as HTMLImageElement).src.replace(/[^/]+\.webp$/, '');
+  const form = document.querySelector('[data-match]')!;
+  const update = () => {
+    const v = (n: string) => (form.querySelector(`input[name="${n}"]:checked`) as HTMLInputElement).value;
+    const p = PLANTS[pick(v('light'), v('pets'), v('exp'))];
+    (document.querySelector('[data-r-img]') as HTMLImageElement).src = `${base}${p.e}.webp`;
+    document.querySelector('[data-r-name]')!.textContent = p.name;
+    document.querySelector('[data-r-why]')!.textContent = p.why;
+    document.querySelector('[data-r-diff]')!.textContent = p.diff;
+    document.querySelector('[data-r-pet]')!.textContent = p.pet ? 'Pet-safe ✓' : 'Not pet-safe';
+    document.querySelector('[data-r-water]')!.textContent = p.water;
+  };
+  form.addEventListener('change', update);
+  update();
+</script>

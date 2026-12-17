@@ -1,0 +1,72 @@
+---
+import Sticker from '../Sticker.astro';
+import Button from '../Button.astro';
+import { TESTIMONIALS } from '../../data/testimonials';
+import { SITE } from '../../config/site';
+---
+
+<section class="kind section" aria-labelledby="kind-title">
+  <div class="wrap">
+    <span class="eyebrow">Kind words</span>
+    {
+      TESTIMONIALS.length ? (
+        <>
+          <h2 id="kind-title" class="h2 kind__title" data-split>What clients <span class="serif">say</span></h2>
+          <ul class="kind__grid" role="list">
+            {TESTIMONIALS.map((t) => (
+              <li class="quote card" data-reveal>
+                {t.emoji && <Sticker name={t.emoji} size={64} />}
+                <blockquote>“{t.quote}”</blockquote>
+                <p class="quote__by"><b>{t.name}</b> · {t.role}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <div class="kind__empty">
+          <h2 id="kind-title" class="h2 kind__title" data-split>
+            No fake reviews. <span class="serif">Just promises we keep.</span>
+          </h2>
+          <div class="kind__cards">
+            <figure class="slot card" data-reveal>
+              <span class="slot__q" aria-hidden="true">“</span>
+              <p class="slot__text">Our first client stories are being written right now. They’ll appear here — word for word, with permission.</p>
+              <figcaption class="slot__by"><span class="slot__avatar" aria-hidden="true">?</span> Could be you · Founder, your brand</figcaption>
+              <Sticker name="hourglass" size={70} rotate={12} class="slot__sticker" />
+            </figure>
+            <ul class="kind__promises" role="list">
+              <li data-reveal><Sticker name="envelope" size={54} rotate={-8} /><div><b>Reply {SITE.replyPromise}</b><span>Every enquiry gets a real human reply.</span></div></li>
+              <li data-reveal><Sticker name="receipt" size={54} rotate={8} /><div><b>Quote before work</b><span>Scope and price in writing, before any invoice.</span></div></li>
+              <li data-reveal><Sticker name="calendar" size={54} rotate={-6} /><div><b>Progress every week</b><span>A live link to real work, every single Friday.</span></div></li>
+            </ul>
+          </div>
+          <div class="kind__cta">
+            <Button href="contact/" variant="dark" cursor="hello!">Become a first story</Button>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .kind__title { margin: 18px 0 clamp(32px, 4vw, 54px); max-width: 18ch; }
+  .kind__cards { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; align-items: stretch; }
+  .slot { position: relative; padding: clamp(26px, 3vw, 44px); display: grid; align-content: space-between; gap: 26px; overflow: hidden; border-style: dashed; border-width: 2px; border-color: var(--line-2); box-shadow: none; background: rgba(255, 255, 255, 0.6); }
+  .slot__q { font-family: var(--f-serif); font-size: 140px; line-height: 0.6; color: var(--p-light); height: 54px; }
+  .slot__text { font-family: var(--f-serif); font-style: italic; font-size: clamp(26px, 2.6vw, 40px); line-height: 1.12; color: var(--ink); max-width: 22ch; }
+  .slot__by { display: flex; align-items: center; gap: 12px; color: var(--muted-2); font-weight: 600; }
+  .slot__avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--p-xlight); color: var(--p); font-family: var(--f-display); font-weight: 800; border: 2px dashed var(--p-light); }
+  .slot :global(.slot__sticker) { position: absolute; right: 26px; top: 22px; }
+  .kind__promises { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .kind__promises li { display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 22px; background: #fff; border: 1px solid var(--line); }
+  .kind__promises li div { display: grid; gap: 2px; }
+  .kind__promises b { font-size: 18px; }
+  .kind__promises span { color: var(--muted-2); font-size: 15.5px; }
+  .kind__cta { margin-top: 26px; }
+  .kind__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .quote { padding: 30px; display: grid; gap: 18px; }
+  .quote blockquote { font-family: var(--f-serif); font-style: italic; font-size: 26px; line-height: 1.2; }
+  .quote__by { color: var(--muted-2); }
+  @media (max-width: 900px) { .kind__cards { grid-template-columns: 1fr; } }
+</style>

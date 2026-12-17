@@ -1,0 +1,136 @@
+---
+import { emoji } from '../../lib/url';
+---
+
+<header class="sa-nav d-wrap">
+  <a class="sa-logo" href="#top"><img src={emoji('robot')} alt="" width="34" height="34" />saathi</a>
+  <nav><a href="#demo">Try the demo</a><a href="#safe">Safety</a><a href="#how">How it works</a></nav>
+  <a class="sa-btn sa-btn--sm" href="#how">Book a clinic demo</a>
+</header>
+
+<main id="top">
+  <section class="sa-hero d-wrap" id="demo">
+    <div class="sa-hero__copy">
+      <p class="sa-tag">For small clinics · WhatsApp-first</p>
+      <h1>Your front desk, awake at <span>2 am.</span></h1>
+      <p class="sa-sub">Saathi answers timings and fees, books appointments and reminds patients — on WhatsApp, in English and Hinglish. When a human is needed, it hands over with the whole chat summarised.</p>
+      <div class="sa-ctas"><a class="sa-btn" href="#how">See how it works</a><a class="sa-btn sa-btn--ghost" href="#safe">Our safety rules</a></div>
+      <div class="sa-safe-note"><img src={emoji('shield')} alt="" width="34" height="34" /><p><b>Never medical advice.</b> No diagnosis, no prescriptions. Emergencies are told to call 112 immediately.</p></div>
+    </div>
+
+    <div class="sa-phone" aria-label="Scripted demo conversation">
+      <div class="sa-phone__bar"><img src={emoji('hospital')} alt="" width="34" height="34" /><div><b>Sunrise Clinic</b><span>powered by Saathi · online</span></div></div>
+      <div class="sa-chat" data-chat aria-live="polite">
+        <p class="sa-msg sa-msg--bot">Namaste! 🙏 I’m Saathi, Sunrise Clinic’s assistant. How can I help?</p>
+      </div>
+      <div class="sa-quick" data-quick></div>
+    </div>
+  </section>
+
+  <section class="sa-how" id="how">
+    <div class="d-wrap">
+      <h2>What Saathi does all day</h2>
+      <div class="sa-grid">
+        <article><img src={emoji('calendar')} alt="" width="56" height="56" /><h3>Books & reschedules</h3><p>Reads live slots from your calendar and confirms in one message.</p></article>
+        <article><img src={emoji('speech')} alt="" width="56" height="56" /><h3>Answers the usual</h3><p>Timings, fees, parking, documents to bring — in the patient’s language.</p></article>
+        <article><img src={emoji('bell')} alt="" width="56" height="56" /><h3>Reminds kindly</h3><p>Day-before reminders that cut no-shows, with one-tap reschedule.</p></article>
+        <article><img src={emoji('raised-hands')} alt="" width="56" height="56" /><h3>Hands over</h3><p>“Talk to a person” reaches your desk instantly, chat summary attached.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sa-safe d-wrap" id="safe">
+    <img src={emoji('shield')} alt="" width="120" height="120" />
+    <div>
+      <h2>Guardrails first.</h2>
+      <ul><li>Refuses symptoms, diagnosis and dosage questions — and routes them to a doctor.</li><li>Detects emergency words and shows 112 straight away.</li><li>Stores only what booking needs. Patients can ask for deletion anytime.</li></ul>
+    </div>
+  </section>
+  <footer class="sa-foot d-wrap">Saathi and Sunrise Clinic are fictional · a conversation-design concept by Upgate</footer>
+</main>
+
+<style is:global>
+  .demo--saathi { --teal: #0c8599; --sky: #9ce1ff; --coral: #e5704c; }
+  .demo--saathi h1, .demo--saathi h2 { font-family: var(--display); letter-spacing: -0.04em; line-height: 1; }
+  .sa-nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .sa-logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 26px; letter-spacing: -0.04em; color: var(--teal); }
+  .sa-logo img { width: 34px; height: 34px; }
+  .sa-nav nav { display: flex; gap: 26px; font-weight: 600; }
+  .sa-btn { display: inline-block; padding: 15px 22px; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 700; }
+  .sa-btn--sm { padding: 10px 16px; }
+  .sa-btn--ghost { background: #e3f5fb; color: var(--ink); }
+  .sa-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; padding: 40px 0 90px; }
+  .sa-tag { font-weight: 700; color: var(--teal); letter-spacing: .02em; }
+  .sa-hero h1 { font-size: clamp(50px, 6vw, 92px); margin: 18px 0; }
+  .sa-hero h1 span { color: var(--teal); }
+  .sa-sub { font-size: 19px; color: #3b5a63; max-width: 46ch; }
+  .sa-ctas { display: flex; gap: 10px; margin: 28px 0; flex-wrap: wrap; }
+  .sa-safe-note { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; background: #fff4ef; color: #7a3a22; max-width: 46ch; }
+  .sa-safe-note img { width: 34px; height: 34px; flex: none; }
+  .sa-phone { width: min(380px, 100%); justify-self: center; border-radius: 42px; padding: 12px; background: #0f2830; box-shadow: 0 50px 80px -30px rgba(15, 40, 48, .55); }
+  .sa-phone__bar { display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px; color: #fff; }
+  .sa-phone__bar img { width: 34px; height: 34px; background: #fff; border-radius: 50%; padding: 3px; }
+  .sa-phone__bar span { display: block; font-size: 12px; color: var(--sky); }
+  .sa-chat { height: 400px; overflow: auto; padding: 16px 12px; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth;
+    background: #e8f4ef radial-gradient(rgba(12, 133, 153, .08) 1px, transparent 1px) 0 0 / 16px 16px; }
+  .sa-msg { max-width: 82%; padding: 10px 13px; border-radius: 14px; font-size: 15px; line-height: 1.4; box-shadow: 0 1px 1px rgba(0, 0, 0, .06); animation: sapop .35s cubic-bezier(.2, .9, .3, 1.3); }
+  @keyframes sapop { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+  .sa-msg--bot { background: #fff; border-top-left-radius: 4px; align-self: flex-start; }
+  .sa-msg--me { background: #d3f7c9; border-top-right-radius: 4px; align-self: flex-end; }
+  .sa-msg--sys { align-self: center; background: #fff4ef; color: #7a3a22; font-size: 13px; }
+  .sa-typing { align-self: flex-start; display: flex; gap: 4px; padding: 12px 14px; background: #fff; border-radius: 14px; }
+  .sa-typing i { width: 7px; height: 7px; border-radius: 50%; background: #9ab; animation: satype 1s infinite; }
+  .sa-typing i:nth-child(2) { animation-delay: .15s; } .sa-typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes satype { 50% { transform: translateY(-4px); opacity: .5; } }
+  .sa-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; background: #f6fbff; border-radius: 0 0 30px 30px; min-height: 64px; }
+  .sa-quick button { padding: 9px 13px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--teal); color: var(--teal); font-weight: 700; font-size: 14px; }
+  .sa-quick button:hover { background: var(--teal); color: #fff; }
+  .sa-how { background: #e3f5fb; padding: 90px 0; }
+  .sa-how h2, .sa-safe h2 { font-size: clamp(38px, 4.4vw, 64px); margin-bottom: 30px; }
+  .sa-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .sa-grid article { background: #fff; border-radius: 22px; padding: 24px; display: grid; gap: 8px; align-content: start; }
+  .sa-grid img { width: 56px; height: 56px; }
+  .sa-grid p { color: #3b5a63; font-size: 15.5px; }
+  .sa-safe { display: grid; grid-template-columns: 140px 1fr; gap: 30px; align-items: center; padding: 90px 0; }
+  .sa-safe ul { display: grid; gap: 10px; font-size: 19px; color: #3b5a63; padding-left: 20px; }
+  .sa-foot { padding: 10px 0 90px; color: #6a8790; font-size: 14px; }
+  @media (max-width: 900px) {
+    .sa-nav nav { display: none; }
+    .sa-hero { grid-template-columns: 1fr; }
+    .sa-grid { grid-template-columns: 1fr 1fr; }
+    .sa-safe { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  type Step = { bot: string[]; replies: [string, string][]; sys?: string };
+  const flow: Record<string, Step> = {
+    start: { bot: [], replies: [['Book an appointment', 'book'], ['Clinic timings', 'time'], ['I have chest pain', 'emergency']] },
+    book: { bot: ['Sure! Which doctor would you like to see?'], replies: [['Dr. Mehta · General', 'day'], ['Dr. Rao · Skin', 'day']] },
+    day: { bot: ['Great. Here are the next free slots:'], replies: [['Tomorrow 10:30 am', 'confirm'], ['Tomorrow 5:00 pm', 'confirm'], ['Saturday 11:00 am', 'confirm']] },
+    confirm: { bot: ['Booked ✅ You’ll get a reminder the evening before. Reply RESCHEDULE anytime.', 'Anything else I can help with?'], replies: [['Talk to a person', 'human'], ['No, thanks!', 'bye']] },
+    time: { bot: ['We’re open Mon–Sat, 9 am – 8 pm, and Sunday 10 am – 1 pm. Consultation fee is ₹600.'], replies: [['Book an appointment', 'book'], ['Talk to a person', 'human']] },
+    emergency: { bot: ['This could be an emergency. Please call 112 right now or go to the nearest emergency room.', 'I’m also alerting the clinic desk to call you back.'], replies: [['Start over', 'start']], sys: 'Safety rail: emergency words detected → 112 shown, no medical advice given' },
+    human: { bot: ['Connecting you to the front desk… Riya will reply here shortly. I’ve shared a summary of our chat with her.'], replies: [['Start over', 'start']], sys: 'Handover: chat summary sent to staff' },
+    bye: { bot: ['Take care! 🌼'], replies: [['Start over', 'start']] },
+  };
+  const chat = document.querySelector<HTMLElement>('[data-chat]')!;
+  const quick = document.querySelector<HTMLElement>('[data-quick]')!;
+  const add = (cls: string, text: string) => { const p = document.createElement('p'); p.className = `sa-msg ${cls}`; p.textContent = text; chat.appendChild(p); chat.scrollTop = chat.scrollHeight; };
+  const go = async (key: string) => {
+    const s = flow[key];
+    quick.innerHTML = '';
+    if (s.sys) add('sa-msg--sys', s.sys);
+    for (const line of s.bot) {
+      const t = document.createElement('div'); t.className = 'sa-typing'; t.innerHTML = '<i></i><i></i><i></i>'; chat.appendChild(t); chat.scrollTop = chat.scrollHeight;
+      await new Promise((r) => setTimeout(r, 650));
+      t.remove(); add('sa-msg--bot', line);
+    }
+    s.replies.forEach(([label, next]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      b.addEventListener('click', () => { add('sa-msg--me', label); go(next); });
+      quick.appendChild(b);
+    });
+  };
+  go('start');
+</script>

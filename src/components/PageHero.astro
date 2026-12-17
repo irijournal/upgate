@@ -1,0 +1,63 @@
+---
+import Sticker from './Sticker.astro';
+import { url } from '../lib/url';
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  crumbs?: { name: string; path: string }[];
+  stickers?: string[];
+  dark?: boolean;
+}
+const { eyebrow, title, lead, crumbs = [], stickers = [], dark = false } = Astro.props;
+const spots = [
+  { r: '6%', t: '18%', s: 120, rot: -12, p: 30 },
+  { r: '22%', t: '8%', s: 78, rot: 10, p: 55 },
+  { r: '14%', t: '56%', s: 92, rot: 8, p: 18 },
+];
+---
+
+<section class:list={['phero', dark && 'dark']}>
+  <div class="wrap phero__wrap">
+    {
+      crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href={url('')}>Home</a></li>
+            {crumbs.map((c, i) => (
+              <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={url(c.path)}>{c.name}</a>}</li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    <span class="eyebrow">{eyebrow}</span>
+    <h1 class="h1 phero__title" data-split set:html={title} />
+    {lead && <p class="lead phero__lead">{lead}</p>}
+    <div class="phero__extra"><slot /></div>
+  </div>
+  <div class="phero__stickers" aria-hidden="true">
+    {stickers.slice(0, 3).map((n, i) => (
+      <span class="phero__s" style={`right:${spots[i].r};top:${spots[i].t}`} data-parallax={spots[i].p}>
+        <Sticker name={n} size={spots[i].s} rotate={spots[i].rot} eager />
+      </span>
+    ))}
+  </div>
+</section>
+
+<style>
+  .phero { position: relative; padding: calc(var(--header-h) + clamp(50px, 7vw, 110px)) 0 clamp(50px, 6vw, 90px); overflow: hidden; }
+  .phero__wrap { position: relative; z-index: 1; display: grid; gap: 22px; justify-items: start; }
+  .phero__title { max-width: 15ch; }
+  .phero__title :global(.serif) { color: var(--p); }
+  .dark .phero__title :global(.serif) { color: var(--p-light); }
+  .phero__lead { max-width: 56ch; }
+  .phero__extra:empty { display: none; }
+  .phero__stickers { position: absolute; inset: 0; pointer-events: none; }
+  .phero__s { position: absolute; }
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--muted); }
+  .crumbs li + li::before { content: '/'; margin-right: 8px; opacity: 0.5; }
+  .crumbs a:hover { color: var(--ink); }
+  .dark .crumbs a:hover { color: #fff; }
+  @media (max-width: 900px) { .phero__stickers { display: none; } }
+</style>

@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: { q: string; a: string }[]; title?: string; eyebrow?: string; id?: string }
+const { items, title = 'Questions, answered', eyebrow = 'FAQ', id = 'faq' } = Astro.props;
+---
+
+<section class="faq section" id={id} aria-labelledby={`${id}-title`}>
+  <div class="wrap faq__wrap">
+    <div class="faq__intro">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 id={`${id}-title`} class="h2" data-split set:html={title} />
+      <p class="muted faq__more">Still curious? <a class="link-u" href="mailto:upgate.in@gmail.com">Ask us anything</a> — a human replies.</p>
+    </div>
+    <div class="faq__list">
+      {
+        items.map((f, i) => (
+          <details class="qa" name={`${id}-acc`} open={i === 0}>
+            <summary>
+              <span>{f.q}</span>
+              <span class="qa__icon" aria-hidden="true"><Icon name="plus" size={18} /></span>
+            </summary>
+            <div class="qa__a"><p>{f.a}</p></div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(30px, 5vw, 80px); align-items: start; }
+  .faq__intro { position: sticky; top: calc(var(--header-h) + 30px); display: grid; gap: 20px; }
+  .faq__more { font-size: 16px; }
+  .faq__list { border-top: 1.5px solid var(--ink); }
+  .qa { border-bottom: 1px solid var(--line-2); }
+  .qa summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 4px;
+    font-weight: 700; font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -0.015em;
+  }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa__icon { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--p-xlight); transition: background 0.3s; }
+  .qa[open] .qa__icon { background: var(--mustard); }
+  .qa__icon :global(svg) { transition: transform 0.4s var(--ease-out); }
+  .qa[open] .qa__icon :global(svg) { transform: rotate(45deg); }
+  .qa summary:hover .qa__icon { background: var(--p-light); }
+  .qa__a { padding: 0 60px 26px 4px; color: var(--muted-2); font-size: 17px; line-height: 1.6; max-width: 70ch; }
+  .qa[open] .qa__a { animation: qa-in 0.5s var(--ease-out); }
+  @keyframes qa-in { from { opacity: 0; transform: translateY(-6px); } }
+  @media (max-width: 900px) { .faq__wrap { grid-template-columns: 1fr; } .faq__intro { position: static; } .qa__a { padding-right: 4px; } }
+</style>

@@ -1,0 +1,116 @@
+---
+/** WHY UPGATE — honest promises as cards that stack on top of each other while you scroll (depth). */
+import Sticker from '../Sticker.astro';
+
+const cards = [
+  {
+    n: '01',
+    title: 'Senior hands, start to finish',
+    text: 'The people on your first call are the people who design and build your project. No hand-offs to a junior team you never meet.',
+    emoji: 'handshake',
+    bg: 'var(--p-light)',
+    fg: 'var(--ink)',
+  },
+  {
+    n: '02',
+    title: 'Fixed quotes, weekly demos',
+    text: 'A written scope and price before we start. Then a live link every week, so you always know exactly where things stand.',
+    emoji: 'receipt',
+    bg: 'var(--mustard)',
+    fg: 'var(--ink)',
+  },
+  {
+    n: '03',
+    title: 'Fast by default',
+    text: 'Performance budgets, clean code and technical SEO are part of every build — so Google, and your visitors on 4G, are happy.',
+    emoji: 'zap',
+    bg: 'var(--coral)',
+    fg: '#fff',
+  },
+  {
+    n: '04',
+    title: 'You own everything',
+    text: 'Domain, hosting, code, design files and logins live in your name. No lock-in, no hostage situations, ever.',
+    emoji: 'key',
+    bg: 'var(--sage)',
+    fg: '#fff',
+  },
+  {
+    n: '05',
+    title: 'We stay after launch',
+    text: 'Optional care plans for updates, backups, content and monthly improvements — because websites are gardens, not statues.',
+    emoji: 'potted-plant',
+    bg: 'var(--ink)',
+    fg: 'var(--p-xlight)',
+  },
+];
+---
+
+<section class="why section" aria-labelledby="why-title">
+  <div class="wrap why__wrap">
+    <div class="why__intro">
+      <span class="eyebrow">Why Upgate</span>
+      <h2 id="why-title" class="h2" data-split>Five promises <span class="serif">we put in writing</span></h2>
+      <p class="lead">Small studio, big standards. These go into every proposal we send.</p>
+      <p class="hand why__scribble" aria-hidden="true">keep scrolling, they stack ↓</p>
+    </div>
+
+    <ol class="why__stack" role="list">
+      {
+        cards.map((c, i) => (
+          <li class="pcard" style={`--bg:${c.bg};--fg:${c.fg};--i:${i};top:calc(var(--header-h) + 20px + ${i * 14}px)`} data-stack-card>
+            <div class="pcard__inner">
+              <span class="pcard__n">{c.n}</span>
+              <h3 class="pcard__title">{c.title}</h3>
+              <p class="pcard__text">{c.text}</p>
+              <Sticker name={c.emoji} size={150} rotate={i % 2 ? 10 : -10} class="pcard__sticker" />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .why__wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(30px, 5vw, 80px); align-items: start; }
+  .why__intro { position: sticky; top: calc(var(--header-h) + 30px); display: grid; gap: 20px; }
+  .why__scribble { font-size: 22px; color: var(--p2); rotate: -3deg; }
+  .why__stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; padding-bottom: 6vh; }
+  .pcard { position: sticky; }
+  .pcard__inner {
+    position: relative; min-height: clamp(280px, 30vw, 380px); padding: clamp(26px, 3vw, 44px); border-radius: 34px; overflow: hidden;
+    background: var(--bg); color: var(--fg); display: grid; align-content: space-between; gap: 18px;
+    box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.3) inset, 0 30px 60px -30px rgba(26, 16, 64, 0.45); transform-origin: 50% 0;
+  }
+  .pcard__n { font-family: var(--f-display); font-weight: 700; font-size: 14px; letter-spacing: 0.14em; opacity: 0.7; }
+  .pcard__title { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 2.7vw, 46px); line-height: 0.94; max-width: 14ch; padding-right: clamp(70px, 9vw, 130px); }
+  .pcard__text { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; max-width: 40ch; opacity: 0.92; }
+  .pcard__inner :global(.pcard__sticker) { position: absolute; right: clamp(16px, 3vw, 40px); top: clamp(16px, 3vw, 36px); --s: clamp(90px, 11vw, 150px) !important; width: var(--s); height: var(--s); }
+  @media (max-width: 900px) {
+    .why__wrap { grid-template-columns: 1fr; }
+    .why__intro { position: static; }
+    .pcard__title { max-width: 11ch; }
+    .pcard__inner :global(.pcard__sticker) { --s: 84px !important; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cards = gsap.utils.toArray<HTMLElement>('[data-stack-card]');
+    cards.forEach((card, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      const inner = card.querySelector('.pcard__inner');
+      gsap.fromTo(inner, { scale: 1, filter: 'brightness(1)' }, {
+        scale: 0.92 - (cards.length - i) * 0.006,
+        filter: 'brightness(0.86)',
+        ease: 'none',
+        scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 25%', scrub: true },
+      });
+    });
+  }
+</script>

@@ -1,0 +1,190 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import Sticker from '../../components/Sticker.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import WorkCard from '../../components/work/WorkCard.astro';
+import { SERVICES, priceRange, type Service } from '../../data/services';
+import { PROJECTS } from '../../data/work';
+import { SITE, PRICING } from '../../config/site';
+import { breadcrumbs, faqSchema } from '../../lib/schema';
+import { url, absolute } from '../../lib/url';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+interface Props { service: Service }
+const { service: s } = Astro.props;
+const related = PROJECTS.filter((p) => s.related.includes(p.slug) || p.services.includes(s.slug)).slice(0, 2);
+const others = SERVICES.filter((x) => x.slug !== s.slug);
+const home = absolute('', Astro.site);
+const serviceLd = {
+  '@type': 'Service',
+  '@id': `${absolute(`services/${s.slug}/`, Astro.site)}#service`,
+  name: s.seo.h1,
+  serviceType: s.name,
+  description: s.seo.description,
+  url: absolute(`services/${s.slug}/`, Astro.site),
+  provider: { '@id': `${home}#studio` },
+  areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
+  ...(s.price
+    ? {
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'INR',
+          priceSpecification: { '@type': 'PriceSpecification', minPrice: s.price[0], maxPrice: s.price[1], priceCurrency: 'INR' },
+          availability: 'https://schema.org/InStock',
+        },
+      }
+    : {}),
+};
+---
+
+<Base
+  title={`${s.seo.title} | Upgate`}
+  description={s.seo.description}
+  path={`services/${s.slug}/`}
+  schema={[serviceLd, faqSchema(s.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Services', path: 'services/' }, { name: s.name, path: `services/${s.slug}/` }], Astro.site)]}
+>
+  <section class="sd-hero" style={`--c:${s.color}`}>
+    <div class="wrap sd-hero__wrap">
+      <div class="sd-hero__copy">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol><li><a href={url('')}>Home</a></li><li><a href={url('services/')}>Services</a></li><li><span aria-current="page">{s.name}</span></li></ol>
+        </nav>
+        <span class="eyebrow">{s.name}</span>
+        <h1 class="h1 sd-title" data-split>{s.seo.h1}</h1>
+        <p class="lead">{s.intro}</p>
+        <div class="sd-facts">
+          <span class="pill"><Icon name="currency-inr" size={16} /> {priceRange(s)}</span>
+          <span class="pill"><Icon name="clock" size={16} /> {s.timeline}</span>
+          <span class="pill"><Icon name="globe-hemisphere-east" size={16} /> India &amp; worldwide</span>
+        </div>
+        <div class="sd-ctas">
+          <Button href={`contact/?service=${s.slug}`} variant="dark" size="lg" cursor="let's talk">Get a fixed quote</Button>
+          <Button href={`estimate/?service=${s.slug}`} variant="ghost" icon="calculator">Estimate the cost</Button>
+        </div>
+      </div>
+      <div class="sd-hero__art" aria-hidden="true">
+        <span class="sd-blob"></span>
+        <span data-parallax="14"><Sticker name={s.emoji} size={300} rotate={-8} eager /></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap sd-two">
+      <div class="sd-box" data-reveal>
+        <h2 class="h3">This is for you if…</h2>
+        <ul role="list">{s.forWho.map((x) => <li><Icon name="check" size={18} /> {x}</li>)}</ul>
+      </div>
+      <div class="sd-box sd-box--warm" data-reveal>
+        <h2 class="h3">Sound familiar?</h2>
+        <ul role="list">{s.problems.map((x) => <li><Icon name="warning-circle" size={18} /> {x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">What you get</span>
+      <h2 class="h2 sd-h2" data-split>Deliverables, <span class="serif">in writing</span></h2>
+      <ol class="sd-deliv" role="list">
+        {s.deliverables.map((d, i) => <li data-reveal><span>{String(i + 1).padStart(2, '0')}</span>{d}</li>)}
+      </ol>
+      <p class="sd-stack"><b>Typical stack:</b> {s.stack.map((t) => <span class="tag">{t}</span>)}</p>
+    </div>
+  </section>
+
+  <section class="section dark sd-proc">
+    <div class="wrap">
+      <span class="eyebrow">Process</span>
+      <h2 class="h2 sd-h2" data-split>How it <span class="serif">unfolds</span></h2>
+      <ol class="sd-steps" role="list">
+        {s.process.map((p, i) => (
+          <li data-reveal>
+            <span class="sd-steps__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.step}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <div class="sd-relhead">
+            <div>
+              <span class="eyebrow">Related concept work</span>
+              <h2 class="h2 sd-h2">See it <span class="serif">in action</span></h2>
+            </div>
+            <Button href="work/" variant="soft">All work</Button>
+          </div>
+          <div class="sd-rel">{related.map((p, i) => <WorkCard project={p} index={i} />)}</div>
+        </div>
+      </section>
+    )
+  }
+
+  <Faq items={s.faqs} title={`${s.name}: <span class="serif">questions</span>`} id="service-faq" />
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h3 sd-others-t">Other services</h2>
+      <ul class="sd-others" role="list">
+        {others.map((o) => <li><a href={url(`services/${o.slug}/`)} class="link-arrow">{o.name} <Icon name="arrow-up-right" size={16} /></a></li>)}
+      </ul>
+      <p class="muted sd-note">{PRICING.note} Questions? <a class="link-u" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+  </section>
+
+  <CtaBig title={`Let’s talk <span class="serif">${s.name.toLowerCase()}</span>`} />
+</Base>
+
+<style>
+  .sd-hero { padding: calc(var(--header-h) + clamp(40px, 6vw, 90px)) 0 clamp(40px, 5vw, 70px); overflow: hidden; }
+  .sd-hero__wrap { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 40px; align-items: center; }
+  .sd-hero__copy { display: grid; gap: 20px; justify-items: start; }
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+  .crumbs li + li::before { content: '/'; margin-right: 8px; opacity: 0.5; }
+  .sd-title { font-size: clamp(40px, 5.4vw, 88px); max-width: 16ch; }
+  .sd-facts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sd-facts .pill { gap: 6px; }
+  .sd-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+  .sd-hero__art { position: relative; display: grid; place-items: center; aspect-ratio: 1; }
+  .sd-blob { position: absolute; inset: 8%; border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; background: var(--c); opacity: 0.18; animation: blob 12s ease-in-out infinite; }
+  @keyframes blob { 50% { border-radius: 58% 42% 45% 55% / 42% 58% 42% 58%; rotate: 20deg; } }
+  .sd-hero__art > span:last-child { position: relative; }
+  .sd-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .sd-box { padding: clamp(26px, 3vw, 40px); border-radius: 30px; background: #fff; border: 1px solid var(--line); display: grid; gap: 18px; align-content: start; }
+  .sd-box--warm { background: var(--cream); }
+  .sd-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .sd-box li { display: flex; gap: 10px; align-items: flex-start; font-size: 17px; }
+  .sd-box li :global(svg) { flex: none; margin-top: 4px; color: var(--p); }
+  .sd-box--warm li :global(svg) { color: var(--coral); }
+  .sd-h2 { margin: 16px 0 34px; }
+  .sd-deliv { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; border-top: 1.5px solid var(--ink); }
+  .sd-deliv li { display: flex; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--line-2); font-size: 18px; font-weight: 600; }
+  .sd-deliv span { font-family: var(--f-display); color: var(--p); font-size: 14px; padding-top: 4px; }
+  .sd-stack { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 26px; }
+  .sd-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; counter-reset: s; }
+  .sd-steps li { padding: 26px; border-radius: 26px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-dark); display: grid; gap: 10px; align-content: start; }
+  .sd-steps__n { font-family: var(--f-display); font-weight: 800; color: var(--mustard); }
+  .sd-steps h3 { font-family: var(--f-display); text-transform: uppercase; font-size: 24px; color: #fff; }
+  .sd-steps p { color: #bdb6d6; }
+  .sd-relhead { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+  .sd-rel { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .sd-others-t { margin-bottom: 16px; }
+  .sd-others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
+  .sd-others a { font-size: 18px; }
+  .sd-note { margin-top: 26px; font-size: 14px; }
+  @media (max-width: 900px) {
+    .sd-hero__wrap, .sd-two, .sd-deliv, .sd-rel { grid-template-columns: 1fr; }
+    .sd-hero__art { display: none; }
+  }
+</style>

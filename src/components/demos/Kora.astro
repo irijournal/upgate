@@ -1,0 +1,125 @@
+---
+import { emoji } from '../../lib/url';
+const looks = [
+  { n: '01', name: 'The Jamdani shirt', e: 'blouse', price: '₹4,800' },
+  { n: '02', name: 'Loom-line sari', e: 'sari', price: '₹12,400' },
+  { n: '03', name: 'Kora wrap dress', e: 'dress', price: '₹7,900' },
+  { n: '04', name: 'Ikat overshirt', e: 'kimono', price: '₹6,200' },
+  { n: '05', name: 'Handspun stole', e: 'scarf', price: '₹2,900' },
+];
+---
+
+<header class="ko-nav">
+  <a href="#top" class="ko-logo">KORA <span>threads</span></a>
+  <nav><a href="#look">SS27 Lookbook</a><a href="#loom">From loom to you</a><a href="#look">Shop</a></nav>
+</header>
+
+<main id="top">
+  <section class="ko-hero">
+    <p class="ko-season">Collection 04 · Spring/Summer ’27</p>
+    <h1 class="ko-word">KORA</h1>
+    <div class="ko-hero__row">
+      <p class="ko-lede"><em>Handloom,</em> cut for now. Woven by hand in Phulia and Pochampally (fictional partners), tailored for the way you actually live.</p>
+      <div class="ko-hero__img" data-dye><img src={emoji('sari')} alt="" width="256" height="256" /></div>
+      <a class="ko-cta" href="#look">View the lookbook →</a>
+    </div>
+  </section>
+
+  <section class="ko-look" id="look">
+    <div class="ko-look__head">
+      <h2>The lookbook</h2>
+      <div class="ko-dyes" role="radiogroup" aria-label="Colourway">
+        <span>Dye:</span>
+        <button role="radio" aria-checked="true" data-hue="0" style="--c:#2e3a8c">Indigo</button>
+        <button role="radio" aria-checked="false" data-hue="140" style="--c:#b23a3a">Madder</button>
+        <button role="radio" aria-checked="false" data-hue="200" style="--c:#e9b845">Haldi</button>
+      </div>
+    </div>
+    <div class="ko-track" data-track tabindex="0" aria-label="Lookbook, scroll sideways">
+      {
+        looks.map((l) => (
+          <figure class="ko-card">
+            <div class="ko-card__img" data-dye><img src={emoji(l.e)} alt="" width="256" height="256" loading="lazy" /></div>
+            <figcaption><span>{l.n}</span><b>{l.name}</b><i>{l.price}</i></figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="ko-loom" id="loom">
+    <h2>From loom <em>to you</em></h2>
+    <ol>
+      <li><img src={emoji('yarn')} alt="" width="80" height="80" /><b>Spun</b><p>Cotton is hand-spun and dyed in small vats.</p></li>
+      <li><img src={emoji('thread')} alt="" width="80" height="80" /><b>Woven</b><p>Six to eleven days on a pit loom, per metre.</p></li>
+      <li><img src={emoji('scissors')} alt="" width="80" height="80" /><b>Cut</b><p>Patterns drafted to waste under 6% of the cloth.</p></li>
+      <li><img src={emoji('package')} alt="" width="80" height="80" /><b>Sent</b><p>Plastic-free, with the weaver’s name on the tag.</p></li>
+    </ol>
+  </section>
+  <footer class="ko-foot">KORA threads is a fictional label · brand &amp; lookbook concept by Upgate</footer>
+</main>
+
+<style is:global>
+  .demo--kora-threads { --indigo: #2e3a8c; --madder: #b23a3a; --haldi: #e9b845; --hue: 0deg; }
+  .demo--kora-threads h1, .demo--kora-threads h2, .ko-logo { font-family: var(--display); font-weight: 500; }
+  .ko-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 40px; border-bottom: 1px solid #111; }
+  .ko-logo { font-size: 24px; letter-spacing: .3em; }
+  .ko-logo span { font-family: var(--text); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+  .ko-nav nav { display: flex; gap: 30px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .ko-hero { padding: 30px 40px 70px; border-bottom: 1px solid #111; }
+  .ko-season { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+  .ko-word { font-size: clamp(150px, 27vw, 420px); line-height: .78; letter-spacing: -.02em; margin: 10px 0 30px; font-weight: 400; }
+  .ko-hero__row { display: grid; grid-template-columns: 1fr .7fr 1fr; gap: 30px; align-items: end; }
+  .ko-lede { font-size: 22px; max-width: 30ch; line-height: 1.4; }
+  .ko-lede em { font-family: var(--display); font-size: 1.3em; color: var(--madder); }
+  .ko-hero__img { aspect-ratio: .8; background: var(--indigo); display: grid; place-items: center; margin-top: -180px; }
+  .ko-hero__img img, .ko-card__img img { width: 70%; filter: hue-rotate(var(--hue)) drop-shadow(0 30px 30px rgba(0, 0, 0, .35)); transition: filter .6s; }
+  .ko-cta { justify-self: end; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; border-bottom: 2px solid #111; padding-bottom: 4px; }
+  [data-dye] { transition: background .6s; }
+  .ko-look { padding: 70px 0 70px 40px; border-bottom: 1px solid #111; }
+  .ko-look__head { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding-right: 40px; margin-bottom: 30px; flex-wrap: wrap; }
+  .ko-look h2, .ko-loom h2 { font-size: clamp(50px, 6vw, 96px); line-height: .9; }
+  .ko-dyes { display: flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .ko-dyes button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #111; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .ko-dyes button::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+  .ko-dyes button[aria-checked='true'] { background: #111; color: #efeae0; }
+  .ko-track { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+  .ko-card { flex: 0 0 clamp(260px, 26vw, 380px); scroll-snap-align: start; }
+  .ko-card__img { aspect-ratio: .78; background: var(--indigo); display: grid; place-items: center; }
+  .ko-card:nth-child(even) .ko-card__img { background: #d9d2c3; }
+  .ko-card figcaption { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; padding: 14px 0; border-bottom: 1px solid #111; align-items: baseline; }
+  .ko-card figcaption span { font-size: 12px; font-weight: 700; }
+  .ko-card figcaption b { font-family: var(--display); font-size: 22px; font-weight: 500; }
+  .ko-card figcaption i { font-style: normal; font-size: 15px; }
+  .ko-loom { padding: 80px 40px; }
+  .ko-loom em { color: var(--madder); }
+  .ko-loom ol { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid #111; }
+  .ko-loom li { padding: 28px 24px 0 0; display: grid; gap: 8px; }
+  .ko-loom li + li { padding-left: 24px; border-left: 1px solid #111; }
+  .ko-loom img { width: 80px; height: 80px; }
+  .ko-loom b { font-family: var(--display); font-size: 34px; font-weight: 500; }
+  .ko-foot { padding: 20px 40px 90px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border-top: 1px solid #111; }
+  @media (max-width: 860px) {
+    .ko-nav nav { display: none; }
+    .ko-hero__row { grid-template-columns: 1fr; }
+    .ko-hero__img { margin-top: 0; }
+    .ko-loom ol { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+
+<script>
+  const body = document.body;
+  const dyeBg: Record<string, string> = { '0': '#2e3a8c', '140': '#b23a3a', '200': '#e9b845' };
+  document.querySelectorAll<HTMLButtonElement>('[data-hue]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-hue]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+    body.style.setProperty('--hue', `${b.dataset.hue}deg`);
+    document.querySelectorAll<HTMLElement>('.ko-hero__img, .ko-card:nth-child(odd) .ko-card__img').forEach((el) => (el.style.background = dyeBg[b.dataset.hue || '0']));
+  }));
+  // vertical wheel → horizontal lookbook scroll
+  const track = document.querySelector<HTMLElement>('[data-track]');
+  track?.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    const max = track.scrollWidth - track.clientWidth;
+    if ((e.deltaY > 0 && track.scrollLeft < max - 2) || (e.deltaY < 0 && track.scrollLeft > 2)) { e.preventDefault(); track.scrollLeft += e.deltaY; }
+  }, { passive: false });
+</script>

@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import WorkCard from '../../components/work/WorkCard.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import { PROJECTS } from '../../data/work';
+import { SERVICES } from '../../data/services';
+import { breadcrumbs } from '../../lib/schema';
+import { absolute } from '../../lib/url';
+
+const used = SERVICES.filter((s) => PROJECTS.some((p) => p.services.includes(s.slug)));
+const list = {
+  '@type': 'CollectionPage',
+  name: 'Upgate concept work',
+  url: absolute('work/', Astro.site),
+  hasPart: PROJECTS.map((p) => ({ '@type': 'CreativeWork', name: `${p.name} (concept)`, url: absolute(`work/${p.slug}/`, Astro.site) })),
+};
+---
+
+<Base
+  title="Work — Concept Websites, Brands & Apps | Upgate"
+  description="Eight concept brands designed and built end-to-end by Upgate: café, ceramics store, GST invoicing SaaS, clinic WhatsApp assistant, fashion lookbook, run club, learning app and plant subscription."
+  path="work/"
+  schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Work', path: 'work/' }], Astro.site)]}
+>
+  <PageHero
+    eyebrow="Work"
+    title='Concept work, <span class="serif">built for real.</span>'
+    lead="We’re a new studio, so instead of borrowed logos we made eight brands from scratch — names, identities and working websites — to show exactly how we think and build. Every one is clearly labelled as a concept."
+    crumbs={[{ name: 'Work', path: 'work/' }]}
+    stickers={['rocket', 'palette', 'gem']}
+  >
+    <div class="filters" role="group" aria-label="Filter by service" data-work-filters>
+      <button class="fchip" aria-pressed="true" data-f="all">All work <span>{PROJECTS.length}</span></button>
+      {used.map((s) => <button class="fchip" aria-pressed="false" data-f={s.slug}>{s.name} <span>{PROJECTS.filter((p) => p.services.includes(s.slug)).length}</span></button>)}
+    </div>
+  </PageHero>
+
+  <section class="section--tight">
+    <div class="wrap work-grid" data-work-grid>
+      {PROJECTS.map((p, i) => <WorkCard project={p} index={i} />)}
+    </div>
+  </section>
+
+  <CtaBig title='Your brand, <span class="serif">for real?</span>' sub="These were for fun. Yours would be for keeps — tell us what you’re building." />
+</Base>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .fchip { padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line-2); font-weight: 700; font-size: 15px; transition: all 0.25s var(--ease); }
+  .fchip span { margin-left: 4px; font-family: var(--f-display); font-size: 11px; color: var(--muted); }
+  .fchip:hover { border-color: var(--ink); }
+  .fchip[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .fchip[aria-pressed='true'] span { color: var(--mustard); }
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(50px, 6vw, 90px) clamp(20px, 3vw, 44px); }
+  .work-grid > :global(:nth-child(even)) { margin-top: clamp(0px, 8vw, 120px); }
+  .work-grid > :global([hidden]) { display: none; }
+  @media (max-width: 860px) { .work-grid { grid-template-columns: 1fr; } .work-grid > :global(:nth-child(even)) { margin-top: 0; } }
+</style>
+
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-work-filters] [data-f]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-work-grid] .wcard');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.f!;
+    cards.forEach((c) => {
+      c.hidden = f !== 'all' && !(c.dataset.services || '').split(' ').includes(f);
+      if (!c.hidden) { c.style.opacity = '1'; c.style.transform = 'none'; }
+    });
+    ScrollTrigger.refresh();
+  }));
+</script>

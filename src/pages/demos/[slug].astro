@@ -1,0 +1,33 @@
+---
+import Demo from '../../layouts/Demo.astro';
+import { PROJECTS } from '../../data/work';
+import Kesar from '../../components/demos/Kesar.astro';
+import Mitti from '../../components/demos/Mitti.astro';
+import Hisaab from '../../components/demos/Hisaab.astro';
+import Saathi from '../../components/demos/Saathi.astro';
+import Kora from '../../components/demos/Kora.astro';
+import Monsoon from '../../components/demos/Monsoon.astro';
+import Vidya from '../../components/demos/Vidya.astro';
+import Hara from '../../components/demos/Hara.astro';
+
+const MAP: Record<string, any> = {
+  'kesar-and-kettle': Kesar,
+  'mitti-and-co': Mitti,
+  hisaab: Hisaab,
+  saathi: Saathi,
+  'kora-threads': Kora,
+  'monsoon-run-club': Monsoon,
+  'vidya-loop': Vidya,
+  hara: Hara,
+};
+
+export function getStaticPaths() {
+  return PROJECTS.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+const { project } = Astro.props;
+const Body = MAP[project.slug];
+---
+
+<Demo project={project}>
+  <Body project={project} />
+</Demo>

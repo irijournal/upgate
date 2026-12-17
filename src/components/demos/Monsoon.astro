@@ -1,0 +1,150 @@
+---
+import { emoji } from '../../lib/url';
+const runs = [
+  ['Tue', '6:00 am', 'Lake loop · 6 km easy', 'Ulsoor (fictional meet point)'],
+  ['Thu', '6:00 am', 'Intervals · 8 × 400 m', 'Stadium track'],
+  ['Sat', '5:30 am', 'Long run · 12–18 km', 'Cubbon gate'],
+];
+---
+
+<div class="mr-rain" aria-hidden="true">{Array.from({ length: 60 }).map((_, i) => <i style={`--x:${(i * 37) % 100}%;--d:${0.6 + ((i * 13) % 10) / 12}s;--delay:${((i * 7) % 20) / 10}s;--h:${30 + ((i * 11) % 40)}px`} />)}</div>
+
+<header class="mr-nav d-wrap">
+  <a class="mr-logo" href="#top"><img src={emoji('umbrella')} alt="" width="34" height="34" />MONSOON<br />RUN CLUB</a>
+  <nav><a href="#next">Next race</a><a href="#runs">Weekly runs</a><a href="#pace">Pace calc</a></nav>
+  <a class="mr-btn mr-btn--sm" href="#join">Join free</a>
+</header>
+
+<main id="top">
+  <section class="mr-hero d-wrap">
+    <h1>Run when<br />the city <span>slows down.</span></h1>
+    <div class="mr-hero__row">
+      <p class="mr-sub">A free rain-season running club. All paces, every body, zero ego. We meet three times a week and race once a monsoon.</p>
+      <div class="mr-count" id="next" aria-label="Countdown to the Monsoon 10K">
+        <p>Monsoon 10K · 18 July 2027</p>
+        <div data-count><span><b data-d>00</b>days</span><span><b data-h>00</b>hrs</span><span><b data-m>00</b>min</span><span><b data-s>00</b>sec</span></div>
+      </div>
+    </div>
+    <img class="mr-shoe" src={emoji('running-shoe')} alt="" width="256" height="256" />
+  </section>
+
+  <section class="mr-runs d-wrap" id="runs">
+    <h2>Weekly runs</h2>
+    <ul>
+      {runs.map(([d, t, what, where]) => <li><b>{d}</b><span>{t}</span><strong>{what}</strong><em>{where}</em></li>)}
+    </ul>
+  </section>
+
+  <section class="mr-pace d-wrap" id="pace">
+    <div>
+      <h2>What pace do I need?</h2>
+      <p class="mr-sub">Pick a distance, type your goal time — we’ll tell you the pace per kilometre.</p>
+    </div>
+    <form class="mr-calc" data-calc onsubmit="return false">
+      <div class="mr-dist" role="radiogroup" aria-label="Distance">
+        {[['5K', 5], ['10K', 10], ['21.1K', 21.0975], ['42.2K', 42.195]].map(([l, v], i) => <label><input type="radio" name="dist" value={v} checked={i === 1} /><span>{l}</span></label>)}
+      </div>
+      <div class="mr-time">
+        <label>Hours<input type="number" min="0" max="9" value="0" data-th /></label>
+        <label>Minutes<input type="number" min="0" max="59" value="55" data-tm /></label>
+        <label>Seconds<input type="number" min="0" max="59" value="0" data-ts /></label>
+      </div>
+      <p class="mr-out">Pace <b data-pace>5:30</b> /km</p>
+    </form>
+  </section>
+
+  <section class="mr-join d-wrap" id="join">
+    <h2>Get wet with us.</h2>
+    <form class="mr-form" onsubmit="event.preventDefault(); this.querySelector('p').hidden=false;">
+      <input placeholder="Your name" aria-label="Your name" required />
+      <input placeholder="WhatsApp number" aria-label="WhatsApp number" inputmode="tel" />
+      <button class="mr-btn">I’m in</button>
+      <p hidden>Demo only — nothing was sent. ☔</p>
+    </form>
+  </section>
+  <footer class="mr-foot d-wrap">Monsoon Run Club is fictional · event-site concept by Upgate</footer>
+</main>
+
+<style is:global>
+  .demo--monsoon-run-club { --volt: #d7f75b; --rainc: #5b83c0; --signal: #e5704c; }
+  .demo--monsoon-run-club h1, .demo--monsoon-run-club h2, .mr-logo, .mr-count b { font-family: var(--display); font-variation-settings: 'wdth' 150; font-stretch: 150%; text-transform: uppercase; font-weight: 900; }
+  .mr-rain { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .mr-rain i { position: absolute; left: var(--x); top: -60px; width: 2px; height: var(--h); background: linear-gradient(transparent, rgba(156, 196, 255, .55)); animation: mrfall var(--d) linear var(--delay) infinite; }
+  @keyframes mrfall { to { transform: translateY(110vh); } }
+  .mr-nav, main { position: relative; z-index: 1; }
+  .mr-nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .mr-logo { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1; letter-spacing: .02em; }
+  .mr-logo img { width: 34px; height: 34px; }
+  .mr-nav nav { display: flex; gap: 26px; font-weight: 600; color: #b9c6e4; }
+  .mr-btn { display: inline-block; padding: 16px 24px; border-radius: 8px; background: var(--volt); color: #0f0a2a; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; font-size: 15px; }
+  .mr-btn--sm { padding: 10px 16px; font-size: 13px; }
+  .mr-hero { position: relative; padding: 40px 0 90px; }
+  .mr-hero h1 { font-size: clamp(54px, 8.6vw, 150px); line-height: .86; letter-spacing: -0.02em; }
+  .mr-hero h1 span { color: var(--volt); }
+  .mr-hero__row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-top: 40px; }
+  .mr-sub { font-size: 19px; color: #b9c6e4; max-width: 44ch; }
+  .mr-count { padding: 22px; border-radius: 18px; background: rgba(215, 247, 91, .08); box-shadow: inset 0 0 0 1.5px rgba(215, 247, 91, .35); }
+  .mr-count p { font-weight: 700; color: var(--volt); margin-bottom: 10px; }
+  .mr-count div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .mr-count span { display: grid; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: #b9c6e4; }
+  .mr-count b { font-size: clamp(34px, 4vw, 58px); color: #fff; line-height: 1; font-variant-numeric: tabular-nums; }
+  .mr-shoe { position: absolute; right: 0; top: 10px; width: clamp(160px, 20vw, 300px); rotate: -18deg; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .5)); animation: mrstride 2.4s ease-in-out infinite; }
+  @keyframes mrstride { 50% { translate: -16px -10px; rotate: -10deg; } }
+  .mr-runs { padding: 60px 0; }
+  .mr-runs h2, .mr-pace h2, .mr-join h2 { font-size: clamp(34px, 4.4vw, 70px); line-height: .9; margin-bottom: 26px; }
+  .mr-runs ul { list-style: none; padding: 0; border-top: 2px solid var(--volt); }
+  .mr-runs li { display: grid; grid-template-columns: 90px 120px 1.2fr 1fr; gap: 20px; padding: 22px 0; border-bottom: 1px solid rgba(232, 238, 248, .15); align-items: baseline; }
+  .mr-runs b { font-family: var(--display); font-size: 30px; text-transform: uppercase; color: var(--volt); }
+  .mr-runs strong { font-size: 21px; }
+  .mr-runs em { font-style: normal; color: #b9c6e4; }
+  .mr-pace { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 60px 0; align-items: center; }
+  .mr-calc { padding: 26px; border-radius: 20px; background: #1b1540; display: grid; gap: 18px; }
+  .mr-dist { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mr-dist label { position: relative; }
+  .mr-dist input { position: absolute; opacity: 0; }
+  .mr-dist span { display: inline-block; padding: 10px 16px; border-radius: 8px; box-shadow: inset 0 0 0 1.5px rgba(232, 238, 248, .3); font-weight: 800; }
+  .mr-dist input:checked + span { background: var(--volt); color: #0f0a2a; box-shadow: none; }
+  .mr-dist input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+  .mr-time { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mr-time label { display: grid; gap: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: #b9c6e4; }
+  .mr-time input, .mr-form input { width: 100%; padding: 14px; border-radius: 10px; border: 0; background: #0f0a2a; color: #fff; font: inherit; font-size: 20px; box-shadow: inset 0 0 0 1.5px rgba(232, 238, 248, .2); }
+  .mr-out { font-size: 20px; }
+  .mr-out b { font-family: var(--display); font-size: 64px; color: var(--volt); font-variation-settings: 'wdth' 150; }
+  .mr-join { padding: 60px 0; }
+  .mr-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; }
+  .mr-form p { grid-column: 1 / -1; color: var(--volt); }
+  .mr-foot { padding: 20px 0 90px; color: #7d89a8; font-size: 14px; }
+  @media (max-width: 860px) {
+    .mr-nav nav { display: none; }
+    .mr-hero__row, .mr-pace, .mr-form { grid-template-columns: 1fr; }
+    .mr-runs li { grid-template-columns: 60px 1fr; }
+    .mr-shoe { opacity: .35; }
+  }
+</style>
+
+<script>
+  const target = new Date('2027-07-18T05:30:00+05:30').getTime();
+  const pad = (n: number) => String(Math.max(0, n)).padStart(2, '0');
+  const tick = () => {
+    const ms = target - Date.now();
+    const s = Math.max(0, Math.floor(ms / 1000));
+    document.querySelector('[data-d]')!.textContent = pad(Math.floor(s / 86400));
+    document.querySelector('[data-h]')!.textContent = pad(Math.floor((s % 86400) / 3600));
+    document.querySelector('[data-m]')!.textContent = pad(Math.floor((s % 3600) / 60));
+    document.querySelector('[data-s]')!.textContent = pad(s % 60);
+  };
+  tick();
+  setInterval(tick, 1000);
+  const calc = document.querySelector('[data-calc]')!;
+  const pace = () => {
+    const dist = Number((calc.querySelector('input[name="dist"]:checked') as HTMLInputElement).value);
+    const v = (sel: string) => Number((calc.querySelector(sel) as HTMLInputElement).value) || 0;
+    const secs = v('[data-th]') * 3600 + v('[data-tm]') * 60 + v('[data-ts]');
+    const per = secs / dist;
+    const r = Math.round(per);
+    calc.querySelector('[data-pace]')!.textContent = secs ? `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}` : '–:––';
+  };
+  calc.addEventListener('input', pace);
+  calc.addEventListener('change', pace);
+  pace();
+</script>

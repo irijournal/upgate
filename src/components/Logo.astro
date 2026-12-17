@@ -1,0 +1,28 @@
+---
+interface Props {
+  class?: string;
+  mark?: boolean;
+}
+const { class: cls = '', mark = false } = Astro.props;
+---
+
+<span class:list={['logo', cls]}>
+  <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <rect class="logo__bg" x="1" y="1" width="38" height="38" rx="12"></rect>
+    <path class="logo__arch" d="M11.5 32V19.5a8.5 8.5 0 0 1 17 0V32" fill="none" stroke-width="4.2" stroke-linecap="round"></path>
+    <path class="logo__arrow" d="M20 29.5v-9.2m-4.1 4 4.1-4.1 4.1 4.1" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+  {!mark && <span class="logo__word">upgate</span>}
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: inherit; }
+  .logo__mark { width: 40px; height: 40px; flex: none; transition: transform 0.6s var(--ease-out); }
+  .logo:hover .logo__mark { transform: rotate(-8deg) scale(1.06); }
+  .logo__bg { fill: var(--ink); }
+  .logo__arch { stroke: var(--p-xlight); }
+  .logo__arrow { stroke: var(--mustard); }
+  .logo__word { font-family: var(--f-display); font-weight: 800; font-size: 25px; letter-spacing: -0.02em; line-height: 1; }
+  :global(.dark) .logo__bg, :global(.on-dark) .logo__bg { fill: #fff; }
+  :global(.dark) .logo__arch, :global(.on-dark) .logo__arch { stroke: var(--ink); }
+</style>

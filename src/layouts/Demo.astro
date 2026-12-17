@@ -1,0 +1,65 @@
+---
+/**
+ * Layout for concept demo websites (/demos/<slug>/).
+ * Every demo is clearly marked as a fictional concept by Upgate and is not indexed.
+ */
+import '@fontsource-variable/familjen-grotesk/wght.css';
+import '../styles/brand-fonts.css';
+import '@fontsource-variable/cormorant/wght-italic.css';
+import '@fontsource-variable/cormorant/wght.css';
+import type { Project } from '../data/work';
+import { fontStack } from '../lib/brand-fonts';
+import { url, emoji, absolute } from '../lib/url';
+
+interface Props { project: Project; title?: string }
+const { project: p, title } = Astro.props;
+const pageTitle = title ?? `${p.name} — concept website by Upgate`;
+const canonical = absolute(`work/${p.slug}/`, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={`${p.name} is a fictional concept brand designed and built by Upgate to show its process. ${p.summary}`} />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={emoji(p.emoji)} type="image/webp" />
+    <meta name="theme-color" content={p.bg} />
+  </head>
+  <body
+    style={`--bg:${p.bg};--ink:${p.ink};--accent:${p.accent};--display:${fontStack(p.fonts.display)};--text:${fontStack(p.fonts.text)}`}
+    class={`demo demo--${p.slug}`}
+  >
+    <slot />
+    <aside class="ribbon" aria-label="About this demo">
+      <img src={emoji('sparkles')} alt="" width="22" height="22" />
+      <span><b>Concept demo</b> by Upgate · {p.name} is a fictional brand</span>
+      <a href={url(`work/${p.slug}/`)}>Read the case study →</a>
+    </aside>
+    <style is:global>
+      *, *::before, *::after { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+      h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+      .d-wrap { width: min(1240px, 100% - 40px); margin: 0 auto; }
+      .d-emoji { width: var(--s, 64px); height: var(--s, 64px); object-fit: contain; }
+      .ribbon {
+        position: fixed; left: 50%; bottom: 14px; translate: -50% 0; z-index: 999; display: flex; align-items: center; gap: 10px;
+        padding: 8px 10px 8px 12px; border-radius: 999px; background: rgba(15, 10, 42, 0.92); color: #ede8f7; font: 600 13px/1.2 'Familjen Grotesk Variable', system-ui, sans-serif;
+        box-shadow: 0 10px 30px rgba(15, 10, 42, 0.35); white-space: nowrap; backdrop-filter: blur(8px);
+      }
+      .ribbon img { width: 22px; height: 22px; }
+      .ribbon a { padding: 6px 10px; border-radius: 999px; background: #e9b845; color: #1a1040; font-weight: 700; }
+      .ribbon b { color: #e9b845; }
+      .shooting .ribbon { display: none; }
+      @media (max-width: 560px) { .ribbon span { display: none; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroGate from '../components/home/HeroGate.astro';
+import Tapes from '../components/home/Tapes.astro';
+import Intro from '../components/home/Intro.astro';
+import ServicesList from '../components/home/ServicesList.astro';
+import GateViewer from '../components/home/GateViewer.astro';
+import BrandWall from '../components/home/BrandWall.astro';
+import Process from '../components/home/Process.astro';
+import Promises from '../components/home/Promises.astro';
+import Playground from '../components/home/Playground.astro';
+import KindWords from '../components/home/KindWords.astro';
+import Tools from '../components/home/Tools.astro';
+import Faq from '../components/Faq.astro';
+import CtaBig from '../components/CtaBig.astro';
+import { SITE } from '../config/site';
+import { FAQS } from '../data/faqs';
+import { faqSchema } from '../lib/schema';
+
+const homeFaqs = FAQS.slice(0, 7);
+---
+
+<Base
+  title={`${SITE.name} — Website Design, Branding & AI Studio in India`}
+  description={SITE.description}
+  path=""
+  schema={[faqSchema(homeFaqs)]}
+>
+  <HeroGate />
+  <Tapes />
+  <Intro />
+  <ServicesList />
+  <GateViewer />
+  <BrandWall />
+  <Process />
+  <Promises />
+  <Playground />
+  <KindWords />
+  <Tools />
+  <Faq items={homeFaqs} title='Questions, <span class="serif">answered</span>' />
+  <CtaBig />
+</Base>

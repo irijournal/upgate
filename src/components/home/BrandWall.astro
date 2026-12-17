@@ -1,0 +1,96 @@
+---
+import '../../styles/brand-fonts.css';
+import { PROJECTS } from '../../data/work';
+import { fontStack } from '../../lib/brand-fonts';
+import { url, emoji } from '../../lib/url';
+
+const style = (p: (typeof PROJECTS)[number]) => {
+  const display = fontStack(p.fonts.display);
+  return `--bg:${p.bg};--ink:${p.ink};--accent:${p.accent};--font:${display}`;
+};
+// a little personality per wordmark
+const treat: Record<string, string> = {
+  'kesar-and-kettle': 'w-soft',
+  'mitti-and-co': 'w-italic',
+  hisaab: 'w-tight',
+  saathi: 'w-round',
+  'kora-threads': 'w-didone',
+  'monsoon-run-club': 'w-wide',
+  'vidya-loop': 'w-chunky',
+  hara: 'w-soft',
+};
+---
+
+<section class="wall section" aria-labelledby="wall-title">
+  <div class="wrap">
+    <div class="wall__head">
+      <h2 id="wall-title" class="display display--md" data-split>In good <span class="serif">(imaginary)</span> company.</h2>
+      <p class="wall__note">
+        <span class="hand">honest bit ↓</span>
+        These are concept brands Upgate created from scratch — names, logos, websites and all. Your logo could be the first real one on this wall.
+      </p>
+    </div>
+
+    <ul class="wall__grid" role="list">
+      {
+        PROJECTS.map((p, i) => (
+          <li data-reveal style={`transition-delay:${i * 40}ms`}>
+            <a href={url(`work/${p.slug}/`)} class={`brand ${treat[p.slug] ?? ''}`} style={style(p)} data-cursor="case study" data-tilt>
+              <img class="brand__mark" src={emoji(p.emoji)} alt="" width="256" height="256" loading="lazy" />
+              <span class="brand__word">{p.name}</span>
+              <span class="brand__back">
+                <span>{p.industry}</span>
+                <span class="brand__tag">“{p.tagline}”</span>
+              </span>
+              <span class="brand__badge">Concept</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .wall__head { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 40px; align-items: end; margin-bottom: clamp(36px, 4vw, 60px); }
+  .wall__head .serif { color: var(--p); font-size: 0.9em; }
+  .wall__note { color: var(--muted-2); font-size: 16.5px; max-width: 40ch; }
+  .wall__note .hand { display: block; font-size: 22px; color: var(--p2); rotate: -3deg; margin-bottom: 6px; }
+  .wall__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .brand {
+    position: relative; display: grid; place-items: center; text-align: center; aspect-ratio: 1.25; padding: 22px; overflow: hidden;
+    border-radius: 26px; background: var(--bg); color: var(--ink); isolation: isolate;
+    box-shadow: inset 0 0 0 1px rgba(26, 16, 64, 0.08); transition: transform 0.6s var(--ease-out), box-shadow 0.4s;
+    transform-style: preserve-3d;
+  }
+  .brand:hover { box-shadow: inset 0 0 0 1px rgba(26, 16, 64, 0.08), 0 30px 50px -30px rgba(26, 16, 64, 0.5); }
+  .brand__mark {
+    position: absolute; width: 34%; height: auto; right: -4%; bottom: -6%; rotate: -12deg; opacity: 0.95; z-index: -1;
+    transition: transform 0.6s var(--ease-out); filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.18));
+  }
+  .brand:hover .brand__mark { transform: translate(-8%, -10%) rotate(16deg) scale(1.1); }
+  .brand__word { font-family: var(--font); font-size: clamp(22px, 2.3vw, 36px); line-height: 1; transition: opacity 0.35s, transform 0.5s var(--ease-out); }
+  .brand__back {
+    position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; padding: 22px; background: var(--accent); color: var(--ink);
+    font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    clip-path: circle(0% at 50% 100%); transition: clip-path 0.6s var(--ease-out);
+  }
+  .brand__tag { font-family: var(--font); font-size: clamp(17px, 1.5vw, 22px); letter-spacing: 0; text-transform: none; line-height: 1.15; font-weight: 600; }
+  .brand:hover .brand__back, .brand:focus-visible .brand__back { clip-path: circle(150% at 50% 100%); }
+  .brand__badge {
+    position: absolute; left: 14px; top: 14px; font-family: var(--f-display); font-weight: 700; font-size: 9.5px; letter-spacing: 0.16em;
+    text-transform: uppercase; padding: 4px 7px; border-radius: 6px; background: rgba(255, 255, 255, 0.7); color: #1a1040; z-index: 2;
+  }
+  /* wordmark treatments */
+  .w-soft .brand__word { font-weight: 640; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: clamp(26px, 2.6vw, 40px); }
+  .w-italic .brand__word { font-style: italic; font-weight: 500; font-size: clamp(30px, 3vw, 46px); }
+  .w-tight .brand__word { font-weight: 800; letter-spacing: -0.06em; font-size: clamp(30px, 3.2vw, 48px); }
+  .w-round .brand__word { font-weight: 700; letter-spacing: -0.03em; font-size: clamp(30px, 3.1vw, 46px); }
+  .w-didone .brand__word { font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; font-size: clamp(20px, 2vw, 30px); }
+  .w-wide .brand__word { font-weight: 900; font-stretch: 150%; font-variation-settings: 'wdth' 150; text-transform: uppercase; font-size: clamp(16px, 1.6vw, 24px); line-height: 0.95; }
+  .w-chunky .brand__word { font-weight: 800; letter-spacing: -0.04em; font-size: clamp(28px, 2.8vw, 42px); }
+  @media (max-width: 1000px) {
+    .wall__head { grid-template-columns: 1fr; }
+    .wall__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

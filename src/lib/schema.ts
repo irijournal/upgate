@@ -1,0 +1,73 @@
+import { SITE } from '../config/site';
+import { absolute } from './url';
+
+type Json = Record<string, unknown>;
+
+export function orgGraph(site?: URL): Json[] {
+  const home = absolute('', site);
+  const sameAs = Object.values(SITE.socials).filter(Boolean);
+  return [
+    {
+      '@type': 'Organization',
+      '@id': `${home}#org`,
+      name: SITE.name,
+      url: home,
+      email: SITE.email,
+      logo: absolute('icon-512.png', site),
+      description: SITE.description,
+      ...(sameAs.length ? { sameAs } : {}),
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${home}#studio`,
+      name: `${SITE.name} — design & technology studio`,
+      url: home,
+      image: absolute('og/default.png', site),
+      email: SITE.email,
+      ...(SITE.phone ? { telephone: SITE.phone } : {}),
+      description: SITE.description,
+      areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
+      knowsAbout: [
+        'Website design', 'Web development', 'Brand identity', 'E-commerce', 'Shopify', 'UI/UX design',
+        'Web applications', 'SaaS MVP development', 'AI chatbots', 'WhatsApp automation', '3D websites', 'GSAP', 'Three.js', 'SEO',
+      ],
+      priceRange: '₹₹',
+      parentOrganization: { '@id': `${home}#org` },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      url: home,
+      name: SITE.name,
+      inLanguage: 'en-IN',
+      publisher: { '@id': `${home}#org` },
+    },
+  ];
+}
+
+export function breadcrumbs(items: { name: string; path: string }[], site?: URL): Json {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: absolute(it.path, site),
+    })),
+  };
+}
+
+export function faqSchema(faqs: { q: string; a: string }[]): Json {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}
+
+export function graph(...nodes: (Json | Json[] | undefined | false)[]) {
+  return { '@context': 'https://schema.org', '@graph': nodes.flat().filter(Boolean) };
+}

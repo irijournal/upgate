@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import { SERVICES, priceRange } from '../../data/services';
+import { FAQS } from '../../data/faqs';
+import { PRICING } from '../../config/site';
+import { breadcrumbs, faqSchema } from '../../lib/schema';
+import { url, emoji, absolute } from '../../lib/url';
+
+const faqs = FAQS.filter((f) => /cost|long|pay|own|outside|who/i.test(f.q));
+const itemList = {
+  '@type': 'ItemList',
+  name: 'Upgate services',
+  itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: absolute(`services/${s.slug}/`, Astro.site), name: s.seo.h1 })),
+};
+---
+
+<Base
+  title="Services — Websites, Branding, E-commerce, Apps & AI | Upgate"
+  description="Website design & development, 3D websites, online stores, brand identity, UI/UX, web apps and AI assistants — fixed quotes, weekly demos, remote across India and worldwide."
+  path="services/"
+  schema={[itemList, faqSchema(faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Services', path: 'services/' }], Astro.site)]}
+>
+  <PageHero
+    eyebrow="Services"
+    title='Everything you need <span class="serif">to go up.</span>'
+    lead="Strategy, design, code and care under one roof. Pick a single service or let us run the whole thing — every project starts with a free call and a fixed written quote."
+    crumbs={[{ name: 'Services', path: 'services/' }]}
+    stickers={['tools', 'laptop', 'sparkles']}
+  >
+    <div class="sv-ctas">
+      <Button href="contact/" variant="dark" cursor="let's talk">Get a fixed quote</Button>
+      <Button href="estimate/" variant="ghost" icon="calculator">Estimate in 2 minutes</Button>
+    </div>
+  </PageHero>
+
+  <section class="section--tight">
+    <div class="wrap sv-grid">
+      {
+        SERVICES.map((s, i) => (
+          <a class="sv-card" href={url(`services/${s.slug}/`)} data-reveal style={`--c:${s.color}`} data-cursor="explore">
+            <span class="sv-card__n">{String(i + 1).padStart(2, '0')}</span>
+            <img class="sv-card__e" src={emoji(s.emoji)} alt="" width="256" height="256" loading="lazy" />
+            <h2 class="sv-card__t">{s.name}</h2>
+            <p class="sv-card__d">{s.short}</p>
+            <ul class="sv-card__l" role="list">{s.deliverables.slice(0, 3).map((d) => <li>{d}</li>)}</ul>
+            <div class="sv-card__f">
+              <span><b>{priceRange(s)}</b><small>{s.timeline}</small></span>
+              <span class="sv-card__go"><Icon name="arrow-up-right" size={20} /></span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+    <p class="wrap sv-note muted">{PRICING.note}</p>
+  </section>
+
+  <Faq items={faqs} title='Money, time <span class="serif">&amp; trust</span>' />
+  <CtaBig />
+</Base>
+
+<style>
+  .sv-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .sv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .sv-card {
+    position: relative; display: grid; gap: 14px; align-content: start; padding: clamp(26px, 3vw, 40px); border-radius: 32px; background: #fff; border: 1px solid var(--line);
+    overflow: hidden; isolation: isolate; transition: transform 0.5s var(--ease-out), box-shadow 0.4s;
+  }
+  .sv-card::before { content: ''; position: absolute; right: -20%; top: -30%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: var(--c); opacity: 0.14; z-index: -1; transition: transform 0.8s var(--ease-out), opacity 0.4s; }
+  .sv-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .sv-card:hover::before { transform: scale(1.5); opacity: 0.22; }
+  .sv-card__n { font-family: var(--f-display); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: var(--muted); }
+  .sv-card__e { position: absolute; right: clamp(20px, 3vw, 36px); top: clamp(20px, 3vw, 30px); width: clamp(80px, 8vw, 116px); height: auto; filter: drop-shadow(0 16px 18px rgba(26, 16, 64, 0.25)); transition: transform 0.6s var(--ease-out); }
+  .sv-card:hover .sv-card__e { transform: rotate(-12deg) scale(1.1); }
+  .sv-card__t { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 2.6vw, 40px); line-height: 0.95; max-width: 12ch; margin-top: 30px; }
+  .sv-card__d { color: var(--muted-2); max-width: 46ch; }
+  .sv-card__l { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+  .sv-card__l li::before { content: '✦'; color: var(--p); margin-right: 8px; }
+  .sv-card__f { display: flex; justify-content: space-between; align-items: end; gap: 10px; margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .sv-card__f span:first-child { display: grid; gap: 2px; }
+  .sv-card__f small { color: var(--muted); font-size: 14px; }
+  .sv-card__go { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px; background: var(--ink); color: #fff; transition: background 0.3s, transform 0.4s var(--ease-out); }
+  .sv-card:hover .sv-card__go { background: var(--mustard); color: var(--ink); transform: rotate(45deg); }
+  .sv-note { margin-top: 22px; font-size: 14px; }
+  @media (max-width: 860px) { .sv-grid { grid-template-columns: 1fr; } }
+</style>

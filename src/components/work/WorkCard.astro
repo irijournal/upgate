@@ -1,0 +1,53 @@
+---
+import type { Project } from '../../data/work';
+import { SERVICES } from '../../data/services';
+import { url, emoji } from '../../lib/url';
+interface Props { project: Project; index?: number; big?: boolean }
+const { project: p, index = 0, big = false } = Astro.props;
+const svc = p.services.map((s) => SERVICES.find((x) => x.slug === s)?.name ?? s);
+---
+
+<article class:list={['wcard', big && 'wcard--big']} data-reveal data-services={p.services.join(' ')} style={`--accent:${p.accent};--bg:${p.bg}`}>
+  <a href={url(`work/${p.slug}/`)} class="wcard__link" data-cursor="view case">
+    <div class="wcard__media">
+      <div class="browser">
+        <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.slug}.upgate.demo</span></div>
+        <img src={url(`work/${p.slug}/cover.webp`)} alt={`${p.name} concept website, desktop`} width="1200" height="750" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
+      </div>
+      <img class="wcard__phone" src={url(`work/${p.slug}/mobile.webp`)} alt={`${p.name} concept website on a phone`} width="585" height="996" loading="lazy" decoding="async" />
+      <img class="wcard__emoji" src={emoji(p.emoji)} alt="" width="256" height="256" loading="lazy" />
+    </div>
+    <div class="wcard__meta">
+      <div class="wcard__title">
+        <span class="concept-badge">Concept</span>
+        <h3 class="h3">{p.name}</h3>
+      </div>
+      <p class="wcard__tag">{p.tagline}</p>
+      <p class="wcard__tags"><span class="tag">{p.industry}</span>{svc.map((s) => <span class="tag">{s}</span>)}</p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .wcard__link { display: grid; gap: 22px; }
+  .wcard__media { position: relative; padding: clamp(18px, 2.4vw, 34px) clamp(18px, 2.4vw, 34px) 0; border-radius: 30px; background: var(--bg); overflow: hidden; isolation: isolate;
+    box-shadow: inset 0 0 0 1px rgba(26, 16, 64, 0.08); aspect-ratio: 1.32; }
+  .wcard__media::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 60% at 80% 100%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%); }
+  .browser { border-radius: 12px 12px 0 0; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -30px rgba(26, 16, 64, 0.5), 0 0 0 1px rgba(26, 16, 64, 0.08);
+    transition: transform 0.8s var(--ease-out); transform-origin: 50% 100%; }
+  .browser__bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #f1eef8; font-size: 11px; color: var(--muted); }
+  .browser__bar i { width: 9px; height: 9px; border-radius: 50%; background: #d8d2ea; }
+  .browser__bar span { margin-left: 10px; padding: 2px 10px; border-radius: 6px; background: #fff; }
+  .browser img { width: 100%; height: auto; }
+  .wcard__phone { position: absolute; right: 5%; bottom: -16%; width: 22%; border-radius: 16px; border: 5px solid #1a1040; box-shadow: 0 30px 50px -20px rgba(26, 16, 64, 0.6);
+    transition: transform 0.8s var(--ease-out); }
+  .wcard__emoji { position: absolute; left: 4%; bottom: 6%; width: 15%; filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.25)); transition: transform 0.8s var(--ease-out); }
+  .wcard__link:hover .browser { transform: translateY(-6px) scale(1.02); }
+  .wcard__link:hover .wcard__phone { transform: translateY(-14%) rotate(-4deg); }
+  .wcard__link:hover .wcard__emoji { transform: translateY(-20%) rotate(14deg) scale(1.1); }
+  .wcard__meta { display: grid; gap: 8px; }
+  .wcard__title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .wcard__title .h3 { font-size: clamp(24px, 2.2vw, 34px); }
+  .wcard__tag { color: var(--muted-2); font-size: 17px; }
+  .wcard__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+</style>

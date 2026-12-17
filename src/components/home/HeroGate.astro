@@ -1,0 +1,157 @@
+---
+import Button from '../Button.astro';
+import { SITE } from '../../config/site';
+import { BASE, emoji } from '../../lib/url';
+
+const posterEmoji = [
+  { n: 'rocket', x: 58, y: 18, s: 26, r: -18 },
+  { n: 'cloud', x: 8, y: 30, s: 34, r: 0 },
+  { n: 'gem', x: 22, y: 58, s: 20, r: 10 },
+  { n: 'palette', x: 62, y: 62, s: 22, r: -8 },
+  { n: 'sparkles', x: 34, y: 8, s: 18, r: 0 },
+  { n: 'robot', x: 40, y: 78, s: 20, r: 6 },
+];
+---
+
+<section class="hero" data-hero-gate data-base={BASE} aria-labelledby="hero-title">
+  <div class="hero__track">
+    <div class="hero__sticky">
+      <!-- loading / no-WebGL poster -->
+      <div class="hero__poster" aria-hidden="true">
+        <div class="pgate">
+          <div class="pgate__sky">
+            {posterEmoji.map((e) => <img src={emoji(e.n)} alt="" width="256" height="256" style={`left:${e.x}%;top:${e.y}%;width:${e.s}%;rotate:${e.r}deg`} />)}
+          </div>
+        </div>
+      </div>
+
+      <!-- giant brand words sit behind the 3D gate -->
+      <div class="hero__words wrap" aria-hidden="true">
+        <span class="hero__word hero__word--up" data-hero-fly="-1">Up</span>
+        <span class="hero__word hero__word--gate" data-hero-fly="1">gate</span>
+      </div>
+
+      <canvas class="hero__canvas" aria-hidden="true" data-cursor="drag"></canvas>
+
+      <div class="hero__content wrap" data-hero-fly="0">
+        <span class="pill hero__pill"><span class="dot"></span>{SITE.availability}</span>
+        <h1 id="hero-title" class="hero__h1 balance">
+          Websites, brands &amp; AI <span class="serif">for businesses ready to go&nbsp;up.</span>
+        </h1>
+        <p class="hero__sub">
+          Upgate is a remote design &amp; technology studio from India. We plan, design and build the thing that takes your business to its next level — then stay to help it grow.
+        </p>
+        <div class="hero__ctas">
+          <Button href="contact/" variant="dark" size="lg" cursor="let's go">Start a project</Button>
+          <Button href="work/" variant="ghost" icon="arrow-down-right">See the work</Button>
+        </div>
+      </div>
+
+      <p class="hero__hint hand" data-hero-fly="0" aria-hidden="true">scroll to step through the gate ↓</p>
+      <p class="hero__drag hand" data-hero-fly="0" aria-hidden="true">← drag me</p>
+
+      <div class="hero__inside" data-hero-inside>
+        <span class="eyebrow">Inside the gate</span>
+        <p class="hero__statement balance">
+          <span class="serif">Every brand starts small.</span><br />The leap is designed.
+        </p>
+        <p class="hero__statement-sub pretty">
+          Clear strategy, honest timelines and craft you can feel — from the first call to launch day and every month after.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; z-index: 2; }
+  .hero__track { height: 240vh; position: relative; }
+  .hero__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; touch-action: pan-y; opacity: 0; transition: opacity 0.9s var(--ease); cursor: grab; }
+  .hero.is-ready .hero__canvas { opacity: 1; }
+  .hero.is-dragging .hero__canvas { cursor: grabbing; }
+  .hero.no-webgl .hero__canvas { display: none; }
+
+  /* words */
+  .hero__words { position: absolute; left: 0; right: 0; top: calc(var(--header-h) + 2.5vh); z-index: 1; display: flex; flex-direction: column; align-items: flex-start; pointer-events: none; }
+  .hero__word {
+    font-family: var(--f-display); font-weight: 800; text-transform: uppercase; line-height: 0.8; letter-spacing: -0.02em;
+    font-size: clamp(64px, 9.4vw, 188px); color: var(--ink); will-change: transform;
+  }
+  .hero__word--up { color: var(--p); }
+  .hero__word--gate { color: var(--ink); }
+
+  /* content */
+  .hero__content {
+    position: absolute; left: 0; right: 0; bottom: clamp(22px, 5vh, 56px); z-index: 3;
+    display: grid; gap: 16px; justify-items: start; pointer-events: none;
+  }
+  .hero__content > * { pointer-events: auto; }
+  .hero__pill { margin-bottom: 4px; }
+  .hero__h1 { font-family: var(--f-sans); font-weight: 700; font-size: clamp(30px, 3.1vw, 52px); line-height: 1; letter-spacing: -0.035em; max-width: 17ch; }
+  .hero__h1 .serif { font-size: 1.14em; color: var(--p2); }
+  .hero__sub { max-width: 44ch; color: var(--muted-2); font-size: clamp(16px, 1.15vw, 19px); }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+
+  .hero__hint { position: absolute; z-index: 3; right: var(--pad); bottom: clamp(26px, 5vh, 60px); font-size: clamp(18px, 1.5vw, 24px); color: var(--p2); rotate: -4deg; }
+  .hero__drag { position: absolute; z-index: 3; right: calc(var(--pad) + 1vw); top: 47%; font-size: 22px; color: var(--muted-2); rotate: 6deg; }
+
+  /* inside */
+  .hero__inside {
+    position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; text-align: center; gap: 22px;
+    padding: 0 var(--pad); color: #fff; pointer-events: none; opacity: 0;
+  }
+  .hero__inside .eyebrow { color: var(--cream); }
+  .hero__statement { font-family: var(--f-sans); font-weight: 700; font-size: clamp(40px, 7vw, 120px); line-height: 0.95; letter-spacing: -0.045em; text-shadow: 0 10px 40px rgba(15, 10, 42, 0.35); }
+  .hero__statement .serif { font-size: 1.1em; color: var(--cream); }
+  .hero__statement-sub { max-width: 46ch; font-size: clamp(17px, 1.4vw, 22px); color: rgba(255, 255, 255, 0.86); }
+  .hero.is-inside .hero__inside { pointer-events: auto; }
+
+  /* poster */
+  .hero__poster { position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; transition: opacity 0.8s var(--ease); }
+  .hero.is-ready .hero__poster { opacity: 0; }
+  .pgate {
+    position: absolute; left: 63%; top: 48%; translate: -50% -50%;
+    height: 62vh; aspect-ratio: 2.4 / 3.3; border-radius: 50% 50% 14px 14px / 36.4% 36.4% 14px 14px;
+    background: linear-gradient(140deg, #a58fd0, #7b5ea7 45%, #5b3f8a);
+    box-shadow: inset 0 6px 14px rgba(255, 255, 255, 0.35), inset 0 -10px 24px rgba(26, 16, 64, 0.35), 0 40px 60px -30px rgba(26, 16, 64, 0.55);
+  }
+  .pgate__sky {
+    position: absolute; left: 16.2%; right: 16.2%; top: 11.8%; bottom: 0; overflow: hidden;
+    border-radius: 50% 50% 0 0 / 31% 31% 0 0; background: var(--sunrise);
+    box-shadow: inset 0 10px 24px rgba(15, 10, 42, 0.5);
+  }
+  .pgate__sky img { position: absolute; height: auto; }
+
+  @media (max-width: 1100px) and (min-width: 901px) {
+    .hero__word { font-size: 8.4vw; }
+  }
+  @media (max-height: 780px) and (min-width: 901px) {
+    .hero__word { font-size: min(9vw, 17vh); }
+    .hero__sub { display: none; }
+  }
+  @media (max-width: 900px) {
+    .hero__track { height: 210vh; }
+    .hero__words { top: calc(var(--header-h) + 2vh); }
+    .hero__word { font-size: clamp(54px, 18.5vw, 150px); }
+    .hero__word--gate { align-self: flex-end; margin-top: -0.04em; }
+    .pgate { left: 50%; top: 50%; height: auto; width: 64vw; }
+    .hero__content { gap: 12px; }
+    .hero__pill { display: none; }
+    .hero__sub { display: none; }
+    .hero__drag { display: none; }
+    .hero__hint { display: none; }
+    .hero__h1 { font-size: clamp(30px, 8.4vw, 44px); }
+    .hero__ctas { gap: 8px; flex-wrap: nowrap; }
+    .hero__ctas :global(.btn) { font-size: 16px; padding: 7px 7px 7px 18px; gap: 12px; }
+    .hero__ctas :global(.btn__chip) { width: 40px; height: 40px; }
+  }
+
+  /* reduced motion / static: no fly-through, inside statement shown below */
+  .hero.is-static .hero__track { height: auto; }
+  .hero.is-static .hero__sticky { position: relative; }
+  .hero.is-static .hero__inside { position: relative; opacity: 1; background: var(--sunrise); padding: 90px var(--pad); }
+  :global(html:not(.js)) .hero__track { height: auto; }
+  :global(html:not(.js)) .hero__inside { position: relative; opacity: 1; background: var(--sunrise); padding: 90px var(--pad); }
+  :global(html:not(.js)) .hero__sticky { position: relative; height: auto; min-height: 100vh; }
+</style>

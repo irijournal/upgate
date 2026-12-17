@@ -1,0 +1,193 @@
+---
+import { emoji } from '../../lib/url';
+const months = [['Jul', 62, 18], ['Aug', 48, 10], ['Sep', 75, 22], ['Oct', 58, 30], ['Nov', 90, 12], ['Dec', 70, 26]];
+---
+
+<header class="hs-nav d-wrap">
+  <a class="hs-logo" href="#top"><span class="hs-mark">₹</span>hisaab</a>
+  <nav><a href="#try">Try it</a><a href="#dash">Dashboard</a><a href="#price">Pricing</a></nav>
+  <div class="hs-navbtns"><a href="#try" class="hs-link">Log in</a><a href="#price" class="hs-btn hs-btn--sm">Start free</a></div>
+</header>
+
+<main id="top">
+  <section class="hs-hero d-wrap" id="try">
+    <div class="hs-hero__copy">
+      <p class="hs-pill"><img src={emoji('sparkles')} alt="" width="20" height="20" /> GST-ready for Indian freelancers</p>
+      <h1>Send a proper GST invoice in <span>30 seconds.</span></h1>
+      <p class="hs-sub">CGST, SGST or IGST worked out for you. Know who has paid, who hasn’t, and nudge them politely — without a spreadsheet.</p>
+      <div class="hs-ctas"><a class="hs-btn" href="#price">Start free — no card</a><a class="hs-btn hs-btn--ghost" href="#dash">See the dashboard</a></div>
+      <ul class="hs-ticks"><li>✓ HSN/SAC codes</li><li>✓ UPI QR on every invoice</li><li>✓ Exports for your CA</li></ul>
+    </div>
+
+    <div class="hs-inv" data-inv>
+      <div class="hs-inv__top">
+        <div><b>Invoice</b> <span>#HS-0142</span></div>
+        <label class="hs-switch">Client in another state
+          <input type="checkbox" data-inter /><i></i>
+        </label>
+      </div>
+      <div class="hs-rows" data-rows>
+        <div class="hs-row hs-row--h"><span>Item</span><span>Qty</span><span>Rate (₹)</span><span>Amount</span></div>
+        <div class="hs-row"><input value="Website design" aria-label="Item" /><input type="number" min="0" value="1" aria-label="Quantity" data-q /><input type="number" min="0" value="45000" aria-label="Rate" data-r /><output data-a>₹45,000</output></div>
+        <div class="hs-row"><input value="Logo refresh" aria-label="Item" /><input type="number" min="0" value="1" aria-label="Quantity" data-q /><input type="number" min="0" value="12000" aria-label="Rate" data-r /><output data-a>₹12,000</output></div>
+        <div class="hs-row"><input value="Hosting (12 mo)" aria-label="Item" /><input type="number" min="0" value="12" aria-label="Quantity" data-q /><input type="number" min="0" value="400" aria-label="Rate" data-r /><output data-a>₹4,800</output></div>
+      </div>
+      <dl class="hs-sum">
+        <div><dt>Subtotal</dt><dd data-sub>₹61,800</dd></div>
+        <div data-intra><dt>CGST 9%</dt><dd data-cgst>₹5,562</dd></div>
+        <div data-intra><dt>SGST 9%</dt><dd data-sgst>₹5,562</dd></div>
+        <div data-igst hidden><dt>IGST 18%</dt><dd data-igstv>₹11,124</dd></div>
+        <div class="hs-grand"><dt>Total</dt><dd data-total>₹72,924</dd></div>
+      </dl>
+      <p class="hs-words" data-words>Rupees seventy-two thousand nine hundred twenty-four only</p>
+    </div>
+  </section>
+
+  <section class="hs-dash" id="dash">
+    <div class="d-wrap hs-dash__in">
+      <div>
+        <h2>Who owes you, at a glance.</h2>
+        <p class="hs-sub">Paid in mint, pending in coin. Tap a month to see the invoices behind it.</p>
+        <div class="hs-kpis"><div><b>₹4.03L</b><span>paid · 6 months</span></div><div><b>₹1.18L</b><span>pending</span></div><div><b>3</b><span>overdue</span></div></div>
+      </div>
+      <div class="hs-chart" aria-label="Paid and pending by month (sample data)">
+        {months.map(([m, paid, pend]) => (
+          <div class="hs-col"><div class="hs-stack"><i class="hs-pend" style={`height:${pend}%`}></i><i class="hs-paid" style={`height:${paid}%`}></i></div><span>{m}</span></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="hs-remind d-wrap">
+    <h2>Reminders that don’t burn bridges.</h2>
+    <div class="hs-cards">
+      <article><img src={emoji('envelope')} alt="" width="48" height="48" /><b>Day 1 after due</b><p>“Hi Priya, a gentle reminder that invoice #HS-0138 for ₹18,000 was due yesterday. Here’s the UPI link again.”</p></article>
+      <article><img src={emoji('bell')} alt="" width="48" height="48" /><b>Day 7</b><p>“Hope the launch went well! Just checking on #HS-0138 — happy to resend anything you need.”</p></article>
+      <article><img src={emoji('handshake')} alt="" width="48" height="48" /><b>Day 15</b><p>“Could we agree on a date for #HS-0138? Splitting into two payments is fine too.”</p></article>
+    </div>
+  </section>
+
+  <section class="hs-price d-wrap" id="price">
+    <article><h3>Free</h3><p class="hs-amt">₹0</p><p>5 invoices a month, GST maths, UPI QR.</p></article>
+    <article class="is-pro"><h3>Pro</h3><p class="hs-amt">₹299<span>/month</span></p><p>Unlimited invoices, reminders, CA exports, your logo.</p></article>
+  </section>
+  <footer class="hs-foot d-wrap">Hisaab is a fictional product concept by Upgate · prices illustrative</footer>
+</main>
+
+<style is:global>
+  .demo--hisaab { --mint: #2db292; --lilac: #c4b0e0; --coin: #e9b845; }
+  .demo--hisaab h1, .demo--hisaab h2 { font-family: var(--display); font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
+  .hs-nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .hs-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 26px; letter-spacing: -0.05em; }
+  .hs-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--ink); color: var(--mint); font-size: 20px; }
+  .hs-nav nav { display: flex; gap: 28px; font-weight: 600; color: #4a4766; }
+  .hs-navbtns { display: flex; gap: 14px; align-items: center; }
+  .hs-link { font-weight: 600; }
+  .hs-btn { display: inline-block; padding: 15px 22px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; }
+  .hs-btn--sm { padding: 10px 16px; background: var(--mint); color: var(--ink); }
+  .hs-btn--ghost { background: #f1eefb; color: var(--ink); }
+  .hs-hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 50px; align-items: center; padding: 40px 0 90px; }
+  .hs-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #e9f8f3; color: #116b57; font-weight: 700; font-size: 14px; }
+  .hs-hero h1 { font-size: clamp(48px, 5.6vw, 84px); margin: 20px 0; }
+  .hs-hero h1 span { background: linear-gradient(transparent 62%, rgba(45, 178, 146, .35) 62%); }
+  .hs-sub { font-size: 19px; color: #4a4766; max-width: 44ch; }
+  .hs-ctas { display: flex; gap: 10px; margin: 28px 0 22px; flex-wrap: wrap; }
+  .hs-ticks { list-style: none; padding: 0; display: flex; gap: 18px; flex-wrap: wrap; color: #4a4766; font-weight: 600; font-size: 15px; }
+  .hs-inv { background: #fff; border-radius: 22px; padding: 24px; box-shadow: 0 0 0 1px rgba(20, 18, 43, .08), 0 40px 80px -30px rgba(20, 18, 43, .35); rotate: 1.2deg; }
+  .hs-inv__top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .hs-inv__top span { color: #8a87a3; }
+  .hs-switch { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .hs-switch input { position: absolute; opacity: 0; }
+  .hs-switch i { width: 42px; height: 24px; border-radius: 999px; background: #dcd8ef; position: relative; transition: background .2s; }
+  .hs-switch i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .25s; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
+  .hs-switch input:checked + i { background: var(--mint); }
+  .hs-switch input:checked + i::after { transform: translateX(18px); }
+  .hs-switch input:focus-visible + i { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .hs-row { display: grid; grid-template-columns: 1.6fr .5fr .9fr .9fr; gap: 8px; align-items: center; padding: 6px 0; }
+  .hs-row--h { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: #8a87a3; font-weight: 700; }
+  .hs-row input { width: 100%; padding: 10px; border-radius: 9px; border: 1.5px solid #ebe8f6; font: inherit; font-size: 15px; background: #fbfaff; }
+  .hs-row input:focus { outline: none; border-color: var(--mint); }
+  .hs-row output { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hs-sum { margin: 14px 0 0; border-top: 1px dashed #dcd8ef; padding-top: 12px; display: grid; gap: 6px; }
+  .hs-sum div { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+  .hs-sum div[hidden] { display: none; }
+  .hs-sum dd { margin: 0; font-weight: 700; }
+  .hs-grand { font-size: 24px; margin-top: 6px; padding: 12px 14px; border-radius: 12px; background: var(--ink); color: #fff; }
+  .hs-grand dd { color: var(--mint); }
+  .hs-words { margin-top: 10px; font-size: 13px; color: #8a87a3; font-style: italic; }
+  .hs-dash { background: var(--ink); color: #fff; padding: 90px 0; }
+  .hs-dash .hs-sub { color: #b9b5d6; }
+  .hs-dash__in { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; }
+  .hs-dash h2, .hs-remind h2 { font-size: clamp(38px, 4.4vw, 64px); margin-bottom: 16px; }
+  .hs-kpis { display: flex; gap: 30px; margin-top: 30px; }
+  .hs-kpis b { display: block; font-size: 34px; letter-spacing: -0.04em; }
+  .hs-kpis span { color: #b9b5d6; font-size: 14px; }
+  .hs-chart { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; height: 340px; padding: 24px; border-radius: 22px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+  .hs-col { display: grid; grid-template-rows: 1fr auto; gap: 8px; text-align: center; font-size: 13px; color: #b9b5d6; }
+  .hs-stack { display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; }
+  .hs-stack i { display: block; border-radius: 8px; }
+  .hs-paid { background: var(--mint); }
+  .hs-pend { background: var(--coin); }
+  .hs-remind { padding: 90px 0; }
+  .hs-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+  .hs-cards article { padding: 24px; border-radius: 20px; background: #f7f5ff; display: grid; gap: 10px; align-content: start; }
+  .hs-cards img { width: 48px; height: 48px; }
+  .hs-cards p { color: #4a4766; }
+  .hs-price { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 60px; }
+  .hs-price article { padding: 30px; border-radius: 22px; box-shadow: inset 0 0 0 1.5px #ebe8f6; }
+  .hs-price .is-pro { background: var(--lilac); box-shadow: none; }
+  .hs-price h3 { font-size: 20px; }
+  .hs-amt { font-size: 54px; font-weight: 800; letter-spacing: -0.05em; }
+  .hs-amt span { font-size: 18px; font-weight: 600; letter-spacing: 0; }
+  .hs-foot { padding: 20px 0 90px; color: #8a87a3; font-size: 14px; }
+  @media (max-width: 900px) {
+    .hs-nav nav, .hs-link { display: none; }
+    .hs-hero, .hs-dash__in, .hs-price { grid-template-columns: 1fr; }
+    .hs-cards { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const fmt = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+  const ones = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  const two = (n: number) => (n < 20 ? ones[n] : tens[Math.floor(n / 10)] + (n % 10 ? '-' + ones[n % 10] : ''));
+  const three = (n: number) => (n >= 100 ? ones[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' ' + two(n % 100) : '') : two(n));
+  const words = (n: number) => {
+    n = Math.round(n);
+    if (!n) return 'zero';
+    const parts: string[] = [];
+    const cr = Math.floor(n / 1e7); n %= 1e7;
+    const lk = Math.floor(n / 1e5); n %= 1e5;
+    const th = Math.floor(n / 1e3); n %= 1e3;
+    if (cr) parts.push(three(cr) + ' crore');
+    if (lk) parts.push(two(lk) + ' lakh');
+    if (th) parts.push(two(th) + ' thousand');
+    if (n) parts.push(three(n));
+    return parts.join(' ');
+  };
+  const root = document.querySelector('[data-inv]')!;
+  const calc = () => {
+    let sub = 0;
+    root.querySelectorAll('.hs-row:not(.hs-row--h)').forEach((r) => {
+      const q = Number((r.querySelector('[data-q]') as HTMLInputElement).value) || 0;
+      const rate = Number((r.querySelector('[data-r]') as HTMLInputElement).value) || 0;
+      sub += q * rate;
+      r.querySelector('[data-a]')!.textContent = fmt(q * rate);
+    });
+    const inter = (root.querySelector('[data-inter]') as HTMLInputElement).checked;
+    const tax = sub * 0.18;
+    root.querySelector('[data-sub]')!.textContent = fmt(sub);
+    root.querySelectorAll<HTMLElement>('[data-intra]').forEach((el) => (el.hidden = inter));
+    (root.querySelector('[data-igst]') as HTMLElement).hidden = !inter;
+    root.querySelector('[data-cgst]')!.textContent = fmt(tax / 2);
+    root.querySelector('[data-sgst]')!.textContent = fmt(tax / 2);
+    root.querySelector('[data-igstv]')!.textContent = fmt(tax);
+    root.querySelector('[data-total]')!.textContent = fmt(sub + tax);
+    const w = words(sub + tax);
+    root.querySelector('[data-words]')!.textContent = 'Rupees ' + w + ' only';
+  };
+  root.addEventListener('input', calc);
+  root.addEventListener('change', calc);
+  calc();
+</script>

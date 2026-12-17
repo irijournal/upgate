@@ -1,0 +1,189 @@
+---
+import { emoji } from '../../lib/url';
+const products = [
+  { id: 'm1', name: 'Dawn mug', note: 'Speckled stoneware, 320 ml', price: 890, e: 'teacup', bg: '#E8D5C0', cat: 'Morning' },
+  { id: 'm2', name: 'Chai kulhad set', note: 'Set of 4, unglazed rim', price: 1240, e: 'tea', bg: '#F1E3D3', cat: 'Morning' },
+  { id: 'm3', name: 'Pour-over jar', note: 'Glazed in river blue', price: 1650, e: 'jar', bg: '#DCE4F0', cat: 'Morning' },
+  { id: 't1', name: 'Dal bowl', note: 'Wide rim, food safe', price: 720, e: 'bowl', bg: '#EAD9C6', cat: 'Table' },
+  { id: 't2', name: 'Kiln teapot', note: 'Bamboo handle, 800 ml', price: 2890, e: 'teapot', bg: '#F3D9CC', cat: 'Table' },
+  { id: 't3', name: 'Serving amphora', note: 'For water, or flowers', price: 3400, e: 'amphora', bg: '#E7D2BC', cat: 'Table' },
+  { id: 'p1', name: 'Terracotta planter', note: 'With drainage dish', price: 1100, e: 'potted-plant', bg: '#E9D7C4', cat: 'Plants' },
+  { id: 'p2', name: 'Cactus cup', note: 'Small, sunny windows', price: 640, e: 'cactus', bg: '#E3E5D3', cat: 'Plants' },
+];
+---
+
+<header class="mc-nav d-wrap">
+  <a class="mc-logo" href="#top">Mitti <i>&amp;</i> Co.</a>
+  <nav><a href="#shop">Shop</a><a href="#care">Care guide</a><a href="#studio">Studio</a></nav>
+  <button class="mc-cartbtn" data-cart-open aria-label="Open cart">Cart <span data-count>0</span></button>
+</header>
+
+<main id="top">
+  <section class="mc-hero d-wrap">
+    <div class="mc-hero__copy">
+      <p class="mc-kicker">Handmade in small batches · Pondicherry (fictional)</p>
+      <h1>Made slowly,<br /><em>used daily.</em></h1>
+      <p class="mc-sub">Stoneware for chai mornings and long dinners. Every piece is thrown by hand, so no two are quite alike — that’s the point.</p>
+      <a class="mc-btn" href="#shop">Shop the collection</a>
+    </div>
+    <div class="mc-hero__art" aria-hidden="true">
+      <div class="mc-arch"><img src={emoji('amphora')} alt="" width="256" height="256" /></div>
+      <div class="mc-card mc-card--a"><img src={emoji('teacup')} alt="" width="256" height="256" /><span>Dawn mug · ₹890</span></div>
+      <div class="mc-card mc-card--b"><img src={emoji('bowl')} alt="" width="256" height="256" /><span>Dal bowl · ₹720</span></div>
+    </div>
+  </section>
+
+  <section class="mc-shop d-wrap" id="shop">
+    <div class="mc-head">
+      <h2>Shop by <em>moment</em></h2>
+      <div class="mc-filters" role="group" aria-label="Filter">
+        {['All', 'Morning', 'Table', 'Plants'].map((c, i) => <button data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+      </div>
+    </div>
+    <ul class="mc-grid">
+      {
+        products.map((p) => (
+          <li class="mc-prod" data-cat={p.cat}>
+            <div class="mc-prod__img" style={`background:${p.bg}`}><img src={emoji(p.e)} alt="" width="256" height="256" loading="lazy" /><span class="mc-one">One of a kind</span></div>
+            <div class="mc-prod__row"><div><h3>{p.name}</h3><p>{p.note}</p></div><b>₹{p.price.toLocaleString('en-IN')}</b></div>
+            <button class="mc-add" data-add={p.id} data-name={p.name} data-price={p.price} data-e={emoji(p.e)}>Add to cart</button>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mc-care" id="care">
+    <div class="d-wrap mc-care__in">
+      <h2>Care, <em>kindly.</em></h2>
+      <ol>
+        <li><b>Dishwasher?</b> Yes, top rack. Hand-washing keeps the glaze glossy longer.</li>
+        <li><b>Microwave?</b> Yes for mugs and bowls — never for pieces with metallic lustre.</li>
+        <li><b>Little dots?</b> Iron specks from the clay. They’re fingerprints of the kiln, not flaws.</li>
+      </ol>
+    </div>
+  </section>
+  <footer class="mc-foot d-wrap" id="studio"><span>Mitti &amp; Co. — a concept store by Upgate</span><span>Free shipping over ₹2,000 · Fictional business</span></footer>
+</main>
+
+<aside class="mc-drawer" data-drawer aria-label="Cart" hidden>
+  <div class="mc-drawer__head"><h3>Your cart</h3><button data-cart-close aria-label="Close cart">✕</button></div>
+  <div class="mc-ship"><p data-ship>Add ₹2,000 for free shipping</p><span><i data-ship-bar></i></span></div>
+  <ul class="mc-lines" data-lines><li class="mc-empty">Your cart is empty — go find a favourite mug.</li></ul>
+  <div class="mc-total"><span>Total</span><b data-total>₹0</b></div>
+  <button class="mc-btn mc-btn--full" disabled>Checkout (demo)</button>
+</aside>
+
+<style is:global>
+  .demo--mitti-and-co { --terra: #c8643b; --clay: #e8d5c0; --glaze: #5b83c0; }
+  .demo--mitti-and-co h1, .demo--mitti-and-co h2, .mc-logo { font-family: var(--display); font-weight: 500; letter-spacing: -0.01em; }
+  .demo--mitti-and-co em { font-style: italic; color: var(--terra); }
+  .mc-nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+  .mc-logo { font-size: 34px; font-style: italic; }
+  .mc-logo i { color: var(--terra); }
+  .mc-nav nav { display: flex; gap: 30px; font-weight: 600; }
+  .mc-cartbtn { padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 700; }
+  .mc-cartbtn span { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-left: 6px; border-radius: 50%; background: var(--terra); color: #fff; font-size: 13px; }
+  .mc-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 30px 0 80px; }
+  .mc-kicker { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #7d6b5c; }
+  .mc-hero h1 { font-size: clamp(64px, 8vw, 128px); line-height: .88; margin: 20px 0 26px; }
+  .mc-sub { font-size: 20px; max-width: 36ch; color: #5d5148; }
+  .mc-btn { display: inline-block; margin-top: 30px; padding: 16px 26px; border-radius: 4px; background: var(--ink); color: #f4efe6; font-weight: 700; letter-spacing: .02em; }
+  .mc-btn--full { width: 100%; margin-top: 16px; opacity: .6; }
+  .mc-hero__art { position: relative; height: 560px; }
+  .mc-arch { position: absolute; left: 14%; right: 14%; top: 0; bottom: 0; border-radius: 999px 999px 0 0; background: radial-gradient(circle at 50% 70%, #f0dcc6, var(--clay) 60%, #d9bea3); display: grid; place-items: center; overflow: hidden; }
+  .mc-arch img { width: 66%; filter: drop-shadow(0 30px 30px rgba(43, 39, 35, .3)); animation: mcfloat 6s ease-in-out infinite; }
+  @keyframes mcfloat { 50% { translate: 0 -14px; } }
+  .mc-card { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 16px; background: #fff; box-shadow: 0 20px 40px rgba(43, 39, 35, .18); font-weight: 600; font-size: 15px; }
+  .mc-card img { width: 46px; height: 46px; }
+  .mc-card--a { left: 0; top: 22%; rotate: -4deg; }
+  .mc-card--b { right: 0; bottom: 16%; rotate: 3deg; }
+  .mc-shop { padding: 60px 0 90px; }
+  .mc-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+  .mc-head h2, .mc-care h2 { font-size: clamp(44px, 5vw, 80px); line-height: .95; }
+  .mc-filters { display: flex; gap: 6px; }
+  .mc-filters button { padding: 10px 18px; border-radius: 999px; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgba(43, 39, 35, .2); }
+  .mc-filters button[aria-pressed='true'] { background: var(--ink); color: #f4efe6; box-shadow: none; }
+  .mc-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 18px; }
+  .mc-prod[hidden] { display: none; }
+  .mc-prod__img { position: relative; aspect-ratio: .86; border-radius: 6px; display: grid; place-items: center; overflow: hidden; }
+  .mc-prod__img img { width: 62%; filter: drop-shadow(0 18px 18px rgba(43, 39, 35, .25)); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+  .mc-prod:hover .mc-prod__img img { transform: scale(1.08) rotate(-4deg); }
+  .mc-one { position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: rgba(255, 255, 255, .8); padding: 4px 8px; border-radius: 3px; }
+  .mc-prod__row { display: flex; justify-content: space-between; gap: 10px; margin: 14px 0 10px; }
+  .mc-prod h3 { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.1; }
+  .mc-prod p { font-size: 14px; color: #7d6b5c; }
+  .mc-add { width: 100%; padding: 12px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 700; transition: background .2s, color .2s; }
+  .mc-add:hover { background: var(--ink); color: #f4efe6; }
+  .mc-care { background: var(--terra); color: #fff6ee; padding: 90px 0; }
+  .mc-care em { color: #2b2723; }
+  .mc-care__in { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; }
+  .mc-care ol { display: grid; gap: 16px; padding-left: 22px; font-size: 19px; }
+  .mc-care b { font-family: var(--display); font-size: 24px; font-style: italic; margin-right: 6px; }
+  .mc-foot { display: flex; justify-content: space-between; padding: 30px 0 90px; font-size: 14px; color: #7d6b5c; }
+  .mc-drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(420px, 100%); z-index: 1000; background: #fffaf3; box-shadow: -20px 0 60px rgba(43, 39, 35, .25); padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+  .mc-drawer[hidden] { display: none; }
+  .mc-drawer__head { display: flex; justify-content: space-between; align-items: center; }
+  .mc-drawer h3 { font-family: var(--display); font-size: 30px; font-style: italic; font-weight: 500; }
+  .mc-ship p { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .mc-ship span { display: block; height: 6px; border-radius: 6px; background: #eadccd; overflow: hidden; }
+  .mc-ship i { display: block; height: 100%; width: 0; background: var(--terra); transition: width .4s; }
+  .mc-lines { list-style: none; padding: 0; flex: 1; overflow: auto; display: grid; align-content: start; gap: 12px; }
+  .mc-lines li { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; }
+  .mc-lines img { width: 52px; height: 52px; background: var(--clay); border-radius: 8px; padding: 6px; }
+  .mc-qty { display: flex; align-items: center; gap: 6px; }
+  .mc-qty button { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(43, 39, 35, .3); }
+  .mc-empty { display: block !important; color: #7d6b5c; }
+  .mc-total { display: flex; justify-content: space-between; font-size: 20px; border-top: 1px solid #eadccd; padding-top: 14px; }
+  @media (max-width: 860px) {
+    .mc-nav nav { display: none; }
+    .mc-hero, .mc-care__in { grid-template-columns: 1fr; }
+    .mc-grid { grid-template-columns: repeat(2, 1fr); }
+    .mc-hero__art { height: 420px; }
+  }
+</style>
+
+<script>
+  type Line = { id: string; name: string; price: number; e: string; qty: number };
+  const cart = new Map<string, Line>();
+  const drawer = document.querySelector<HTMLElement>('[data-drawer]')!;
+  const fmt = (n: number) => '₹' + n.toLocaleString('en-IN');
+  const render = () => {
+    const lines = document.querySelector<HTMLElement>('[data-lines]')!;
+    let total = 0, count = 0;
+    lines.innerHTML = '';
+    cart.forEach((l) => {
+      total += l.price * l.qty; count += l.qty;
+      const li = document.createElement('li');
+      li.innerHTML = `<img src="${l.e}" alt=""><div><b>${l.name}</b><div class="mc-qty"><button data-dec="${l.id}" aria-label="Less">−</button>${l.qty}<button data-inc="${l.id}" aria-label="More">+</button></div></div><span>${fmt(l.price * l.qty)}</span>`;
+      lines.appendChild(li);
+    });
+    if (!cart.size) lines.innerHTML = '<li class="mc-empty">Your cart is empty — go find a favourite mug.</li>';
+    document.querySelector('[data-total]')!.textContent = fmt(total);
+    document.querySelector('[data-count]')!.textContent = String(count);
+    const left = Math.max(0, 2000 - total);
+    document.querySelector('[data-ship]')!.textContent = left ? `Add ${fmt(left)} for free shipping` : 'Free shipping unlocked ✦';
+    (document.querySelector('[data-ship-bar]') as HTMLElement).style.width = `${Math.min(100, (total / 2000) * 100)}%`;
+  };
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const add = t.closest<HTMLElement>('[data-add]');
+    if (add) {
+      const id = add.dataset.add!;
+      const l = cart.get(id) ?? { id, name: add.dataset.name!, price: Number(add.dataset.price), e: add.dataset.e!, qty: 0 };
+      l.qty++; cart.set(id, l); render(); drawer.hidden = false;
+    }
+    const inc = t.closest<HTMLElement>('[data-inc]');
+    if (inc) { const l = cart.get(inc.dataset.inc!); if (l) { l.qty++; render(); } }
+    const dec = t.closest<HTMLElement>('[data-dec]');
+    if (dec) { const l = cart.get(dec.dataset.dec!); if (l) { l.qty--; if (l.qty <= 0) cart.delete(l.id); render(); } }
+    if (t.closest('[data-cart-open]')) drawer.hidden = false;
+    if (t.closest('[data-cart-close]')) drawer.hidden = true;
+    const f = t.closest<HTMLButtonElement>('[data-filter]');
+    if (f) {
+      document.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === f)));
+      document.querySelectorAll<HTMLElement>('.mc-prod').forEach((p) => (p.hidden = f.dataset.filter !== 'All' && p.dataset.cat !== f.dataset.filter));
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') drawer.hidden = true; });
+</script>
