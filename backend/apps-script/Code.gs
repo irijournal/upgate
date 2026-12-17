@@ -208,14 +208,14 @@ function prepareSheet_(sh, name) {
   sh.appendRow(COLUMNS);
   sh.setFrozenRows(1);
   sh.setFrozenColumns(2);
-  sh.getRange(1, 1, 1, COLUMNS.length).setFontWeight('bold').setBackground('#191A17').setFontColor('#F1EBDD');
+  sh.getRange(1, 1, 1, COLUMNS.length).setFontWeight('bold').setBackground('#1c194e').setFontColor('#f5f2fa');
   var statusCol = COLUMNS.indexOf('Status') + 1;
   var tierCol = COLUMNS.indexOf('Tier') + 1;
   var statusRange = sh.getRange(2, statusCol, 1000, 1);
   statusRange.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).build());
   var tierRange = sh.getRange(2, tierCol, 1000, 1);
   var rules = [
-    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Hot').setBackground('#F6D3C8').setFontColor('#8F2F1D').setRanges([tierRange]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Hot').setBackground('#F6D3C8').setFontColor('#3a2380').setRanges([tierRange]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Warm').setBackground('#F3E6C4').setRanges([tierRange]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Won').setBackground('#D9E4CF').setRanges([statusRange]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('New').setBackground('#DDE3F3').setRanges([statusRange]).build(),
@@ -235,15 +235,15 @@ function esc_(s) {
 }
 
 function shell_(inner) {
-  return '<div style="background:#F1EBDD;padding:28px 12px;font-family:Georgia,serif;color:#191A17">' +
-    '<div style="max-width:580px;margin:0 auto;background:#FBF8F0;border:1px solid #d8cfbb;padding:28px">' +
-    '<p style="font:12px/1 monospace;letter-spacing:.12em;text-transform:uppercase;color:#D9573B;margin:0 0 18px">' + esc_(cfg_('STUDIO_NAME')) + ' — digital things, differently</p>' +
+  return '<div style="background:#f5f2fa;padding:28px 12px;font-family:Georgia,serif;color:#1c194e">' +
+    '<div style="max-width:580px;margin:0 auto;background:#fdfcff;border:1px solid #d9d1ea;padding:28px">' +
+    '<p style="font:12px/1 monospace;letter-spacing:.12em;text-transform:uppercase;color:#6d4bc3;margin:0 0 18px">' + esc_(cfg_('STUDIO_NAME')) + ' — digital things, differently</p>' +
     inner + '</div></div>';
 }
 
 function table_(d, keys) {
   return '<table style="width:100%;border-collapse:collapse;font:14px/1.5 Arial,sans-serif">' + keys.filter(function (k) { return d[k[1]]; }).map(function (k) {
-    return '<tr><td style="padding:7px 8px 7px 0;color:#6e695c;vertical-align:top;width:34%;border-bottom:1px solid #e6dcc7">' + esc_(k[0]) + '</td><td style="padding:7px 0;border-bottom:1px solid #e6dcc7;white-space:pre-wrap">' + esc_(d[k[1]]) + '</td></tr>';
+    return '<tr><td style="padding:7px 8px 7px 0;color:#6f6a8a;vertical-align:top;width:34%;border-bottom:1px solid #e9e3f4">' + esc_(k[0]) + '</td><td style="padding:7px 0;border-bottom:1px solid #e9e3f4;white-space:pre-wrap">' + esc_(d[k[1]]) + '</td></tr>';
   }).join('') + '</table>';
 }
 
@@ -257,11 +257,11 @@ function notifyOwner_(id, d, sc) {
   var btn = function (href, label, bg) { return '<a href="' + href + '" style="display:inline-block;margin:0 8px 8px 0;padding:10px 16px;background:' + bg + ';color:#fff;text-decoration:none;font:600 14px Arial,sans-serif">' + label + '</a>'; };
   var html = shell_(
     '<h1 style="font-weight:400;font-size:26px;margin:0 0 6px">' + (sc.tier === 'Hot' ? '🔥 ' : '') + esc_(sc.tier) + ' lead · ' + esc_(d.name || '') + '</h1>' +
-    '<p style="font:14px Arial,sans-serif;color:#6e695c;margin:0 0 18px">' + esc_(d.form_type) + ' · score ' + sc.score + '/100 · ' + esc_(d.email || '') + ' · ' + esc_(id) + '</p>' +
-    btn(reply, 'Reply now', '#191A17') + (waNum.length >= 11 ? btn('https://wa.me/' + waNum + '?text=' + encodeURIComponent('Hi ' + first + ', this is ' + cfg_('STUDIO_NAME') + ' — thanks for your enquiry!'), 'WhatsApp', '#59664D') : '') +
-    btn(book_().getUrl(), 'Open CRM sheet', '#D9573B') +
+    '<p style="font:14px Arial,sans-serif;color:#6f6a8a;margin:0 0 18px">' + esc_(d.form_type) + ' · score ' + sc.score + '/100 · ' + esc_(d.email || '') + ' · ' + esc_(id) + '</p>' +
+    btn(reply, 'Reply now', '#1c194e') + (waNum.length >= 11 ? btn('https://wa.me/' + waNum + '?text=' + encodeURIComponent('Hi ' + first + ', this is ' + cfg_('STUDIO_NAME') + ' — thanks for your enquiry!'), 'WhatsApp', '#5c8c5a') : '') +
+    btn(book_().getUrl(), 'Open CRM sheet', '#6d4bc3') +
     table_(d, SUMMARY_KEYS) +
-    '<p style="font:12px/1.6 monospace;color:#6e695c;margin-top:18px">Source: ' + esc_(d.utm_source || d.referrer || 'direct') + (d.utm_campaign ? ' / ' + esc_(d.utm_campaign) : '') + ' · landed on ' + esc_(d.landing || '?') + ' · ' + esc_(d.pageviews || '?') + ' pages · ' + esc_(d.device || '') + ' · ' + esc_(d.tz || '') + '<br>Journey: ' + esc_(d.journey || '') + '</p>'
+    '<p style="font:12px/1.6 monospace;color:#6f6a8a;margin-top:18px">Source: ' + esc_(d.utm_source || d.referrer || 'direct') + (d.utm_campaign ? ' / ' + esc_(d.utm_campaign) : '') + ' · landed on ' + esc_(d.landing || '?') + ' · ' + esc_(d.pageviews || '?') + ' pages · ' + esc_(d.device || '') + ' · ' + esc_(d.tz || '') + '<br>Journey: ' + esc_(d.journey || '') + '</p>'
   );
   MailApp.sendEmail({
     to: cfg_('OWNER_EMAIL'),
@@ -278,14 +278,14 @@ function confirmClient_(id, d) {
   var site = cfg_('SITE_URL');
   var bodies = {
     enquiry: '<p>We’ve got your note — thank you. A real person at ' + esc_(cfg_('STUDIO_NAME')) + ' will read it and reply <b>' + esc_(cfg_('REPLY_PROMISE')) + '</b>, usually with a couple of questions and a time for a free demo call.</p><p>Here’s a copy of what you sent:</p>' + table_(d, SUMMARY_KEYS),
-    plan: '<p>Here’s the project brief you put together on our site:</p>' + table_(d, [['Brief', 'plan'], ['Services', 'services'], ['Selections', 'message']]) + '<p><b>Next step: a free demo call.</b> We show you work that fits, talk through your goals and then send a written proposal. Reply with two times that suit you, or <a href="' + site + 'contact/" style="color:#D9573B">book it here</a>.</p>',
+    plan: '<p>Here’s the project brief you put together on our site:</p>' + table_(d, [['Brief', 'plan'], ['Services', 'services'], ['Selections', 'message']]) + '<p><b>Next step: a free demo call.</b> We show you work that fits, talk through your goals and then send a written proposal. Reply with two times that suit you, or <a href="' + site + 'contact/" style="color:#6d4bc3">book it here</a>.</p>',
     audit: '<p>Your free website review is in the queue. We’ll look at <b>' + esc_(d.url || 'your site') + '</b> ourselves and send a short video walkthrough — what works, what’s costing you enquiries and three fixes in priority order — within two working days.</p>',
     newsletter: '<p>You’re on the list for the ' + esc_(cfg_('STUDIO_NAME')) + ' journal: practical notes on websites, brands and growth. One email when there’s something worth reading. Unsubscribe any time by replying “stop”.</p>',
   };
   var html = shell_(
     '<h1 style="font-weight:400;font-size:28px;margin:0 0 14px">Thank you, ' + first + '.</h1>' +
     '<div style="font:15px/1.6 Arial,sans-serif">' + (bodies[d.form_type] || bodies.enquiry) +
-    '<p style="color:#6e695c;font-size:13px;margin-top:22px">Reference: ' + esc_(id) + ' · Reply to this email any time — it comes straight to us.</p></div>'
+    '<p style="color:#6f6a8a;font-size:13px;margin-top:22px">Reference: ' + esc_(id) + ' · Reply to this email any time — it comes straight to us.</p></div>'
   );
   MailApp.sendEmail({
     to: d.email,
@@ -320,7 +320,7 @@ function dailyDigest() {
   MailApp.sendEmail({
     to: cfg_('OWNER_EMAIL'),
     subject: '[' + cfg_('STUDIO_NAME') + '] Daily digest: ' + fresh.length + ' new, ' + waiting.length + ' waiting for a reply',
-    htmlBody: shell_('<h1 style="font-weight:400">Good morning ☕</h1><div style="font:15px/1.6 Arial,sans-serif"><p><b>Last 24 hours:</b></p><ul>' + (fresh.map(li).join('') || '<li>No new leads.</li>') + '</ul><p><b>Still waiting for a reply (over 24h):</b></p><ul>' + (waiting.map(li).join('') || '<li>Nobody. Inbox zero!</li>') + '</ul><p><a href="' + book_().getUrl() + '" style="color:#D9573B">Open the CRM sheet</a></p></div>'),
+    htmlBody: shell_('<h1 style="font-weight:400">Good morning ☕</h1><div style="font:15px/1.6 Arial,sans-serif"><p><b>Last 24 hours:</b></p><ul>' + (fresh.map(li).join('') || '<li>No new leads.</li>') + '</ul><p><b>Still waiting for a reply (over 24h):</b></p><ul>' + (waiting.map(li).join('') || '<li>Nobody. Inbox zero!</li>') + '</ul><p><a href="' + book_().getUrl() + '" style="color:#6d4bc3">Open the CRM sheet</a></p></div>'),
   });
 }
 
@@ -346,7 +346,7 @@ function dashboard_() {
   };
   var latest = all.slice(-15).reverse().map(function (o) { return '<tr><td>' + esc_(o['Received (IST)']) + '</td><td>' + esc_(o.Tier) + '</td><td>' + esc_(o.Name) + '</td><td>' + esc_(o.Services || o.Type) + '</td><td>' + esc_(o.Status) + '</td></tr>'; }).join('');
   var kpi = function (n, l) { return '<div class="k"><b>' + n + '</b><span>' + l + '</span></div>'; };
-  var html = '<style>body{font:15px system-ui;background:#F1EBDD;color:#191A17;margin:0;padding:24px}h1{font:400 34px Georgia,serif;margin:0 0 18px}.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}.k{background:#FBF8F0;padding:16px;border:1px solid #d8cfbb}.k b{display:block;font:400 34px Georgia,serif}.k span{font:12px monospace;text-transform:uppercase;color:#6e695c}table{width:100%;border-collapse:collapse;background:#FBF8F0;margin-bottom:20px}td{padding:8px;border-bottom:1px solid #e6dcc7}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}h2{font:12px monospace;text-transform:uppercase;letter-spacing:.1em;color:#D9573B}</style>' +
+  var html = '<style>body{font:15px system-ui;background:#f5f2fa;color:#1c194e;margin:0;padding:24px}h1{font:400 34px Georgia,serif;margin:0 0 18px}.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}.k{background:#fdfcff;padding:16px;border:1px solid #d9d1ea}.k b{display:block;font:400 34px Georgia,serif}.k span{font:12px monospace;text-transform:uppercase;color:#6f6a8a}table{width:100%;border-collapse:collapse;background:#fdfcff;margin-bottom:20px}td{padding:8px;border-bottom:1px solid #e9e3f4}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}h2{font:12px monospace;text-transform:uppercase;letter-spacing:.1em;color:#6d4bc3}</style>' +
     '<h1>' + esc_(cfg_('STUDIO_NAME')) + ' · leads</h1><div class="ks">' + kpi(all.length, 'all leads') + kpi(week, 'this week') + kpi(count(function (o) { return o.Tier === 'Hot'; }), 'hot') + kpi(count(function (o) { return o.Status === 'New'; }), 'waiting') + kpi(count(function (o) { return o.Status === 'Won'; }), 'won') + '</div>' +
     '<div class="g"><div><h2>By service</h2><table>' + by('Services') + '</table></div><div><h2>By source</h2><table>' + by('UTM source') + '</table></div><div><h2>How they want to start</h2><table>' + by('Start with') + '</table></div></div>' +
     '<h2>Latest</h2><table>' + latest + '</table><p><a href="' + book_().getUrl() + '">Open the sheet →</a></p>';

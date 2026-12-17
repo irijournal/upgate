@@ -10,7 +10,7 @@ export function orgGraph(site?: URL): Json[] {
     {
       '@type': 'Organization',
       '@id': `${home}#org`,
-      name: SITE.name,
+      name: SITE.legalName,
       url: home,
       email: SITE.email,
       logo: absolute('icon-512.png', site),
@@ -20,7 +20,7 @@ export function orgGraph(site?: URL): Json[] {
     {
       '@type': 'ProfessionalService',
       '@id': `${home}#studio`,
-      name: `${SITE.name} — design & technology studio`,
+      name: SITE.name,
       url: home,
       image: absolute('og/default.png', site),
       email: SITE.email,

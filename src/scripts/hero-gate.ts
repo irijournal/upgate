@@ -42,7 +42,7 @@ function init(root: HTMLElement) {
   const key = new THREE.DirectionalLight(0xfff1dc, 1.6);
   key.position.set(4, 6, 7);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xd7a94d, 1.1);
+  const rim = new THREE.DirectionalLight(0xe9b845, 1.1);
   rim.position.set(-6, 2, -3);
   scene.add(rim);
 
@@ -70,7 +70,7 @@ function init(root: HTMLElement) {
 
   const frameMat = new THREE.MeshPhysicalMaterial({
     color: 0xc0401f, roughness: 0.48, metalness: 0.0, clearcoat: 0.7, clearcoatRoughness: 0.2,
-    sheen: 0.1, sheenColor: new THREE.Color(0xf1ebdd), sheenRoughness: 0.5, iridescence: 0.0, iridescenceIOR: 1.25,
+    sheen: 0.1, sheenColor: new THREE.Color(0xf5f2fa), sheenRoughness: 0.5, iridescence: 0.0, iridescenceIOR: 1.25,
     envMapIntensity: 0.5,
   });
   const gate = new THREE.Group();

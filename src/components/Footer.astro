@@ -54,7 +54,7 @@ const socials = Object.entries(SITE.socials).filter(([, v]) => v);
     </div>
 
     <div class="ftr__bottom">
-      <p>© {year} {SITE.name}. Made remotely in {SITE.basedIn}, for everywhere.</p>
+      <p>© {year} {SITE.name} — a part of {SITE.legalName}. Made remotely in {SITE.basedIn}, for everywhere.</p>
       <p class="ftr__legal">
         <a href={url('privacy/')}>Privacy</a>
         <a href={url('terms/')}>Terms</a>
@@ -74,11 +74,11 @@ const socials = Object.entries(SITE.socials).filter(([, v]) => v);
   .ftr__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .ftr__h { font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--p-light); margin-bottom: 14px; }
   .ftr__cols ul { display: grid; gap: 9px; }
-  .ftr__cols a { color: #ddd6c6; transition: color 0.2s; }
+  .ftr__cols a { color: #e2dcf2; transition: color 0.2s; }
   .ftr__cols a:hover { color: var(--mustard); }
   .cap { text-transform: capitalize; }
   .ftr__mega {
-    display: flex; align-items: flex-end; justify-content: center; gap: 0.06em; margin: clamp(50px, 8vw, 110px) 0 10px;
+    display: flex; align-items: flex-end; justify-content: center; gap: 0.06em; margin: clamp(50px, 8vw, 110px) 0 0.26em;
     font-family: var(--f-display); font-weight: 400; font-size: clamp(64px, 18.5vw, 300px); line-height: 0.78; letter-spacing: -0.03em;
     color: var(--p-xlight); user-select: none;
   }
@@ -86,10 +86,10 @@ const socials = Object.entries(SITE.socials).filter(([, v]) => v);
     width: 0.62em; height: 0.74em; margin: 0 0.04em 0.02em; border-radius: 0.31em 0.31em 0 0;
     background: var(--sunrise); box-shadow: inset 0 0 0 0.05em rgba(255, 255, 255, 0.1);
   }
-  .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding-top: 22px; border-top: 1px solid var(--line-dark); font-size: 14.5px; color: #a9a392; }
+  .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding-top: 22px; border-top: 1px solid var(--line-dark); font-size: 14.5px; color: #b3add6; }
   .ftr__legal { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
   .ftr__legal a:hover, .ftr__top-btn:hover { color: #fff; }
-  .ftr__top-btn { display: inline-flex; align-items: center; gap: 6px; color: #a9a392; }
+  .ftr__top-btn { display: inline-flex; align-items: center; gap: 6px; color: #b3add6; }
   @media (max-width: 900px) {
     .ftr__top { grid-template-columns: 1fr; }
     .ftr__cols { grid-template-columns: 1fr 1fr; }

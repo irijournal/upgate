@@ -15,7 +15,7 @@ if (sec && form) {
     if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
     try { const x = new URL(u); return /\./.test(x.hostname) ? x.href : ''; } catch { return ''; }
   };
-  const color = (n: number) => (n >= 90 ? '#4f8a45' : n >= 50 ? '#d7a94d' : '#d9573b');
+  const color = (n: number) => (n >= 90 ? '#4f8a45' : n >= 50 ? '#e9b845' : '#6d4bc3');
 
   async function run(raw: string) {
     const target = normalise(raw);

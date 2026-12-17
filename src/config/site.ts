@@ -1,16 +1,17 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  UPGATE — one place for everything you may want to change.
+ *  UPGATE CREATIVE — one place for everything you may want to change.
  *  Edit this file, push, and the whole site updates.
  * ─────────────────────────────────────────────────────────────
  */
 
 export const SITE = {
-  name: 'Upgate',
+  name: 'Upgate Creative',
+  /** The parent company. Upgate Creative is its design & technology studio. */
   legalName: 'Upgate',
   tagline: 'Websites, brands & AI for businesses ready to go up.',
   description:
-    'Upgate is a remote design & technology studio from India. We design and build websites, brand identities, online stores, web apps and AI assistants for small businesses in India and worldwide.',
+    'Upgate Creative is the design & technology studio of Upgate, working remotely from India. We design and build websites, brand identities, online stores, web apps and AI assistants for small businesses in India and worldwide.',
   email: 'upgate.in@gmail.com',
 
   /** Optional — leave '' to hide. Format for WhatsApp: country code + number, digits only, e.g. '919876543210' */
@@ -19,7 +20,7 @@ export const SITE = {
 
   /** Optional social profiles — leave '' to hide a link. */
   socials: {
-    instagram: '',
+    instagram: 'https://www.instagram.com/upgate.in/',
     linkedin: '',
     behance: '',
     dribbble: '',
