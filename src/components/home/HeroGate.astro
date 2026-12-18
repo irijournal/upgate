@@ -13,8 +13,9 @@ const vars = [
 <section class="hero" data-hero-gate data-base={BASE} aria-labelledby="hero-title" style={vars}>
   <div class="hero__track">
     <div class="hero__sticky">
-      <!-- loading / no-WebGL poster: the white window in the dusk sky -->
+      <!-- loading / no-WebGL poster: the white window in the dusk sky, the Starry Night through it -->
       <div class="hero__poster" aria-hidden="true">
+        <div class="pnight"></div>
         <img class="pwin" src={url('hero/window-s.webp')} alt="" width="1286" height="1382" decoding="async" fetchpriority="high" />
       </div>
 
@@ -111,6 +112,15 @@ const vars = [
   /* poster */
   .hero__poster { position: absolute; inset: 0; z-index: 0; transition: opacity 0.8s var(--ease); }
   .hero.is-ready .hero__poster { opacity: 0; }
+  /* the night through the opening (its swirl sits in the clear pane, as in the live scene) */
+  .pnight {
+    position: absolute; left: var(--gx, 70%); top: var(--gy, 52%); translate: -50% -50%;
+    height: var(--gh, 60vh); aspect-ratio: 2572 / 2764;
+    background: #1d2c63 var(--starry) no-repeat;
+    background-size: 136% auto;
+    background-position: calc(var(--gh, 60vh) * -0.224) calc(var(--gh, 60vh) * 0.027);
+    clip-path: polygon(9.17% 10.6%, 84.41% 3.56%, 84.41% 89.33%, 9.17% 89.33%);
+  }
   .pwin {
     position: absolute; left: var(--gx, 70%); top: var(--gy, 52%); translate: -50% -50%;
     height: var(--gh, 60vh); width: auto; max-width: none;
@@ -126,6 +136,7 @@ const vars = [
     .hero__content { top: auto; bottom: clamp(22px, 5vh, 56px); translate: none; gap: 12px; }
     .hero__content::before { left: -10vw; right: -10vw; width: auto; top: -6vh; bottom: -8vh; background: radial-gradient(closest-side, rgba(250, 246, 255, 0.82), rgba(250, 246, 255, 0.5) 60%, rgba(250, 246, 255, 0) 100%); }
     .pwin { --gx: 50%; --gy: 36%; height: 40vh; }
+    .pnight { --gx: 50%; --gy: 36%; --gh: 40vh; }
     .hero__pill { display: none; }
     .hero__sub { display: none; }
     .hero__drag { display: none; }

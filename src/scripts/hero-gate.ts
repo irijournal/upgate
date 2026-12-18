@@ -1,9 +1,10 @@
 /**
  * HERO — a white window, open in a dusk sky.
- * The sky, the window and the sunlit room behind it are paintings from the studio's moodboard, upscaled for sharp screens.
- * Beyond the room's own window runs a corridor lettered "upgate" (the real wordmark) and "creative";
- * at its far end waits Van Gogh's Starry Night (1889, public domain), alive.
- * Scroll: through the window, across the room, through its window, down the corridor and out into the painting.
+ * The sky and the window are paintings from the studio's moodboard, upscaled for sharp screens.
+ * Through the window hangs Van Gogh's Starry Night (1889, public domain), alive: the paint flows, the stars twinkle,
+ * the sky ripples wherever the cursor moves, and a tap sends out a ring.
+ * Scroll: through the window and into the great swirl — it winds up and opens on light — down a corridor lettered
+ * "upgate" (the real wordmark) and "creative", and out into the painting again, all around you now.
  * Everything beyond the opening is drawn through a stencil portal, so it only exists inside the window.
  */
 import * as THREE from 'three';
@@ -22,17 +23,17 @@ const OPENING: [number, number][] = [[0.0917, 0.106], [0.8441, 0.0356], [0.8441,
 const ENTRY = { x: wx(0.344), y: wy(0.473) }; // a clear patch of the opening, between the casement and the plant
 const FLY = { x: wx(0.3299), y: wy(0.3698), w: 0.1357 * WIN_W, h: 0.1201 * WIN_H }; // the painted butterfly
 
-/* ── the room beyond (hero/room.webp, 3072 × 4090); its own window is the way on ── */
-const ROOM_D = 3.5;
-const ROOM_W = 4.8;
-const ROOM_H = (ROOM_W * 4090) / 3072;
-const ROOM_C = { x: ENTRY.x, y: ENTRY.y - 0.02 * ROOM_H };
-// the painting is hung mirrored, so its window (and the blossoms) show through ours from the start
-const DIVE = { x: ROOM_C.x + 0.25 * ROOM_W, y: ENTRY.y }; // the middle of the room's lower sash
+/* ── the night beyond the window: The Starry Night (art/starry.webp, 1280 × 1014) ── */
+const STARRY_AR = 1280 / 1014;
+const SWIRL = { u: 0.43, v: 0.6 }; // the great swirl (uv, bottom-left origin): the way in
+const NIGHT_D = 2.4; // how far behind the window it hangs
+const NIGHT_W = 4.2, NIGHT_H = NIGHT_W / STARRY_AR; // its size at rest; it grows as you near it
+const NIGHT_EXT = 3; // the plane runs on past the canvas edges into soft night
+const DIVE = { x: ENTRY.x, y: ENTRY.y }; // the swirl, right behind the clear pane as seen from the start (set by layout)
 
 /* ── the corridor and the painting ── */
 const TW = 4.4, TH = 3.4; // corridor cross-section
-const ZC0 = -(ROOM_D + 0.12); // it starts just behind the room's window
+const ZC0 = -(NIGHT_D + 0.12); // it starts just behind the swirl
 const Z1 = -30; // its far wall
 const EW = 2.2, ER = EW / 2, ELEG = 1.8; // the way out, an arch in the far wall
 const EY0 = -(ELEG + ER) / 2;
@@ -46,6 +47,66 @@ const NOISE = /* glsl */ `
   float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
     return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y); }`;
 const VERT = /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+
+/** The Starry Night, alive: the paint flows, the moon pulses, the stars twinkle, the cursor stirs ripples and a tap
+ *  sends out a ring. With EXTEND the canvas runs on into a soft night, and its great swirl can wind up and open. */
+const STARRY_FRAG = /* glsl */ `
+  varying vec2 vUv;
+  uniform sampler2D uTex; uniform float uTime; uniform vec2 uMouse; uniform float uStir; uniform vec3 uDrop;
+  uniform float uExt; uniform float uSpin; uniform float uHole;
+  ${NOISE}
+  const vec2 AR = vec2(${STARRY_AR.toFixed(4)}, 1.0);
+  const vec2 SW = vec2(${SWIRL.u}, ${SWIRL.v});
+  vec2 mirror(vec2 x){ return 1.0 - abs(mod(x, 2.0) - 1.0); }
+  void main(){
+    float t = uTime;
+    vec2 uv = (vUv - 0.5) * uExt + 0.5; // painting uv; past 0..1 lies the night
+    vec2 d0 = (uv - SW) * AR; float r0 = length(d0);
+    // the great swirl winds up as you come near
+    float a = uSpin * (2.4 + 0.5 * sin(t * 1.3)) * exp(-r0 * 2.6);
+    uv = SW + mat2(cos(a), sin(a), -sin(a), cos(a)) * d0 / AR;
+    // the paint flows
+    float tt = t * 0.05;
+    vec2 q = uv * 5.0;
+    vec2 flow = vec2(noise(q + vec2(tt, -tt)) - 0.5, noise(q * 1.6 + vec2(-tt * 1.4, tt) + 7.0) - 0.5) * 0.010;
+    vec2 ds = uv - SW;
+    flow += vec2(-ds.y, ds.x) * (0.06 + 0.04 * sin(t * 0.3)) * exp(-length(ds) * 7.0);
+    vec2 dm = uv - vec2(0.87, 0.86);
+    flow += dm * 0.05 * sin(t * 0.7) * exp(-length(dm) * 14.0);
+    // ripples wherever the cursor moves…
+    vec2 dc = (uv - uMouse) * AR; float md = length(dc);
+    flow += dc / (md + 0.001) / AR * (0.004 + 0.012 * uStir) * sin(md * 64.0 - t * 4.0) * exp(-md * 8.0);
+    // …and a ring wherever it taps
+    float age = t - uDrop.z;
+    vec2 dd = (uv - uDrop.xy) * AR; float dr = length(dd); float ring = dr - age * 0.3;
+    flow += dd / (dr + 0.001) / AR * 0.012 * sin(ring * 70.0) * exp(-ring * ring * 150.0) * exp(-age * 1.2) * step(0.0, age);
+    vec2 su = uv + flow;
+    float beyond = max(max(-su.x, su.x - 1.0), max(-su.y, su.y - 1.0));
+    vec3 col = texture2D(uTex, mirror(su), clamp(beyond * 10.0, 0.0, 4.0)).rgb;
+    float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+    float star = smoothstep(0.32, 0.75, lum) * smoothstep(0.45, 0.75, uv.y) * step(beyond, 0.0);
+    col += col * star * 0.5 * (0.5 + 0.5 * sin(t * 2.0 + uv.x * 37.0 + uv.y * 21.0));
+    vec3 night = vec3(0.012, 0.025, 0.125);
+    float alpha = 1.0;
+    #ifdef EXTEND
+      col = mix(col, night, smoothstep(0.0, 0.5, beyond) * 0.8);
+      // the way in: the swirl opens on light
+      if (uHole > 0.0) {
+        float n = noise(vec2(atan(d0.y, d0.x) * 2.0 + t * 0.7, r0 * 6.0 - t * 0.9));
+        float R = uHole * (0.82 + 0.36 * n);
+        float w = 0.012 + uHole * 0.1;
+        float glow = exp(-pow((r0 - R) / w, 2.0));
+        col = mix(col, vec3(1.0, 0.95, 0.8), glow * 0.9);
+        alpha = max(smoothstep(R - w * 0.5, R + w * 0.2, r0), glow * 0.85);
+      }
+    #else
+      float edge = smoothstep(0.0, 0.04, min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y)));
+      col = mix(night, col, edge);
+    #endif
+    gl_FragColor = vec4(col, 1.0);
+    #include <colorspace_fragment>
+    gl_FragColor = vec4(gl_FragColor.rgb * alpha, alpha);
+  }`;
 
 /** An arch outline: up the left side, over the top, down the right. */
 function archOutline(r: number, leg: number, y0: number, n = 120) {
@@ -251,41 +312,40 @@ function init(root: HTMLElement) {
   fly.position.set(FLY.x, FLY.y, 0.06);
   spin.add(fly);
 
-  /* ── the room beyond: a curtain lifting in the breeze; its window dissolves into the way on ── */
-  const roomMat = stencilled(
-    new THREE.ShaderMaterial({
-      uniforms: { uTex: { value: tex(isSmall ? 'hero/room-s.webp' : 'hero/room.webp') }, uTime: { value: 0 }, uFade: { value: 0 } },
-      vertexShader: VERT,
-      fragmentShader: /* glsl */ `
-        varying vec2 vUv; uniform sampler2D uTex; uniform float uTime; uniform float uFade;
-        ${NOISE}
-        void main(){
-          vec2 uv = vec2(1.0 - vUv.x, vUv.y); // mirrored
-          float x = uv.x, y = 1.0 - uv.y;
-          // the curtain
-          float edge = mix(0.42, 0.6, y);
-          float cur = smoothstep(edge - 0.04, edge + 0.06, x) * (1.0 - smoothstep(0.84, 0.92, x));
-          float w = sin(y * 7.0 - uTime * 1.3 + sin(uTime * 0.5) * 1.2) * (0.3 + 0.7 * y);
-          uv.x += w * 0.007 * cur;
-          uv.y += cos(y * 5.0 - uTime * 1.1) * 0.002 * cur;
-          vec3 col = texture2D(uTex, uv).rgb;
-          col *= 1.0 + 0.05 * w * cur;
-          // the lower sash melts into light, and through it, the corridor
-          float sash = (1.0 - smoothstep(0.47, 0.5, x)) * smoothstep(0.25, 0.28, y) * (1.0 - smoothstep(0.77, 0.79, y));
-          float k = clamp(uFade * 1.4 - noise(vUv * vec2(9.0, 12.0)) * 0.4, 0.0, 1.0) * sash;
-          col = mix(col, vec3(1.0, 0.985, 0.96), smoothstep(0.0, 0.6, k) * 0.7);
-          float a = 1.0 - smoothstep(0.35, 1.0, k);
-          gl_FragColor = vec4(col * a, a);
-        }`,
-      transparent: true,
-      premultipliedAlpha: true,
-      depthWrite: false,
-    })
-  );
-  const room = new THREE.Mesh(new THREE.PlaneGeometry(ROOM_W, ROOM_H), roomMat);
-  room.position.set(ROOM_C.x, ROOM_C.y, -ROOM_D);
-  room.renderOrder = 3.5;
-  spin.add(room);
+  /* ── The Starry Night, alive: the same canvas through the window and at the end of the corridor ── */
+  const paintTex = loader.load(`${base}art/starry.webp`);
+  paintTex.colorSpace = THREE.SRGBColorSpace;
+  paintTex.anisotropy = Math.min(8, maxAniso);
+  const starry = (extend: boolean) =>
+    stencilled(
+      new THREE.ShaderMaterial({
+        defines: extend ? { EXTEND: 1 } : {},
+        uniforms: {
+          uTex: { value: paintTex },
+          uTime: { value: 0 },
+          uMouse: { value: new THREE.Vector2(SWIRL.u, SWIRL.v) },
+          uStir: { value: 0 },
+          uDrop: { value: new THREE.Vector3(0.5, 0.5, -99) },
+          uExt: { value: extend ? NIGHT_EXT : 1 },
+          uSpin: { value: 0 },
+          uHole: { value: 0 },
+        },
+        vertexShader: VERT,
+        fragmentShader: STARRY_FRAG,
+        transparent: extend,
+        premultipliedAlpha: true,
+        depthWrite: false,
+      })
+    );
+
+  // through the window: the night, pinned at its great swirl so it can grow around it
+  const nightMat = starry(true);
+  const nightRig = new THREE.Group();
+  const nightMesh = new THREE.Mesh(new THREE.PlaneGeometry(NIGHT_W * NIGHT_EXT, NIGHT_H * NIGHT_EXT), nightMat);
+  nightMesh.position.set(-(SWIRL.u - 0.5) * NIGHT_W, -(SWIRL.v - 0.5) * NIGHT_H, 0);
+  nightMesh.renderOrder = 3.5;
+  nightRig.add(nightMesh);
+  spin.add(nightRig);
 
   /* ── the corridor ── */
   const tunnel = new THREE.Group();
@@ -350,40 +410,8 @@ function init(root: HTMLElement) {
   exitRim.renderOrder = 3;
   tunnel.add(exitRim);
 
-  /* ── beyond: The Starry Night, alive ── */
-  const paintTex = new THREE.TextureLoader().load(`${base}art/starry.webp`);
-  paintTex.colorSpace = THREE.SRGBColorSpace;
-  paintTex.anisotropy = 8;
-  const paintMat = stencilled(
-    new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 }, uTex: { value: paintTex }, uMouse: { value: new THREE.Vector2(0.45, 0.6) }, uStir: { value: 0 } },
-      vertexShader: VERT,
-      fragmentShader: /* glsl */ `
-        varying vec2 vUv; uniform float uTime; uniform sampler2D uTex; uniform vec2 uMouse; uniform float uStir;
-        ${NOISE}
-        void main(){
-          vec2 uv = vUv;
-          float t = uTime * 0.05;
-          vec2 q = uv * 5.0;
-          vec2 flow = vec2(noise(q + vec2(t, -t)) - 0.5, noise(q * 1.6 + vec2(-t * 1.4, t) + 7.0) - 0.5) * 0.010;
-          vec2 d = uv - vec2(0.43, 0.6); float r = length(d);
-          flow += vec2(-d.y, d.x) * (0.06 + 0.04 * sin(uTime * 0.3)) * exp(-r * 7.0);
-          vec2 dm = uv - vec2(0.87, 0.86);
-          flow += dm * 0.05 * sin(uTime * 0.7) * exp(-length(dm) * 14.0);
-          vec2 dc = uv - uMouse; float md = length(dc);
-          flow += (dc / (md + 0.001)) * (0.006 + 0.012 * uStir) * sin(md * 90.0 - uTime * 3.5) * exp(-md * 14.0);
-          vec3 col = texture2D(uTex, uv + flow).rgb;
-          float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
-          float star = smoothstep(0.32, 0.75, lum) * smoothstep(0.45, 0.75, uv.y);
-          col += col * star * 0.5 * (0.5 + 0.5 * sin(uTime * 2.0 + uv.x * 37.0 + uv.y * 21.0));
-          float edge = smoothstep(0.0, 0.04, min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y)));
-          col = mix(vec3(0.012, 0.025, 0.125), col, edge);
-          gl_FragColor = vec4(col, 1.0);
-          #include <colorspace_fragment>
-        }`,
-      depthWrite: false,
-    })
-  );
+  /* ── beyond: The Starry Night again, all around you now ── */
+  const paintMat = starry(false);
   const painting = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), paintMat);
   painting.renderOrder = 1.5;
   tunnel.add(painting);
@@ -597,13 +625,19 @@ function init(root: HTMLElement) {
       gateY = (1 - (2 * centerPx) / h) * camZ0 * tanH + 0.12;
     }
     gate.position.set(gateX, gateY, 0);
+    // the great swirl hangs right behind the clear pane, as seen from where you start
+    const k = (camZ0 + NIGHT_D) / camZ0, cx = -gateX, cy = 0.15 - gateY;
+    DIVE.x = cx + (ENTRY.x - cx) * k;
+    DIVE.y = cy + (ENTRY.y - cy) * k + 0.15; // a touch high, so the canvas's top edge clears the opening
+    nightRig.position.set(DIVE.x, DIVE.y, -NIGHT_D);
+    tunnel.position.set(DIVE.x, DIVE.y, 0);
     zPath = monotone([
       [0, camZ0],
       [0.03, camZ0],
       [0.17, camZ0 - (camZ0 - 0.6) * 0.3],
       [0.3, 0.6],
       [0.35, -0.5],
-      [0.5, -(ROOM_D - 0.55)],
+      [0.47, -(NIGHT_D + 0.35)],
       [0.84, Z1 + 1.2],
       [0.94, Z1 - 1.6],
       [1, END_Z],
@@ -625,7 +659,19 @@ function init(root: HTMLElement) {
   const drag = { active: false, startX: 0, rot: 0 };
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
-  const uvTarget = new THREE.Vector2(0.45, 0.6);
+  // stir the paint exactly under the cursor: the night through the window, then the painting at the end
+  const nightUv = new THREE.Vector2(SWIRL.u, SWIRL.v);
+  const paintUv = new THREE.Vector2(0.45, 0.6);
+  const aim = (x: number, y: number) => {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const end = camera.position.z < -NIGHT_D;
+    const hit = ray.intersectObject(end ? painting : nightMesh, false)[0];
+    if (!hit || !hit.uv) return null;
+    if (end) return { mat: paintMat, uv: paintUv.copy(hit.uv) };
+    return { mat: nightMat, uv: nightUv.set((hit.uv.x - 0.5) * NIGHT_EXT + 0.5, (hit.uv.y - 0.5) * NIGHT_EXT + 0.5) };
+  };
   let stir = 0, lastPX = 0, lastPY = 0;
   window.addEventListener('pointermove', (e) => {
     pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -637,17 +683,18 @@ function init(root: HTMLElement) {
       drag.rot = THREE.MathUtils.clamp(drag.rot + (e.clientX - drag.startX) * 0.004, -0.6, 0.6);
       drag.startX = e.clientX;
     }
-    if (!inside) return;
-    const r = canvas.getBoundingClientRect();
-    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-    ray.setFromCamera(ndc, camera);
-    const hit = ray.intersectObject(painting, false)[0];
-    if (hit && hit.uv) uvTarget.copy(hit.uv);
+    aim(e.clientX, e.clientY);
   }, { passive: true });
   canvas.addEventListener('pointerdown', (e) => {
     drag.active = true;
     drag.startX = e.clientX;
     root.classList.add('is-dragging');
+  });
+  // a tap drops a ring into the paint
+  sticky.addEventListener('pointerdown', (e) => {
+    if ((e.target as Element).closest('a, button')) return;
+    const hit = aim(e.clientX, e.clientY);
+    if (hit) hit.mat.uniforms.uDrop.value.set(hit.uv.x, hit.uv.y, clock.getElapsed());
   });
   window.addEventListener('pointerup', () => {
     drag.active = false;
@@ -704,12 +751,12 @@ function init(root: HTMLElement) {
     const t = clock.getElapsed();
     const p = state.p;
 
-    // the window → across the room → down the corridor → out into the painting
+    // the window → into the swirl → down the corridor → out into the painting
     const a = clamp01((p - 0.03) / 0.27);
     const c = smooth(clamp01(a * 1.3));
     const sway = 1 - c;
-    const r = smooth(clamp01((p - 0.33) / 0.17));
-    const rLook = smooth(clamp01((p - 0.29) / 0.15));
+    const r = smooth(clamp01((p - 0.31) / 0.12));
+    const rLook = smooth(clamp01((p - 0.28) / 0.12));
     const ex = gateX + ENTRY.x, ey = gateY + ENTRY.y, dx = gateX + DIVE.x, dy = gateY + DIVE.y;
     const leaving = smooth(clamp01((p - 0.78) / 0.08));
     const inPainting = smooth(clamp01((p - 0.86) / 0.08));
@@ -748,8 +795,17 @@ function init(root: HTMLElement) {
     );
     skyMat.uniforms.uTime.value = t;
     winMat.uniforms.uTime.value = t;
-    roomMat.uniforms.uTime.value = t;
-    roomMat.uniforms.uFade.value = smooth(clamp01((p - 0.42) / 0.085));
+
+    // the night grows around its swirl as you come near; the swirl winds up, then opens on light
+    const grow = 1 + 0.9 * smooth(clamp01((p - 0.08) / 0.3));
+    nightRig.scale.set(grow, grow, 1);
+    const nu = nightMat.uniforms;
+    nu.uSpin.value = smooth(clamp01((p - 0.27) / 0.16));
+    const dn = Math.max(0, camera.position.z + NIGHT_D); // how far the night is now
+    const q = clamp01((p - 0.355) / 0.085);
+    const holeScreen = 3.2 * Math.pow(q, 2.2) * dn * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    nu.uHole.value = Math.max(holeScreen, smooth(clamp01((p - 0.425) / 0.025)) * 3) / (NIGHT_H * grow);
+    nu.uMouse.value.lerp(nightUv, 0.08);
 
     // the butterfly flutters by the casement, then flies in ahead of you
     const k = smooth(clamp01((p - 0.015) / 0.22));
@@ -761,13 +817,14 @@ function init(root: HTMLElement) {
     flyPrev.x = fx;
     fly.rotation.z = -flyPrev.tilt;
     flyMat.uniforms.uFlap.value = 0.22 + 0.78 * Math.abs(Math.cos(t * (9 + 6 * k)));
-    flyMat.uniforms.uAlpha.value = 1 - smooth(clamp01((p - 0.27) / 0.06));
+    flyMat.uniforms.uAlpha.value = 1 - smooth(clamp01((p - 0.22) / 0.07));
 
-    const u = paintMat.uniforms;
-    u.uTime.value = t;
-    u.uMouse.value.lerp(uvTarget, 0.08);
+    paintMat.uniforms.uMouse.value.lerp(paintUv, 0.08);
     stir = Math.max(0, stir - dt * 0.6);
-    u.uStir.value = stir;
+    for (const m of [nightMat, paintMat]) {
+      m.uniforms.uTime.value = t;
+      m.uniforms.uStir.value = stir;
+    }
 
     renderer.render(scene, camera);
     if (first) {
