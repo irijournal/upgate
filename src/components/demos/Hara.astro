@@ -1,9 +1,15 @@
 ---
-import { demoEmoji as emoji } from '../../lib/url';
+import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
+import museum from '../../data/museum.json';
+type Obj = { title: string; date: string; culture: string; url: string; w: number; h: number };
+const MUS = museum as unknown as Record<string, Obj>;
+const pic = (k: string) => url(`demos/m/${k}.webp`);
+const plates = ['botanical-1', 'botanical-16', 'botanical-32', 'botanical-35', 'botanical-30', 'botanical-28'];
 ---
 
 <header class="ha-nav d-wrap">
-  <a class="ha-logo" href="#top"><img src={emoji('seedling')} alt="" width="34" height="34" />hara</a>
+  <a class="ha-logo" href="#top"><Icon name="plant" weight="duotone" size={34} />hara</a>
   <nav><a href="#match">Find my plant</a><a href="#care">Care calendar</a><a href="#plans">Plans</a></nav>
   <a class="ha-btn ha-btn--sm" href="#plans">Start a plan</a>
 </header>
@@ -15,13 +21,13 @@ import { demoEmoji as emoji } from '../../lib/url';
       <p class="ha-sub">Tell us about your light, your pets and your patience. We’ll match a plant that will thrive — and remind you how to keep it that way.</p>
       <div class="ha-quiz" data-match>
         <fieldset><legend>How much light?</legend>
-          <label><input type="radio" name="light" value="low" /><span><img src={emoji('moon')} alt="" width="26" height="26" />Low</span></label>
-          <label><input type="radio" name="light" value="mid" checked /><span><img src={emoji('sun-cloud')} alt="" width="26" height="26" />Some</span></label>
-          <label><input type="radio" name="light" value="bright" /><span><img src={emoji('sun')} alt="" width="26" height="26" />Bright</span></label>
+          <label><input type="radio" name="light" value="low" /><span><Icon name="moon" weight="duotone" size={26} />Low</span></label>
+          <label><input type="radio" name="light" value="mid" checked /><span><Icon name="cloud-sun" weight="duotone" size={26} />Some</span></label>
+          <label><input type="radio" name="light" value="bright" /><span><Icon name="sun" weight="duotone" size={26} />Bright</span></label>
         </fieldset>
         <fieldset><legend>Pets at home?</legend>
-          <label><input type="radio" name="pets" value="yes" /><span><img src={emoji('cat')} alt="" width="26" height="26" />Yes</span></label>
-          <label><input type="radio" name="pets" value="no" checked /><span><img src={emoji('check')} alt="" width="26" height="26" />No</span></label>
+          <label><input type="radio" name="pets" value="yes" /><span><Icon name="cat" weight="duotone" size={26} />Yes</span></label>
+          <label><input type="radio" name="pets" value="no" checked /><span><Icon name="check-circle" weight="duotone" size={26} />No</span></label>
         </fieldset>
         <fieldset><legend>Your plant history?</legend>
           <label><input type="radio" name="exp" value="new" checked /><span>First plant</span></label>
@@ -32,7 +38,8 @@ import { demoEmoji as emoji } from '../../lib/url';
     </div>
     <article class="ha-result" aria-live="polite">
       <p class="ha-result__k">Your match</p>
-      <img data-r-img src={emoji('potted-plant')} alt="" width="256" height="256" />
+      <span class="ha-seal" aria-hidden="true"><Icon name="plant" weight="duotone" size={58} /></span>
+      <p class="ha-latin" data-r-latin>Epipremnum aureum</p>
       <h2 data-r-name>Golden pothos</h2>
       <p data-r-why>Forgiving, fast-growing and happy in medium light.</p>
       <ul class="ha-badges"><li data-r-diff>Easy</li><li data-r-pet>Not pet-safe</li><li data-r-water>Water weekly</li></ul>
@@ -46,14 +53,29 @@ import { demoEmoji as emoji } from '../../lib/url';
       <div class="ha-week">
         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, i) => (
           <div class={`ha-day ${i === 2 ? 'is-today' : ''}`}><b>{d}</b>
-            {i === 0 && <span><img src={emoji('droplet')} alt="" width="22" height="22" />Water</span>}
-            {i === 2 && <span><img src={emoji('sun')} alt="" width="22" height="22" />Rotate</span>}
-            {i === 4 && <span><img src={emoji('droplet')} alt="" width="22" height="22" />Mist</span>}
-            {i === 6 && <span><img src={emoji('seedling')} alt="" width="22" height="22" />Feed</span>}
+            {i === 0 && <span><Icon name="drop" weight="duotone" size={22} />Water</span>}
+            {i === 2 && <span><Icon name="sun" weight="duotone" size={22} />Rotate</span>}
+            {i === 4 && <span><Icon name="drop" weight="duotone" size={22} />Mist</span>}
+            {i === 6 && <span><Icon name="plant" weight="duotone" size={22} />Feed</span>}
           </div>
         ))}
       </div>
-      <p class="ha-note">“Hey! Your pothos is thirsty — the top inch of soil should feel dry. 💧” — a Wednesday reminder</p>
+      <p class="ha-note">“Hey! Your pothos is thirsty — the top inch of soil should feel dry.” — a Wednesday reminder</p>
+    </div>
+  </section>
+
+  <section class="ha-herb d-wrap" aria-labelledby="ha-herb-t">
+    <div class="ha-herb__head">
+      <h2 id="ha-herb-t">Care cards, the <em>old</em> way.</h2>
+      <p>Botanists once drew one plant per page, slowly, with everything you needed written underneath. Every Hara plant arrives with a card in the same spirit. These are the plates that taught us how.</p>
+    </div>
+    <div class="ha-herb__row">
+      {plates.map((k, i) => (
+        <figure style={`--r:${[-2, 1.5, -1, 2, -1.5, 1][i]}deg`}>
+          <img src={pic(k)} alt={MUS[k].title} width={MUS[k].w} height={MUS[k].h} loading="lazy" />
+          <figcaption><a href={MUS[k].url} target="_blank" rel="noopener">{MUS[k].title.replace(/^\(Botanical: ([^)]*)\)$/, '$1').replace(/\s*\(Botanical:[^)]*\)/, '')}</a>, {MUS[k].date}</figcaption>
+        </figure>
+      ))}
     </div>
   </section>
 
@@ -61,7 +83,7 @@ import { demoEmoji as emoji } from '../../lib/url';
     <article><h3>Sprout</h3><p class="ha-amt">₹499<span>/mo</span></p><p>One easy plant every two months, pot included, care reminders.</p></article>
     <article class="is-hot"><h3>Jungle</h3><p class="ha-amt">₹899<span>/mo</span></p><p>A new plant monthly, repotting kit, WhatsApp plant doctor (humans!).</p></article>
   </section>
-  <footer class="ha-foot d-wrap">Hara is a fictional brand · subscription concept by Upgate · prices illustrative</footer>
+  <footer class="ha-foot d-wrap">Hara is a fictional brand · subscription concept by Upgate · prices illustrative · Botanical plates from <a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener">The Cleveland Museum of Art, Open Access (CC0)</a></footer>
 </main>
 
 <style is:global>
@@ -88,7 +110,19 @@ import { demoEmoji as emoji } from '../../lib/url';
   .ha-quiz input:focus-visible + span { outline: 2px solid var(--pot); outline-offset: 2px; }
   .ha-result { position: sticky; top: 20px; background: var(--sprout); border-radius: 36px; padding: 30px; display: grid; justify-items: center; text-align: center; gap: 10px; box-shadow: 0 30px 60px -30px rgba(31, 42, 31, .5); }
   .ha-result__k { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
-  .ha-result img { width: 200px; height: 200px; filter: drop-shadow(0 20px 20px rgba(31, 42, 31, .3)); animation: habob 5s ease-in-out infinite; }
+  .ha-seal { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; background: #fff8e7; color: var(--leafg); box-shadow: 0 0 0 8px rgba(255, 248, 231, .45); animation: habob 5s ease-in-out infinite; margin: 8px 0 6px; }
+  .ha-latin { font-family: var(--display); font-style: italic; font-size: 18px; }
+  .ha-herb { padding: 90px 0 20px; }
+  .ha-herb__head { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: end; margin-bottom: 34px; }
+  .ha-herb h2 { font-size: clamp(38px, 4.6vw, 70px); line-height: .95; }
+  .ha-herb h2 em { color: var(--pot); }
+  .ha-herb__head p { font-size: 18px; max-width: 48ch; }
+  .ha-herb__row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; align-items: start; }
+  .ha-herb figure { margin: 0; padding: 10px 10px 12px; background: #fffdf6; box-shadow: 0 20px 40px -24px rgba(0, 0, 0, .4); rotate: var(--r); transition: rotate .4s, transform .4s; }
+  .ha-herb figure:hover { rotate: 0deg; transform: translateY(-8px) scale(1.03); }
+  .ha-herb img { width: 100%; height: auto; }
+  .ha-herb figcaption { font-size: 12px; line-height: 1.35; margin-top: 8px; }
+  .ha-herb figcaption a, .ha-foot a { text-decoration: underline; text-underline-offset: 2px; }
   @keyframes habob { 50% { translate: 0 -10px; } }
   .ha-result h2 { font-size: 44px; line-height: 1; }
   .ha-badges { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0 10px; }
@@ -113,18 +147,20 @@ import { demoEmoji as emoji } from '../../lib/url';
     .ha-hero, .ha-plans { grid-template-columns: 1fr; }
     .ha-result { position: static; }
     .ha-week { grid-template-columns: repeat(4, 1fr); }
+    .ha-herb__head { grid-template-columns: 1fr; }
+    .ha-herb__row { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 
 <script>
   const PLANTS = {
-    pothos: { name: 'Golden pothos', e: 'potted-plant', why: 'Forgiving, fast-growing and happy in medium light.', diff: 'Easy', pet: false, water: 'Water weekly' },
-    zz: { name: 'ZZ plant', e: 'plant-pot', why: 'Thrives on neglect and low light. Basically unkillable.', diff: 'Very easy', pet: false, water: 'Water every 2–3 weeks' },
-    calathea: { name: 'Calathea', e: 'herb', why: 'Gorgeous patterned leaves that fold up at night. Loves humidity.', diff: 'Tricky', pet: true, water: 'Keep soil lightly moist' },
-    spider: { name: 'Spider plant', e: 'seedling', why: 'Pet-safe, air-loving and throws out baby plants to share.', diff: 'Easy', pet: true, water: 'Water weekly' },
-    cactus: { name: 'Zebra haworthia', e: 'cactus', why: 'A small striped succulent that loves sun and hates soggy soil.', diff: 'Easy', pet: true, water: 'Water every 2–3 weeks' },
-    fig: { name: 'Fiddle-leaf fig', e: 'tree', why: 'A dramatic statement plant for bright rooms and steady hands.', diff: 'Advanced', pet: false, water: 'Water when top 2 inches are dry' },
-    palm: { name: 'Parlour palm', e: 'leaf', why: 'Soft, pet-safe fronds that cope with lower light.', diff: 'Easy', pet: true, water: 'Water weekly' },
+    pothos: { name: 'Golden pothos', latin: 'Epipremnum aureum', why: 'Forgiving, fast-growing and happy in medium light.', diff: 'Easy', pet: false, water: 'Water weekly' },
+    zz: { name: 'ZZ plant', latin: 'Zamioculcas zamiifolia', why: 'Thrives on neglect and low light. Basically unkillable.', diff: 'Very easy', pet: false, water: 'Water every 2–3 weeks' },
+    calathea: { name: 'Calathea', latin: 'Calathea spp.', why: 'Gorgeous patterned leaves that fold up at night. Loves humidity.', diff: 'Tricky', pet: true, water: 'Keep soil lightly moist' },
+    spider: { name: 'Spider plant', latin: 'Chlorophytum comosum', why: 'Pet-safe, air-loving and throws out baby plants to share.', diff: 'Easy', pet: true, water: 'Water weekly' },
+    cactus: { name: 'Zebra haworthia', latin: 'Haworthiopsis attenuata', why: 'A small striped succulent that loves sun and hates soggy soil.', diff: 'Easy', pet: true, water: 'Water every 2–3 weeks' },
+    fig: { name: 'Fiddle-leaf fig', latin: 'Ficus lyrata', why: 'A dramatic statement plant for bright rooms and steady hands.', diff: 'Advanced', pet: false, water: 'Water when top 2 inches are dry' },
+    palm: { name: 'Parlour palm', latin: 'Chamaedorea elegans', why: 'Soft, pet-safe fronds that cope with lower light.', diff: 'Easy', pet: true, water: 'Water weekly' },
   } as const;
   type Key = keyof typeof PLANTS;
   const pick = (light: string, pets: string, exp: string): Key => {
@@ -137,12 +173,11 @@ import { demoEmoji as emoji } from '../../lib/url';
     if (light === 'bright') return exp === 'pro' ? 'fig' : 'cactus';
     return exp === 'pro' ? 'calathea' : 'pothos';
   };
-  const base = (document.querySelector('[data-r-img]') as HTMLImageElement).src.replace(/[^/]+\.webp$/, '');
   const form = document.querySelector('[data-match]')!;
   const update = () => {
     const v = (n: string) => (form.querySelector(`input[name="${n}"]:checked`) as HTMLInputElement).value;
     const p = PLANTS[pick(v('light'), v('pets'), v('exp'))];
-    (document.querySelector('[data-r-img]') as HTMLImageElement).src = `${base}${p.e}.webp`;
+    document.querySelector('[data-r-latin]')!.textContent = p.latin;
     document.querySelector('[data-r-name]')!.textContent = p.name;
     document.querySelector('[data-r-why]')!.textContent = p.why;
     document.querySelector('[data-r-diff]')!.textContent = p.diff;

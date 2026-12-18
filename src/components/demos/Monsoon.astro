@@ -1,5 +1,15 @@
 ---
-import { demoEmoji as emoji } from '../../lib/url';
+import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
+import museum from '../../data/museum.json';
+type Obj = { title: string; date: string; culture: string; url: string; w: number; h: number };
+const MUS = museum as unknown as Record<string, Obj>;
+const pic = (k: string) => url(`demos/m/${k}.webp`);
+const prints = [
+  { k: 'rain-1', line: 'Travellers hurrying through a downpour at Shōno. Some things don’t change.' },
+  { k: 'rain-0', line: 'Night rain over the pine at Karasaki. Our Tuesday loop, roughly.' },
+  { k: 'rain-4', line: 'Night rain at the Azuma shrine. Bring a cap with a brim.' },
+];
 const runs = [
   ['Tue', '6:00 am', 'Lake loop · 6 km easy', 'Ulsoor (fictional meet point)'],
   ['Thu', '6:00 am', 'Intervals · 8 × 400 m', 'Stadium track'],
@@ -10,7 +20,7 @@ const runs = [
 <div class="mr-rain" aria-hidden="true">{Array.from({ length: 60 }).map((_, i) => <i style={`--x:${(i * 37) % 100}%;--d:${0.6 + ((i * 13) % 10) / 12}s;--delay:${((i * 7) % 20) / 10}s;--h:${30 + ((i * 11) % 40)}px`} />)}</div>
 
 <header class="mr-nav d-wrap">
-  <a class="mr-logo" href="#top"><img src={emoji('umbrella')} alt="" width="34" height="34" />MONSOON<br />RUN CLUB</a>
+  <a class="mr-logo" href="#top"><Icon name="umbrella" weight="duotone" size={34} />MONSOON<br />RUN CLUB</a>
   <nav><a href="#next">Next race</a><a href="#runs">Weekly runs</a><a href="#pace">Pace calc</a></nav>
   <a class="mr-btn mr-btn--sm" href="#join">Join free</a>
 </header>
@@ -25,7 +35,7 @@ const runs = [
         <div data-count><span><b data-d>00</b>days</span><span><b data-h>00</b>hrs</span><span><b data-m>00</b>min</span><span><b data-s>00</b>sec</span></div>
       </div>
     </div>
-    <img class="mr-shoe" src={emoji('running-shoe')} alt="" width="256" height="256" />
+    <figure class="mr-shoe"><img src={pic('rain-13')} alt="Sudden Shower over Shin-Ōhashi Bridge and Atake, woodblock print by Utagawa Hiroshige, 1857" width={MUS['rain-13'].w} height={MUS['rain-13'].h} fetchpriority="high" /><figcaption>Hiroshige, <i>Sudden Shower over Shin-Ōhashi Bridge</i>, 1857</figcaption></figure>
   </section>
 
   <section class="mr-runs d-wrap" id="runs">
@@ -62,7 +72,18 @@ const runs = [
       <p hidden>Demo only — nothing was sent. ☔</p>
     </form>
   </section>
-  <footer class="mr-foot d-wrap">Monsoon Run Club is fictional · event-site concept by Upgate</footer>
+  <section class="mr-prints d-wrap" aria-labelledby="mr-prints-t">
+    <h2 id="mr-prints-t">People have run in the rain <span>for a while.</span></h2>
+    <div class="mr-prints__row">
+      {prints.map((pr) => (
+        <figure>
+          <img src={pic(pr.k)} alt={`${MUS[pr.k].title}, Utagawa Hiroshige, ${MUS[pr.k].date}`} width={MUS[pr.k].w} height={MUS[pr.k].h} loading="lazy" />
+          <figcaption><b>{pr.line}</b><a href={MUS[pr.k].url} target="_blank" rel="noopener">Hiroshige, {MUS[pr.k].title.split(',')[0].split(' (')[0]}, {MUS[pr.k].date} ↗</a></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+  <footer class="mr-foot d-wrap">Monsoon Run Club is fictional · event-site concept by Upgate · Woodblock prints by Utagawa Hiroshige from <a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener">The Cleveland Museum of Art, Open Access (CC0)</a></footer>
 </main>
 
 <style is:global>
@@ -88,7 +109,19 @@ const runs = [
   .mr-count div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .mr-count span { display: grid; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: #b9c6e4; }
   .mr-count b { font-size: clamp(34px, 4vw, 58px); color: #fff; line-height: 1; font-variant-numeric: tabular-nums; }
-  .mr-shoe { position: absolute; right: 0; top: 10px; width: clamp(160px, 20vw, 300px); rotate: -18deg; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .5)); animation: mrstride 2.4s ease-in-out infinite; }
+  .mr-shoe { position: absolute; right: 0; top: 0; width: clamp(170px, 21vw, 300px); margin: 0; rotate: 4deg; padding: 10px 10px 8px; background: #f3efe6; box-shadow: 0 40px 60px -20px rgba(0, 0, 0, .65); z-index: -1; }
+  .mr-shoe img { width: 100%; height: auto; }
+  .mr-shoe figcaption { font-size: 11px; line-height: 1.3; color: #3b3f4f; margin-top: 7px; }
+  .mr-prints { padding: 70px 0 30px; }
+  .mr-prints h2 { font-size: clamp(36px, 4.6vw, 70px); line-height: .95; max-width: 16ch; margin-bottom: 30px; }
+  .mr-prints h2 span { color: var(--volt); }
+  .mr-prints__row { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 18px; align-items: start; }
+  .mr-prints figure { margin: 0; }
+  .mr-prints img { width: 100%; height: auto; transition: transform .6s cubic-bezier(.2, .8, .2, 1); box-shadow: 0 30px 50px -25px rgba(0, 0, 0, .7); }
+  .mr-prints figure:hover img { transform: translateY(-6px) rotate(-.6deg); }
+  .mr-prints figcaption { display: grid; gap: 6px; margin-top: 12px; font-size: 14px; }
+  .mr-prints figcaption a { font-size: 12px; color: #7d89a8; text-decoration: underline; text-underline-offset: 2px; }
+  .mr-foot a { text-decoration: underline; text-underline-offset: 2px; }
   @keyframes mrstride { 50% { translate: -16px -10px; rotate: -10deg; } }
   .mr-runs { padding: 60px 0; }
   .mr-runs h2, .mr-pace h2, .mr-join h2 { font-size: clamp(34px, 4.4vw, 70px); line-height: .9; margin-bottom: 26px; }
@@ -118,7 +151,8 @@ const runs = [
     .mr-nav nav { display: none; }
     .mr-hero__row, .mr-pace, .mr-form { grid-template-columns: 1fr; }
     .mr-runs li { grid-template-columns: 60px 1fr; }
-    .mr-shoe { opacity: .35; }
+    .mr-shoe { position: relative; width: min(260px, 70%); margin: 30px 0 0 auto; z-index: 0; }
+    .mr-prints__row { grid-template-columns: 1fr; }
   }
 </style>
 

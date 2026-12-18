@@ -1,5 +1,5 @@
 ---
-import { demoEmoji as emoji } from '../../lib/url';
+import Icon from '../Icon.astro';
 ---
 
 <header class="vl-nav d-wrap">
@@ -11,7 +11,7 @@ import { demoEmoji as emoji } from '../../lib/url';
 <main id="top">
   <section class="vl-hero d-wrap">
     <div>
-      <p class="vl-chip"><img src={emoji('brain')} alt="" width="22" height="22" /> Spaced repetition, made gentle</p>
+      <p class="vl-chip"><Icon name="brain" weight="duotone" size={22} /> Spaced repetition, made gentle</p>
       <h1>Ten-minute lessons that <span>actually stick.</span></h1>
       <p class="vl-sub">Tiny daily sessions, smart reviews right before you forget, and zero guilt when you miss a day. Designed with learners who have ADHD, not just for them.</p>
       <div class="vl-ctas"><a class="vl-btn" href="#quiz">Try a 30-second lesson</a><a class="vl-btn vl-btn--ghost" href="#focus">How it helps focus</a></div>
@@ -20,8 +20,8 @@ import { demoEmoji as emoji } from '../../lib/url';
       <div class="vl-phone vl-phone--back">
         <p class="vl-ph-title">Today</p>
         <div class="vl-ring"><b>7/10</b><span>min</span></div>
-        <div class="vl-row"><img src={emoji('fire')} alt="" width="28" height="28" /> 12-day streak · freeze ready</div>
-        <div class="vl-row"><img src={emoji('books')} alt="" width="28" height="28" /> 3 reviews due</div>
+        <div class="vl-row"><Icon name="fire" weight="duotone" size={28} /> 12-day streak · freeze ready</div>
+        <div class="vl-row"><Icon name="books" weight="duotone" size={28} /> 3 reviews due</div>
       </div>
       <div class="vl-phone vl-phone--front">
         <p class="vl-ph-title">History · Card 4 of 6</p>
@@ -42,7 +42,7 @@ import { demoEmoji as emoji } from '../../lib/url';
     <div class="vl-quiz__side">
       <h2>Try a mini lesson</h2>
       <p class="vl-sub">Three questions. Right or wrong, you’ll see why — that “why” is what makes memory stick.</p>
-      <img src={emoji('target')} alt="" width="140" height="140" />
+      <Icon name="target" weight="duotone" size={120} />
     </div>
   </section>
 
@@ -50,10 +50,10 @@ import { demoEmoji as emoji } from '../../lib/url';
     <div class="d-wrap">
       <h2>Built for focus, not for addiction</h2>
       <div class="vl-grid">
-        <article><img src={emoji('stopwatch')} alt="" width="54" height="54" /><h3>Ten minutes, max</h3><p>Sessions end on purpose. No infinite feed.</p></article>
-        <article><img src={emoji('ice')} alt="" width="54" height="54" /><h3>Streak freezes</h3><p>Life happens. Missing a day never resets your progress.</p></article>
-        <article><img src={emoji('headphones')} alt="" width="54" height="54" /><h3>Quiet mode</h3><p>No confetti, no sounds, reduced motion — when you need calm.</p></article>
-        <article><img src={emoji('target')} alt="" width="54" height="54" /><h3>One thing at a time</h3><p>Single-question screens with big tap targets.</p></article>
+        <article><Icon name="timer" weight="duotone" size={54} /><h3>Ten minutes, max</h3><p>Sessions end on purpose. No infinite feed.</p></article>
+        <article><Icon name="snowflake" weight="duotone" size={54} /><h3>Streak freezes</h3><p>Life happens. Missing a day never resets your progress.</p></article>
+        <article><Icon name="headphones" weight="duotone" size={54} /><h3>Quiet mode</h3><p>No confetti, no sounds, reduced motion — when you need calm.</p></article>
+        <article><Icon name="target" weight="duotone" size={54} /><h3>One thing at a time</h3><p>Single-question screens with big tap targets.</p></article>
       </div>
     </div>
   </section>

@@ -1,5 +1,5 @@
 ---
-import { demoEmoji as emoji } from '../../lib/url';
+import Icon from '../Icon.astro';
 const months = [['Jul', 62, 18], ['Aug', 48, 10], ['Sep', 75, 22], ['Oct', 58, 30], ['Nov', 90, 12], ['Dec', 70, 26]];
 ---
 
@@ -12,7 +12,7 @@ const months = [['Jul', 62, 18], ['Aug', 48, 10], ['Sep', 75, 22], ['Oct', 58, 3
 <main id="top">
   <section class="hs-hero d-wrap" id="try">
     <div class="hs-hero__copy">
-      <p class="hs-pill"><img src={emoji('sparkles')} alt="" width="20" height="20" /> GST-ready for Indian freelancers</p>
+      <p class="hs-pill"><Icon name="sparkle" weight="duotone" size={20} /> GST-ready for Indian freelancers</p>
       <h1>Send a proper GST invoice in <span>30 seconds.</span></h1>
       <p class="hs-sub">CGST, SGST or IGST worked out for you. Know who has paid, who hasn’t, and nudge them politely — without a spreadsheet.</p>
       <div class="hs-ctas"><a class="hs-btn" href="#price">Start free — no card</a><a class="hs-btn hs-btn--ghost" href="#dash">See the dashboard</a></div>
@@ -61,9 +61,9 @@ const months = [['Jul', 62, 18], ['Aug', 48, 10], ['Sep', 75, 22], ['Oct', 58, 3
   <section class="hs-remind d-wrap">
     <h2>Reminders that don’t burn bridges.</h2>
     <div class="hs-cards">
-      <article><img src={emoji('envelope')} alt="" width="48" height="48" /><b>Day 1 after due</b><p>“Hi Priya, a gentle reminder that invoice #HS-0138 for ₹18,000 was due yesterday. Here’s the UPI link again.”</p></article>
-      <article><img src={emoji('bell')} alt="" width="48" height="48" /><b>Day 7</b><p>“Hope the launch went well! Just checking on #HS-0138 — happy to resend anything you need.”</p></article>
-      <article><img src={emoji('handshake')} alt="" width="48" height="48" /><b>Day 15</b><p>“Could we agree on a date for #HS-0138? Splitting into two payments is fine too.”</p></article>
+      <article><Icon name="envelope-simple" weight="duotone" size={48} /><b>Day 1 after due</b><p>“Hi Priya, a gentle reminder that invoice #HS-0138 for ₹18,000 was due yesterday. Here’s the UPI link again.”</p></article>
+      <article><Icon name="bell-ringing" weight="duotone" size={48} /><b>Day 7</b><p>“Hope the launch went well! Just checking on #HS-0138 — happy to resend anything you need.”</p></article>
+      <article><Icon name="handshake" weight="duotone" size={48} /><b>Day 15</b><p>“Could we agree on a date for #HS-0138? Splitting into two payments is fine too.”</p></article>
     </div>
   </section>
 
