@@ -226,7 +226,7 @@ function renderReview(form: HTMLFormElement, steps: HTMLElement[], review: HTMLE
 function prefill(form: HTMLFormElement) {
   const q = new URLSearchParams(location.search);
   const svc = q.get('service');
-  if (svc) form.querySelectorAll<HTMLInputElement>(`[data-slug="${CSS.escape(svc)}"]`).forEach((el) => (el.checked = true));
+  if (svc) svc.split(',').forEach((one) => form.querySelectorAll<HTMLInputElement>(`[data-slug="${CSS.escape(one.trim())}"]`).forEach((el) => (el.checked = true)));
   ['plan', 'url', 'message'].forEach((k) => {
     const v = q.get(k);
     const el = form.querySelector<HTMLInputElement>(`[name="${k}"]`);
