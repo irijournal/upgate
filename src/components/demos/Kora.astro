@@ -46,8 +46,8 @@ const credits = ['textiles-14', ...looks.map((l) => l.k), ...steps.map((st) => s
       <h2>The lookbook</h2>
       <div class="ko-dyes" role="radiogroup" aria-label="Colourway">
         <span>Dye:</span>
-        <button role="radio" aria-checked="true" data-hue="0" style="--c:#2e3a8c">Indigo</button>
-        <button role="radio" aria-checked="false" data-hue="140" style="--c:#b23a3a">Madder</button>
+        <button role="radio" aria-checked="true" data-hue="0" style="--c:#0e4573">Indigo</button>
+        <button role="radio" aria-checked="false" data-hue="140" style="--c:#26689c">Madder</button>
         <button role="radio" aria-checked="false" data-hue="170" style="--c:#e9b845">Haldi</button>
       </div>
     </div>
@@ -79,13 +79,13 @@ const credits = ['textiles-14', ...looks.map((l) => l.k), ...steps.map((st) => s
 </main>
 
 <style is:global>
-  .demo--kora-threads { --indigo: #2e3a8c; --madder: #b23a3a; --haldi: #e9b845; --hue: 0deg; }
+  .demo--kora-threads { --indigo: #0e4573; --madder: #26689c; --haldi: #e9b845; --hue: 0deg; }
   .demo--kora-threads h1, .demo--kora-threads h2, .ko-logo { font-family: var(--display); font-weight: 500; }
-  .ko-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 40px; border-bottom: 1px solid #111; }
+  .ko-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 40px; border-bottom: 1px solid #020e32; }
   .ko-logo { font-size: 24px; letter-spacing: .3em; }
   .ko-logo span { font-family: var(--text); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
   .ko-nav nav { display: flex; gap: 30px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
-  .ko-hero { padding: 30px 40px 70px; border-bottom: 1px solid #111; }
+  .ko-hero { padding: 30px 40px 70px; border-bottom: 1px solid #020e32; }
   .ko-season { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
   .ko-word { font-size: clamp(90px, 26vw, 420px); line-height: .78; letter-spacing: -.02em; margin: 10px 0 30px; font-weight: 400; }
   .ko-hero__row { display: grid; grid-template-columns: 1fr .7fr 1fr; gap: 30px; align-items: end; }
@@ -95,35 +95,35 @@ const credits = ['textiles-14', ...looks.map((l) => l.k), ...steps.map((st) => s
   .ko-hero__img, .ko-card__img { overflow: hidden; cursor: zoom-in; }
   .ko-hero__img img, .ko-card__img img { width: 100%; height: 100%; object-fit: cover; filter: hue-rotate(var(--hue)); transform-origin: var(--ox, 50%) var(--oy, 50%); transition: filter .6s, transform .5s cubic-bezier(.2, .8, .2, 1); }
   [data-weave]:hover img { transform: scale(2.2); }
-  [data-weave]::after { content: 'Hover to see the weave'; position: absolute; left: 10px; bottom: 10px; padding: 4px 8px; background: rgba(17, 17, 17, .72); color: #efeae0; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; transition: opacity .3s; pointer-events: none; }
+  [data-weave]::after { content: 'Hover to see the weave'; position: absolute; left: 10px; bottom: 10px; padding: 4px 8px; background: rgba(2, 14, 50, .72); color: #eaebe4; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; transition: opacity .3s; pointer-events: none; }
   [data-weave]:hover::after { opacity: 0; }
   [data-weave] { position: relative; }
   .ko-card:not(:first-child) [data-weave]::after { display: none; }
-  .ko-cta { justify-self: end; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; border-bottom: 2px solid #111; padding-bottom: 4px; }
+  .ko-cta { justify-self: end; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; border-bottom: 2px solid #020e32; padding-bottom: 4px; }
   [data-dye] { transition: background .6s; }
-  .ko-look { padding: 70px 0 70px 40px; border-bottom: 1px solid #111; }
+  .ko-look { padding: 70px 0 70px 40px; border-bottom: 1px solid #020e32; }
   .ko-look__head { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding-right: 40px; margin-bottom: 30px; flex-wrap: wrap; }
   .ko-look h2, .ko-loom h2 { font-size: clamp(50px, 6vw, 96px); line-height: .9; }
   .ko-dyes { display: flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
-  .ko-dyes button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #111; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .ko-dyes button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #020e32; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
   .ko-dyes button::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
-  .ko-dyes button[aria-checked='true'] { background: #111; color: #efeae0; }
+  .ko-dyes button[aria-checked='true'] { background: #020e32; color: #eaebe4; }
   .ko-track { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
   .ko-card { flex: 0 0 clamp(260px, 26vw, 380px); scroll-snap-align: start; }
   .ko-card__img { aspect-ratio: .78; background: var(--indigo); display: grid; place-items: center; }
-  .ko-card:nth-child(even) .ko-card__img { background: #d9d2c3; }
-  .ko-card figcaption { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; padding: 14px 0; border-bottom: 1px solid #111; align-items: baseline; }
+  .ko-card:nth-child(even) .ko-card__img { background: #d0d3d3; }
+  .ko-card figcaption { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; padding: 14px 0; border-bottom: 1px solid #020e32; align-items: baseline; }
   .ko-card figcaption span { font-size: 12px; font-weight: 700; }
   .ko-card figcaption b { font-family: var(--display); font-size: 22px; font-weight: 500; }
   .ko-card figcaption i { font-style: normal; font-size: 15px; }
   .ko-loom { padding: 80px 40px; }
   .ko-loom em { color: var(--madder); }
-  .ko-loom ol { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid #111; }
+  .ko-loom ol { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid #020e32; }
   .ko-loom li { padding: 28px 24px 0 0; display: grid; gap: 8px; }
-  .ko-loom li + li { padding-left: 24px; border-left: 1px solid #111; }
-  .ko-loom img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; filter: hue-rotate(var(--hue)); transition: filter .6s; box-shadow: 0 0 0 1px #111; }
+  .ko-loom li + li { padding-left: 24px; border-left: 1px solid #020e32; }
+  .ko-loom img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; filter: hue-rotate(var(--hue)); transition: filter .6s; box-shadow: 0 0 0 1px #020e32; }
   .ko-loom b { font-family: var(--display); font-size: 34px; font-weight: 500; }
-  .ko-foot { padding: 20px 40px 100px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border-top: 1px solid #111; }
+  .ko-foot { padding: 20px 40px 100px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border-top: 1px solid #020e32; }
   .ko-credit { margin-top: 14px; font-size: 12px; letter-spacing: 0; text-transform: none; line-height: 1.6; max-width: 120ch; }
   .ko-credit a { text-decoration: underline; text-underline-offset: 2px; }
   @media (max-width: 860px) {
@@ -136,7 +136,7 @@ const credits = ['textiles-14', ...looks.map((l) => l.k), ...steps.map((st) => s
 
 <script>
   const body = document.body;
-  const dyeBg: Record<string, string> = { '0': '#2e3a8c', '140': '#b23a3a', '170': '#e9b845' };
+  const dyeBg: Record<string, string> = { '0': '#0e4573', '140': '#26689c', '170': '#e9b845' };
   document.querySelectorAll<HTMLButtonElement>('[data-hue]').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('[data-hue]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
     body.style.setProperty('--hue', `${b.dataset.hue}deg`);
