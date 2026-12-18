@@ -377,6 +377,50 @@ export const PROJECTS: Project[] = [
     deliverables: ['Brand identity', 'Plant matcher', 'Subscription page', 'Care-card design', 'Email templates'],
     measure: ['Matcher completion rate', 'Subscription conversion', 'Plants still alive at 90 days (survey)'],
   },
+  {
+    slug: 'kadam',
+    concept: true,
+    name: 'Kadam',
+    tagline: 'New shoes, cut from a thousand years of old ones.',
+    industry: 'D2C · footwear',
+    place: 'Jaipur (fictional)',
+    year: '2026',
+    services: ['branding-identity', 'ecommerce-online-stores', '3d-animated-websites'],
+    emoji: 'running-shoe',
+    emojis: ['running-shoe', 'sneaker', 'sparkles', 'package', 'star'],
+    palette: [
+      { name: 'Plaster', hex: '#E9E4DC' },
+      { name: 'Vitrine', hex: '#8C8780' },
+      { name: 'Rouge', hex: '#C2626E' },
+      { name: 'Gilt', hex: '#B08D4E' },
+      { name: 'Ink', hex: '#1C1916' },
+    ],
+    ink: '#1C1916',
+    bg: '#E9E4DC',
+    accent: '#C2626E',
+    fonts: { display: 'Bodoni Moda', text: 'Familjen Grotesk' },
+    summary:
+      'A footwear label that studies old shoes in museum collections and makes new ones from what they teach. The launch site is a walk through an archive that ends at a waitlist, not a price tag.',
+    challenge:
+      'A new shoe brand has no reviews, no history and no reason to be trusted yet. Kadam’s answer was to borrow a long memory: show the old shoes that shaped each design, and let people queue for the first pairs before a single price is set.',
+    approach: [
+      'Built the site around a real archive: museum objects, each with its full credit, standing in for the brand’s research shelf.',
+      'Turned scrolling into a walk through time, from a Liao-dynasty boot to a Venetian slipper to a St Petersburg miniature.',
+      'Made the collection a cabinet of drawers you open one by one, with a loupe for the stitching.',
+      'Ended with a fitting-room waitlist: size, width and a vote on which shoe gets made first.',
+    ],
+    direction:
+      'Museum plaster and vitrine grey, so the photographs feel at home. A rouge taken from the Venetian slippers, and Bodoni Moda for the voice of an old catalogue.',
+    experience: [
+      { title: 'The vitrine', text: 'The hero is a glass case that tilts toward your cursor, with a glare that follows the light.' },
+      { title: 'Walk through time', text: 'Eight shoes, nine hundred years, one scroll. The year counts up as you walk.' },
+      { title: 'Cabinet of drawers', text: 'Twelve drawers, each with a museum label. Open one to see the shoe through a loupe.' },
+      { title: 'Fitting-room waitlist', text: 'UK size, width and a vote on what gets made first, with no price talk until launch.' },
+    ],
+    build: ['Astro', 'Scroll-driven scenes', 'CSS 3D', 'Open-access museum images', 'Waitlist form'],
+    deliverables: ['Brand identity', 'Launch website', 'Archive photography direction', 'Waitlist + email flow', 'Packaging labels'],
+    measure: ['Waitlist sign-ups per week', 'Drawers opened per visit', 'Vote split on the first shoe'],
+  },
 ];
 
 export const projectBySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug);

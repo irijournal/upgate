@@ -45,7 +45,9 @@ const extras: Card[] = [
   { tag: 'Notes', title: 'The journal', line: 'Honest writing, and two walls of moving paintings', desc: 'Practical notes on websites, brands and growth, plus the painting room and the moving pictures from our moodboard.', accent: '#b35aa8', links: [{ label: 'Read the journal', href: url('journal/') }] },
   { tag: 'Open slot', title: 'Your project', line: 'This card is waiting for a real name. Yours?', desc: 'Every card up here is either a service or a concept we made up. The first real client gets this spot. We start with a free demo and a conversation.', accent: '#e9b845', links: [{ label: 'Book a demo & discuss', href: url('contact/') }] },
 ];
-const cards: Card[] = [...services, ...concepts.slice(0, 6), ...concepts.slice(6), ...extras].slice(0, 18);
+// 6 × 3 cards fit the arc; if the concepts grow, the journal card steps aside so “Your project” stays.
+const room = 18 - services.length - concepts.length;
+const cards: Card[] = [...services, ...concepts, ...(room >= extras.length ? extras : extras.filter((e) => e.title !== 'The journal'))].slice(0, 18);
 ---
 
 <section class="look" data-lookout aria-labelledby="look-title">

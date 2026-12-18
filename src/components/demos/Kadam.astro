@@ -1,0 +1,667 @@
+---
+/**
+ * KADAM — concept footwear label (fictional).
+ * Every photograph is a real museum object from The Cleveland Museum of Art's Open Access
+ * collection (CC0). The objects stand in for the brand's "archive"; none of them is for sale.
+ */
+import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import { url } from '../../lib/url';
+import museum from '../../data/museum.json';
+
+type Obj = { title: string; date: string; culture: string; url: string; w: number; h: number };
+const MUS = museum as unknown as Record<string, Obj>;
+const src = (k: string) => url(`demos/m/${k}.webp`);
+
+type Drawer = { k: string; no: string; title: string; place: string; date: string; era: string; note: string; short?: string };
+const drawers: Drawer[] = [
+  { k: 'shoes-34', no: '01', title: 'Pair of Boots', place: 'Northern China, Liao dynasty', date: '907–1125', era: 'early', note: 'A tall, soft shaft, embroidered from top to toe. The oldest pair in the drawer.' },
+  { k: 'shoes-33', no: '02', title: 'Gilt-bronze Boot', place: 'Northern China, Liao dynasty', date: '907–1125', era: 'early', note: 'A boot cast in gilded bronze. Proof that a good shape survives any material.' },
+  { k: 'shoes-29', no: '03', title: 'Pair of Slippers', place: 'Venice', date: 'early 1700s', era: '1700', note: 'A pointed toe, rose satin, and silver flowers stitched over the top.' },
+  { k: 'shoes-26', no: '04', title: 'Slipper, one of a pair', place: 'Venice', date: 'early 1700s', era: '1700', note: 'The other Venetian pair. Put the loupe over the toe and follow the stitching.' },
+  { k: 'shoes-20', no: '05', title: 'Box in Form of Shoe', place: 'England or France', date: 'mid-1700s', era: '1700', note: 'Not a shoe at all: a painted box made in the shape of one.' },
+  { k: 'shoes-25', no: '06', title: 'Slipper', place: 'Massachusetts', date: 'c. 1769', era: '1700', note: 'A long, low slipper in cream, with a heel you barely notice.' },
+  { k: 'shoes-11', no: '07', title: 'Shoe', place: 'China, Qing dynasty', date: '1800s', era: '1800', note: 'A deep white sole under a red, embroidered upper.' },
+  { k: 'shoes-15', no: '08', title: 'Sandal or Clog', place: 'Democratic Republic of Congo', short: 'DR Congo', date: 'c. 1800s', era: '1800', note: 'A carved wooden sole on two blocks. The post is carved too; look closer.' },
+  { k: 'shoes-7', no: '09', title: 'Sandal or Clog', place: 'Democratic Republic of Congo', short: 'DR Congo', date: 'c. 1800s', era: '1800', note: 'A carved wooden sole on two blocks, held on by a single post.' },
+  { k: 'shoes-2', no: '10', title: 'Pair of Shoes', place: 'Philippines', date: '1850–1932', era: '1800', note: 'An openwork upper you can see the light through.' },
+  { k: 'shoes-18', no: '11', title: 'Shoe, one of a pair', place: 'Philippines', date: '1850–1932', era: '1800', note: 'The same openwork, seen from the side. Count the rows if you can.' },
+  { k: 'shoes-1', no: '12', title: 'Miniature Shoe', place: 'St Petersburg', date: 'c. 1895–1900', era: '1800', note: 'A heel small enough to sit in your palm, scrolled in gold.' },
+];
+const byKey = (k: string) => drawers.find((d) => d.k === k)!;
+
+// The walk: one object per step, oldest first. `year` is the first year of the museum's date.
+const walk = [
+  { k: 'shoes-34', year: 907, kept: 'A tall, soft shaft, embroidered from top to toe.', became: 'The Liao', what: 'an ankle boot in brushed suede' },
+  { k: 'shoes-29', year: 1700, kept: 'A pointed toe, rose satin, silver flowers over the top.', became: 'The Venice', what: 'a backless mule in rouge' },
+  { k: 'shoes-20', year: 1750, kept: 'A shoe made as a keepsake box, painted with flowers.', became: 'The box', what: 'a shoebox worth keeping' },
+  { k: 'shoes-25', year: 1769, kept: 'A long, low line and a heel you barely notice.', became: 'The 1769', what: 'a flat for long days' },
+  { k: 'shoes-11', year: 1800, kept: 'A deep white sole under a red upper.', became: 'The Qing', what: 'a platform loafer' },
+  { k: 'shoes-7', year: 1800, kept: 'A carved sole, held on by one post between the toes.', became: 'The Post', what: 'a toe-post sandal' },
+  { k: 'shoes-2', year: 1850, kept: 'An openwork upper you can see the light through.', became: 'The Lattice', what: 'a summer loafer' },
+  { k: 'shoes-1', year: 1895, kept: 'A curved heel, small and scrolled in gold.', became: 'The Petersburg', what: 'a curved heel for evenings' },
+].map((w) => ({ ...w, ...byKey(w.k) }));
+
+const firsts = [
+  { v: 'venice', k: 'shoes-29', name: 'The Venice', what: 'Backless mule' },
+  { v: 'liao', k: 'shoes-34', name: 'The Liao', what: 'Ankle boot' },
+  { v: '1769', k: 'shoes-25', name: 'The 1769', what: 'Everyday flat' },
+  { v: 'petersburg', k: 'shoes-1', name: 'The Petersburg', what: 'Curved heel' },
+];
+const sizes = ['3', '3.5', '4', '4.5', '5', '5.5', '6', '6.5', '7', '7.5', '8', '9', '10', '11'];
+const hero = MUS['shoes-29'];
+const first = drawers[2];
+---
+
+<header class="kd-nav">
+  <a class="kd-logo" href="#top">KADAM</a>
+  <nav aria-label="Kadam">
+    <a href="#walk">The walk</a>
+    <a href="#archive">The archive</a>
+    <a href="#fitting">Fitting room</a>
+  </nav>
+  <a class="kd-pill" href="#fitting">Join the waitlist</a>
+</header>
+
+<main id="top">
+  <section class="kd-hero" data-hero>
+    <p class="kd-mast" aria-hidden="true">KADAM</p>
+    <div class="kd-hero__grid">
+    <div class="kd-hero__l">
+      <p class="kd-mono kd-kicker">कदम means a step<br />Archive footwear · Jaipur (fictional)</p>
+      <h1>A thousand years of walking, <em>re-cut for Monday.</em></h1>
+    </div>
+    <div class="kd-case" data-case>
+      <div class="kd-glass">
+        <img src={src('shoes-29')} alt="A pair of rose satin slippers with silver embroidery, Venice, early 1700s" width={hero.w} height={hero.h} fetchpriority="high" />
+        <span class="kd-glass__sheen" aria-hidden="true"></span>
+        <span class="kd-glass__glare" aria-hidden="true"></span>
+      </div>
+      <div class="kd-plinth">
+        <p class="kd-tag">
+          <span class="kd-mono">Pl. 03 · Venice, early 1700s</span>
+          <b>Pair of Slippers</b>
+          <a class="kd-mono" href={hero.url} target="_blank" rel="noopener">The Cleveland Museum of Art · CC0 ↗</a>
+        </p>
+      </div>
+    </div>
+    <div class="kd-hero__r">
+      <div class="kd-hero__cta">
+        <p>We study old shoes in museum collections and make new ones from what they teach us. Drop 01 is being made now.</p>
+        <div class="kd-btns">
+          <a class="kd-btn" href="#fitting">Join the waitlist</a>
+          <a class="kd-btn kd-btn--line" href="#archive">Open the archive</a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <div class="kd-band" aria-hidden="true">
+    <div class="kd-band__in">
+      {[0, 1].map(() => <span>{walk.map((w) => <>{w.became} <i>✦</i> </>)}</span>)}
+    </div>
+  </div>
+
+  <section class="kd-walk" id="walk" data-walk style={`--n:${walk.length}`}>
+    <div class="kd-walk__stage">
+      <div class="kd-walk__text">
+        <p class="kd-mono kd-walk__step">Step <b data-step>01</b> of {String(walk.length).padStart(2, '0')}</p>
+        <p class="kd-year" data-year aria-hidden="true">{walk[0].year}</p>
+        <ol class="kd-walk__copy">
+          {
+            walk.map((w, i) => (
+              <li class={i === 0 ? 'is-on' : ''} data-walk-copy>
+                <p class="kd-mono">{w.date} · {w.place}</p>
+                <h2>{w.title}</h2>
+                <p class="kd-kept"><span>What we kept</span><span class="kd-v">{w.kept}</span></p>
+                <p class="kd-became"><span>What it became</span><span class="kd-v"><b>{w.became}</b>, {w.what}.</span></p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="kd-walk__pics">
+        {
+          walk.map((w, i) => (
+            <figure class={i === 0 ? 'is-on' : ''} data-walk-pic>
+              <img src={src(w.k)} alt={`${w.title}, ${w.place}, ${w.date}`} width={MUS[w.k].w} height={MUS[w.k].h} loading={i < 2 ? 'eager' : 'lazy'} />
+            </figure>
+          ))
+        }
+        <span class="kd-walk__spot" aria-hidden="true"></span>
+      </div>
+      <ol class="kd-walk__dots" aria-hidden="true">
+        {walk.map((w, i) => <li class={i === 0 ? 'is-on' : ''} data-walk-dot><span>{String(i + 1).padStart(2, '0')}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="kd-archive" id="archive">
+    <div class="kd-archive__head">
+      <p class="kd-mono">The archive · 12 drawers</p>
+      <h2>Open a drawer. <em>Take your time.</em></h2>
+      <div class="kd-era" role="group" aria-label="Show drawers from">
+        <button type="button" data-era="all" aria-pressed="true">All</button>
+        <button type="button" data-era="early" aria-pressed="false">Before 1700</button>
+        <button type="button" data-era="1700" aria-pressed="false">1700s</button>
+        <button type="button" data-era="1800" aria-pressed="false">1800s</button>
+      </div>
+    </div>
+    <div class="kd-archive__grid">
+      <div class="kd-cabinet">
+        {
+          drawers.map((d, i) => (
+            <button
+              type="button"
+              class:list={['kd-drawer', { 'is-open': i === 2 }]}
+              data-drawer={d.k}
+              data-era-of={d.era}
+              data-no={d.no}
+              data-title={d.title}
+              data-place={d.place}
+              data-date={d.date}
+              data-note={d.note}
+              data-src={src(d.k)}
+              data-url={MUS[d.k].url}
+              data-w={MUS[d.k].w}
+              data-h={MUS[d.k].h}
+              aria-pressed={i === 2 ? 'true' : 'false'}
+              aria-label={`Drawer ${d.no}: ${d.title}, ${d.place}, ${d.date}`}
+            >
+              <img src={src(d.k)} alt="" width={MUS[d.k].w} height={MUS[d.k].h} loading="lazy" />
+              <span class="kd-front">
+                <span class="kd-holder kd-mono">
+                  <b>No. {d.no}</b>
+                  {d.short ?? d.place.split(',')[0]}
+                </span>
+                <span class="kd-pull"></span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+      <aside class="kd-viewer" data-viewer aria-live="polite">
+        <div class="kd-lensbox" data-lensbox style={`aspect-ratio:${MUS[first.k].w}/${MUS[first.k].h}`}>
+          <img data-v-img src={src(first.k)} alt={`${first.title}, ${first.place}, ${first.date}`} width={MUS[first.k].w} height={MUS[first.k].h} />
+          <span class="kd-lens" data-lens aria-hidden="true"></span>
+          <span class="kd-lenshint kd-mono" aria-hidden="true">Hover for the loupe</span>
+        </div>
+        <p class="kd-mono kd-viewer__no" data-v-no>No. {first.no} · {first.place} · {first.date}</p>
+        <h3 data-v-title>{first.title}</h3>
+        <p class="kd-viewer__note" data-v-note>{first.note}</p>
+        <a class="kd-mono kd-viewer__src" data-v-url href={MUS[first.k].url} target="_blank" rel="noopener">The Cleveland Museum of Art · Open Access, CC0 ↗</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="kd-fit" id="fitting">
+    <div class="kd-fit__head">
+      <p class="kd-mono">The fitting room · Drop 01</p>
+      <h2>Tell us your size. <em>We’ll tell you when.</em></h2>
+      <p>First pairs go to the waitlist, in the order you joined. No deposit and no spam: one email when your size is ready.</p>
+    </div>
+    <form class="kd-form" data-fit novalidate>
+      <fieldset>
+        <legend><span class="kd-mono">01</span> Your size, UK</legend>
+        <div class="kd-chips kd-chips--size">
+          {sizes.map((s) => <label class="kd-chip"><input type="radio" name="size" value={s} required /><span>{s}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="kd-mono">02</span> Your width</legend>
+        <div class="kd-chips">
+          {['Narrow', 'Regular', 'Wide'].map((w) => <label class="kd-chip kd-chip--wide"><input type="radio" name="width" value={w} checked={w === 'Regular'} /><span>{w}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="kd-mono">03</span> Which should we make first?</legend>
+        <div class="kd-votes">
+          {
+            firsts.map((f, i) => (
+              <label class="kd-vote">
+                <input type="radio" name="first" value={f.name} checked={i === 0} />
+                <img src={src(f.k)} alt="" width={MUS[f.k].w} height={MUS[f.k].h} loading="lazy" />
+                <span><b>{f.name}</b>{f.what}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      <div class="kd-send">
+        <label class="kd-email"><span class="kd-mono">04 · Email</span><input type="email" name="email" placeholder="you@example.com" autocomplete="email" required /></label>
+        <button class="kd-btn" type="submit">Join the waitlist</button>
+      </div>
+      <p class="kd-err" data-err hidden></p>
+    </form>
+    <div class="kd-ticket" data-ticket hidden>
+      <p class="kd-mono">Kadam · waitlist ticket</p>
+      <p class="kd-ticket__big">You’re on the list.</p>
+      <dl>
+        <div><dt>Size</dt><dd data-t-size>—</dd></div>
+        <div><dt>Width</dt><dd data-t-width>—</dd></div>
+        <div><dt>First vote</dt><dd data-t-first>—</dd></div>
+      </dl>
+      <p class="kd-mono kd-ticket__fine">Demo only: nothing was sent anywhere.</p>
+      <button type="button" class="kd-btn kd-btn--line" data-edit>Change my answers</button>
+    </div>
+  </section>
+
+  <footer class="kd-foot">
+    <p class="kd-foot__mark">KADAM</p>
+    <div class="kd-foot__credits">
+      <p class="kd-mono">Photographs</p>
+      <p>
+        Every shoe on this page is a real object from <a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener">The Cleveland Museum of Art’s Open Access</a> collection, released under CC0. They stand in for a fictional brand’s research archive and are not for sale.
+      </p>
+      <ul>
+        {drawers.map((d) => <li><a href={MUS[d.k].url} target="_blank" rel="noopener">{MUS[d.k].title}</a>, {MUS[d.k].date}</li>)}
+      </ul>
+    </div>
+  </footer>
+</main>
+
+<style>
+  :global(body.demo--kadam) {
+    --plaster: #e9e4dc;
+    --plinth: #dcd4c8;
+    --vit: #8c8780;
+    --rouge: #c2626e;
+    --gilt: #b08d4e;
+    --ink: #1c1916;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    overflow-x: clip;
+  }
+  .kd-mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+  em { font-style: italic; }
+
+  /* nav */
+  .kd-nav {
+    position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    padding: 14px clamp(18px, 4vw, 48px); background: color-mix(in srgb, var(--plaster) 86%, transparent); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(28, 25, 22, 0.12);
+  }
+  .kd-logo { font-family: var(--display); font-weight: 600; letter-spacing: 0.32em; font-size: 18px; }
+  .kd-nav nav { display: flex; gap: 26px; font-size: 14px; }
+  .kd-nav nav a { position: relative; }
+  .kd-nav nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+  .kd-nav nav a:hover::after { transform: scaleX(1); }
+  .kd-pill { padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--plaster); font-size: 14px; font-weight: 600; }
+
+  /* hero */
+  .kd-hero { position: relative; padding: clamp(10px, 2vw, 24px) clamp(18px, 4vw, 48px) 56px; }
+  .kd-mast {
+    font-family: var(--display); font-weight: 500; font-size: clamp(92px, 23.5vw, 400px); line-height: 0.8; letter-spacing: 0.015em;
+    text-align: center; margin: 0.06em 0 0; color: var(--ink); user-select: none;
+  }
+  .kd-hero__grid { display: grid; grid-template-columns: 1fr minmax(0, 560px) 1fr; gap: clamp(20px, 3vw, 48px); align-items: end; }
+  .kd-hero__l { display: grid; gap: 18px; padding-bottom: 6px; }
+  .kd-hero__r { padding-bottom: 6px; justify-self: end; }
+  .kd-case { position: relative; z-index: 2; width: 100%; margin: -9.5vw auto 0; perspective: 1200px; --rx: 0deg; --ry: 0deg; --gx: 30%; --gy: 20%; }
+  .kd-glass {
+    position: relative; aspect-ratio: 900 / 659; border-radius: 3px; overflow: hidden; transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    box-shadow: 0 0 0 3px #26221e, 0 40px 70px -30px rgba(28, 25, 22, 0.55);
+  }
+  .kd-glass::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), inset 0 0 40px rgba(255, 255, 255, 0.12); }
+  .kd-glass img { width: 100%; height: 100%; object-fit: cover; }
+  .kd-glass__sheen {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, 0.2) 24%, transparent 31%, transparent 58%, rgba(255, 255, 255, 0.12) 63%, transparent 70%);
+    mix-blend-mode: screen;
+  }
+  .kd-glass__glare { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.32), transparent 38%); mix-blend-mode: soft-light; }
+  .kd-plinth {
+    position: relative; margin: 7px -4% 0; height: clamp(70px, 9vw, 120px); background: linear-gradient(var(--plinth), #d3cabd);
+    box-shadow: 0 30px 40px -28px rgba(28, 25, 22, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6); display: grid; place-items: center;
+  }
+  .kd-tag { display: grid; gap: 2px; padding: 9px 14px; background: #f8f5ef; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08); text-align: left; font-size: 15px; }
+  .kd-tag .kd-mono { font-size: 10px; opacity: 0.75; }
+  .kd-tag b { font-family: var(--display); font-weight: 500; font-size: 19px; }
+  .kd-tag a:hover { color: var(--rouge); }
+    .kd-kicker { line-height: 1.7; }
+  .kd-hero h1 { font-family: var(--display); font-weight: 500; font-size: clamp(32px, 3.3vw, 52px); line-height: 1.02; letter-spacing: -0.01em; }
+  .kd-hero h1 em { color: var(--rouge); }
+  .kd-hero__cta p { font-size: 16px; max-width: 30ch; }
+  .kd-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .kd-btn {
+    display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border-radius: 999px; background: var(--ink); color: var(--plaster);
+    font-weight: 600; font-size: 15px; border: 1px solid var(--ink); transition: background 0.25s, color 0.25s, transform 0.25s;
+  }
+  .kd-btn:hover { background: var(--rouge); border-color: var(--rouge); transform: translateY(-2px); }
+  .kd-btn--line { background: transparent; color: var(--ink); }
+  .kd-btn--line:hover { color: var(--plaster); }
+
+  /* marquee band */
+  .kd-band { overflow: hidden; background: var(--ink); color: var(--plaster); padding: 14px 0; }
+  .kd-band__in { display: flex; width: max-content; animation: kd-band 38s linear infinite; }
+  .kd-band span { font-family: var(--display); font-style: italic; font-size: clamp(22px, 2.6vw, 36px); white-space: nowrap; padding-right: 0.4em; }
+  .kd-band i { font-style: normal; color: var(--gilt); font-size: 0.6em; vertical-align: middle; margin: 0 0.5em; }
+  @keyframes kd-band { to { transform: translateX(-50%); } }
+
+  /* the walk */
+  .kd-walk { position: relative; height: calc(var(--n) * 70svh + 100svh); background: var(--ink); color: var(--plaster); }
+  .kd-walk__stage {
+    position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: 1fr 1.25fr; grid-template-rows: 1fr auto; gap: 0 clamp(20px, 4vw, 64px);
+    padding: clamp(70px, 9vh, 100px) clamp(18px, 4vw, 56px) 30px; overflow: hidden;
+  }
+  .kd-walk__text { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+  .kd-walk__step b { color: var(--gilt); font-weight: 500; }
+  .kd-year {
+    font-family: var(--display); font-weight: 500; font-size: clamp(96px, 15vw, 250px); line-height: 0.86; color: var(--gilt); font-variant-numeric: lining-nums;
+    margin: 10px 0 18px; letter-spacing: -0.02em;
+  }
+  .kd-walk__copy { list-style: none; padding: 0; margin: 0; display: grid; }
+  .kd-walk__copy li { grid-area: 1 / 1; opacity: 0; transform: translateY(18px); transition: opacity 0.5s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); pointer-events: none; }
+  .kd-walk__copy li.is-on { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.12s; }
+  .kd-walk__copy .kd-mono { opacity: 0.7; }
+  .kd-walk__copy h2 { font-family: var(--display); font-weight: 500; font-size: clamp(28px, 2.8vw, 42px); line-height: 1.05; margin: 8px 0 18px; }
+  .kd-kept, .kd-became { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(233, 228, 220, 0.18); font-size: 16px; max-width: 520px; }
+  .kd-kept > span:first-child, .kd-became > span:first-child { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.6; padding-top: 3px; }
+  .kd-became b { font-family: var(--display); font-style: italic; font-weight: 500; color: var(--rouge); font-size: 19px; }
+  .kd-walk__pics { position: relative; align-self: center; aspect-ratio: 4 / 3; width: 100%; max-height: 72svh; }
+  .kd-walk__pics figure {
+    position: absolute; inset: 0; margin: 0; clip-path: inset(100% 0 0 0); transition: clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  }
+  .kd-walk__pics figure.is-on { clip-path: inset(0 0 0 0); z-index: 1; }
+  .kd-walk__pics figure.was-on { clip-path: inset(0 0 0 0); z-index: 0; }
+  .kd-walk__pics img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .kd-walk__pics figure.is-on img { transform: scale(1); }
+  .kd-walk__spot { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse 70% 60% at 50% -5%, rgba(255, 244, 220, 0.2), transparent 70%); mix-blend-mode: screen; }
+  .kd-walk__dots { grid-column: 1 / -1; list-style: none; margin: 0; padding: 18px 0 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 6px; }
+  .kd-walk__dots li { border-top: 2px solid rgba(233, 228, 220, 0.2); padding-top: 8px; font-family: var(--mono); font-size: 11px; opacity: 0.55; transition: border-color 0.4s, opacity 0.4s; }
+  .kd-walk__dots li.is-on, .kd-walk__dots li.is-past { border-color: var(--gilt); opacity: 1; }
+
+  :global(body.shooting) .kd-walk { height: auto; }
+  :global(body.shooting) .kd-walk__stage { position: relative; }
+
+  /* the archive */
+  .kd-archive { padding: clamp(70px, 10vw, 130px) clamp(18px, 4vw, 48px); }
+  .kd-archive__head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px 24px; margin-bottom: 30px; }
+  .kd-archive__head .kd-mono { grid-column: 1 / -1; }
+  .kd-archive h2, .kd-fit h2 { font-family: var(--display); font-weight: 500; font-size: clamp(36px, 5vw, 76px); line-height: 1; letter-spacing: -0.01em; }
+  .kd-archive h2 em, .kd-fit h2 em { color: var(--rouge); }
+  .kd-era { display: flex; gap: 6px; flex-wrap: wrap; }
+  .kd-era button { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(28, 25, 22, 0.3); font-size: 14px; transition: background 0.2s, color 0.2s; }
+  .kd-era button[aria-pressed='true'] { background: var(--ink); color: var(--plaster); border-color: var(--ink); }
+  .kd-archive__grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(20px, 3vw, 44px); align-items: start; }
+  .kd-cabinet {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; border-radius: 6px;
+    background: linear-gradient(#cdc4b6, #c2b8a8); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -3px 0 rgba(0, 0, 0, 0.08), 0 30px 50px -30px rgba(28, 25, 22, 0.5);
+  }
+  .kd-drawer {
+    position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 3px; background: #3b352f; padding: 0;
+    box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.45); transition: opacity 0.35s, filter 0.35s;
+  }
+  .kd-drawer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.25; transition: opacity 0.5s; }
+  .kd-front {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 7%; padding-top: 6%;
+    background: linear-gradient(#ece6dc, #ddd5c8); box-shadow: inset 0 0 0 1px rgba(28, 25, 22, 0.1), inset 0 -4px 0 rgba(28, 25, 22, 0.07), 0 6px 14px rgba(0, 0, 0, 0.25);
+    transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.2, 1);
+  }
+  .kd-holder {
+    display: grid; gap: 1px; min-width: 62%; padding: 5px 8px; text-align: center; font-size: 10px; line-height: 1.3; color: #3b342c;
+    background: #f9f6f0; border: 2px solid var(--gilt); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  }
+  .kd-holder b { font-weight: 500; font-size: 11px; color: var(--ink); }
+  .kd-pull { width: 34%; height: 8px; border-radius: 6px; background: linear-gradient(#d6b878, #94733b); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3); }
+  .kd-drawer:hover .kd-front, .kd-drawer:focus-visible .kd-front { transform: translateY(9%); }
+  .kd-drawer.is-open img { opacity: 1; }
+  .kd-drawer.is-open .kd-front { transform: translateY(66%); }
+  .kd-drawer:focus-visible { outline: 2px solid var(--rouge); outline-offset: 3px; }
+  .kd-drawer.is-dim { opacity: 0.28; filter: grayscale(1); pointer-events: none; }
+  .kd-viewer { position: sticky; top: 84px; }
+  .kd-lensbox { position: relative; max-height: 62svh; margin: 0 auto; overflow: hidden; border-radius: 3px; cursor: none; box-shadow: 0 30px 60px -30px rgba(28, 25, 22, 0.55); background: #9a958e; }
+  .kd-lensbox img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s; }
+  .kd-lens {
+    position: absolute; width: 170px; height: 170px; left: 0; top: 0; border-radius: 50%; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(0.6);
+    transition: opacity 0.2s, transform 0.25s; background-repeat: no-repeat; box-shadow: 0 0 0 3px var(--gilt), 0 0 0 5px rgba(28, 25, 22, 0.85), 0 18px 30px rgba(0, 0, 0, 0.4);
+  }
+  .kd-lensbox.is-lens .kd-lens { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .kd-lenshint { position: absolute; left: 10px; bottom: 10px; padding: 5px 9px; border-radius: 999px; background: rgba(28, 25, 22, 0.75); color: var(--plaster); font-size: 10px; transition: opacity 0.3s; }
+  .kd-lensbox.is-lens .kd-lenshint { opacity: 0; }
+  .kd-viewer__no { margin-top: 16px; opacity: 0.7; }
+  .kd-viewer h3 { font-family: var(--display); font-weight: 500; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.05; margin: 6px 0 10px; }
+  .kd-viewer__note { max-width: 46ch; }
+  .kd-viewer__src { display: inline-block; margin-top: 14px; border-bottom: 1px solid currentColor; padding-bottom: 2px; font-size: 11px; }
+  .kd-viewer__src:hover { color: var(--rouge); }
+
+  /* fitting room */
+  .kd-fit { padding: clamp(70px, 10vw, 130px) clamp(18px, 4vw, 48px); background: #e1dad0; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(24px, 4vw, 70px); align-items: start; }
+  .kd-fit__head { position: sticky; top: 90px; display: grid; gap: 16px; }
+  .kd-fit__head p:last-child { max-width: 40ch; }
+  .kd-form, .kd-ticket { background: #f6f2ea; border-radius: 6px; padding: clamp(20px, 3vw, 36px); box-shadow: 0 30px 60px -40px rgba(28, 25, 22, 0.5); }
+  .kd-form fieldset { border: 0; padding: 0; margin: 0 0 26px; }
+  .kd-form legend { font-family: var(--display); font-size: 22px; margin-bottom: 12px; display: flex; gap: 10px; align-items: baseline; }
+  .kd-form legend .kd-mono { color: var(--rouge); }
+  .kd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kd-chip input, .kd-vote input { position: absolute; opacity: 0; pointer-events: none; }
+  .kd-chip span {
+    display: grid; place-items: center; min-width: 46px; height: 42px; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(28, 25, 22, 0.22);
+    font-family: var(--mono); font-size: 14px; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .kd-chips--size { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .kd-chips--size .kd-chip span { min-width: 0; padding: 0; }
+  .kd-chip--wide span { min-width: 96px; font-family: var(--text); }
+  .kd-chip input:checked + span { background: var(--ink); color: var(--plaster); border-color: var(--ink); }
+  .kd-chip input:focus-visible + span, .kd-vote input:focus-visible ~ span { outline: 2px solid var(--rouge); outline-offset: 2px; }
+  .kd-votes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .kd-vote { position: relative; display: grid; border-radius: 6px; overflow: hidden; border: 1px solid rgba(28, 25, 22, 0.18); cursor: pointer; background: #fff; transition: transform 0.25s, box-shadow 0.25s; }
+  .kd-vote img { aspect-ratio: 1; width: 100%; height: auto; object-fit: cover; }
+  .kd-vote span { display: grid; padding: 9px 10px 11px; font-size: 13px; line-height: 1.3; }
+  .kd-vote b { font-family: var(--display); font-weight: 500; font-size: 17px; }
+  .kd-vote:has(input:checked) { box-shadow: 0 0 0 2px var(--rouge); transform: translateY(-3px); }
+  .kd-vote:has(input:checked)::after { content: 'First'; position: absolute; top: 8px; right: 8px; padding: 3px 8px; border-radius: 999px; background: var(--rouge); color: #fff; font: 500 10px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+  .kd-send { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+  .kd-email { display: grid; gap: 6px; }
+  .kd-email input { font: inherit; padding: 13px 14px; border-radius: 8px; border: 1px solid rgba(28, 25, 22, 0.25); background: #fff; color: var(--ink); }
+  .kd-email input:focus { outline: 2px solid var(--rouge); outline-offset: 1px; }
+  .kd-err { margin-top: 12px; color: #a3343f; font-size: 14px; }
+  .kd-ticket { text-align: center; border: 1px dashed rgba(28, 25, 22, 0.35); }
+  .kd-ticket__big { font-family: var(--display); font-style: italic; font-size: clamp(36px, 4vw, 60px); color: var(--rouge); margin: 10px 0 20px; }
+  .kd-ticket dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 18px; }
+  .kd-ticket dl div { padding: 12px; border-top: 1px solid rgba(28, 25, 22, 0.2); }
+  .kd-ticket dt { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.6; }
+  .kd-ticket dd { margin: 4px 0 0; font-family: var(--display); font-size: 22px; }
+  .kd-ticket__fine { opacity: 0.6; margin-bottom: 16px; }
+  .kd-fit [hidden] { display: none !important; }
+
+  /* footer */
+  .kd-foot { background: var(--ink); color: var(--plaster); padding: 70px clamp(18px, 4vw, 48px) 110px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; }
+  .kd-foot__mark { font-family: var(--display); font-size: clamp(56px, 9vw, 140px); letter-spacing: 0.08em; line-height: 0.9; }
+  .kd-foot__credits { display: grid; gap: 12px; font-size: 15px; }
+  .kd-foot__credits a { border-bottom: 1px solid rgba(233, 228, 220, 0.35); }
+  .kd-foot__credits a:hover { color: var(--gilt); }
+  .kd-foot ul { columns: 2; padding: 0; list-style: none; font-size: 13px; opacity: 0.85; display: block; }
+  .kd-foot li { margin-bottom: 6px; break-inside: avoid; }
+
+  @media (max-width: 980px) {
+    .kd-hero__grid { grid-template-columns: 1fr; gap: 26px; }
+    .kd-case { order: -1; width: min(560px, 100%); margin-top: -6vw; }
+    .kd-hero__r { justify-self: start; }
+    .kd-archive__head { grid-template-columns: 1fr; }
+    .kd-walk__stage { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; padding-top: 70px; }
+    .kd-walk__pics { order: -1; max-height: 34svh; aspect-ratio: 4 / 3; justify-self: center; height: 34svh; width: auto; }
+    .kd-year { font-size: clamp(70px, 20vw, 120px); margin: 4px 0 8px; }
+    .kd-walk__text { justify-content: flex-start; padding-top: 14px; }
+    .kd-archive__grid, .kd-fit, .kd-foot { grid-template-columns: 1fr; }
+    .kd-viewer { position: relative; top: 0; order: -1; }
+    .kd-fit__head { position: static; }
+  }
+  @media (max-width: 640px) {
+    .kd-nav nav { display: none; }
+    .kd-case { margin-top: -2vw; }
+    .kd-tag { font-size: 13px; padding: 7px 10px; }
+    .kd-tag b { font-size: 16px; }
+    .kd-cabinet { gap: 7px; padding: 9px; }
+    .kd-holder { font-size: 8.5px; padding: 3px 4px; min-width: 76%; }
+    .kd-holder b { font-size: 9.5px; }
+    .kd-votes { grid-template-columns: repeat(2, 1fr); }
+    .kd-send { grid-template-columns: 1fr; }
+    .kd-kept, .kd-became { grid-template-columns: 1fr; gap: 4px; padding: 8px 0; font-size: 15px; }
+    .kd-walk__copy h2 { margin: 4px 0 8px; font-size: 26px; }
+    .kd-walk__dots span { display: none; }
+    .kd-ticket dl { grid-template-columns: 1fr; }
+    .kd-foot ul { columns: 1; }
+  }
+</style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* vitrine tilt + glare */
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const kase = document.querySelector<HTMLElement>('[data-case]');
+  if (hero && kase && !reduce && matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = kase.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      kase.style.setProperty('--ry', `${(x - 0.5) * 10}deg`);
+      kase.style.setProperty('--rx', `${(0.5 - y) * 7}deg`);
+      kase.style.setProperty('--gx', `${x * 100}%`);
+      kase.style.setProperty('--gy', `${y * 100}%`);
+    });
+    hero.addEventListener('pointerleave', () => {
+      ['--rx', '--ry'].forEach((v) => kase.style.setProperty(v, '0deg'));
+    });
+  }
+
+  /* the walk: scroll position → step */
+  const walk = document.querySelector<HTMLElement>('[data-walk]');
+  if (walk) {
+    const copies = [...walk.querySelectorAll<HTMLElement>('[data-walk-copy]')];
+    const pics = [...walk.querySelectorAll<HTMLElement>('[data-walk-pic]')];
+    const dots = [...walk.querySelectorAll<HTMLElement>('[data-walk-dot]')];
+    const yearEl = walk.querySelector<HTMLElement>('[data-year]')!;
+    const stepEl = walk.querySelector<HTMLElement>('[data-step]')!;
+    const years = [907, 1700, 1750, 1769, 1800, 1800, 1850, 1895];
+    const n = copies.length;
+    let cur = 0, shown = years[0], raf = 0;
+    const countTo = (to: number) => {
+      cancelAnimationFrame(raf);
+      const from = shown, t0 = performance.now(), dur = reduce ? 0 : 700;
+      const tick = (t: number) => {
+        const k = dur ? Math.min(1, (t - t0) / dur) : 1;
+        const e = 1 - Math.pow(1 - k, 3);
+        shown = Math.round(from + (to - from) * e);
+        yearEl.textContent = String(shown);
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    const set = (i: number) => {
+      if (i === cur) return;
+      pics.forEach((p, j) => { p.classList.toggle('was-on', j === cur); p.classList.toggle('is-on', j === i); });
+      copies.forEach((c, j) => c.classList.toggle('is-on', j === i));
+      dots.forEach((d, j) => { d.classList.toggle('is-on', j === i); d.classList.toggle('is-past', j < i); });
+      stepEl.textContent = String(i + 1).padStart(2, '0');
+      cur = i;
+      countTo(years[i]);
+    };
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const r = walk.getBoundingClientRect();
+        const span = walk.offsetHeight - innerHeight;
+        const p = Math.min(0.9999, Math.max(0, -r.top / span));
+        set(Math.floor(p * n));
+      });
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    onScroll();
+  }
+
+  /* the cabinet */
+  const drawers = [...document.querySelectorAll<HTMLButtonElement>('[data-drawer]')];
+  const v = {
+    box: document.querySelector<HTMLElement>('[data-lensbox]')!,
+    img: document.querySelector<HTMLImageElement>('[data-v-img]')!,
+    no: document.querySelector<HTMLElement>('[data-v-no]')!,
+    title: document.querySelector<HTMLElement>('[data-v-title]')!,
+    note: document.querySelector<HTMLElement>('[data-v-note]')!,
+    link: document.querySelector<HTMLAnchorElement>('[data-v-url]')!,
+    lens: document.querySelector<HTMLElement>('[data-lens]')!,
+  };
+  const show = (d: HTMLButtonElement) => {
+    const s = d.dataset;
+    v.img.style.opacity = '0';
+    setTimeout(() => {
+      v.box.style.aspectRatio = `${s.w} / ${s.h}`;
+      v.img.src = s.src!;
+      v.img.width = Number(s.w); v.img.height = Number(s.h);
+      v.img.alt = `${s.title}, ${s.place}, ${s.date}`;
+      v.no.textContent = `No. ${s.no} · ${s.place} · ${s.date}`;
+      v.title.textContent = s.title!;
+      v.note.textContent = s.note!;
+      v.link.href = s.url!;
+      v.img.style.opacity = '1';
+    }, reduce ? 0 : 180);
+  };
+  drawers.forEach((d) =>
+    d.addEventListener('click', () => {
+      drawers.forEach((o) => { o.classList.toggle('is-open', o === d); o.setAttribute('aria-pressed', String(o === d)); });
+      show(d);
+      if (matchMedia('(max-width: 980px)').matches) v.box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('[data-era]').forEach((b) =>
+    b.addEventListener('click', () => {
+      document.querySelectorAll('[data-era]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      const era = b.dataset.era;
+      drawers.forEach((d) => {
+        const off = era !== 'all' && d.dataset.eraOf !== era;
+        d.classList.toggle('is-dim', off);
+        d.tabIndex = off ? -1 : 0;
+      });
+    }),
+  );
+
+  /* the loupe */
+  const Z = 2.2;
+  if (matchMedia('(pointer: fine)').matches) {
+    v.box.addEventListener('pointerenter', () => v.box.classList.add('is-lens'));
+    v.box.addEventListener('pointerleave', () => v.box.classList.remove('is-lens'));
+    v.box.addEventListener('pointermove', (e) => {
+      const r = v.box.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top, half = 85;
+      v.lens.style.left = `${x}px`;
+      v.lens.style.top = `${y}px`;
+      v.lens.style.backgroundImage = `url("${v.img.currentSrc || v.img.src}")`;
+      v.lens.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`;
+      v.lens.style.backgroundPosition = `${-(x * Z - half)}px ${-(y * Z - half)}px`;
+    });
+  } else {
+    v.box.querySelector('.kd-lenshint')?.remove();
+    v.box.style.cursor = 'auto';
+  }
+
+  /* fitting room */
+  const form = document.querySelector<HTMLFormElement>('[data-fit]');
+  const ticket = document.querySelector<HTMLElement>('[data-ticket]');
+  const err = document.querySelector<HTMLElement>('[data-err]');
+  if (form && ticket && err) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const email = String(f.get('email') || '').trim();
+      const miss: string[] = [];
+      if (!f.get('size')) miss.push('pick your size');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) miss.push('add an email we can write to');
+      if (miss.length) { err.textContent = `Almost there: ${miss.join(' and ')}.`; err.hidden = false; return; }
+      err.hidden = true;
+      ticket.querySelector('[data-t-size]')!.textContent = `UK ${f.get('size')}`;
+      ticket.querySelector('[data-t-width]')!.textContent = String(f.get('width'));
+      ticket.querySelector('[data-t-first]')!.textContent = String(f.get('first'));
+      form.hidden = true;
+      ticket.hidden = false;
+      ticket.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    });
+    ticket.querySelector('[data-edit]')?.addEventListener('click', () => { ticket.hidden = true; form.hidden = false; });
+  }
+</script>
