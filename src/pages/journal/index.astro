@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBig from '../../components/CtaBig.astro';
+import MovingPictures from '../../components/home/MovingPictures.astro';
+import PaintingRoom from '../../components/home/PaintingRoom.astro';
 import { breadcrumbs } from '../../lib/schema';
 import { art, url, absolute } from '../../lib/url';
 const posts = (await getCollection('journal', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
@@ -27,6 +29,8 @@ const listLd = { '@type': 'Blog', name: 'Upgate Journal', url: absolute('journal
       ))}
     </div>
   </section>
+  <MovingPictures />
+  <PaintingRoom />
   <CtaBig />
 </Base>
 
