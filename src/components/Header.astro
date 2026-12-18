@@ -10,6 +10,16 @@ const links = [
   { label: 'Journal', href: 'journal/', n: '04' },
 ];
 const path = Astro.url.pathname;
+const SOUNDSCAPES = [
+  { id: 'off', label: 'Off', note: 'silence, as you like it' },
+  { id: 'hush', label: 'Gallery hush', note: 'soft chords, a quiet room' },
+  { id: 'rain', label: 'Rain on the window', note: 'drops on glass, a roof far off' },
+  { id: 'tanpura', label: 'Tanpura drone', note: 'Pa · Sa · Sa · Sa, on and on' },
+  { id: 'crickets', label: 'Starry-night crickets', note: 'a warm field after dark' },
+  { id: 'ocean', label: 'Ocean', note: 'slow waves, a little foam' },
+  { id: 'musicbox', label: 'Music box', note: 'a small tune, wound by hand' },
+  { id: 'vinyl', label: 'Vinyl & piano', note: 'crackle and late-night chords' },
+];
 ---
 
 <header class="hdr" data-header>
@@ -28,10 +38,26 @@ const path = Astro.url.pathname;
     </nav>
 
     <div class="hdr__right">
-      <button class="hdr__sound" type="button" data-sound-toggle aria-pressed="false" aria-label="Toggle sound">
-        <span class="hdr__sound-t">Sound</span>
-        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      </button>
+      <div class="snd">
+        <button class="hdr__sound" type="button" data-sound-toggle aria-haspopup="true" aria-expanded="false" aria-controls="sound-panel" aria-label="Sound: choose a soundscape">
+          <span class="hdr__sound-t">Sound</span>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div class="snd__panel" id="sound-panel" data-sound-panel hidden>
+          <p class="snd__title">Soundscapes <span>made live in your browser</span></p>
+          <div class="snd__list" role="radiogroup" aria-label="Soundscape">
+            {SOUNDSCAPES.map((s) => (
+              <label class="snd__opt">
+                <input type="radio" name="soundscape" value={s.id} />
+                <span class="snd__dot" aria-hidden="true"></span>
+                <span class="snd__name">{s.label}</span>
+                <span class="snd__note">{s.note}</span>
+              </label>
+            ))}
+          </div>
+          <label class="snd__vol"><span>Volume</span><input type="range" min="0" max="100" value="70" data-sound-volume /></label>
+        </div>
+      </div>
       <a href={url('contact/')} class="hdr__cta" data-magnetic>
         Let’s talk <Icon name="arrow-up-right" size={15} />
       </a>
@@ -69,6 +95,29 @@ const path = Astro.url.pathname;
   :global(.sound-on) .eq i:nth-child(3) { animation-delay: -0.55s; }
   :global(.sound-on) .eq i:nth-child(4) { animation-delay: -0.15s; }
   @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+  /* the soundscape picker */
+  .snd { position: relative; }
+  .snd__panel {
+    position: absolute; top: calc(100% + 14px); right: -12px; z-index: 60; width: 300px; padding: 16px 14px 14px;
+    background: #fbf8f2; color: var(--ink); border-radius: 16px; box-shadow: 0 24px 60px -20px rgba(28, 25, 78, 0.45), 0 0 0 1px rgba(28, 25, 78, 0.08);
+    font-family: var(--f-sans); letter-spacing: 0; text-transform: none;
+  }
+  .snd__panel[hidden] { display: none; }
+  .snd__title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 4px 10px; font-family: var(--f-display); font-style: italic; font-size: 18px; }
+  .snd__title span { font-family: var(--f-mono); font-style: normal; font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-2); }
+  .snd__list { display: grid; gap: 2px; }
+  .snd__opt { position: relative; display: grid; grid-template-columns: 16px 1fr; column-gap: 10px; align-items: center; padding: 7px 8px; border-radius: 10px; cursor: pointer; transition: background 0.25s; }
+  .snd__opt:hover { background: rgba(109, 75, 195, 0.08); }
+  .snd__opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .snd__dot { grid-row: span 2; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0.45; }
+  .snd__opt input:checked ~ .snd__dot { opacity: 1; background: var(--p); border-color: var(--p); box-shadow: 0 0 0 3px rgba(109, 75, 195, 0.18); }
+  .snd__opt input:checked ~ .snd__name { color: var(--p); }
+  .snd__opt input:focus-visible ~ .snd__name { outline: 2px solid var(--p); outline-offset: 2px; border-radius: 3px; }
+  .snd__name { font-weight: 600; font-size: 14.5px; }
+  .snd__note { font-size: 12px; color: var(--muted-2); }
+  .snd__vol { display: flex; align-items: center; gap: 12px; margin: 10px 8px 0; padding-top: 12px; border-top: 1px solid rgba(28, 25, 78, 0.1); font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-2); }
+  .snd__vol input { flex: 1; accent-color: var(--p); }
+
 
   .hdr__cta {
     display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 12px;
@@ -85,6 +134,7 @@ const path = Astro.url.pathname;
 
   @media (max-width: 1080px) { .hdr__nav { display: none; } }
   @media (max-width: 640px) {
+    .snd__panel { position: fixed; top: 70px; left: 12px; right: 12px; width: auto; }
     .hdr__cta { display: none; }
     .hdr__sound-t { display: none; }
     .hdr__menu-t { font-size: 16px; }
