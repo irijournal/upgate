@@ -11,6 +11,7 @@ import { SERVICES } from '../../data/services';
 import { url } from '../../lib/url';
 
 type Card = { tag: string; title: string; line: string; desc: string; note?: string; accent: string; links: { label: string; href: string }[] };
+const P = Astro.props as { cards?: Card[]; eyebrow?: string; heading?: string; lead?: string };
 const first = (s: string) => (s.match(/^[^.!?—]+/)?.[0] ?? s).trim();
 const svc = ['website-design-development', 'branding-identity', 'ecommerce-online-stores', 'web-apps-saas', 'ai-assistants-automation', '3d-animated-websites'];
 const services: Card[] = svc.map((slug) => {
@@ -47,16 +48,16 @@ const extras: Card[] = [
 ];
 // 6 × 3 cards fit the arc; if the concepts grow, the journal card steps aside so “Your project” stays.
 const room = 18 - services.length - concepts.length;
-const cards: Card[] = [...services, ...concepts, ...(room >= extras.length ? extras : extras.filter((e) => e.title !== 'The journal'))].slice(0, 18);
+const cards: Card[] = P.cards ?? [...services, ...concepts, ...(room >= extras.length ? extras : extras.filter((e) => e.title !== 'The journal'))].slice(0, 18);
 ---
 
 <section class="look" data-lookout aria-labelledby="look-title">
   <div class="wrap look__head">
     <div>
-      <span class="eyebrow">The lookout</span>
-      <h2 id="look-title" class="h2" data-split>Sit with us <span class="serif">for a minute.</span></h2>
+      <span class="eyebrow">{P.eyebrow ?? 'The lookout'}</span>
+      <h2 id="look-title" class="h2" data-split set:html={P.heading ?? 'Sit with us <span class="serif">for a minute.</span>'} />
     </div>
-    <p class="lead">Everything Upgate makes, floating over the fog: services, concept brands and free tools. <b>Drag to look around. Tap a card to step closer.</b></p>
+    <p class="lead" set:html={P.lead ?? 'Everything Upgate makes, floating over the fog: services, concept brands and free tools. <b>Drag to look around. Tap a card to step closer.</b>'} />
   </div>
 
   <div class="look__stage" data-look-stage tabindex="0" aria-label="The lookout. Drag or use the arrow keys to pan; press Enter to open the card in the middle.">
