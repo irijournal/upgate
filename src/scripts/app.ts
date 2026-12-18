@@ -244,6 +244,7 @@ const modules: [string, () => Promise<unknown>][] = [
   ['[data-planner]', () => import('./planner')],
   ['[data-audit]', () => import('./audit')],
   ['[data-hscroll]', () => import('./hscroll')],
+  ['[data-moving]', () => import('./moving-pictures')],
 ];
 modules.forEach(([sel, load]) => {
   if ($(sel)) load().catch((err) => console.error('[upgate] module failed', sel, err));

@@ -1,0 +1,93 @@
+---
+/**
+ * "Moving pictures" — illustrations and collages from the studio's moodboard, each brought quietly to life
+ * (one shared WebGL canvas, an effect mask per picture). Credited where the artist signed.
+ */
+import { url } from '../../lib/url';
+
+type Fx = { flow?: number[]; sway?: number[]; glow?: number[]; shine?: number };
+type Pic = { key: string; w: number; h: number; title: string; credit: string; line: string; fx: Fx };
+
+const PICS: Pic[] = [
+  { key: 'windows', w: 1200, h: 1200, title: 'Open windows', credit: 'Collage, signed “MJ”', line: 'Every website is a window someone opens to the world. We make ones worth leaning out of.', fx: { flow: [0.008, 5, 0.03, 0.005], glow: [0.9, 0] } },
+  { key: 'escape', w: 1200, h: 1600, title: 'The escape key exists for a reason', credit: 'Illustration, signed @scribblezh…', line: 'Good software always leaves a way out: clear menus, honest buttons, no traps.', fx: { sway: [0.004, 1.2, 1, 0], shine: 0.35 } },
+  { key: 'control', w: 1200, h: 1509, title: 'Control', credit: 'Moodboard find · artist not credited at source', line: 'AI tools with you at the controls — automation you can see, check and switch off.', fx: { sway: [0.005, 1.8, 1, 0], glow: [0.6, 1], shine: 0.25 } },
+  { key: 'puzzle', w: 1050, h: 1400, title: 'The missing piece', credit: 'Moodboard find · artist not credited at source', line: 'A website should fit your business like the last piece of the puzzle — not the other way round.', fx: { sway: [0.006, 1.1, 1, 0], shine: 0.25 } },
+  { key: 'sea', w: 1200, h: 1479, title: 'A sea of words', credit: 'Moodboard find · artist not credited at source', line: 'Content is the sea; design is the boat. We make reading feel like a calm crossing.', fx: { flow: [0.01, 6, 0.06, 0], sway: [0.005, 1.3, 1, 0] } },
+  { key: 'umbrella', w: 1199, h: 1336, title: 'Under the umbrella', credit: 'Moodboard find · artist not credited at source', line: 'When the words pour down, good structure keeps your visitors dry.', fx: { flow: [0.006, 12, 0, -0.08], sway: [0.003, 1, 1, 0] } },
+  { key: 'tea', w: 933, h: 1400, title: 'Steeped', credit: 'Moodboard find · artist not credited at source', line: 'Brands, like tea, take time to steep. We give yours the time it needs.', fx: { flow: [0.004, 10, 0.03, 0], sway: [0.004, 1, 1, 0] } },
+  { key: 'typewriter', w: 1080, h: 1080, title: 'Writing is the painting of the voice', credit: 'Moodboard find · words after Voltaire', line: 'We write the words on your site as carefully as we design it.', fx: { sway: [0.004, 1.5, 0, 0], shine: 0.2 } },
+  { key: 'film', w: 1200, h: 1499, title: 'Fall in love with life', credit: 'Moodboard find · artist not credited at source', line: 'Your story, frame by frame: product pages and stores that unspool like film.', fx: { sway: [0.006, 1.1, 0, 0] } },
+  { key: 'bulb', w: 1200, h: 1697, title: 'Reaching for the light', credit: 'Paper collage · moodboard find', line: 'Big ideas start as a bulb on a string. We help you reach it.', fx: { sway: [0.01, 1.4, 0, 0], glow: [0.7, 1] } },
+];
+---
+
+<section class="mp" data-moving aria-labelledby="mp-title">
+  <div class="mp__pin">
+    <ol class="mp__track" role="list">
+      <li class="mp__intro">
+        <span class="eyebrow">Moving pictures</span>
+        <h2 id="mp-title" class="h2">Pictures that <span class="serif">wouldn’t sit still.</span></h2>
+        <p class="lead">Illustrations and collages from our moodboard — the ones that made us look twice — each brought quietly to life. <b>Move across them; tap for a ripple.</b></p>
+        <p class="mp__hint" aria-hidden="true"><span class="mp__wide">scroll — walk the wall →</span><span class="mp__narrow">swipe the wall →</span></p>
+      </li>
+      {PICS.map((p, i) => (
+        <li class="mp__item">
+          <figure>
+            <div class="mp__frame" style={`--ar:${p.w}/${p.h}`} data-pic={p.key} data-ar={(p.w / p.h).toFixed(4)} data-fx={JSON.stringify(p.fx)}>
+              <img src={url(`moving/${p.key}-s.webp`)} srcset={`${url(`moving/${p.key}-s.webp`)} 800w, ${url(`moving/${p.key}.webp`)} 1400w`} sizes="(max-width: 900px) 78vw, 40vw" width={p.w} height={p.h} alt={`${p.title} — ${p.credit}`} loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="museum-label">
+              <span class="mp__no">{String(i + 1).padStart(2, '0')}</span>
+              <b>{p.title}</b>
+              {p.credit}
+              <span class="mp__line">{p.line}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+      <li class="mp__outro">
+        <p class="museum-label"><b>About these pictures</b>They hang here because they inspire us — they are not our own work. Each is credited as signed. If one is yours, <a href={url('contact/')}>tell us</a> and we’ll credit it properly or take it down.</p>
+      </li>
+    </ol>
+    <canvas class="mp__gl" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<style>
+  .mp { position: relative; background: #f4efe6; color: var(--ink); }
+  .mp__pin { position: relative; padding: clamp(90px, 10vw, 140px) 0 clamp(60px, 7vw, 100px); }
+  .mp__track {
+    display: flex; align-items: center; gap: clamp(30px, 4vw, 70px); margin: 0; padding: 0 var(--pad) 18px; list-style: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
+  }
+  .mp__intro { flex: 0 0 min(34vw, 470px); display: grid; gap: 18px; align-content: center; scroll-snap-align: start; }
+  .mp__intro .lead b { color: var(--ink); font-weight: 600; }
+  .mp__hint { font-family: var(--f-hand); font-size: 22px; color: var(--p); rotate: -2deg; }
+  .mp__narrow { display: none; }
+  .mp__item { flex: 0 0 auto; scroll-snap-align: center; }
+  .mp__item figure { margin: 0; }
+  .mp__frame {
+    position: relative; height: min(56vh, 600px); aspect-ratio: var(--ar); background: #1c194e;
+    box-shadow: 0 30px 50px -28px rgba(28, 25, 78, 0.55); outline: 1px solid rgba(28, 25, 78, 0.16); outline-offset: 9px;
+  }
+  .mp__frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mp__item figcaption { position: relative; margin-top: 24px; max-width: 34ch; padding-left: 34px; }
+  .mp__no { position: absolute; left: 0; top: 2px; font-size: 10px; color: var(--p); }
+  .mp__line { display: block; margin-top: 8px; font-family: var(--f-sans); font-size: 14px; line-height: 1.45; letter-spacing: 0; color: var(--muted-2); }
+  .mp__outro { flex: 0 0 min(30vw, 360px); align-self: center; }
+  .mp__outro a { color: var(--p); text-decoration: underline; }
+  .mp__gl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+  /* wide screens with motion: the wall slides past while the section holds still */
+  .mp.is-pinned .mp__pin { height: 100vh; padding: 0; display: flex; align-items: center; overflow: hidden; }
+  .mp.is-pinned .mp__track { overflow: visible; padding-bottom: 0; scroll-snap-type: none; will-change: transform; }
+
+  @media (max-width: 900px) {
+    .mp__intro { flex-basis: 82vw; }
+    .mp__frame { height: auto; width: 74vw; }
+    .mp__outro { flex-basis: 74vw; }
+    .mp__wide { display: none; }
+    .mp__narrow { display: inline; }
+  }
+</style>
