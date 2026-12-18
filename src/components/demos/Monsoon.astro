@@ -100,7 +100,7 @@ const runs = [
   .mr-btn { display: inline-block; padding: 16px 24px; border-radius: 8px; background: var(--volt); color: #1860c3; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; font-size: 15px; }
   .mr-btn--sm { padding: 10px 16px; font-size: 13px; }
   .mr-hero { position: relative; padding: 40px 0 90px; }
-  .mr-hero h1 { font-size: clamp(54px, 8.6vw, 150px); line-height: .86; letter-spacing: -0.02em; }
+  .mr-hero h1 { font-size: clamp(54px, 8.6vw, 150px); line-height: .86; letter-spacing: -0.02em; max-width: calc(100% - clamp(170px, 21vw, 300px) - 28px); }
   .mr-hero h1 span { color: var(--volt); }
   .mr-hero__row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-top: 40px; }
   .mr-sub { font-size: 19px; color: #e3eefb; max-width: 44ch; }
@@ -150,7 +150,9 @@ const runs = [
   @media (max-width: 860px) {
     .mr-nav nav { display: none; }
     .mr-hero__row, .mr-pace, .mr-form { grid-template-columns: 1fr; }
-    .mr-runs li { grid-template-columns: 60px 1fr; }
+    .mr-runs li { grid-template-columns: 60px 1fr; row-gap: 6px; }
+    .mr-runs li > :nth-child(n+3) { grid-column: 1 / -1; }
+    .mr-hero h1 { max-width: none; }
     .mr-shoe { position: relative; width: min(260px, 70%); margin: 30px 0 0 auto; z-index: 0; }
     .mr-prints__row { grid-template-columns: 1fr; }
   }

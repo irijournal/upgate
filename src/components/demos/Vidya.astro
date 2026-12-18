@@ -78,7 +78,7 @@ import Icon from '../Icon.astro';
   .vl-hero h1 span { color: var(--violet); }
   .vl-sub { font-size: 19px; color: #2a4c6e; max-width: 44ch; }
   .vl-ctas { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
-  .vl-phones { position: relative; height: 560px; }
+  .vl-phones { position: relative; height: 560px; container: vlp / inline-size; }
   .vl-phone { position: absolute; width: 270px; height: 540px; border-radius: 40px; padding: 26px 18px; background: #ffffff; box-shadow: 0 0 0 10px #0d1c2c, 0 50px 80px -20px rgba(13, 28, 44, .45); display: grid; align-content: start; gap: 14px; }
   .vl-phone--back { left: 6%; top: 20px; rotate: -8deg; }
   .vl-phone--front { right: 4%; top: 10px; rotate: 6deg; background: #eef5fc; }
@@ -121,6 +121,8 @@ import Icon from '../Icon.astro';
     .vl-grid { grid-template-columns: 1fr 1fr; }
     .vl-phones { height: 480px; transform: scale(.85); transform-origin: top center; }
   }
+  @container vlp (max-width: 579px) { .vl-phone { scale: .8; } .vl-phone--back { left: 0; } .vl-phone--front { right: 0; } }
+  @container vlp (max-width: 459px) { .vl-phone--back { display: none; } .vl-phone--front { right: auto; left: calc(50% - 135px); scale: 1; rotate: 3deg; } }
   /* Type after the moodboard posters */
   .demo--vidya-loop h1 { font-family: 'Mansalva', cursive; font-weight: 400; letter-spacing: 0; line-height: 1.04; }
 </style>

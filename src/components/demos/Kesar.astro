@@ -49,7 +49,7 @@ const menu = {
     </div>
     <div class="kk-hero__art" aria-hidden="true">
       <div class="kk-sun"></div>
-      <svg class="kk-ring" viewBox="0 0 200 200"><defs><path id="kkc" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs><text><textPath href="#kkc">FRESH • KADAK • KESAR • SINCE TODAY • FRESH • KADAK • KESAR •</textPath></text></svg>
+      <svg class="kk-ring" viewBox="0 0 200 200"><defs><path id="kkc" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs><circle class="kk-band" cx="100" cy="100" r="86" /><circle class="kk-line" cx="100" cy="100" r="77.6" /><circle class="kk-line" cx="100" cy="100" r="94.4" /><text><textPath href="#kkc">FRESH • KADAK • KESAR • SINCE TODAY • FRESH • KADAK • KESAR •</textPath></text></svg>
       <figure class="kk-pic kk-pot"><img src={pic('tea-5')} alt="" width={MUS['tea-5'].w} height={MUS['tea-5'].h} fetchpriority="high" /></figure>
       <figure class="kk-pic kk-cup"><img src={pic('tea-59')} alt="" width={MUS['tea-59'].w} height={MUS['tea-59'].h} /></figure>
       <figure class="kk-pic kk-bun"><img src={pic('tea-9')} alt="" width={MUS['tea-9'].w} height={MUS['tea-9'].h} /></figure>
@@ -148,9 +148,11 @@ const menu = {
   .kk-proof b { display: block; font-family: var(--display); font-size: 26px; color: var(--ink); }
   .kk-hero__art { position: relative; aspect-ratio: 1; }
   .kk-sun { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #dce8f7, var(--saffron) 55%, #d19491); box-shadow: inset 0 -20px 40px rgba(162, 40, 36, .3); }
-  .kk-ring { position: absolute; inset: 0; animation: kkspin 30s linear infinite; }
-  .kk-ring text { font: 700 11px var(--text); letter-spacing: 3px; fill: var(--chai); }
-  @keyframes kkspin { to { rotate: 360deg; } }
+  .kk-ring { position: absolute; inset: 0; z-index: 4; overflow: visible; pointer-events: none; }
+  .kk-ring text { font: 700 11px var(--text); letter-spacing: 3px; fill: var(--chai); paint-order: stroke; stroke: #fff8e7; stroke-width: 4.5px; stroke-linejoin: round; transform-box: view-box; transform-origin: 50% 50%; animation: kkspin 30s linear infinite; }
+  @keyframes kkspin { to { transform: rotate(360deg); } }
+  .kk-band { fill: none; stroke: #fff8e7; stroke-width: 17px; filter: drop-shadow(0 6px 8px rgba(104, 5, 1, .28)); }
+  .kk-line { fill: none; stroke: var(--saffron); stroke-width: .8px; }
   .kk-pic { position: absolute; margin: 0; overflow: hidden; background: #9c8276; box-shadow: 0 24px 40px -16px rgba(104, 5, 1, .55), 0 0 0 6px #fff8e7; }
   .kk-pic img { width: 100%; height: 100%; object-fit: cover; }
   .kk-pot { width: 50%; aspect-ratio: 827 / 900; left: 25%; top: 17%; border-radius: 999px 999px 18px 18px; animation: kkbob 6s ease-in-out infinite; }
@@ -214,7 +216,7 @@ const menu = {
     .kk-items { grid-template-columns: 1fr; }
   }
   /* Type after the moodboard posters */
-  .demo--kesar-and-kettle h1, .demo--kesar-and-kettle h2 { font-weight: 700; letter-spacing: -0.06em; line-height: .9; text-transform: lowercase; word-spacing: .12em; color: #930500; font-variation-settings: normal; }
+  .demo--kesar-and-kettle h1, .demo--kesar-and-kettle h2 { font-weight: 700; letter-spacing: -0.06em; line-height: 1; text-transform: lowercase; word-spacing: .12em; color: #930500; font-variation-settings: normal; }
 </style>
 
 <script>
