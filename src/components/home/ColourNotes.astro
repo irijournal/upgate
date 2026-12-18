@@ -1,0 +1,110 @@
+---
+/**
+ * Colour notes: the palette behind every concept brand, pinned up like a poster from the studio moodboard.
+ * One phrase, one typeface, five colours. Built from PROJECTS, so a palette change in work.ts shows up here too.
+ * Tap a colour to copy its hex.
+ */
+import '../../styles/brand-fonts.css';
+import { PROJECTS } from '../../data/work';
+import { url } from '../../lib/url';
+
+const look: Record<string, [string, string, string?]> = {
+  'kesar-and-kettle': ['after noon.', 't-grot', '#930500'],
+  'mitti-and-co': ['lotus pond', 't-soft'],
+  hisaab: ['Dreams don’t sleep', 't-didone'],
+  saathi: ['BLOSSOM', 't-tall', '#4F86B7'],
+  'kora-threads': ['Empty', 't-didone', '#093876'],
+  'monsoon-run-club': ['RAIN CHECK', 't-wide', '#FFBF6B'],
+  'vidya-loop': ['don’t rush', 't-hand', '#3C6B99'],
+  hara: ['sunny herb', 't-soft', '#3770BF'],
+  kadam: ['Alone', 't-didone t-it', '#861211'],
+};
+const lum = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const rot = [-2.2, 1.6, -1, 2, -1.6, 1.2, -2.4, 1.8, -0.8];
+const cards = PROJECTS.filter((p) => look[p.slug]).map((p, i) => {
+  const [word, cls, col] = look[p.slug];
+  return { ...p, word, cls, col: col ?? p.ink, r: rot[i % rot.length] };
+});
+---
+
+<section class="cn" aria-labelledby="cn-title">
+  <div class="wrap cn__head">
+    <div>
+      <span class="eyebrow">Colour notes</span>
+      <h2 id="cn-title" class="h2" data-split>Nine palettes, <span class="serif">pinned to the wall.</span></h2>
+    </div>
+    <p class="lead">Every concept brand starts as a poster on our moodboard: one phrase, one typeface, five colours. <b>Tap a colour to copy it.</b></p>
+  </div>
+  <div class="wrap"><ul class="cn__wall" role="list">
+    {cards.map((c) => (
+      <li class="cn__card" style={`--bg:${c.bg};--ink:${c.ink};--col:${c.col};--r:${c.r}deg`}>
+        <span class="cn__tape" aria-hidden="true"></span>
+        <p class={`cn__word ${c.cls}`} aria-hidden="true">{c.word}</p>
+        <ol class="cn__bands" aria-label={`${c.name} palette`}>
+          {c.palette.map((s) => (
+            <li>
+              <button type="button" data-hex={s.hex} style={`--c:${s.hex};--t:${lum(s.hex) > 0.32 ? '#14112b' : '#fff'}`} aria-label={`Copy ${s.name}, ${s.hex}`}>
+                <span>{s.name}</span><code>{s.hex}</code>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <a class="cn__link" href={url(`demos/${c.slug}/`)}><span>{c.name} <small>concept</small></span><span aria-hidden="true">→</span></a>
+      </li>
+    ))}
+  </ul></div>
+  <p class="cn__toast" data-cn-toast role="status" aria-live="polite"></p>
+</section>
+
+<style>
+  .cn { padding: clamp(80px, 12vw, 160px) 0; }
+  .cn__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 60px; margin-bottom: 64px; }
+  .cn__head .lead { max-width: 44ch; }
+  .cn__wall { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 52px clamp(22px, 3vw, 40px); margin: 0; padding: 14px 0 0; }
+  @media (max-width: 980px) { .cn__wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .cn__wall { grid-template-columns: minmax(0, 1fr); } }
+  .cn__card { position: relative; display: flex; flex-direction: column; min-height: 450px; padding: 28px 22px 16px; border-radius: 6px; background: var(--bg); color: var(--ink); box-shadow: 0 1px 0 rgba(0, 0, 0, .05), 0 34px 50px -32px rgba(20, 10, 50, .5); transform: rotate(var(--r)); transition: transform .55s cubic-bezier(.2, .8, .2, 1); }
+  .cn__card:hover, .cn__card:focus-within { transform: rotate(0deg) translateY(-8px); }
+  .cn__tape { position: absolute; top: -13px; left: 50%; width: 96px; height: 26px; translate: -50% 0; rotate: calc(var(--r) * -2); background: rgba(255, 255, 255, .55); box-shadow: 0 1px 2px rgba(0, 0, 0, .1); backdrop-filter: blur(2px); }
+  .cn__word { margin: 0 0 24px; font-size: clamp(42px, 4.4vw, 62px); line-height: .92; color: var(--col); overflow-wrap: anywhere; }
+  .t-grot { font-family: 'Familjen Grotesk Variable', 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.06em; }
+  .t-didone { font-family: 'Bodoni Moda Variable', 'Bodoni Moda', serif; font-weight: 500; letter-spacing: -0.02em; }
+  .t-it { font-style: italic; }
+  .t-soft { font-family: 'Fraunces Variable', 'Fraunces', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+  .t-tall { font-family: 'Anybody Variable', 'Anybody', sans-serif; font-stretch: 55%; font-weight: 800; font-size: clamp(64px, 7.4vw, 96px); line-height: .82; }
+  .t-wide { font-family: 'Anybody Variable', 'Anybody', sans-serif; font-stretch: 140%; font-weight: 900; font-size: clamp(30px, 2.9vw, 40px); line-height: .95; }
+  .t-hand { font-family: 'Mansalva', cursive; font-size: clamp(48px, 5vw, 70px); line-height: 1; }
+  .cn__bands { list-style: none; display: flex; height: 210px; margin: auto 0 0; padding: 0; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .07); }
+  .cn__bands li { display: flex; flex: 1; transition: flex .45s cubic-bezier(.2, .8, .2, 1); }
+  .cn__bands li:hover, .cn__bands li:focus-within { flex: 2.6; }
+  .cn__bands button { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; padding: 12px 0; border: 0; cursor: copy; background: var(--c); color: var(--t); font: 500 11px/1 'IBM Plex Mono', monospace; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; overflow: hidden; }
+  .cn__bands button:focus-visible { outline: 2px solid var(--t); outline-offset: -5px; }
+  .cn__bands code { font: inherit; opacity: .75; }
+  .cn__link { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); color: var(--ink); font: 500 13px/1.2 'IBM Plex Mono', monospace; text-decoration: none; }
+  .cn__link small { margin-left: 6px; opacity: .6; font-size: 11px; }
+  .cn__link:hover span:last-child { translate: 4px 0; }
+  .cn__link span:last-child { transition: translate .3s; }
+  .cn__toast { position: fixed; left: 50%; bottom: 26px; z-index: 60; margin: 0; padding: 10px 18px; border-radius: 999px; background: #14112b; color: #fff; font: 500 13px 'IBM Plex Mono', monospace; opacity: 0; translate: -50% 16px; transition: opacity .3s, translate .3s; pointer-events: none; }
+  .cn__toast.is-on { opacity: 1; translate: -50% 0; }
+  @media (prefers-reduced-motion: reduce) { .cn__card, .cn__bands li { transition: none; } }
+</style>
+
+<script>
+  const toast = document.querySelector<HTMLElement>('[data-cn-toast]');
+  let timer = 0;
+  document.querySelectorAll<HTMLButtonElement>('.cn__bands button').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const hex = b.dataset.hex ?? '';
+      let ok = true;
+      try { await navigator.clipboard.writeText(hex); } catch { ok = false; }
+      if (!toast) return;
+      toast.textContent = ok ? `Copied ${hex}` : hex;
+      toast.classList.add('is-on');
+      clearTimeout(timer);
+      timer = window.setTimeout(() => toast.classList.remove('is-on'), 1600);
+    }),
+  );
+</script>
