@@ -1,4 +1,5 @@
 ---
+import '@fontsource-variable/inter-tight';
 /* The cloth is real: museum textiles from The Cleveland Museum of Art's Open Access
    collection (CC0), standing in for the label's fabrics and credited in the footer. */
 import { url } from '../../lib/url';
@@ -104,7 +105,7 @@ const credits = ['textiles-14', ...looks.map((l) => l.k), ...steps.map((st) => s
   .ko-look { padding: 70px 0 70px 40px; border-bottom: 1px solid #020e32; }
   .ko-look__head { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding-right: 40px; margin-bottom: 30px; flex-wrap: wrap; }
   .ko-look h2, .ko-loom h2 { font-size: clamp(50px, 6vw, 96px); line-height: .9; }
-  .ko-dyes { display: flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .ko-dyes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
   .ko-dyes button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #020e32; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
   .ko-dyes button::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
   .ko-dyes button[aria-checked='true'] { background: #020e32; color: #eaebe4; }
@@ -132,6 +133,9 @@ const credits = ['textiles-14', ...looks.map((l) => l.k), ...steps.map((st) => s
     .ko-hero__img { margin-top: 0; }
     .ko-loom ol { grid-template-columns: 1fr 1fr; }
   }
+  /* Wordmark in heavy lowercase grotesk (after the "after noon." poster) */
+  .demo--kora-threads .ko-word { font-family: 'Inter Tight Variable', 'Inter Tight', sans-serif; font-weight: 900; text-transform: lowercase; letter-spacing: -0.075em; line-height: .84; font-size: clamp(110px, 33vw, 540px); }
+  .demo--kora-threads .ko-word::after { content: '.'; color: #26689c; }
 </style>
 
 <script>

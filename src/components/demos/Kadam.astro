@@ -1,4 +1,5 @@
 ---
+import '@fontsource-variable/cinzel';
 /**
  * KADAM — concept footwear label (fictional).
  * Every photograph is a real museum object from The Cleveland Museum of Art's Open Access
@@ -507,6 +508,9 @@ const first = drawers[2];
     .kd-ticket dl { grid-template-columns: 1fr; }
     .kd-foot ul { columns: 1; }
   }
+  /* Wordmark in Roman capitals (after the ALONE poster) */
+  .kd-mast, .kd-foot__mark, .kd-logo { font-family: 'Cinzel Variable', 'Cinzel', serif; font-weight: 600; }
+  .kd-mast { font-size: clamp(60px, 20.5vw, 340px); line-height: 0.92; letter-spacing: 0.03em; }
 </style>
 
 <script>

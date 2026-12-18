@@ -89,7 +89,7 @@ const runs = [
 <style is:global>
   .demo--monsoon-run-club { --volt: #ffbf6b; --rainc: #71a9db; --signal: #ff9f5a; }
   .demo--monsoon-run-club h1, .demo--monsoon-run-club h2, .mr-logo, .mr-count b { font-family: var(--display); font-variation-settings: 'wdth' 150; font-stretch: 150%; text-transform: uppercase; font-weight: 900; }
-  .mr-rain { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .mr-rain { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
   .mr-rain i { position: absolute; left: var(--x); top: -60px; width: 2px; height: var(--h); background: linear-gradient(transparent, rgba(156, 196, 255, .55)); animation: mrfall var(--d) linear var(--delay) infinite; }
   @keyframes mrfall { to { transform: translateY(110vh); } }
   .mr-nav, main { position: relative; z-index: 1; }
@@ -152,6 +152,11 @@ const runs = [
     .mr-hero__row, .mr-pace, .mr-form { grid-template-columns: 1fr; }
     .mr-runs li { grid-template-columns: 60px 1fr; row-gap: 6px; }
     .mr-runs li > :nth-child(n+3) { grid-column: 1 / -1; }
+    .mr-count { padding: 18px 14px; }
+    .mr-count div { gap: 6px; grid-template-columns: 1.45fr 1fr 1fr 1fr; }
+    .mr-count div > * { min-width: 0; }
+    .mr-count b { font-size: clamp(22px, 7vw, 40px); }
+    .mr-count span { letter-spacing: .06em; font-size: 11px; }
     .mr-hero h1 { max-width: none; }
     .mr-shoe { position: relative; width: min(260px, 70%); margin: 30px 0 0 auto; z-index: 0; }
     .mr-prints__row { grid-template-columns: 1fr; }
