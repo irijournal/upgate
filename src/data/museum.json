@@ -1,582 +1,532 @@
 {
- "shoes-29": {
-  "title": "Pair of Slippers",
-  "date": "early 1700s",
-  "culture": "Italy, Venice",
-  "url": "https://clevelandart.org/art/1947.104",
-  "w": 900,
-  "h": 659,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "shoes-1": {
-  "title": "Miniature Shoe",
-  "date": "c. 1895–1900",
-  "culture": "Russia, St. Petersburg",
-  "url": "https://clevelandart.org/art/1966.482",
-  "w": 1191,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "shoes-2": {
-  "title": "Pair of Shoes",
-  "date": "1850–1932",
-  "culture": "Philippines",
-  "url": "https://clevelandart.org/art/1932.650",
-  "w": 900,
-  "h": 686,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "shoes-15": {
-  "title": "Sandal (mtalawanda / mtawanda) or Clog (kiatu cha mti)",
-  "date": "c 1800s",
-  "culture": "Africa, Central Africa, Democratic Republic of Congo, unidentified carver",
-  "url": "https://clevelandart.org/art/1929.566.2",
-  "w": 900,
-  "h": 673,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "shoes-20": {
-  "title": "Box in Form of Shoe",
-  "date": "mid-1700s",
-  "culture": "England or France",
-  "url": "https://clevelandart.org/art/1940.133",
-  "w": 900,
-  "h": 726,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "shoes-34": {
-  "title": "Pair of Boots",
-  "date": "907–1125",
-  "culture": "Northern China, Liao dynasty (907-1125)",
-  "url": "https://clevelandart.org/art/1993.158",
-  "w": 900,
-  "h": 635,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "shoes-11": {
-  "title": "Shoe",
-  "date": "1800s",
-  "culture": "China, Qing dynasty (1644–1911)",
-  "url": "https://clevelandart.org/art/1918.828",
-  "w": 900,
-  "h": 650,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "shoes-26": {
-  "title": "Slipper (one of a pair)",
-  "date": "early 1700s",
-  "culture": "Italy, Venice",
-  "url": "https://clevelandart.org/art/1947.104.a",
-  "w": 640,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "shoes-18": {
-  "title": "Shoe (one of a pair)",
-  "date": "1850–1932",
-  "culture": "Philippines",
-  "url": "https://clevelandart.org/art/1932.650.1",
-  "w": 900,
-  "h": 448,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "shoes-33": {
-  "title": "Gilt-bronze Boot, One of a Pair",
-  "date": "907–1125",
-  "culture": "Northern China, Liao dynasty (907-1125)",
-  "url": "https://clevelandart.org/art/2023.97",
-  "w": 719,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "shoes-25": {
-  "title": "Slipper",
-  "date": "c. 1769",
-  "culture": "America, Massachusetts, 18th century",
-  "url": "https://clevelandart.org/art/1923.968",
-  "w": 900,
-  "h": 384,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "shoes-7": {
-  "title": "Sandal (mtalawanda / mtawanda) or Clog (kiatu cha mti)",
-  "date": "c 1800s",
-  "culture": "Africa, Central Africa, Democratic Republic of Congo, unidentified carver",
-  "url": "https://clevelandart.org/art/1929.566.1",
-  "w": 900,
-  "h": 658,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-1": {
-  "title": "Jar",
-  "date": "222–650 CE",
-  "culture": "Iran, Sasanian Empire (224–651 CE)",
-  "url": "https://clevelandart.org/art/1944.459",
-  "w": 728,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-4": {
-  "title": "Short-necked Storage Jar",
-  "date": "600s–300s BCE",
-  "culture": "Korea, Bronze Age (1000–300 BCE)",
-  "url": "https://clevelandart.org/art/1986.82",
-  "w": 981,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-14": {
-  "title": "Lidded Jar",
-  "date": "400s–500s CE",
-  "culture": "Korea, Silla (57 BC-935) or Kaya (AD 42-562) period",
-  "url": "https://clevelandart.org/art/1997.20.a",
-  "w": 900,
-  "h": 857,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-15": {
-  "title": "Jar with Horn-Shaped Handles",
-  "date": "200s–400s CE",
-  "culture": "Korea, Silla (57 BCE–935 CE)",
-  "url": "https://clevelandart.org/art/1991.137",
-  "w": 850,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-22": {
-  "title": "Covered Jar with Horn Handle",
-  "date": "400s–500s CE",
-  "culture": "Korea, Silla (57 BC-935) or Kaya (AD 42-562) period",
-  "url": "https://clevelandart.org/art/1997.19.a",
-  "w": 900,
-  "h": 839,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-24": {
-  "title": "Tea Bowl",
-  "date": "1100s–1200s",
-  "culture": "China, Fujian province, Southern Song dynasty (1127-1279)",
-  "url": "https://clevelandart.org/art/1948.206",
-  "w": 900,
-  "h": 627,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-26": {
-  "title": "Marbled Bowl",
-  "date": "1100s",
-  "culture": "China, possibly Henan province, Xinwu, Dangyangyu, Northern Song dynasty (960-1127)",
-  "url": "https://clevelandart.org/art/2012.449",
-  "w": 1200,
-  "h": 864,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-29": {
-  "title": "Bowl with White-slip Decorations",
-  "date": "1500s–1600s",
-  "culture": "Korea, Joseon dynasty (1392–1910)",
-  "url": "https://clevelandart.org/art/1986.83",
-  "w": 1200,
-  "h": 827,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-30": {
-  "title": "Tea Bowl",
-  "date": "1600s",
-  "culture": "Korea, Joseon dynasty (1392–1910)",
-  "url": "https://clevelandart.org/art/1996.4",
-  "w": 1114,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-31": {
-  "title": "Bowl with Carved Lotus Design",
-  "date": "1100s–1300s",
-  "culture": "China, Southern Song (1127–1279) to Yuan dynasty (1279–1368)",
-  "url": "https://clevelandart.org/art/2020.181",
-  "w": 900,
-  "h": 633,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-35": {
-  "title": "Tea bowl",
-  "date": "1700s",
-  "culture": "Korea, Joseon dynasty (1392–1910)",
-  "url": "https://clevelandart.org/art/1986.84",
-  "w": 1041,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-63": {
-  "title": "Slipware Dish",
-  "date": "early 1800s",
-  "culture": "America, Pennsylvania",
-  "url": "https://clevelandart.org/art/1976.162",
-  "w": 900,
-  "h": 890,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-77": {
-  "title": "White-Glazed Jar with Hidden Design",
-  "date": "1500s–1600s",
-  "culture": "China, Jiangxi province, Jingdezhen kilns, Ming dynasty (1368-1644)",
-  "url": "https://clevelandart.org/art/2020.185",
-  "w": 900,
-  "h": 849,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-81": {
-  "title": "Vase with Bamboo Joints",
-  "date": "1914–46",
-  "culture": "Japan, Taishō period (1912–26)",
-  "url": "https://clevelandart.org/art/2022.235",
-  "w": 650,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-89": {
-  "title": "Vase with Peonies",
-  "date": "1900–1914",
-  "culture": "Japan, Meiji period (1868–1912)",
-  "url": "https://clevelandart.org/art/2022.198",
-  "w": 755,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-92": {
-  "title": "Vase (Meiping)",
-  "date": "1200s",
-  "culture": "China, Zhejiang Province, Longquan region, Southern Song dynasty (1127-1279)",
-  "url": "https://clevelandart.org/art/1957.52",
-  "w": 658,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "ceramics-46": {
-  "title": "Tea Bowl:  Jian Ware",
-  "date": "960–1279",
-  "culture": "China, near Shui ch'i, Song dynasty (960-1279)",
-  "url": "https://clevelandart.org/art/1942.132",
-  "w": 1169,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "tea-5": {
-  "title": "Teapot with Bamboo",
-  "date": "1914–46",
-  "culture": "Japan, Taishō period (1912–26) or Shōwa period (1926–89)",
-  "url": "https://clevelandart.org/art/2022.203",
-  "w": 827,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "tea-9": {
-  "title": "Teapot with Chrysanthemums",
-  "date": "1912–14",
-  "culture": "Japan, Meiji period (1868–1912)",
-  "url": "https://clevelandart.org/art/2022.166",
-  "w": 900,
-  "h": 824,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "tea-3": {
-  "title": "Teapot with Begonias",
-  "date": "1897–1914",
-  "culture": "Japan, Meiji period (1868–1912)",
-  "url": "https://clevelandart.org/art/2022.168",
-  "w": 900,
-  "h": 852,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "tea-72": {
-  "title": "Ewer with Spout in the Form of an Elephant with a Mahut",
-  "date": "1–100 CE",
-  "culture": "Afghanistan, Gandhara, probably Taxila or environs, early Kushan",
-  "url": "https://clevelandart.org/art/1982.66",
-  "w": 707,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "tea-59": {
-  "title": "Wine Cup (pair)",
-  "date": "1900s",
-  "culture": "North Korea, Yochon",
-  "url": "https://clevelandart.org/art/2000.1001",
-  "w": 900,
-  "h": 536,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "tea-56": {
-  "title": "Wine Cup",
-  "date": "1900s",
-  "culture": "North Korea, Yochon",
-  "url": "https://clevelandart.org/art/2000.1001.1",
-  "w": 900,
-  "h": 667,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "tea-31": {
-  "title": "Tea bowl",
-  "date": "1700s",
-  "culture": "Korea, Joseon dynasty (1392–1910)",
-  "url": "https://clevelandart.org/art/1986.84",
-  "w": 1041,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "tea-75": {
-  "title": "A Night Scene of Shiva Puja (recto)",
-  "date": "c. 1760–70",
-  "culture": "Mughal India, Lucknow",
-  "url": "https://clevelandart.org/art/2013.350.a",
-  "w": 710,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "tea-80": {
-  "title": "Maharana Sangram Singh II (r. 1710–34) Worshipping a Linga Under a Banyan Tree",
-  "date": "c. 1712–15",
-  "culture": "Northwestern India, Rajasthan, Rajput Kingdom of Mewar",
-  "url": "https://clevelandart.org/art/2018.144",
-  "w": 657,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "tea-79": {
-  "title": "The Morning Toilette",
-  "date": "1810–25",
-  "culture": "Northern India, Pahari kingdoms",
-  "url": "https://clevelandart.org/art/2018.115",
-  "w": 644,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "tea-13": {
-  "title": "Teapot with Chrysanthemum Motifs",
-  "date": "1912–14",
-  "culture": "Japan, Meiji period (1868–1912)",
-  "url": "https://clevelandart.org/art/2022.167.a",
-  "w": 900,
-  "h": 762,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-0": {
-  "title": "Border of a Shawl",
-  "date": "c. 1825–30",
-  "culture": "India, Kashmir",
-  "url": "https://clevelandart.org/art/1925.500",
-  "w": 900,
-  "h": 716,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-1": {
-  "title": "Lotus-blossom petal canopy",
-  "date": "c. 1600",
-  "culture": "Northern India",
-  "url": "https://clevelandart.org/art/2006.136",
-  "w": 858,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-2": {
-  "title": "Shawl with boteh",
-  "date": "1820–1830",
-  "culture": "India, Kashmir",
-  "url": "https://clevelandart.org/art/1952.190",
-  "w": 1200,
-  "h": 523,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-4": {
-  "title": "India, Surat",
-  "date": "1800s",
-  "culture": "India, Surat, 19th century",
-  "url": "https://clevelandart.org/art/1925.723",
-  "w": 464,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-13": {
-  "title": "Fragment",
-  "date": "1400s ?",
-  "culture": "India",
-  "url": "https://clevelandart.org/art/1951.498",
-  "w": 684,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-14": {
-  "title": "Fragment",
-  "date": "1400s (?)",
-  "culture": "India",
-  "url": "https://clevelandart.org/art/1951.522",
-  "w": 878,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-17": {
-  "title": "Textile with field of poppies on a golden ground",
-  "date": "1600–1750",
-  "culture": "Iran, Safavid period (1501–1722)",
-  "url": "https://clevelandart.org/art/1926.22",
-  "w": 750,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-21": {
-  "title": "Apricot Long Shawl",
-  "date": "1785–1800",
-  "culture": "India, Kashmir, Afghan period",
-  "url": "https://clevelandart.org/art/2008.215",
-  "w": 900,
-  "h": 503,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-26": {
-  "title": "Sari",
-  "date": "1800s",
-  "culture": "India, Gujarat, 19th century",
-  "url": "https://clevelandart.org/art/1916.1206",
-  "w": 1091,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-30": {
-  "title": "Sari",
-  "date": "1900–1950",
-  "culture": "India",
-  "url": "https://clevelandart.org/art/1953.374",
-  "w": 900,
-  "h": 480,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-47": {
-  "title": "Border Fragment of a Shawl",
-  "date": "early 1800s",
-  "culture": "Kashmir",
-  "url": "https://clevelandart.org/art/1934.199",
-  "w": 900,
-  "h": 569,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-49": {
-  "title": "Woman's Shawl or Head Covering",
-  "date": "1900–1925",
-  "culture": "Africa, West Africa, Côte d’Ivoire, Hausa or Dyula-style, unknown makers",
-  "url": "https://clevelandart.org/art/2024.73",
-  "w": 707,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-68": {
-  "title": "Fragment of Block Printed Cotton",
-  "date": "c. 1785",
-  "culture": "France, late 18th century",
-  "url": "https://clevelandart.org/art/1928.188",
-  "w": 1135,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-71": {
-  "title": "Loom width with Stylized Leaf Design",
-  "date": "1790",
-  "culture": "France, Alsace, Sain-Bel, late 18th century",
-  "url": "https://clevelandart.org/art/1935.113",
-  "w": 838,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-73": {
-  "title": "Fragment",
-  "date": "1933",
-  "culture": "England, 20th century",
-  "url": "https://clevelandart.org/art/1933.424",
-  "w": 861,
-  "h": 893,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-80": {
-  "title": "Fragment",
-  "date": "1800s",
-  "culture": "India",
-  "url": "https://clevelandart.org/art/1925.685",
-  "w": 900,
-  "h": 839,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-27": {
-  "title": "Untitled (Portrait of a Woman in Gray Sari and Veil)",
-  "date": "1900s",
-  "culture": "India, 20th century",
-  "url": "https://clevelandart.org/art/2017.11",
-  "w": 662,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- },
- "textiles-44": {
-  "title": "Untitled (Portrait of a Woman in Blue Sari and Veil)",
-  "date": "1900–2000",
-  "culture": "India, 20th century",
-  "url": "https://clevelandart.org/art/2017.10",
-  "w": 707,
-  "h": 900,
-  "museum": "The Cleveland Museum of Art",
-  "license": "CC0"
- }
+  "shoes-29": {
+    "title": "Pair of Slippers",
+    "date": "early 1700s",
+    "culture": "Italy, Venice",
+    "url": "https://clevelandart.org/art/1947.104",
+    "w": 900,
+    "h": 659,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "shoes-1": {
+    "title": "Miniature Shoe",
+    "date": "c. 1895–1900",
+    "culture": "Russia, St. Petersburg",
+    "url": "https://clevelandart.org/art/1966.482",
+    "w": 1191,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "shoes-2": {
+    "title": "Pair of Shoes",
+    "date": "1850–1932",
+    "culture": "Philippines",
+    "url": "https://clevelandart.org/art/1932.650",
+    "w": 900,
+    "h": 686,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "shoes-15": {
+    "title": "Sandal (mtalawanda / mtawanda) or Clog (kiatu cha mti)",
+    "date": "c 1800s",
+    "culture": "Africa, Central Africa, Democratic Republic of Congo, unidentified carver",
+    "url": "https://clevelandart.org/art/1929.566.2",
+    "w": 900,
+    "h": 673,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "shoes-20": {
+    "title": "Box in Form of Shoe",
+    "date": "mid-1700s",
+    "culture": "England or France",
+    "url": "https://clevelandart.org/art/1940.133",
+    "w": 900,
+    "h": 726,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "shoes-34": {
+    "title": "Pair of Boots",
+    "date": "907–1125",
+    "culture": "Northern China, Liao dynasty (907-1125)",
+    "url": "https://clevelandart.org/art/1993.158",
+    "w": 900,
+    "h": 635,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "shoes-11": {
+    "title": "Shoe",
+    "date": "1800s",
+    "culture": "China, Qing dynasty (1644–1911)",
+    "url": "https://clevelandart.org/art/1918.828",
+    "w": 900,
+    "h": 650,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "shoes-26": {
+    "title": "Slipper (one of a pair)",
+    "date": "early 1700s",
+    "culture": "Italy, Venice",
+    "url": "https://clevelandart.org/art/1947.104.a",
+    "w": 640,
+    "h": 900,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "shoes-18": {
+    "title": "Shoe (one of a pair)",
+    "date": "1850–1932",
+    "culture": "Philippines",
+    "url": "https://clevelandart.org/art/1932.650.1",
+    "w": 900,
+    "h": 448,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "shoes-33": {
+    "title": "Gilt-bronze Boot, One of a Pair",
+    "date": "907–1125",
+    "culture": "Northern China, Liao dynasty (907-1125)",
+    "url": "https://clevelandart.org/art/2023.97",
+    "w": 719,
+    "h": 900,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "shoes-25": {
+    "title": "Slipper",
+    "date": "c. 1769",
+    "culture": "America, Massachusetts, 18th century",
+    "url": "https://clevelandart.org/art/1923.968",
+    "w": 900,
+    "h": 384,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "shoes-7": {
+    "title": "Sandal (mtalawanda / mtawanda) or Clog (kiatu cha mti)",
+    "date": "c 1800s",
+    "culture": "Africa, Central Africa, Democratic Republic of Congo, unidentified carver",
+    "url": "https://clevelandart.org/art/1929.566.1",
+    "w": 900,
+    "h": 658,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-1": {
+    "title": "Jar",
+    "date": "222–650 CE",
+    "culture": "Iran, Sasanian Empire (224–651 CE)",
+    "url": "https://clevelandart.org/art/1944.459",
+    "w": 728,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-4": {
+    "title": "Short-necked Storage Jar",
+    "date": "600s–300s BCE",
+    "culture": "Korea, Bronze Age (1000–300 BCE)",
+    "url": "https://clevelandart.org/art/1986.82",
+    "w": 981,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-14": {
+    "title": "Lidded Jar",
+    "date": "400s–500s CE",
+    "culture": "Korea, Silla (57 BC-935) or Kaya (AD 42-562) period",
+    "url": "https://clevelandart.org/art/1997.20.a",
+    "w": 900,
+    "h": 857,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-15": {
+    "title": "Jar with Horn-Shaped Handles",
+    "date": "200s–400s CE",
+    "culture": "Korea, Silla (57 BCE–935 CE)",
+    "url": "https://clevelandart.org/art/1991.137",
+    "w": 850,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-22": {
+    "title": "Covered Jar with Horn Handle",
+    "date": "400s–500s CE",
+    "culture": "Korea, Silla (57 BC-935) or Kaya (AD 42-562) period",
+    "url": "https://clevelandart.org/art/1997.19.a",
+    "w": 900,
+    "h": 839,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-24": {
+    "title": "Tea Bowl",
+    "date": "1100s–1200s",
+    "culture": "China, Fujian province, Southern Song dynasty (1127-1279)",
+    "url": "https://clevelandart.org/art/1948.206",
+    "w": 900,
+    "h": 627,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-26": {
+    "title": "Marbled Bowl",
+    "date": "1100s",
+    "culture": "China, possibly Henan province, Xinwu, Dangyangyu, Northern Song dynasty (960-1127)",
+    "url": "https://clevelandart.org/art/2012.449",
+    "w": 1200,
+    "h": 864,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-29": {
+    "title": "Bowl with White-slip Decorations",
+    "date": "1500s–1600s",
+    "culture": "Korea, Joseon dynasty (1392–1910)",
+    "url": "https://clevelandart.org/art/1986.83",
+    "w": 1200,
+    "h": 827,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-30": {
+    "title": "Tea Bowl",
+    "date": "1600s",
+    "culture": "Korea, Joseon dynasty (1392–1910)",
+    "url": "https://clevelandart.org/art/1996.4",
+    "w": 1114,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-31": {
+    "title": "Bowl with Carved Lotus Design",
+    "date": "1100s–1300s",
+    "culture": "China, Southern Song (1127–1279) to Yuan dynasty (1279–1368)",
+    "url": "https://clevelandart.org/art/2020.181",
+    "w": 900,
+    "h": 633,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-35": {
+    "title": "Tea bowl",
+    "date": "1700s",
+    "culture": "Korea, Joseon dynasty (1392–1910)",
+    "url": "https://clevelandart.org/art/1986.84",
+    "w": 1041,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-63": {
+    "title": "Slipware Dish",
+    "date": "early 1800s",
+    "culture": "America, Pennsylvania",
+    "url": "https://clevelandart.org/art/1976.162",
+    "w": 900,
+    "h": 890,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-77": {
+    "title": "White-Glazed Jar with Hidden Design",
+    "date": "1500s–1600s",
+    "culture": "China, Jiangxi province, Jingdezhen kilns, Ming dynasty (1368-1644)",
+    "url": "https://clevelandart.org/art/2020.185",
+    "w": 900,
+    "h": 849,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-81": {
+    "title": "Vase with Bamboo Joints",
+    "date": "1914–46",
+    "culture": "Japan, Taishō period (1912–26)",
+    "url": "https://clevelandart.org/art/2022.235",
+    "w": 650,
+    "h": 900,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-89": {
+    "title": "Vase with Peonies",
+    "date": "1900–1914",
+    "culture": "Japan, Meiji period (1868–1912)",
+    "url": "https://clevelandart.org/art/2022.198",
+    "w": 755,
+    "h": 900,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-92": {
+    "title": "Vase (Meiping)",
+    "date": "1200s",
+    "culture": "China, Zhejiang Province, Longquan region, Southern Song dynasty (1127-1279)",
+    "url": "https://clevelandart.org/art/1957.52",
+    "w": 658,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "ceramics-46": {
+    "title": "Tea Bowl:  Jian Ware",
+    "date": "960–1279",
+    "culture": "China, near Shui ch'i, Song dynasty (960-1279)",
+    "url": "https://clevelandart.org/art/1942.132",
+    "w": 1169,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "tea-5": {
+    "title": "Teapot with Bamboo",
+    "date": "1914–46",
+    "culture": "Japan, Taishō period (1912–26) or Shōwa period (1926–89)",
+    "url": "https://clevelandart.org/art/2022.203",
+    "w": 827,
+    "h": 900,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "tea-9": {
+    "title": "Teapot with Chrysanthemums",
+    "date": "1912–14",
+    "culture": "Japan, Meiji period (1868–1912)",
+    "url": "https://clevelandart.org/art/2022.166",
+    "w": 900,
+    "h": 824,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "tea-3": {
+    "title": "Teapot with Begonias",
+    "date": "1897–1914",
+    "culture": "Japan, Meiji period (1868–1912)",
+    "url": "https://clevelandart.org/art/2022.168",
+    "w": 900,
+    "h": 852,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "tea-72": {
+    "title": "Ewer with Spout in the Form of an Elephant with a Mahut",
+    "date": "1–100 CE",
+    "culture": "Afghanistan, Gandhara, probably Taxila or environs, early Kushan",
+    "url": "https://clevelandart.org/art/1982.66",
+    "w": 707,
+    "h": 900,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "tea-59": {
+    "title": "Wine Cup (pair)",
+    "date": "1900s",
+    "culture": "North Korea, Yochon",
+    "url": "https://clevelandart.org/art/2000.1001",
+    "w": 900,
+    "h": 536,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "tea-56": {
+    "title": "Wine Cup",
+    "date": "1900s",
+    "culture": "North Korea, Yochon",
+    "url": "https://clevelandart.org/art/2000.1001.1",
+    "w": 900,
+    "h": 667,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "tea-31": {
+    "title": "Tea bowl",
+    "date": "1700s",
+    "culture": "Korea, Joseon dynasty (1392–1910)",
+    "url": "https://clevelandart.org/art/1986.84",
+    "w": 1041,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "tea-13": {
+    "title": "Teapot with Chrysanthemum Motifs",
+    "date": "1912–14",
+    "culture": "Japan, Meiji period (1868–1912)",
+    "url": "https://clevelandart.org/art/2022.167.a",
+    "w": 900,
+    "h": 762,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-0": {
+    "title": "Border of a Shawl",
+    "date": "c. 1825–30",
+    "culture": "India, Kashmir",
+    "url": "https://clevelandart.org/art/1925.500",
+    "w": 900,
+    "h": 716,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-1": {
+    "title": "Lotus-blossom petal canopy",
+    "date": "c. 1600",
+    "culture": "Northern India",
+    "url": "https://clevelandart.org/art/2006.136",
+    "w": 858,
+    "h": 900,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-2": {
+    "title": "Shawl with boteh",
+    "date": "1820–1830",
+    "culture": "India, Kashmir",
+    "url": "https://clevelandart.org/art/1952.190",
+    "w": 1200,
+    "h": 523,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-4": {
+    "title": "India, Surat",
+    "date": "1800s",
+    "culture": "India, Surat, 19th century",
+    "url": "https://clevelandart.org/art/1925.723",
+    "w": 464,
+    "h": 900,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-13": {
+    "title": "Fragment",
+    "date": "1400s ?",
+    "culture": "India",
+    "url": "https://clevelandart.org/art/1951.498",
+    "w": 684,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-14": {
+    "title": "Fragment",
+    "date": "1400s (?)",
+    "culture": "India",
+    "url": "https://clevelandart.org/art/1951.522",
+    "w": 878,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-17": {
+    "title": "Textile with field of poppies on a golden ground",
+    "date": "1600–1750",
+    "culture": "Iran, Safavid period (1501–1722)",
+    "url": "https://clevelandart.org/art/1926.22",
+    "w": 750,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-21": {
+    "title": "Apricot Long Shawl",
+    "date": "1785–1800",
+    "culture": "India, Kashmir, Afghan period",
+    "url": "https://clevelandart.org/art/2008.215",
+    "w": 900,
+    "h": 503,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-26": {
+    "title": "Sari",
+    "date": "1800s",
+    "culture": "India, Gujarat, 19th century",
+    "url": "https://clevelandart.org/art/1916.1206",
+    "w": 1091,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-30": {
+    "title": "Sari",
+    "date": "1900–1950",
+    "culture": "India",
+    "url": "https://clevelandart.org/art/1953.374",
+    "w": 900,
+    "h": 480,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-47": {
+    "title": "Border Fragment of a Shawl",
+    "date": "early 1800s",
+    "culture": "Kashmir",
+    "url": "https://clevelandart.org/art/1934.199",
+    "w": 900,
+    "h": 569,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-49": {
+    "title": "Woman's Shawl or Head Covering",
+    "date": "1900–1925",
+    "culture": "Africa, West Africa, Côte d’Ivoire, Hausa or Dyula-style, unknown makers",
+    "url": "https://clevelandart.org/art/2024.73",
+    "w": 707,
+    "h": 900,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-68": {
+    "title": "Fragment of Block Printed Cotton",
+    "date": "c. 1785",
+    "culture": "France, late 18th century",
+    "url": "https://clevelandart.org/art/1928.188",
+    "w": 1135,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-71": {
+    "title": "Loom width with Stylized Leaf Design",
+    "date": "1790",
+    "culture": "France, Alsace, Sain-Bel, late 18th century",
+    "url": "https://clevelandart.org/art/1935.113",
+    "w": 838,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-73": {
+    "title": "Fragment",
+    "date": "1933",
+    "culture": "England, 20th century",
+    "url": "https://clevelandart.org/art/1933.424",
+    "w": 861,
+    "h": 893,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  },
+  "textiles-80": {
+    "title": "Fragment",
+    "date": "1800s",
+    "culture": "India",
+    "url": "https://clevelandart.org/art/1925.685",
+    "w": 900,
+    "h": 839,
+    "museum": "The Cleveland Museum of Art",
+    "license": "CC0"
+  }
 }

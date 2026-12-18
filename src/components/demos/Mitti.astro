@@ -1,14 +1,28 @@
 ---
-import { demoEmoji as emoji } from '../../lib/url';
+/**
+ * Product photos are real museum pieces from The Cleveland Museum of Art's Open Access
+ * collection (CC0). They stand in for this fictional shop's products and are credited below.
+ */
+import { url } from '../../lib/url';
+import museum from '../../data/museum.json';
+type Obj = { title: string; date: string; culture: string; url: string; w: number; h: number };
+const MUS = museum as unknown as Record<string, Obj>;
+const pic = (k: string) => url(`demos/m/${k}.webp`);
 const products = [
-  { id: 'm1', name: 'Dawn mug', note: 'Speckled stoneware, 320 ml', price: 890, e: 'teacup', bg: '#E8D5C0', cat: 'Morning' },
-  { id: 'm2', name: 'Chai kulhad set', note: 'Set of 4, unglazed rim', price: 1240, e: 'tea', bg: '#F1E3D3', cat: 'Morning' },
-  { id: 'm3', name: 'Pour-over jar', note: 'Glazed in river blue', price: 1650, e: 'jar', bg: '#DCE4F0', cat: 'Morning' },
-  { id: 't1', name: 'Dal bowl', note: 'Wide rim, food safe', price: 720, e: 'bowl', bg: '#EAD9C6', cat: 'Table' },
-  { id: 't2', name: 'Kiln teapot', note: 'Bamboo handle, 800 ml', price: 2890, e: 'teapot', bg: '#F3D9CC', cat: 'Table' },
-  { id: 't3', name: 'Serving amphora', note: 'For water, or flowers', price: 3400, e: 'amphora', bg: '#E7D2BC', cat: 'Table' },
-  { id: 'p1', name: 'Terracotta planter', note: 'With drainage dish', price: 1100, e: 'potted-plant', bg: '#E9D7C4', cat: 'Plants' },
-  { id: 'p2', name: 'Cactus cup', note: 'Small, sunny windows', price: 640, e: 'cactus', bg: '#E3E5D3', cat: 'Plants' },
+  { id: 'm1', name: 'Hare’s-fur tea bowl', note: 'Iron glaze, streaked in the kiln', price: 1450, k: 'ceramics-46', cat: 'Morning' },
+  { id: 'm2', name: 'River tea bowl', note: 'Blue-black glaze, 12 cm', price: 1250, k: 'ceramics-24', cat: 'Morning' },
+  { id: 'm3', name: 'Ridge cup', note: 'Ash glaze, thrown thick', price: 980, k: 'ceramics-30', cat: 'Morning' },
+  { id: 't1', name: 'Lotus bowl', note: 'Celadon, carved by hand', price: 1200, k: 'ceramics-31', cat: 'Table' },
+  { id: 't2', name: 'Marbled bowl', note: 'Two clays, folded together', price: 1650, k: 'ceramics-26', cat: 'Table' },
+  { id: 't3', name: 'Wave platter', note: 'Slip-trailed, 32 cm', price: 2400, k: 'ceramics-63', cat: 'Table' },
+  { id: 'f1', name: 'Bamboo vase', note: 'Celadon, 24 cm tall', price: 2200, k: 'ceramics-81', cat: 'Flowers' },
+  { id: 'f2', name: 'Peony vase', note: 'Carved under a white glaze', price: 2900, k: 'ceramics-89', cat: 'Flowers' },
+];
+const credits = ['ceramics-92', ...products.map((p) => p.k)];
+const stages = [
+  { t: 0, name: 'Greenware', text: 'Thrown, trimmed and dried for a week. Still soft enough to dent with a thumbnail.' },
+  { t: 950, name: 'Bisque firing', text: 'The first fire turns clay into ceramic. Now it can drink up glaze.' },
+  { t: 1280, name: 'Glaze firing', text: 'Twelve hours to the top. The glaze melts into glass, and every pot comes out a little different.' },
 ];
 ---
 
@@ -27,9 +41,9 @@ const products = [
       <a class="mc-btn" href="#shop">Shop the collection</a>
     </div>
     <div class="mc-hero__art" aria-hidden="true">
-      <div class="mc-arch"><img src={emoji('amphora')} alt="" width="256" height="256" /></div>
-      <div class="mc-card mc-card--a"><img src={emoji('teacup')} alt="" width="256" height="256" /><span>Dawn mug · ₹890</span></div>
-      <div class="mc-card mc-card--b"><img src={emoji('bowl')} alt="" width="256" height="256" /><span>Dal bowl · ₹720</span></div>
+      <div class="mc-arch"><img src={pic('ceramics-92')} alt="" width={MUS['ceramics-92'].w} height={MUS['ceramics-92'].h} fetchpriority="high" /></div>
+      <div class="mc-card mc-card--a"><img src={pic('ceramics-46')} alt="" width="120" height="92" /><span>Hare’s-fur tea bowl<small>One of a kind</small></span></div>
+      <div class="mc-card mc-card--b"><img src={pic('ceramics-31')} alt="" width="120" height="84" /><span>Lotus bowl<small>Celadon glaze</small></span></div>
     </div>
   </section>
 
@@ -37,20 +51,36 @@ const products = [
     <div class="mc-head">
       <h2>Shop by <em>moment</em></h2>
       <div class="mc-filters" role="group" aria-label="Filter">
-        {['All', 'Morning', 'Table', 'Plants'].map((c, i) => <button data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+        {['All', 'Morning', 'Table', 'Flowers'].map((c, i) => <button data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
       </div>
     </div>
     <ul class="mc-grid">
       {
         products.map((p) => (
           <li class="mc-prod" data-cat={p.cat}>
-            <div class="mc-prod__img" style={`background:${p.bg}`}><img src={emoji(p.e)} alt="" width="256" height="256" loading="lazy" /><span class="mc-one">One of a kind</span></div>
+            <div class="mc-prod__img"><img src={pic(p.k)} alt={`${p.name} (museum piece standing in)`} width={MUS[p.k].w} height={MUS[p.k].h} loading="lazy" /><span class="mc-one">One of a kind</span></div>
             <div class="mc-prod__row"><div><h3>{p.name}</h3><p>{p.note}</p></div><b>₹{p.price.toLocaleString('en-IN')}</b></div>
-            <button class="mc-add" data-add={p.id} data-name={p.name} data-price={p.price} data-e={emoji(p.e)}>Add to cart</button>
+            <button class="mc-add" data-add={p.id} data-name={p.name} data-price={p.price} data-e={pic(p.k)}>Add to cart</button>
           </li>
         ))
       }
     </ul>
+  </section>
+
+  <section class="mc-kiln" data-kiln>
+    <div class="mc-kiln__stage">
+      <div class="mc-kiln__copy">
+        <p class="mc-kicker">The kiln · scroll to fire</p>
+        <p class="mc-temp"><b data-temp>0</b><span>°C</span></p>
+        <ol class="mc-stages">
+          {stages.map((st, i) => <li class={i === 0 ? 'is-on' : ''} data-stage={st.t}><b>{st.name}</b><span>{st.t ? `${st.t}°C` : 'Room temperature'}</span><p>{st.text}</p></li>)}
+        </ol>
+      </div>
+      <figure class="mc-kiln__pot">
+        <img data-pot src={pic('ceramics-92')} alt="A celadon vase, shown going from raw clay to glazed as the kiln heats up" width={MUS['ceramics-92'].w} height={MUS['ceramics-92'].h} loading="lazy" />
+        <span class="mc-kiln__glow" aria-hidden="true"></span>
+      </figure>
+    </div>
   </section>
 
   <section class="mc-care" id="care">
@@ -63,7 +93,13 @@ const products = [
       </ol>
     </div>
   </section>
-  <footer class="mc-foot d-wrap" id="studio"><span>Mitti &amp; Co. — a concept store by Upgate</span><span>Free shipping over ₹2,000 · Fictional business</span></footer>
+  <footer class="mc-foot d-wrap" id="studio">
+    <div class="mc-foot__row"><span>Mitti &amp; Co. — a concept store by Upgate</span><span>Free shipping over ₹2,000 · Fictional business</span></div>
+    <p class="mc-credit">
+      Photographs: <a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener">The Cleveland Museum of Art, Open Access (CC0)</a>. These are museum pieces, centuries old, standing in for a fictional shop’s products:
+      {credits.map((k, i) => <><a href={MUS[k].url} target="_blank" rel="noopener">{MUS[k].title}</a> ({MUS[k].date}){i < credits.length - 1 ? '; ' : '.'}</>)}
+    </p>
+  </footer>
 </main>
 
 <aside class="mc-drawer" data-drawer aria-label="Cart" hidden>
@@ -91,11 +127,14 @@ const products = [
   .mc-btn { display: inline-block; margin-top: 30px; padding: 16px 26px; border-radius: 4px; background: var(--ink); color: #f4efe6; font-weight: 700; letter-spacing: .02em; }
   .mc-btn--full { width: 100%; margin-top: 16px; opacity: .6; }
   .mc-hero__art { position: relative; height: 560px; }
-  .mc-arch { position: absolute; left: 14%; right: 14%; top: 0; bottom: 0; border-radius: 999px 999px 0 0; background: radial-gradient(circle at 50% 70%, #f0dcc6, var(--clay) 60%, #d9bea3); display: grid; place-items: center; overflow: hidden; }
-  .mc-arch img { width: 66%; filter: drop-shadow(0 30px 30px rgba(43, 39, 35, .3)); animation: mcfloat 6s ease-in-out infinite; }
+  .mc-arch { position: absolute; left: 14%; right: 14%; top: 0; bottom: 0; border-radius: 999px 999px 0 0; background: #6f6b66; overflow: hidden; box-shadow: 0 40px 60px -30px rgba(43, 39, 35, .5); }
+  .mc-arch img { width: 100%; height: 100%; object-fit: cover; animation: mcbreathe 9s ease-in-out infinite; }
+  @keyframes mcbreathe { 50% { transform: scale(1.04); } }
   @keyframes mcfloat { 50% { translate: 0 -14px; } }
   .mc-card { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 16px; background: #fff; box-shadow: 0 20px 40px rgba(43, 39, 35, .18); font-weight: 600; font-size: 15px; }
-  .mc-card img { width: 46px; height: 46px; }
+  .mc-card img { width: 58px; height: 46px; object-fit: cover; border-radius: 10px; }
+  .mc-card span { display: grid; line-height: 1.2; }
+  .mc-card small { font-weight: 500; font-size: 12px; color: #7d6b5c; }
   .mc-card--a { left: 0; top: 22%; rotate: -4deg; }
   .mc-card--b { right: 0; bottom: 16%; rotate: 3deg; }
   .mc-shop { padding: 60px 0 90px; }
@@ -107,8 +146,9 @@ const products = [
   .mc-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 18px; }
   .mc-prod[hidden] { display: none; }
   .mc-prod__img { position: relative; aspect-ratio: .86; border-radius: 6px; display: grid; place-items: center; overflow: hidden; }
-  .mc-prod__img img { width: 62%; filter: drop-shadow(0 18px 18px rgba(43, 39, 35, .25)); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-  .mc-prod:hover .mc-prod__img img { transform: scale(1.08) rotate(-4deg); }
+  .mc-prod__img { background: #77726c; }
+  .mc-prod__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .8, .2, 1), filter .6s; }
+  .mc-prod:hover .mc-prod__img img { transform: scale(1.07); filter: saturate(1.15); }
   .mc-one { position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: rgba(255, 255, 255, .8); padding: 4px 8px; border-radius: 3px; }
   .mc-prod__row { display: flex; justify-content: space-between; gap: 10px; margin: 14px 0 10px; }
   .mc-prod h3 { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.1; }
@@ -120,7 +160,25 @@ const products = [
   .mc-care__in { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; }
   .mc-care ol { display: grid; gap: 16px; padding-left: 22px; font-size: 19px; }
   .mc-care b { font-family: var(--display); font-size: 24px; font-style: italic; margin-right: 6px; }
-  .mc-foot { display: flex; justify-content: space-between; padding: 30px 0 90px; font-size: 14px; color: #7d6b5c; }
+  .mc-foot { padding: 30px 0 100px; font-size: 14px; color: #7d6b5c; }
+  .mc-foot__row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .mc-credit { margin-top: 18px; font-size: 12.5px; line-height: 1.6; max-width: 110ch; }
+  .mc-credit a { text-decoration: underline; text-underline-offset: 2px; }
+  .mc-kiln { position: relative; height: 320svh; background: #1d1714; color: #f4efe6; --heat: 0; }
+  .mc-kiln__stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; width: min(1240px, 100% - 40px); margin: 0 auto; }
+  .mc-kiln::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 50% at 70% 60%, rgba(255, 120, 40, calc(var(--heat) * .55)), transparent 70%); }
+  .mc-kiln .mc-kicker { color: #c9b5a3; }
+  .mc-temp { font-family: var(--display); font-size: clamp(90px, 13vw, 210px); line-height: .9; margin: 14px 0 26px; font-variant-numeric: lining-nums tabular-nums; color: color-mix(in srgb, #f4efe6, #ff8a3d calc(var(--heat) * 100%)); }
+  .mc-temp span { font-size: .4em; vertical-align: top; margin-left: 4px; }
+  .mc-stages { list-style: none; padding: 0; display: grid; gap: 4px; max-width: 460px; }
+  .mc-stages li { padding: 12px 0; border-top: 1px solid rgba(244, 239, 230, .18); opacity: .38; transition: opacity .4s; }
+  .mc-stages li.is-on { opacity: 1; }
+  .mc-stages b { font-family: var(--display); font-size: 26px; font-weight: 500; margin-right: 10px; }
+  .mc-stages span { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #c9b5a3; }
+  .mc-stages p { font-size: 16px; margin-top: 4px; color: #e6dbcf; }
+  .mc-kiln__pot { position: relative; justify-self: center; height: min(78svh, 680px); aspect-ratio: 658 / 893; margin: 0; border-radius: 999px 999px 8px 8px; overflow: hidden; box-shadow: 0 0 0 1px rgba(244, 239, 230, .15), 0 40px 80px -30px rgba(0, 0, 0, .8); }
+  .mc-kiln__pot img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(calc(1 - var(--heat))) sepia(calc((1 - var(--heat)) * .55)) brightness(calc(1.12 - var(--heat) * .12)) contrast(calc(.82 + var(--heat) * .18)); }
+  .mc-kiln__glow { position: absolute; inset: 0; background: radial-gradient(80% 60% at 50% 100%, rgba(255, 110, 30, calc(var(--heat) * .35)), transparent 70%); mix-blend-mode: screen; }
   .mc-drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(420px, 100%); z-index: 1000; background: #fffaf3; box-shadow: -20px 0 60px rgba(43, 39, 35, .25); padding: 26px; display: flex; flex-direction: column; gap: 16px; }
   .mc-drawer[hidden] { display: none; }
   .mc-drawer__head { display: flex; justify-content: space-between; align-items: center; }
@@ -130,7 +188,7 @@ const products = [
   .mc-ship i { display: block; height: 100%; width: 0; background: var(--terra); transition: width .4s; }
   .mc-lines { list-style: none; padding: 0; flex: 1; overflow: auto; display: grid; align-content: start; gap: 12px; }
   .mc-lines li { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; }
-  .mc-lines img { width: 52px; height: 52px; background: var(--clay); border-radius: 8px; padding: 6px; }
+  .mc-lines img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; }
   .mc-qty { display: flex; align-items: center; gap: 6px; }
   .mc-qty button { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(43, 39, 35, .3); }
   .mc-empty { display: block !important; color: #7d6b5c; }
@@ -140,7 +198,15 @@ const products = [
     .mc-hero, .mc-care__in { grid-template-columns: 1fr; }
     .mc-grid { grid-template-columns: repeat(2, 1fr); }
     .mc-hero__art { height: 420px; }
+    .mc-kiln__stage { grid-template-columns: 1fr; gap: 10px; align-content: center; padding: 70px 0 30px; }
+    .mc-kiln__pot { order: -1; height: 34svh; }
+    .mc-temp { font-size: 76px; margin: 6px 0 10px; }
+    .mc-stages li { padding: 7px 0; }
+    .mc-stages b { font-size: 21px; }
+    .mc-stages p { font-size: 14px; }
   }
+  .shooting .mc-kiln { height: auto; --heat: 1; }
+  .shooting .mc-kiln__stage { position: relative; }
 </style>
 
 <script>
@@ -186,4 +252,32 @@ const products = [
     }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') drawer.hidden = true; });
+
+  // the kiln: scroll heats the pot from greenware to glaze
+  const kiln = document.querySelector<HTMLElement>('[data-kiln]');
+  if (kiln) {
+    const temp = kiln.querySelector<HTMLElement>('[data-temp]')!;
+    const stages = [...kiln.querySelectorAll<HTMLElement>('[data-stage]')];
+    let busy = false;
+    const heat = () => {
+      busy = false;
+      const r = kiln.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, -r.top / (kiln.offsetHeight - innerHeight)));
+      const t = Math.round(1280 * k);
+      kiln.style.setProperty('--heat', String(Math.max(0, (t - 300) / 980)));
+      temp.textContent = String(t);
+      let on = 0;
+      stages.forEach((st, i) => { if (t >= Number(st.dataset.stage)) on = i; });
+      stages.forEach((st, i) => st.classList.toggle('is-on', i === on));
+    };
+    addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(heat); } }, { passive: true });
+    heat();
+    // case-study screenshots show the kiln at full heat
+    new MutationObserver(() => {
+      if (!document.body.classList.contains('shooting')) return;
+      kiln.style.setProperty('--heat', '1');
+      temp.textContent = '1280';
+      stages.forEach((st, i) => st.classList.toggle('is-on', i === stages.length - 1));
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
 </script>

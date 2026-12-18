@@ -1,5 +1,12 @@
 ---
-import { demoEmoji as emoji } from '../../lib/url';
+/* Teapots and cups are real museum pieces from The Cleveland Museum of Art's Open Access
+   collection (CC0), standing in for the café's own; they are credited in the footer. */
+import { url } from '../../lib/url';
+import museum from '../../data/museum.json';
+type Obj = { title: string; date: string; culture: string; url: string; w: number; h: number };
+const MUS = museum as unknown as Record<string, Obj>;
+const pic = (k: string) => url(`demos/m/${k}.webp`);
+const credits = ['tea-5', 'tea-59', 'tea-9', 'tea-72', 'tea-56'];
 const menu = {
   Chai: [
     ['Kesar chai', 'Saffron, cardamom, full-cream milk', 60],
@@ -23,7 +30,7 @@ const menu = {
 ---
 
 <header class="kk-nav d-wrap">
-  <a class="kk-logo" href="#top"><img src={emoji('teapot')} alt="" width="40" height="40" /> Kesar <i>&amp;</i> Kettle</a>
+  <a class="kk-logo" href="#top"><span class="kk-logo__dot" aria-hidden="true"></span> Kesar <i>&amp;</i> Kettle</a>
   <nav><a href="#menu">Menu</a><a href="#build">Build a chai</a><a href="#visit">Visit</a></nav>
   <a class="kk-btn kk-btn--sm" href="#build">Order on WhatsApp</a>
 </header>
@@ -43,10 +50,11 @@ const menu = {
     <div class="kk-hero__art" aria-hidden="true">
       <div class="kk-sun"></div>
       <svg class="kk-ring" viewBox="0 0 200 200"><defs><path id="kkc" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs><text><textPath href="#kkc">FRESH • KADAK • KESAR • SINCE TODAY • FRESH • KADAK • KESAR •</textPath></text></svg>
-      <img class="kk-pot" src={emoji('teapot')} alt="" width="256" height="256" />
-      <img class="kk-cup" src={emoji('teacup')} alt="" width="256" height="256" />
-      <img class="kk-bun" src={emoji('croissant')} alt="" width="256" height="256" />
-      <img class="kk-leaf" src={emoji('leaf')} alt="" width="256" height="256" />
+      <figure class="kk-pic kk-pot"><img src={pic('tea-5')} alt="" width={MUS['tea-5'].w} height={MUS['tea-5'].h} fetchpriority="high" /></figure>
+      <figure class="kk-pic kk-cup"><img src={pic('tea-59')} alt="" width={MUS['tea-59'].w} height={MUS['tea-59'].h} /></figure>
+      <figure class="kk-pic kk-bun"><img src={pic('tea-9')} alt="" width={MUS['tea-9'].w} height={MUS['tea-9'].h} /></figure>
+      <figure class="kk-pic kk-leaf"><img src={pic('tea-72')} alt="" width={MUS['tea-72'].w} height={MUS['tea-72'].h} /></figure>
+      <span class="kk-steam" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
   </section>
 
@@ -86,7 +94,7 @@ const menu = {
         </div>
       </div>
       <div class="kk-ticket">
-        <img src={emoji('teacup')} alt="" width="120" height="120" />
+        <figure class="kk-ticket__cup"><img src={pic('tea-56')} alt="" width={MUS['tea-56'].w} height={MUS['tea-56'].h} loading="lazy" /></figure>
         <p class="kk-ticket__label">Your chai</p>
         <p class="kk-ticket__name" data-order>Kesar · Full cream · Regular</p>
         <p class="kk-ticket__price">₹<span data-total>60</span></p>
@@ -105,9 +113,15 @@ const menu = {
         <tr><td>Sat – Sun</td><td>7:00 am – 11:30 pm</td></tr>
       </table>
     </div>
-    <div class="kk-map" aria-hidden="true"><img src={emoji('pin')} alt="" width="90" height="90" /><span>Kesar &amp; Kettle</span></div>
+    <div class="kk-map" aria-hidden="true"><span class="kk-pin"></span><span>Kesar &amp; Kettle</span></div>
   </section>
-  <footer class="kk-foot d-wrap"><span>© Kesar &amp; Kettle — a concept brand</span><span>Fictional business · design concept</span></footer>
+  <footer class="kk-foot d-wrap">
+    <div class="kk-foot__row"><span>© Kesar &amp; Kettle — a concept brand</span><span>Fictional business · design concept</span></div>
+    <p class="kk-credit">
+      Photographs: <a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener">The Cleveland Museum of Art, Open Access (CC0)</a>. Museum pieces standing in for the café’s teapots and cups:
+      {credits.map((k, i) => <><a href={MUS[k].url} target="_blank" rel="noopener">{MUS[k].title}</a> ({MUS[k].culture.split(',')[0]}, {MUS[k].date}){i < credits.length - 1 ? '; ' : '.'}</>)}
+    </p>
+  </footer>
 </main>
 
 <style is:global>
@@ -115,7 +129,7 @@ const menu = {
   .demo--kesar-and-kettle h1, .demo--kesar-and-kettle h2 { font-family: var(--display); font-variation-settings: 'SOFT' 100, 'WONK' 1; letter-spacing: -0.02em; }
   .kk-nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; }
   .kk-logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 26px; font-weight: 700; }
-  .kk-logo img { width: 40px; height: 40px; }
+  .kk-logo__dot { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd97a, var(--saffron) 60%, #c9831f); box-shadow: 0 0 0 4px rgba(233, 184, 69, .25); }
   .kk-logo i { color: var(--chai); }
   .kk-nav nav { display: flex; gap: 28px; font-weight: 600; }
   .kk-btn { display: inline-flex; align-items: center; gap: 8px; padding: 15px 24px; border-radius: 999px; background: var(--ink); color: #fff8e7; font-weight: 700; transition: transform .25s; }
@@ -137,11 +151,18 @@ const menu = {
   .kk-ring { position: absolute; inset: 0; animation: kkspin 30s linear infinite; }
   .kk-ring text { font: 700 11px var(--text); letter-spacing: 3px; fill: var(--chai); }
   @keyframes kkspin { to { rotate: 360deg; } }
-  .kk-hero__art img { position: absolute; filter: drop-shadow(0 20px 24px rgba(122, 74, 42, .35)); }
-  .kk-pot { width: 58%; left: 20%; top: 18%; animation: kkbob 5s ease-in-out infinite; }
-  .kk-cup { width: 30%; right: 6%; bottom: 10%; rotate: 8deg; }
-  .kk-bun { width: 26%; left: 4%; bottom: 14%; rotate: -14deg; }
-  .kk-leaf { width: 18%; right: 14%; top: 8%; rotate: 20deg; }
+  .kk-pic { position: absolute; margin: 0; overflow: hidden; background: #8d8780; box-shadow: 0 24px 40px -16px rgba(74, 40, 16, .55), 0 0 0 6px #fff8e7; }
+  .kk-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .kk-pot { width: 50%; aspect-ratio: 827 / 900; left: 25%; top: 17%; border-radius: 999px 999px 18px 18px; animation: kkbob 6s ease-in-out infinite; }
+  .kk-cup { width: 36%; aspect-ratio: 900 / 536; right: 1%; bottom: 9%; border-radius: 18px; rotate: 5deg; }
+  .kk-bun { width: 27%; aspect-ratio: 1; left: 1%; bottom: 13%; border-radius: 50%; rotate: -8deg; }
+  .kk-bun img { transform: scale(1.25); }
+  .kk-leaf { width: 20%; aspect-ratio: 707 / 900; right: 9%; top: 5%; border-radius: 999px; rotate: 9deg; }
+  .kk-steam { position: absolute; left: 44%; top: 4%; width: 12%; height: 16%; display: flex; justify-content: space-between; pointer-events: none; }
+  .kk-steam i { width: 18%; height: 100%; border-radius: 50%; background: linear-gradient(transparent, rgba(255, 255, 255, .75), transparent); filter: blur(5px); opacity: 0; animation: kksteam 3.6s ease-in-out infinite; }
+  .kk-steam i:nth-child(2) { animation-delay: 1.2s; }
+  .kk-steam i:nth-child(3) { animation-delay: 2.4s; }
+  @keyframes kksteam { 0% { opacity: 0; transform: translateY(30%) scaleY(.6); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-50%) scaleY(1.2) skewX(12deg); } }
   @keyframes kkbob { 50% { translate: 0 -12px; rotate: -3deg; } }
   .kk-strip { overflow: hidden; background: var(--chai); color: #fff8e7; padding: 16px 0; font-family: var(--display); font-size: 26px; font-style: italic; white-space: nowrap; }
   .kk-strip div { display: inline-block; animation: kkmar 40s linear infinite; }
@@ -171,7 +192,8 @@ const menu = {
   .kk-steps input:checked + span { background: var(--saffron); color: var(--ink); box-shadow: none; }
   .kk-steps input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
   .kk-ticket { background: #fff8e7; color: var(--ink); border-radius: 28px; padding: 30px; display: grid; justify-items: center; text-align: center; gap: 8px; rotate: 2deg; box-shadow: 0 30px 60px rgba(0, 0, 0, .3); }
-  .kk-ticket img { width: 110px; height: 110px; }
+  .kk-ticket__cup { width: 128px; height: 128px; margin: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 5px var(--saffron); }
+  .kk-ticket__cup img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); }
   .kk-ticket__label { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #8a6a52; }
   .kk-ticket__name { font-family: var(--display); font-size: 24px; font-weight: 600; }
   .kk-ticket__price { font-family: var(--display); font-size: 54px; font-weight: 700; color: var(--chai); line-height: 1; margin: 6px 0 12px; }
@@ -181,8 +203,11 @@ const menu = {
   .kk-visit td { padding: 10px 30px 10px 0; border-bottom: 1px solid rgba(43, 26, 16, .12); }
   .kk-map { position: relative; aspect-ratio: 1.4; border-radius: 30px; display: grid; place-items: center; align-content: center; gap: 6px; font-weight: 700;
     background: repeating-linear-gradient(90deg, rgba(122, 74, 42, .08) 0 2px, transparent 2px 60px), repeating-linear-gradient(0deg, rgba(122, 74, 42, .08) 0 2px, transparent 2px 60px), #f3e4c4; }
-  .kk-map img { width: 90px; height: 90px; animation: kkbob 3s ease-in-out infinite; }
-  .kk-foot { display: flex; justify-content: space-between; padding: 30px 0 90px; border-top: 1px solid rgba(43, 26, 16, .12); color: #6b5545; font-size: 14px; }
+  .kk-pin { width: 26px; height: 26px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--chai); box-shadow: 0 0 0 6px rgba(233, 184, 69, .55); animation: kkbob 3s ease-in-out infinite; }
+  .kk-foot { padding: 30px 0 100px; border-top: 1px solid rgba(43, 26, 16, .12); color: #6b5545; font-size: 14px; }
+  .kk-foot__row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .kk-credit { margin-top: 16px; font-size: 12.5px; line-height: 1.6; }
+  .kk-credit a { text-decoration: underline; text-underline-offset: 2px; }
   @media (max-width: 860px) {
     .kk-nav nav { display: none; }
     .kk-hero, .kk-build__in, .kk-visit { grid-template-columns: 1fr; }

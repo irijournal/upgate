@@ -1,12 +1,28 @@
 ---
-import { demoEmoji as emoji } from '../../lib/url';
+/* The cloth is real: museum textiles from The Cleveland Museum of Art's Open Access
+   collection (CC0), standing in for the label's fabrics and credited in the footer. */
+import { url } from '../../lib/url';
+import museum from '../../data/museum.json';
+type Obj = { title: string; date: string; culture: string; url: string; w: number; h: number };
+const MUS = museum as unknown as Record<string, Obj>;
+const pic = (k: string) => url(`demos/m/${k}.webp`);
 const looks = [
-  { n: '01', name: 'The Jamdani shirt', e: 'blouse', price: '₹4,800' },
-  { n: '02', name: 'Loom-line sari', e: 'sari', price: '₹12,400' },
-  { n: '03', name: 'Kora wrap dress', e: 'dress', price: '₹7,900' },
-  { n: '04', name: 'Ikat overshirt', e: 'kimono', price: '₹6,200' },
-  { n: '05', name: 'Handspun stole', e: 'scarf', price: '₹2,900' },
+  { n: '01', name: 'The Jamdani shirt', k: 'textiles-13', price: '₹4,800' },
+  { n: '02', name: 'Loom-line sari', k: 'textiles-26', price: '₹12,400' },
+  { n: '03', name: 'Kora wrap dress', k: 'textiles-4', price: '₹7,900' },
+  { n: '04', name: 'Ikat overshirt', k: 'textiles-80', price: '₹6,200' },
+  { n: '05', name: 'Handspun stole', k: 'textiles-2', price: '₹2,900' },
+  { n: '06', name: 'Lotus kurta', k: 'textiles-1', price: '₹5,400' },
+  { n: '07', name: 'Paisley jacket', k: 'textiles-0', price: '₹9,800' },
+  { n: '08', name: 'Haldi dupatta', k: 'textiles-30', price: '₹3,600' },
 ];
+const steps = [
+  { k: 'textiles-21', b: 'Spun', p: 'Cotton is hand-spun and dyed in small vats.' },
+  { k: 'textiles-47', b: 'Woven', p: 'Six to eleven days on a pit loom, per metre.' },
+  { k: 'textiles-17', b: 'Cut', p: 'Patterns drafted to waste under 6% of the cloth.' },
+  { k: 'textiles-73', b: 'Sent', p: 'Plastic-free, with the weaver’s name on the tag.' },
+];
+const credits = ['textiles-14', ...looks.map((l) => l.k), ...steps.map((st) => st.k)];
 ---
 
 <header class="ko-nav">
@@ -20,7 +36,7 @@ const looks = [
     <h1 class="ko-word">KORA</h1>
     <div class="ko-hero__row">
       <p class="ko-lede"><em>Handloom,</em> cut for now. Woven by hand in Phulia and Pochampally (fictional partners), tailored for the way you actually live.</p>
-      <div class="ko-hero__img" data-dye><img src={emoji('sari')} alt="" width="256" height="256" /></div>
+      <div class="ko-hero__img" data-dye data-weave><img src={pic('textiles-14')} alt="Indigo cotton with a block-printed leaf pattern (museum fragment, India)" width={MUS['textiles-14'].w} height={MUS['textiles-14'].h} fetchpriority="high" /></div>
       <a class="ko-cta" href="#look">View the lookbook →</a>
     </div>
   </section>
@@ -32,14 +48,14 @@ const looks = [
         <span>Dye:</span>
         <button role="radio" aria-checked="true" data-hue="0" style="--c:#2e3a8c">Indigo</button>
         <button role="radio" aria-checked="false" data-hue="140" style="--c:#b23a3a">Madder</button>
-        <button role="radio" aria-checked="false" data-hue="200" style="--c:#e9b845">Haldi</button>
+        <button role="radio" aria-checked="false" data-hue="170" style="--c:#e9b845">Haldi</button>
       </div>
     </div>
     <div class="ko-track" data-track tabindex="0" aria-label="Lookbook, scroll sideways">
       {
         looks.map((l) => (
           <figure class="ko-card">
-            <div class="ko-card__img" data-dye><img src={emoji(l.e)} alt="" width="256" height="256" loading="lazy" /></div>
+            <div class="ko-card__img" data-dye data-weave><img src={pic(l.k)} alt={`${l.name}: cloth from the archive`} width={MUS[l.k].w} height={MUS[l.k].h} loading="lazy" /></div>
             <figcaption><span>{l.n}</span><b>{l.name}</b><i>{l.price}</i></figcaption>
           </figure>
         ))
@@ -50,13 +66,16 @@ const looks = [
   <section class="ko-loom" id="loom">
     <h2>From loom <em>to you</em></h2>
     <ol>
-      <li><img src={emoji('yarn')} alt="" width="80" height="80" /><b>Spun</b><p>Cotton is hand-spun and dyed in small vats.</p></li>
-      <li><img src={emoji('thread')} alt="" width="80" height="80" /><b>Woven</b><p>Six to eleven days on a pit loom, per metre.</p></li>
-      <li><img src={emoji('scissors')} alt="" width="80" height="80" /><b>Cut</b><p>Patterns drafted to waste under 6% of the cloth.</p></li>
-      <li><img src={emoji('package')} alt="" width="80" height="80" /><b>Sent</b><p>Plastic-free, with the weaver’s name on the tag.</p></li>
+      {steps.map((st) => <li><img src={pic(st.k)} alt="" width="80" height="80" loading="lazy" /><b>{st.b}</b><p>{st.p}</p></li>)}
     </ol>
   </section>
-  <footer class="ko-foot">KORA threads is a fictional label · brand &amp; lookbook concept by Upgate</footer>
+  <footer class="ko-foot">
+    <p>KORA threads is a fictional label · brand &amp; lookbook concept by Upgate</p>
+    <p class="ko-credit">
+      Cloth photographs: <a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener">The Cleveland Museum of Art, Open Access (CC0)</a>. Museum textiles standing in for the label’s fabrics; the dye buttons recolour them on screen only.
+      {credits.map((k, i) => <><a href={MUS[k].url} target="_blank" rel="noopener">{MUS[k].title}</a> ({MUS[k].culture.split(',')[0]}, {MUS[k].date}){i < credits.length - 1 ? '; ' : '.'}</>)}
+    </p>
+  </footer>
 </main>
 
 <style is:global>
@@ -68,12 +87,18 @@ const looks = [
   .ko-nav nav { display: flex; gap: 30px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
   .ko-hero { padding: 30px 40px 70px; border-bottom: 1px solid #111; }
   .ko-season { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
-  .ko-word { font-size: clamp(150px, 27vw, 420px); line-height: .78; letter-spacing: -.02em; margin: 10px 0 30px; font-weight: 400; }
+  .ko-word { font-size: clamp(90px, 26vw, 420px); line-height: .78; letter-spacing: -.02em; margin: 10px 0 30px; font-weight: 400; }
   .ko-hero__row { display: grid; grid-template-columns: 1fr .7fr 1fr; gap: 30px; align-items: end; }
   .ko-lede { font-size: 22px; max-width: 30ch; line-height: 1.4; }
   .ko-lede em { font-family: var(--display); font-size: 1.3em; color: var(--madder); }
   .ko-hero__img { aspect-ratio: .8; background: var(--indigo); display: grid; place-items: center; margin-top: -180px; }
-  .ko-hero__img img, .ko-card__img img { width: 70%; filter: hue-rotate(var(--hue)) drop-shadow(0 30px 30px rgba(0, 0, 0, .35)); transition: filter .6s; }
+  .ko-hero__img, .ko-card__img { overflow: hidden; cursor: zoom-in; }
+  .ko-hero__img img, .ko-card__img img { width: 100%; height: 100%; object-fit: cover; filter: hue-rotate(var(--hue)); transform-origin: var(--ox, 50%) var(--oy, 50%); transition: filter .6s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+  [data-weave]:hover img { transform: scale(2.2); }
+  [data-weave]::after { content: 'Hover to see the weave'; position: absolute; left: 10px; bottom: 10px; padding: 4px 8px; background: rgba(17, 17, 17, .72); color: #efeae0; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; transition: opacity .3s; pointer-events: none; }
+  [data-weave]:hover::after { opacity: 0; }
+  [data-weave] { position: relative; }
+  .ko-card:not(:first-child) [data-weave]::after { display: none; }
   .ko-cta { justify-self: end; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; border-bottom: 2px solid #111; padding-bottom: 4px; }
   [data-dye] { transition: background .6s; }
   .ko-look { padding: 70px 0 70px 40px; border-bottom: 1px solid #111; }
@@ -96,9 +121,11 @@ const looks = [
   .ko-loom ol { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid #111; }
   .ko-loom li { padding: 28px 24px 0 0; display: grid; gap: 8px; }
   .ko-loom li + li { padding-left: 24px; border-left: 1px solid #111; }
-  .ko-loom img { width: 80px; height: 80px; }
+  .ko-loom img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; filter: hue-rotate(var(--hue)); transition: filter .6s; box-shadow: 0 0 0 1px #111; }
   .ko-loom b { font-family: var(--display); font-size: 34px; font-weight: 500; }
-  .ko-foot { padding: 20px 40px 90px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border-top: 1px solid #111; }
+  .ko-foot { padding: 20px 40px 100px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border-top: 1px solid #111; }
+  .ko-credit { margin-top: 14px; font-size: 12px; letter-spacing: 0; text-transform: none; line-height: 1.6; max-width: 120ch; }
+  .ko-credit a { text-decoration: underline; text-underline-offset: 2px; }
   @media (max-width: 860px) {
     .ko-nav nav { display: none; }
     .ko-hero__row { grid-template-columns: 1fr; }
@@ -109,12 +136,20 @@ const looks = [
 
 <script>
   const body = document.body;
-  const dyeBg: Record<string, string> = { '0': '#2e3a8c', '140': '#b23a3a', '200': '#e9b845' };
+  const dyeBg: Record<string, string> = { '0': '#2e3a8c', '140': '#b23a3a', '170': '#e9b845' };
   document.querySelectorAll<HTMLButtonElement>('[data-hue]').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('[data-hue]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
     body.style.setProperty('--hue', `${b.dataset.hue}deg`);
     document.querySelectorAll<HTMLElement>('.ko-hero__img, .ko-card:nth-child(odd) .ko-card__img').forEach((el) => (el.style.background = dyeBg[b.dataset.hue || '0']));
   }));
+  // look closer: the zoom follows the cursor across the cloth
+  if (matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-weave]').forEach((el) => el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--ox', `${((e.clientX - r.left) / r.width) * 100}%`);
+      el.style.setProperty('--oy', `${((e.clientY - r.top) / r.height) * 100}%`);
+    }));
+  }
   // vertical wheel → horizontal lookbook scroll
   const track = document.querySelector<HTMLElement>('[data-track]');
   track?.addEventListener('wheel', (e) => {
