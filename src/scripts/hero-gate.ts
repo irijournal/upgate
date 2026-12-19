@@ -249,7 +249,6 @@ function init(root: HTMLElement) {
   crest.add(cartouche, fl, fr);
   const CREST_Y = OUT_TOP + CREST - 0.02;
   crest.position.set(0, CREST_Y, 0.2);
-  frame.add(crest);
 
   // brass plaque on the bottom rail
   const plaqueTex = (() => {

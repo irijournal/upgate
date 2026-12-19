@@ -128,7 +128,7 @@ main { position: relative; z-index: 1; }
 
 /* ───────── layout ───────── */
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
-.section { position: relative; padding: clamp(84px, 12vw, 180px) 0; }
+.section { position: relative; padding: clamp(72px, 9vw, 136px) 0; }
 .section--tight { padding: clamp(60px, 8vw, 110px) 0; }
 .dark { background: var(--ink); color: var(--paper); }
 .dark .muted { color: #b3add6; }

@@ -1,13 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroGate from '../components/home/HeroGate.astro';
-import Tapes from '../components/home/Tapes.astro';
 import Intro from '../components/home/Intro.astro';
 import ServicesList from '../components/home/ServicesList.astro';
 import GateViewer from '../components/home/GateViewer.astro';
 import Collection from '../components/home/Collection.astro';
 import BrandWall from '../components/home/BrandWall.astro';
-import ColourNotes from '../components/home/ColourNotes.astro';
 import Capsule from '../components/home/Capsule.astro';
 import Process from '../components/home/Process.astro';
 import Promises from '../components/home/Promises.astro';
@@ -31,13 +29,11 @@ const homeFaqs = FAQS.slice(0, 7);
   schema={[faqSchema(homeFaqs)]}
 >
   <HeroGate />
-  <Tapes />
   <Intro />
   <ServicesList />
   <GateViewer />
   <Collection />
   <BrandWall />
-  <ColourNotes />
   <Capsule />
   <Process />
   <Promises />

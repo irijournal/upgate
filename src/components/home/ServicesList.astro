@@ -14,7 +14,7 @@ import { url, emoji } from '../../lib/url';
         <h2 id="svc-title" class="h2 svc__title" data-split>Things we do <span class="serif">for&nbsp;you</span></h2>
       </div>
       <div class="svc__aside">
-        <p class="lead">Pick one, or let us join the dots. Every project starts with a free demo call — you see real work before you decide anything.</p>
+        <p class="lead">Pick one, or let us join the dots. Every project starts with a free demo call.</p>
         <Button href="services/" variant="soft" icon="arrow-up-right">All services</Button>
       </div>
     </div>
@@ -23,7 +23,7 @@ import { url, emoji } from '../../lib/url';
       {
         SERVICES.map((s, i) => (
           <li class="svc__row" data-reveal style={`--c:${s.color}`}>
-            <a href={url(`services/${s.slug}/`)} class="svc__link" data-emoji={emoji(s.emoji)} data-cursor="explore">
+            <a href={url(`services/${s.slug}/`)} class="svc__link">
               <span class="svc__idx">{String(i + 1).padStart(2, '0')}</span>
               <span class="svc__name">{s.name}</span>
               <span class="svc__short">{s.short}</span>
@@ -38,7 +38,6 @@ import { url, emoji } from '../../lib/url';
         ))
       }
     </ol>
-    <img class="svc__float" data-svc-float alt="" width="256" height="256" aria-hidden="true" src={emoji(SERVICES[0].emoji)} />
   </div>
 </section>
 
@@ -74,10 +73,6 @@ import { url, emoji } from '../../lib/url';
   }
   .svc__link:hover .svc__go { background: var(--mustard); transform: rotate(45deg); }
   .svc__mob-emoji { display: none; }
-  .svc__float {
-    position: fixed; left: 0; top: 0; width: 150px; height: 150px; z-index: 60; pointer-events: none; opacity: 0;
-    filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 18px 22px rgba(16, 17, 15, 0.4));
-  }
   @media (max-width: 1100px) {
     .svc__link { grid-template-columns: 44px minmax(0, 1fr) 130px 52px; }
     .svc__short { display: none; }
@@ -95,29 +90,3 @@ import { url, emoji } from '../../lib/url';
   }
 </style>
 
-<script>
-  import { gsap } from 'gsap';
-  const list = document.querySelector<HTMLElement>('[data-svc-list]');
-  const img = document.querySelector<HTMLImageElement>('[data-svc-float]');
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (list && img && fine) {
-    const xTo = gsap.quickTo(img, 'x', { duration: 0.5, ease: 'power3' });
-    const yTo = gsap.quickTo(img, 'y', { duration: 0.5, ease: 'power3' });
-    const rTo = gsap.quickTo(img, 'rotate', { duration: 0.6, ease: 'power3' });
-    gsap.set(img, { scale: 0.4, xPercent: 0 });
-    let lastX = 0;
-    list.addEventListener('pointermove', (e) => {
-      xTo(e.clientX + 30);
-      yTo(e.clientY - 170);
-      rTo(gsap.utils.clamp(-25, 25, (e.clientX - lastX) * 1.4));
-      lastX = e.clientX;
-    });
-    list.querySelectorAll<HTMLAnchorElement>('.svc__link').forEach((a) => {
-      a.addEventListener('pointerenter', () => {
-        if (a.dataset.emoji && !img.src.endsWith(a.dataset.emoji)) img.src = a.dataset.emoji;
-        gsap.to(img, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)' });
-      });
-    });
-    list.addEventListener('pointerleave', () => gsap.to(img, { opacity: 0, scale: 0.4, duration: 0.3 }));
-  }
-</script>
