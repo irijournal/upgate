@@ -1,56 +1,50 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  UPGATE CREATIVE — one place for everything you may want to change.
- *  Edit this file, push, and the whole site updates.
+ *  UPGATE CREATIVE — site settings.
+ *  The everyday ones (email, socials, availability, analytics, form backend…) live in
+ *  src/data/settings.json and are editable in Pages CMS → “Site settings”.
  * ─────────────────────────────────────────────────────────────
  */
+import S from '../data/settings.json';
 
 export const SITE = {
   name: 'Upgate Creative',
   /** The parent company. Upgate Creative is its design & technology studio. */
   legalName: 'Upgate',
-  tagline: 'Websites, brands & AI for businesses ready to go up.',
-  description:
-    'Upgate Creative is the design & technology studio of Upgate, working remotely from India. We design and build websites, brand identities, online stores, web apps and AI assistants for small businesses in India and worldwide.',
-  email: 'upgate.in@gmail.com',
+  tagline: S.tagline,
+  description: S.description,
+  email: S.email,
 
   /** Optional — leave '' to hide. Format for WhatsApp: country code + number, digits only, e.g. '919876543210' */
-  whatsapp: '',
-  phone: '',
+  whatsapp: S.whatsapp,
+  phone: S.phone,
 
   /** Optional social profiles — leave '' to hide a link. */
-  socials: {
-    instagram: 'https://www.instagram.com/upgate.in/',
-    linkedin: '',
-    behance: '',
-    dribbble: '',
-    x: '',
-  },
+  socials: S.socials,
 
   /** Where you work from. Used for SEO (areaServed) and copy. */
   basedIn: 'India',
   serves: ['India', 'Worldwide'],
   timezone: 'IST (UTC+5:30)',
-  replyPromise: 'within one working day',
+  replyPromise: S.replyPromise,
 
   /** Shown as a small badge in the hero. Keep it honest. */
-  availability: 'Booking new projects for 2027',
+  availability: S.availability,
 
   /**
-   * BACKEND — paste your Google Apps Script web-app URL here (see SETUP.md, step 3).
+   * BACKEND — your Google Apps Script web-app URL (see README).
    * While this is empty, forms fall back to opening the visitor's email app
    * with everything pre-filled to the address above, so no lead is ever lost.
    */
-  formsEndpoint: '',
+  formsEndpoint: S.formsEndpoint,
 
   /** Analytics (optional). Leave '' to load nothing. */
-  ga4Id: '',
-  /** Google Search Console HTML-tag verification code (optional). */
-  googleSiteVerification: '',
-  /** Bing Webmaster Tools verification code (optional). */
-  bingSiteVerification: '',
+  ga4Id: S.ga4Id,
+  /** Search engine verification codes (optional). */
+  googleSiteVerification: S.googleSiteVerification,
+  bingSiteVerification: S.bingSiteVerification,
 
-  /** PageSpeed Insights API key for the free audit tool (optional — works without one at low volume). */
+  /** PageSpeed Insights API key for the free audit tool (optional — works without one at low volume). Not in the CMS on purpose. */
   pagespeedApiKey: '',
 } as const;
 

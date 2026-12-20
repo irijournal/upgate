@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 import Sticker from '../Sticker.astro';
 import Button from '../Button.astro';
 import { TESTIMONIALS } from '../../data/testimonials';
@@ -15,7 +16,7 @@ import { SITE } from '../../config/site';
           <ul class="kind__grid" role="list">
             {TESTIMONIALS.map((t) => (
               <li class="quote card" data-reveal>
-                {t.emoji && <Sticker name={t.emoji} size={64} />}
+                {t.photo ? <img class="quote__photo" src={/^https?:/.test(t.photo) ? t.photo : url(t.photo.replace(/^\//, ''))} alt={t.name} width="64" height="64" loading="lazy" /> : t.emoji && <Sticker name={t.emoji} size={64} />}
                 <blockquote>“{t.quote}”</blockquote>
                 <p class="quote__by"><b>{t.name}</b> · {t.role}</p>
               </li>
@@ -68,5 +69,6 @@ import { SITE } from '../../config/site';
   .quote { padding: 30px; display: grid; gap: 18px; }
   .quote blockquote { font-family: var(--f-serif); font-style: italic; font-size: 26px; line-height: 1.2; }
   .quote__by { color: var(--muted-2); }
+  .quote__photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
   @media (max-width: 900px) { .kind__cards { grid-template-columns: 1fr; } }
 </style>

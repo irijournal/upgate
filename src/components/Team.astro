@@ -1,0 +1,40 @@
+---
+/** The people behind the studio. Shown only when members are added in Pages CMS → “Team” (src/data/team.json). */
+import data from '../data/team.json';
+import { url } from '../lib/url';
+
+type Member = { name: string; role: string; photo?: string; bio?: string; linkedin?: string };
+const members = (data.members as Member[]).filter((m) => m.name && m.role);
+const src = (p: string) => (/^https?:/.test(p) ? p : url(p.replace(/^\//, '')));
+---
+
+{
+  members.length > 0 && (
+    <section class="section--tight team" aria-labelledby="team-title">
+      <div class="wrap">
+        <span class="eyebrow">The people you will talk to</span>
+        <h2 id="team-title" class="h2 team__title">Real names, <span class="serif">real faces.</span></h2>
+        <ul class="team__grid" role="list">
+          {members.map((m) => (
+            <li class="team__card" data-reveal>
+              {m.photo && <img src={src(m.photo)} alt={`${m.name}, ${m.role}`} width="480" height="560" loading="lazy" />}
+              <h3 class="h3">{m.name}</h3>
+              <p class="team__role">{m.role}</p>
+              {m.bio && <p class="team__bio">{m.bio}</p>}
+              {m.linkedin && <a class="link-u" href={m.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .team__title { margin: 10px 0 clamp(24px, 3vw, 40px); }
+  .team__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: clamp(16px, 2vw, 28px); margin: 0; padding: 0; list-style: none; }
+  .team__card { display: grid; gap: 6px; align-content: start; }
+  .team__card img { width: 100%; height: auto; aspect-ratio: 6 / 7; object-fit: cover; border-radius: 6px; margin-bottom: 8px; box-shadow: 0 0 0 1px var(--line-2); }
+  .team__role { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-2); margin: 0; }
+  .team__bio { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 4px 0 6px; }
+</style>

@@ -1,0 +1,236 @@
+# Pages CMS (https://pagescms.org): edit the site's content without touching code.
+# Every save is a commit to this branch, and the site redeploys by itself in about two minutes.
+media:
+  input: public/media
+  output: /media
+
+content:
+  - name: journal
+    label: Journal
+    type: collection
+    path: src/content/journal
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        description: "One or two sentences, about 150 characters. Google shows this under the title."
+        type: text
+        required: true
+      - name: date
+        label: Published
+        type: date
+        required: true
+      - name: updated
+        label: Updated
+        type: date
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: art
+        label: Painting on the card
+        type: select
+        default: starry
+        options:
+          values: [starry, wanderer, wave, pearl, lilies, almond, hare, mondrian, sunflowers, redfuji, melencolia, babel, kandinsky, haeckel, ravivarma]
+      - name: service
+        label: Related service
+        type: select
+        options:
+          values: [website-design-development, 3d-animated-websites, ecommerce-online-stores, branding-identity, ui-ux-app-design, web-apps-saas, ai-assistants-automation, care-seo-growth]
+      - name: draft
+        label: Draft (hidden from the site)
+        type: boolean
+        default: false
+      - name: body
+        label: Article
+        type: rich-text
+
+  - name: proof
+    label: Proof (numbers and client logos)
+    type: file
+    path: src/data/proof.json
+    fields:
+      - name: stats
+        label: Numbers
+        description: "Real numbers only (e.g. 12 / projects delivered). Leave empty and the site shows honest studio facts instead."
+        type: object
+        list:
+          max: 4
+        fields:
+          - name: value
+            label: Number
+            type: string
+            required: true
+          - name: label
+            label: What it counts
+            type: string
+            required: true
+      - name: logos
+        label: Client logos
+        description: "Only clients who agreed to be shown. Leave empty and the site shows the tools we build with."
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Client name
+            type: string
+            required: true
+          - name: image
+            label: Logo
+            type: image
+            required: true
+          - name: url
+            label: Website
+            type: string
+
+  - name: testimonials
+    label: Testimonials
+    type: file
+    path: src/data/testimonials.json
+    fields:
+      - name: items
+        label: Testimonials
+        description: "Real quotes only, with the client's written permission."
+        type: object
+        list: true
+        fields:
+          - name: quote
+            label: Quote
+            type: text
+            required: true
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: role
+            label: Role and company
+            type: string
+            required: true
+          - name: photo
+            label: Photo
+            type: image
+          - name: project
+            label: Project (optional)
+            type: string
+
+  - name: team
+    label: Team
+    type: file
+    path: src/data/team.json
+    fields:
+      - name: members
+        label: People
+        description: "Shown on the About page. Real names and faces build the most trust."
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: role
+            label: Role
+            type: string
+            required: true
+          - name: photo
+            label: Photo
+            type: image
+          - name: bio
+            label: Short bio
+            type: text
+          - name: linkedin
+            label: LinkedIn URL
+            type: string
+
+  - name: faqs
+    label: FAQs
+    type: file
+    path: src/data/faqs.json
+    fields:
+      - name: items
+        label: Questions
+        description: "The first seven also appear on the home page."
+        type: object
+        list: true
+        fields:
+          - name: q
+            label: Question
+            type: string
+            required: true
+          - name: a
+            label: Answer
+            type: text
+            required: true
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: src/data/settings.json
+    fields:
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: description
+        label: Description (Google and social previews)
+        type: text
+      - name: email
+        label: Email for enquiries
+        type: string
+        required: true
+      - name: whatsapp
+        label: WhatsApp number
+        description: "Digits only, with country code (e.g. 919876543210). Leave empty to hide."
+        type: string
+      - name: phone
+        label: Phone
+        type: string
+      - name: socials
+        label: Social profiles
+        type: object
+        fields:
+          - name: instagram
+            label: Instagram
+            type: string
+          - name: linkedin
+            label: LinkedIn
+            type: string
+          - name: behance
+            label: Behance
+            type: string
+          - name: dribbble
+            label: Dribbble
+            type: string
+          - name: x
+            label: X (Twitter)
+            type: string
+      - name: replyPromise
+        label: Reply promise
+        type: string
+      - name: availability
+        label: Availability badge
+        type: string
+      - name: formsEndpoint
+        label: Form backend URL
+        description: "Google Apps Script web-app URL. Empty means forms open the visitor's email app instead."
+        type: string
+      - name: ga4Id
+        label: Google Analytics 4 ID
+        type: string
+      - name: googleSiteVerification
+        label: Google Search Console code
+        type: string
+      - name: bingSiteVerification
+        label: Bing Webmaster code
+        type: string

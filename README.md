@@ -32,3 +32,23 @@ npm run test:backend # tests for the Apps Script backend
 
 ## Honesty rules
 Portfolio brands are fictional concept projects and are labelled that way everywhere. No invented clients, ratings or testimonials.
+
+## Edit content with Pages CMS (no code)
+
+The repo has a `.pages.yml`, so [Pages CMS](https://pagescms.org) can edit the site's content:
+
+1. Open **app.pagescms.org** and sign in with GitHub.
+2. Install the Pages CMS GitHub app for **irijournal/upgate** only.
+3. Open the repo and pick the branch that deploys the site (`claude/clever-hopper-6qhgfd`).
+4. Edit and save. Each save is a commit; the site redeploys in about two minutes.
+
+| In the CMS | What it changes |
+| --- | --- |
+| Journal | Blog posts (`src/content/journal`) |
+| Proof | Real numbers and client logos on the home page; empty = honest studio facts and the tools we use |
+| Testimonials | The “Kind words” section; empty = the honest “first stories loading” block |
+| Team | People on the About page; hidden while empty |
+| FAQs | FAQ page and the home page FAQ |
+| Site settings | Email, WhatsApp, socials, availability badge, form backend URL, analytics and search-console codes |
+
+Images uploaded in the CMS go to `public/media/`. Only add real numbers, logos and quotes, with permission.
