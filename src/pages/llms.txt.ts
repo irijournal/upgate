@@ -1,0 +1,37 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../config/site';
+import { SERVICES } from '../data/services';
+import { PROJECTS } from '../data/work';
+import { absolute } from '../lib/url';
+
+/** A plain-text map of the site for AI assistants (llmstxt.org), with links on whatever domain this build is served from. */
+export const GET: APIRoute = async ({ site }) => {
+  const u = (p: string) => absolute(p, site);
+  const posts = (await getCollection('journal', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const lines = [
+    `# ${SITE.name}`,
+    '',
+    `> ${SITE.description} Contact: ${SITE.email}. A person replies ${SITE.replyPromise}. No price lists: every project starts with a free demo call, then a fixed written proposal.`,
+    '',
+    '## Services',
+    ...SERVICES.map((s) => `- [${s.name}](${u(`services/${s.slug}/`)}): ${s.short} Typical timeline: ${s.timeline}.`),
+    '',
+    '## Concept work (self-initiated projects, clearly labelled, not paying clients)',
+    ...PROJECTS.map((p) => `- [${p.name}](${u(`work/${p.slug}/`)}): ${p.summary}`),
+    '',
+    '## Guides',
+    ...posts.map((p) => `- [${p.data.title}](${u(`journal/${p.id}/`)}): ${p.data.description}`),
+    '',
+    '## Start here',
+    `- [Start a project](${u('contact/')}): a short form; a person replies ${SITE.replyPromise}`,
+    `- [Project planner](${u('plan/')}): build a brief in two minutes`,
+    `- [Free website audit](${u('audit/')}): speed, SEO and accessibility check`,
+    `- [FAQ](${u('faq/')})`,
+    '',
+    '## Notes',
+    '- Portfolio brands are self-initiated concept projects, not paying clients.',
+    `- Artworks on the site are public-domain paintings, credited at ${u('credits/')}.`,
+  ];
+  return new Response(lines.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

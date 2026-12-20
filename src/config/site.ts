@@ -47,6 +47,8 @@ export const SITE = {
   ga4Id: '',
   /** Google Search Console HTML-tag verification code (optional). */
   googleSiteVerification: '',
+  /** Bing Webmaster Tools verification code (optional). */
+  bingSiteVerification: '',
 
   /** PageSpeed Insights API key for the free audit tool (optional — works without one at low volume). */
   pagespeedApiKey: '',

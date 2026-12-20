@@ -98,6 +98,10 @@ const ld = {
   .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 1.1em; }
   .prose :global(li) { margin-bottom: 0.4em; }
   .prose :global(a) { color: var(--p2); text-decoration: underline; text-underline-offset: 3px; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 16px; line-height: 1.45; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line-2); }
+  .prose :global(thead th) { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted-2); border-bottom: 1.5px solid var(--ink); }
+  .prose :global(tbody tr:nth-child(odd)) { background: rgba(28, 25, 78, 0.03); }
   .prose :global(strong) { color: var(--ink); }
   .prose :global(table) { width: 100%; border-collapse: collapse; font-size: 16px; margin: 1.4em 0; }
   .prose :global(th), .prose :global(td) { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line-2); vertical-align: top; }

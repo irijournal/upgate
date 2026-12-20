@@ -1,5 +1,6 @@
 import { SITE } from '../config/site';
 import { absolute } from './url';
+import { SERVICES } from '../data/services';
 
 type Json = Record<string, unknown>;
 
@@ -26,6 +27,15 @@ export function orgGraph(site?: URL): Json[] {
       email: SITE.email,
       ...(SITE.phone ? { telephone: SITE.phone } : {}),
       description: SITE.description,
+      slogan: SITE.tagline,
+      address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, availableLanguage: ['English', 'Hindi'] },
+      knowsLanguage: ['en', 'hi'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Design & technology services',
+        itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.seo.title, url: absolute(`services/${s.slug}/`, site) } })),
+      },
       areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
       knowsAbout: [
         'Website design', 'Web development', 'Brand identity', 'E-commerce', 'Shopify', 'UI/UX design',
