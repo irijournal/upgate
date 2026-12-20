@@ -51,7 +51,7 @@ const room = 18 - services.length - concepts.length;
 const cards: Card[] = P.cards ?? [...services, ...concepts, ...(room >= extras.length ? extras : extras.filter((e) => e.title !== 'The journal'))].slice(0, 18);
 ---
 
-<section class="look" data-lookout data-look-sky={url('look/wanderer-sky.webp')} data-look-coat={url('look/coat.webp')} data-look-rock={url('look/rock.webp')} aria-labelledby="look-title">
+<section class="look" data-lookout data-look-sky={url('look/wanderer-sky.webp')} data-look-rock={url('look/rock.webp')} aria-labelledby="look-title">
   <div class="wrap look__head">
     <div>
       <span class="eyebrow">{P.eyebrow ?? 'The lookout'}</span>

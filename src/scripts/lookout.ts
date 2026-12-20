@@ -3,8 +3,8 @@
  * his summit with his back to us and looks out over the mist at a floating grid of cards (services, concept
  * brands, free tools). Drag (or arrow keys) to pan round the arc; hover a card and he turns his head to it;
  * tap to open the card's panel. The sky and far mountains are the painting itself (the figure painted out),
- * wrapped on a cylinder; the wanderer, his rock, the stacks and the fog are three.js, his coat and the rock
- * dressed in the painting's own brushwork.
+ * wrapped on a cylinder; the wanderer is a crayon cartoon (toon shading, wax texture, ink outline), his rock
+ * dressed in the painting's own brushwork; the stacks and the fog are three.js too.
  */
 import * as THREE from 'three';
 
@@ -133,112 +133,164 @@ function blot() {
   return new THREE.CanvasTexture(c);
 }
 
+/* ───────── the wanderer, drawn in crayon ───────── */
+/** Three flat tones for cel shading. */
+const RAMP = (() => {
+  const t = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 212, 212, 212, 255, 255, 255, 255, 255]), 3, 1);
+  t.minFilter = t.magFilter = THREE.NearestFilter;
+  t.needsUpdate = true;
+  return t;
+})();
+/** Wax crayon on paper: short slanted strokes in near shades, specks of paper showing through. Tiles seamlessly. */
+function crayon(hex: string, rough = 1) {
+  const S = 256;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = S;
+  const g = cv.getContext('2d')!;
+  g.fillStyle = hex;
+  g.fillRect(0, 0, S, S);
+  const n = parseInt(hex.slice(1), 16), r0 = n >> 16, g0 = (n >> 8) & 255, b0 = n & 255;
+  const rr = rng(n % 9973 + 7);
+  g.lineCap = 'round';
+  for (let i = 0; i < 1100; i++) {
+    const x = rr() * S, y = rr() * S, len = 7 + rr() * 18, ang = -0.8 + (rr() - 0.5) * 0.4;
+    const k = (rr() - 0.5) * 52 * rough;
+    g.strokeStyle = `rgb(${r0 + k},${g0 + k},${b0 + k})`;
+    g.globalAlpha = 0.22 + rr() * 0.36;
+    g.lineWidth = 1 + rr() * 1.8;
+    for (const [dx, dy] of [[0, 0], [-S, 0], [0, S], [-S, S]]) {
+      g.beginPath();
+      g.moveTo(x + dx, y + dy);
+      g.lineTo(x + dx + Math.cos(ang) * len, y + dy + Math.sin(ang) * len);
+      g.stroke();
+    }
+  }
+  g.globalAlpha = 0.4;
+  g.fillStyle = '#fffcf3';
+  for (let i = 0; i < 600; i++) g.fillRect(rr() * S, rr() * S, 1 + rr() * 1.2, 1);
+  g.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(2, 2);
+  return t;
+}
+const toon = (hex: string, rough = 1) => new THREE.MeshToonMaterial({ map: crayon(hex, rough), gradientMap: RAMP });
+/** A drawn outline: the back faces, pushed out a fixed width on screen. */
+const OUTLINE = (() => {
+  const m = new THREE.MeshBasicMaterial({ color: 0x1e1c24, side: THREE.BackSide });
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace(
+      '#include <project_vertex>',
+      `#include <project_vertex>
+      vec4 inkN = projectionMatrix * vec4(normalize(normalMatrix * normal), 0.0);
+      gl_Position.xy += normalize(inkN.xy + 1e-5) * 0.0045 * gl_Position.w;`,
+    );
+  };
+  return m;
+})();
+function inked<T extends THREE.Mesh>(m: T) {
+  m.add(new THREE.Mesh(m.geometry, OUTLINE));
+  return m;
+}
+
 /**
- * Friedrich's wanderer, standing on the summit with his back to us: a dark green frock coat (its cloth is
- * the painting's own brushwork), windblown red-gold hair, left boot up on a rock, a stick in his right hand.
+ * Friedrich's wanderer, redrawn as a crayon cartoon: back to us on the summit in his green frock coat,
+ * red-gold hair in big windblown locks, left boot up on a rock, a stick in his right hand.
  */
-function wanderer(coatTex: THREE.Texture | null) {
-  const coat = new THREE.MeshStandardMaterial({ map: coatTex, color: coatTex ? 0xffffff : 0x2a332c, roughness: 1, metalness: 0 });
-  const cloth = new THREE.MeshStandardMaterial({ color: 0x2b332d, roughness: 1 });
-  const boot = new THREE.MeshStandardMaterial({ color: 0x14110e, roughness: 0.75 });
-  const skin = new THREE.MeshStandardMaterial({ color: 0xcf9c7b, roughness: 0.7 });
-  const linen = new THREE.MeshStandardMaterial({ color: 0xe8e4d8, roughness: 0.8 });
-  const wood = new THREE.MeshStandardMaterial({ color: 0x3d2b1b, roughness: 0.65 });
-  const seam = new THREE.MeshStandardMaterial({ color: 0x0d100d, roughness: 0.9 });
-  const hairM = [0xb4733f, 0x8e5530, 0x6a3c21, 0xcf9152].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 1, emissive: new THREE.Color(c).multiplyScalar(0.05) }));
+function wanderer() {
+  const coat = toon('#4a6a57'), trousers = toon('#3c5246'), belt = toon('#2b3b32', 0.5), boot = toon('#2e2622', 0.6);
+  const skin = toon('#eeb592', 0.5), linen = toon('#f4efe3', 0.35), wood = toon('#7c5733');
+  const hairM = [toon('#c47a3c', 0.8), toon('#de9b55', 0.8), toon('#a45d2c', 0.8)];
   const body = new THREE.Group();
-  // coat pieces: lathes turned so their back seam faces us (u = 0.5), v following height so the painted cloth sits right
-  const lath = (pts: number[][], mat: THREE.Material, depth = 0.7, seg = 40) => {
-    const geo = new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg, Math.PI, Math.PI * 2);
-    const p = geo.attributes.position, uv = geo.attributes.uv as THREE.BufferAttribute;
-    for (let i = 0; i < p.count; i++) uv.setY(i, (p.getY(i) - 0.55) / 1.01);
-    const m = new THREE.Mesh(geo, mat);
+  const put = <T extends THREE.Mesh>(parent: THREE.Object3D, m: T) => (parent.add(inked(m)), m);
+  const lath = (pts: number[][], mat: THREE.Material, depth = 0.7, seg = 36) => {
+    const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg), mat);
     m.scale.z = depth;
     return m;
   };
 
-  // legs and boots: weight on the right, left boot up on a rock
+  // legs: weight on the right, left boot up on a rock
   const leg = (hip: THREE.Vector3, knee: THREE.Vector3, ankle: THREE.Vector3, toe: number) => {
-    body.add(limb(hip, knee, 0.092, 0.07, cloth));
-    body.add(egg(knee, new V(0.07, 0.07, 0.07), cloth));
-    body.add(limb(knee, ankle, 0.066, 0.052, cloth));
-    const b = egg(ankle.clone().add(new V(0, -0.035, -0.07)), new V(0.05, 0.047, 0.125), boot);
-    b.rotation.y = toe;
-    body.add(b);
+    put(body, limb(hip, knee, 0.1, 0.078, trousers));
+    put(body, egg(knee, new V(0.077, 0.077, 0.077), trousers));
+    put(body, limb(knee, ankle, 0.073, 0.059, trousers));
+    put(body, egg(ankle.clone().add(new V(0, -0.03, -0.075)), new V(0.062, 0.056, 0.14), boot)).rotation.y = toe;
   };
-  leg(new V(0.09, 0.95, 0), new V(0.11, 0.5, 0.012), new V(0.122, 0.085, 0.03), -0.12);
-  leg(new V(-0.09, 0.95, 0), new V(-0.21, 0.6, -0.1), new V(-0.3, 0.335, -0.04), 0.35);
+  leg(new V(0.095, 0.95, 0), new V(0.115, 0.5, 0.012), new V(0.125, 0.09, 0.03), -0.12);
+  leg(new V(-0.095, 0.95, 0), new V(-0.215, 0.6, -0.1), new V(-0.3, 0.34, -0.04), 0.35);
 
   const spine = new THREE.Group();
   body.add(spine);
-  // the coat's skirt hangs from the waist and lifts a little in the wind
+  // the coat's tails hang from the waist and lift a little in the wind
   const skirt = new THREE.Group();
   skirt.position.y = 1.04;
   spine.add(skirt);
-  const tails = lath([[0.242, 0.46], [0.232, 0.6], [0.207, 0.8], [0.18, 0.95], [0.157, 1.06]], coat, 0.74);
-  tails.position.y = -1.04;
-  skirt.add(tails);
-  const vent = limb(new V(0, 0.47 - 1.04, 0.18), new V(0, 1.0 - 1.04, 0.12), 0.004, 0.004, seam);
-  skirt.add(vent);
-  // the body of the coat, its collar and a glimpse of white shirt collar
+  put(skirt, lath([[0.29, 0.48], [0.272, 0.62], [0.238, 0.8], [0.2, 0.95], [0.172, 1.06]], coat, 0.74)).position.y = -1.04;
+  // body of the coat, a belt line, collar and the white shirt collar
   const chest = new THREE.Group();
   spine.add(chest);
-  chest.add(lath([[0.152, 1.0], [0.153, 1.08], [0.167, 1.2], [0.193, 1.32], [0.214, 1.41], [0.207, 1.47], [0.172, 1.52], [0.115, 1.55], [0.072, 1.57]], coat, 0.68));
-  const waist = new THREE.Mesh(new THREE.TorusGeometry(0.157, 0.005, 6, 48), seam);
+  put(chest, lath([[0.166, 1.0], [0.168, 1.08], [0.186, 1.2], [0.217, 1.31], [0.247, 1.39], [0.244, 1.45], [0.206, 1.505], [0.14, 1.54], [0.08, 1.56]], coat, 0.7));
+  const waist = new THREE.Mesh(new THREE.TorusGeometry(0.171, 0.011, 6, 48), belt);
   waist.rotation.x = Math.PI / 2;
   waist.scale.y = 0.7;
-  waist.position.y = 1.04;
+  waist.position.y = 1.045;
   chest.add(waist);
-  chest.add(lath([[0.079, 1.53], [0.082, 1.62], [0.077, 1.675]], coat, 0.9, 24));
-  const shirt = new THREE.Mesh(new THREE.TorusGeometry(0.066, 0.008, 6, 28), linen);
+  put(chest, lath([[0.09, 1.52], [0.094, 1.585], [0.088, 1.625]], coat, 0.9, 24));
+  const shirt = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.012, 8, 28), linen);
   shirt.rotation.x = Math.PI / 2;
-  shirt.position.y = 1.676;
-  chest.add(shirt);
-  // arms: the right one akimbo with the hand on the hip, the left hanging
+  shirt.position.y = 1.628;
+  chest.add(inked(shirt));
+  // arms: the right one akimbo with the hand on the stick, the left hanging
   const arm = (sh: THREE.Vector3, el: THREE.Vector3, wr: THREE.Vector3, hand: THREE.Vector3) => {
-    spine.add(limb(sh, el, 0.068, 0.058, coat));
-    spine.add(egg(el, new V(0.058, 0.058, 0.058), coat));
-    spine.add(limb(el, wr, 0.056, 0.047, coat));
-    spine.add(egg(hand, new V(0.036, 0.05, 0.03), skin));
+    put(spine, limb(sh, el, 0.074, 0.064, coat));
+    put(spine, egg(el, new V(0.064, 0.064, 0.064), coat));
+    put(spine, limb(el, wr, 0.062, 0.053, coat));
+    put(spine, egg(hand, new V(0.043, 0.056, 0.037), skin));
   };
-  arm(new V(0.18, 1.42, 0), new V(0.345, 1.2, 0.05), new V(0.218, 1.025, 0.02), new V(0.205, 0.995, 0));
-  arm(new V(-0.18, 1.42, 0), new V(-0.248, 1.17, -0.02), new V(-0.207, 0.94, -0.07), new V(-0.2, 0.9, -0.09));
+  arm(new V(0.2, 1.41, 0), new V(0.365, 1.19, 0.05), new V(0.228, 1.02, 0.02), new V(0.214, 0.985, 0));
+  arm(new V(-0.2, 1.41, 0), new V(-0.27, 1.165, -0.02), new V(-0.222, 0.935, -0.07), new V(-0.214, 0.888, -0.09));
   // the walking stick, from the right hand down to the rock
-  body.add(limb(new V(0.4, 0.0, -0.13), new V(0.206, 1.0, -0.012), 0.0095, 0.012, wood));
+  put(body, limb(new V(0.4, 0.0, -0.13), new V(0.216, 1.025, -0.012), 0.013, 0.016, wood));
 
-  // neck, head and hair
+  // neck and head: a touch bigger than life, as cartoons are
   const neck = new THREE.Group();
-  neck.position.set(0, 1.58, 0);
+  neck.position.set(0, 1.56, 0);
   spine.add(neck);
-  neck.add(limb(new V(0, -0.04, 0), new V(0, 0.08, -0.005), 0.052, 0.048, skin));
+  put(neck, limb(new V(0, -0.04, 0), new V(0, 0.08, -0.005), 0.06, 0.056, skin));
   const head = new THREE.Group();
-  head.position.y = 0.07;
+  head.position.y = 0.065;
   neck.add(head);
-  head.add(egg(new V(0, 0.1, -0.01), new V(0.09, 0.115, 0.1), skin));
-  for (const s of [-1, 1]) head.add(egg(new V(0.088 * s, 0.095, -0.004), new V(0.014, 0.028, 0.02), skin));
+  put(head, egg(new V(0, 0.13, -0.01), new V(0.135, 0.15, 0.138), skin));
+  for (const s of [-1, 1]) put(head, egg(new V(0.132 * s, 0.115, -0.002), new V(0.022, 0.038, 0.028), skin));
+  // hair: a rounded mop over the crown and the back, its crayon locks lying along it and streaming left in the wind
   const hair = new THREE.Group();
-  hair.position.y = 0.11;
+  hair.position.set(0, 0.13, -0.01);
   head.add(hair);
-  const HC = new V(0, 0.012, 0.014), HRd = new V(0.104, 0.108, 0.104);
-  hair.add(egg(HC, HRd, hairM[2]));
-  // locks lie along the head and stream left in the wind, the ones on the crown lifting off it
-  const hr = rng(11), wind = new V(-0.8, 0.3, 0.12);
-  for (let n = 0, tries = 0; n < 150 && tries < 1200; tries++) {
-    const th = hr() * Math.PI * 2, ph = Math.acos(1 - hr() * 1.6);
-    const d = new V(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th));
-    if (d.z < -0.3 && d.y < 0.55) continue; // keep the face clear
-    const c = HC.clone().add(d.clone().multiply(HRd));
-    const along = wind.clone().addScaledVector(d, -wind.dot(d));
-    const lift = d.y > 0.55 ? 0.55 : 0.22;
-    const dir = along.addScaledVector(d, lift).add(new V(hr() - 0.5, hr() - 0.5, hr() - 0.5).multiplyScalar(0.35)).normalize();
-    const len = 0.032 + hr() * 0.038 + (d.y > 0.55 ? 0.012 : 0);
-    const tone = d.y > 0.6 ? (hr() < 0.6 ? 3 : 0) : Math.floor(hr() * 3);
-    const lock = egg(c.addScaledVector(dir, len * 0.45).addScaledVector(d, 0.004), new V(0.019 + hr() * 0.008, len, 0.011 + hr() * 0.005), hairM[tone]);
-    lock.quaternion.setFromUnitVectors(Y, dir);
-    hair.add(lock);
-    n++;
+  const CAP = new V(-0.012, 0.035, 0.04), CAPR = new V(0.152, 0.142, 0.148);
+  put(hair, egg(CAP, CAPR, hairM[0]));
+  const lockGeo = new THREE.LatheGeometry([[0, 0], [0.5, 0.08], [0.62, 0.26], [0.52, 0.5], [0.34, 0.72], [0.15, 0.9], [0, 1]].map(([r, y]) => new THREE.Vector2(r, y)), 12);
+  const wind = new V(-1, 0.25, 0.25).normalize();
+  const tufts: THREE.Group[] = [];
+  const hr = rng(23);
+  for (let i = 0, N = 30; i < N; i++) {
+    const yy = 1 - ((i + 0.5) * 2) / N, rad = Math.sqrt(1 - yy * yy), th = i * 2.39996;
+    const nrm = new V(Math.cos(th) * rad, yy, Math.sin(th) * rad);
+    if (yy < -0.4 || (nrm.z < -0.3 && yy < 0.62)) continue; // nothing below the nape or over the face
+    const along = wind.clone().addScaledVector(nrm, -wind.dot(nrm));
+    const dir = (along.lengthSq() < 0.04 ? nrm.clone() : along.normalize()).addScaledVector(nrm, 0.08).normalize();
+    const zA = nrm.clone().addScaledVector(dir, -nrm.dot(dir)).normalize();
+    const pivot = new THREE.Group();
+    pivot.position.copy(CAP).add(nrm.clone().multiply(CAPR).multiplyScalar(0.82));
+    pivot.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new V().crossVectors(dir, zA), dir, zA));
+    const sway = new THREE.Group();
+    pivot.add(sway);
+    const len = 0.09 + Math.max(0, -nrm.x) * 0.075 + hr() * 0.03, w = 0.078 + hr() * 0.024;
+    put(sway, new THREE.Mesh(lockGeo, hairM[i % 3])).scale.set(w, len, w * 0.4);
+    hair.add(pivot);
+    tufts.push(sway);
   }
-  return { body, spine, neck, head, chest, hair, skirt };
+  return { body, spine, neck, head, chest, hair, skirt, tufts };
 }
 
 function sky() {
@@ -405,13 +457,8 @@ async function lookout(root: HTMLElement) {
   // Friedrich's own sky, mountains and far fog (the wanderer painted out), wrapped round the view
   const tl = new THREE.TextureLoader();
   const load = (u?: string) => new Promise<THREE.Texture | null>((res) => (u ? tl.load(u, res, undefined, () => res(null)) : res(null)));
-  const [skyTex, coatTex, rockTex] = await Promise.all([load(root.dataset.lookSky), load(root.dataset.lookCoat), load(root.dataset.lookRock)]);
-  for (const t of [skyTex, coatTex, rockTex]) if (t) t.colorSpace = THREE.SRGBColorSpace;
-  if (coatTex) {
-    coatTex.wrapS = coatTex.wrapT = THREE.MirroredRepeatWrapping;
-    coatTex.repeat.set(2, 1); // the painted coat covers the back half; the sides mirror it
-    coatTex.offset.set(-0.5, 0);
-  }
+  const [skyTex, rockTex] = await Promise.all([load(root.dataset.lookSky), load(root.dataset.lookRock)]);
+  for (const t of [skyTex, rockTex]) if (t) t.colorSpace = THREE.SRGBColorSpace;
   if (rockTex) rockTex.wrapS = rockTex.wrapT = THREE.MirroredRepeatWrapping;
   if (skyTex) {
     skyTex.repeat.x = -1; // seen from inside the cylinder
@@ -483,7 +530,7 @@ async function lookout(root: HTMLElement) {
   }
 
   // the wanderer on his summit, with a soft shadow at his feet
-  const fig = wanderer(coatTex);
+  const fig = wanderer();
   fig.body.position.y = ground;
   scene.add(fig.body);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.55), new THREE.MeshBasicMaterial({ map: blot(), transparent: true, depthWrite: false }));
@@ -669,6 +716,7 @@ async function lookout(root: HTMLElement) {
     // the wind off the fog: hair streaming, coat tails lifting
     const gust = Math.sin(t * 0.9) * 0.5 + Math.sin(t * 2.3) * 0.3 + Math.sin(t * 5.7) * 0.2;
     fig.hair.rotation.set(gust * 0.03, 0, gust * 0.05);
+    fig.tufts.forEach((tf, i) => tf.rotation.set(Math.sin(t * 2.1 + i * 1.7) * 0.07 + gust * 0.05, 0, Math.sin(t * 1.6 + i) * 0.09));
     fig.skirt.rotation.set(-0.02 - Math.abs(gust) * 0.035, 0, gust * 0.012);
 
     seaA.mat.uniforms.uTime.value = t;
