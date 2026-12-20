@@ -249,7 +249,29 @@ function wanderer() {
     put(spine, egg(hand, new V(0.043, 0.056, 0.037), skin));
   };
   arm(new V(0.2, 1.41, 0), new V(0.365, 1.19, 0.05), new V(0.228, 1.02, 0.02), new V(0.214, 0.985, 0));
-  arm(new V(-0.2, 1.41, 0), new V(-0.27, 1.165, -0.02), new V(-0.222, 0.935, -0.07), new V(-0.214, 0.888, -0.09));
+  // the left arm hangs free on two joints, so it can go up to his head when somebody pokes it
+  const LS = new V(-0.2, 1.41, 0), LE = new V(-0.27, 1.165, -0.02), LW = new V(-0.222, 0.935, -0.07), LH = new V(-0.214, 0.888, -0.09);
+  const shoulder = new THREE.Group(), elbow = new THREE.Group();
+  shoulder.position.copy(LS);
+  elbow.position.copy(LE).sub(LS);
+  spine.add(shoulder);
+  shoulder.add(elbow);
+  put(shoulder, limb(new V(), elbow.position, 0.074, 0.064, coat));
+  put(elbow, egg(new V(), new V(0.064, 0.064, 0.064), coat));
+  put(elbow, limb(new V(), LW.clone().sub(LE), 0.062, 0.053, coat));
+  put(elbow, egg(LH.clone().sub(LE), new V(0.043, 0.056, 0.037), skin));
+  // where it goes: palm on the back of his head, elbow out to the side (two-bone IK, worked out once)
+  const palm = new V(-0.1, 1.87, 0.15), L1 = LS.distanceTo(LE), L2 = LE.distanceTo(LH);
+  const u = palm.clone().sub(LS), d = Math.min(u.length(), L1 + L2 - 1e-3);
+  u.normalize();
+  const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+  const pole = new V(-1, -0.2, 0.3);
+  pole.addScaledVector(u, -pole.dot(u)).normalize();
+  const E = LS.clone().addScaledVector(u, a).addScaledVector(pole, Math.sqrt(Math.max(0, L1 * L1 - a * a)));
+  const reachS = new THREE.Quaternion().setFromUnitVectors(LE.clone().sub(LS).normalize(), E.clone().sub(LS).normalize());
+  const reachE = new THREE.Quaternion().setFromUnitVectors(LH.clone().sub(LE).normalize(), palm.clone().sub(E).normalize().applyQuaternion(reachS.clone().invert()));
+  // turning the arm about the scalp's normal slides the palm across it: a rub
+  const rubAxis = palm.clone().sub(new V(-0.012, 1.79, 0.03)).normalize();
   // the walking stick, from the right hand down to the rock
   put(body, limb(new V(0.4, 0.0, -0.13), new V(0.216, 1.025, -0.012), 0.013, 0.016, wood));
 
@@ -290,7 +312,7 @@ function wanderer() {
     hair.add(pivot);
     tufts.push(sway);
   }
-  return { body, spine, neck, head, chest, hair, skirt, tufts };
+  return { body, spine, neck, head, chest, hair, skirt, tufts, shoulder, elbow, reachS, reachE, rubAxis };
 }
 
 function sky() {
@@ -619,13 +641,44 @@ async function lookout(root: HTMLElement) {
   let hover = -1;
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
-  const pick = (x: number, y: number) => {
+  const aim = (x: number, y: number) => {
     const r = canvas.getBoundingClientRect();
     ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
+  };
+  const pick = (x: number, y: number) => {
+    aim(x, y);
     const hit = ray.intersectObjects(cms.map((c) => c.m), false)[0];
     return hit ? (hit.object.userData.i as number) : -1;
   };
+  // poke his head: his hand goes up to it and he says so, three times, quietly
+  const skull = new THREE.Sphere(new V(), 0.22), hv = new V();
+  const onHead = (x: number, y: number) => {
+    aim(x, y);
+    fig.head.localToWorld(skull.center.set(0, 0.15, 0.01));
+    return ray.ray.intersectsSphere(skull);
+  };
+  const sec = () => performance.now() / 1000;
+  let ouchAt = -9, ouchUntil = -9, armW = 0;
+  function ouch() {
+    const now = sec();
+    if (now - ouchAt < 0.35) return;
+    ouchAt = now;
+    ouchUntil = now + 1.5;
+    fig.head.localToWorld(hv.set(0, 0.24, 0.02));
+    const px = H / (2 * camera.position.distanceTo(hv) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    hv.project(camera);
+    const x = ((hv.x + 1) / 2) * W, y = ((1 - hv.y) / 2) * H;
+    ([[-0.34, 0.08, -12], [0.29, 0.13, 9], [-0.05, 0.3, -4]] as const).forEach(([dx, dy, r], i) => {
+      const s = document.createElement('span');
+      s.className = 'look__ouch';
+      s.textContent = 'ouch!';
+      s.setAttribute('aria-hidden', 'true');
+      s.style.cssText = `left:${(x + dx * px).toFixed(1)}px;top:${(y - dy * px).toFixed(1)}px;--r:${r}deg;animation-delay:${i * 0.22}s`;
+      s.addEventListener('animationend', () => s.remove());
+      stage.append(s);
+    });
+  }
   stage.addEventListener('pointerdown', (e) => {
     dragging = true; moved = 0; downX = lastX = e.clientX; downY = e.clientY; downAt = performance.now(); vel = 0;
     stage.setPointerCapture(e.pointerId);
@@ -640,13 +693,14 @@ async function lookout(root: HTMLElement) {
       vel = -dx * k;
     } else if (e.pointerType === 'mouse') {
       hover = pick(e.clientX, e.clientY);
-      stage.classList.toggle('is-hover', hover >= 0);
+      stage.classList.toggle('is-hover', hover >= 0 || onHead(e.clientX, e.clientY));
     }
   });
   const up = (e: PointerEvent) => {
     if (!dragging) return;
     dragging = false;
     if (moved < 7 && performance.now() - downAt < 500) {
+      if (onHead(e.clientX, e.clientY)) return ouch();
       const i = pick(e.clientX, e.clientY);
       if (i >= 0) openCard(i); else closeCard();
     } else {
@@ -665,13 +719,14 @@ async function lookout(root: HTMLElement) {
   /* frame */
   let W = 0, H = 0;
   const camPos = new V(), look = new V(), tmp = new V();
+  const Q0 = new THREE.Quaternion(), rubQ = new THREE.Quaternion();
   const timer = new THREE.Timer();
   timer.connect(document);
   let headYaw = 0, headPitch = 0, framed = false;
   function frame() {
     timer.update();
-    const dt = Math.min(timer.getDelta(), 0.05);
-    const t = reduce ? 0 : timer.getElapsed();
+    const raw = Math.min(timer.getDelta(), 0.5), dt = Math.min(raw, 0.05);
+    const t = reduce ? 0 : timer.getElapsed(), clock = sec();
     const w = stage.clientWidth, h = stage.clientHeight;
     if (w !== W || h !== H) {
       W = w; H = h;
@@ -703,14 +758,22 @@ async function lookout(root: HTMLElement) {
       (c.edge.material as THREE.LineBasicMaterial).opacity = c.lift * 0.9;
     });
     // the wanderer looks at what you look at
+    // (unless he's just been poked: then he winces, rubs the spot and lets the hand drop again)
+    const sore = clock < ouchUntil;
     const focus = open >= 0 ? cms[open] : hover >= 0 ? cms[hover] : null;
-    const wantYaw = focus ? focus.theta : yaw * 1.6;
-    const wantPitch = focus ? Math.atan2(focus.y - 1.75, R) : 0.04;
-    headYaw = damp(headYaw, clamp(wantYaw, -0.75, 0.75), 3, dt);
-    headPitch = damp(headPitch, clamp(wantPitch, -0.25, 0.35), 3, dt);
+    const wantYaw = sore ? 0 : focus ? focus.theta : yaw * 1.6;
+    const wantPitch = sore ? -0.16 : focus ? Math.atan2(focus.y - 1.75, R) : 0.04;
+    headYaw = damp(headYaw, clamp(wantYaw, -0.75, 0.75), sore ? 9 : 3, dt);
+    headPitch = damp(headPitch, clamp(wantPitch, -0.25, 0.35), sore ? 9 : 3, dt);
+    const since = clock - ouchAt, jolt = reduce || since < 0 ? 0 : Math.exp(-since * 6);
     fig.neck.rotation.set(headPitch * 0.35, -headYaw * 0.45, 0);
-    fig.head.rotation.set(headPitch * 0.5, -headYaw * 0.55, 0);
+    fig.head.rotation.set(headPitch * 0.5, -headYaw * 0.55, Math.sin(since * 24) * 0.09 * jolt);
     fig.spine.rotation.y = -headYaw * 0.06;
+    fig.spine.position.y = -0.018 * jolt;
+    armW = damp(armW, sore ? 1 : 0, reduce ? 40 : sore ? 11 : 4, raw); // real time, so a slow phone still gets there
+    fig.shoulder.quaternion.slerpQuaternions(Q0, fig.reachS, armW);
+    fig.elbow.quaternion.slerpQuaternions(Q0, fig.reachE, armW);
+    if (!reduce && armW > 0.001) fig.shoulder.quaternion.premultiply(rubQ.setFromAxisAngle(fig.rubAxis, Math.sin(since * 15) * 0.09 * armW * armW));
     const breath = 1 + Math.sin(t * 1.4) * 0.01;
     fig.chest.scale.set(breath, 1, breath);
     // the wind off the fog: hair streaming, coat tails lifting

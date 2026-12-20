@@ -57,7 +57,7 @@ const cards: Card[] = P.cards ?? [...services, ...concepts, ...(room >= extras.l
       <span class="eyebrow">{P.eyebrow ?? 'The lookout'}</span>
       <h2 id="look-title" class="h2" data-split set:html={P.heading ?? 'Sit with us <span class="serif">for a minute.</span>'} />
     </div>
-    <p class="lead" set:html={P.lead ?? 'Everything Upgate makes, floating over the fog: services, concept brands and free tools. <b>Drag to look around. Tap a card to step closer.</b>'} />
+    <p class="lead" set:html={P.lead ?? 'Everything Upgate makes, floating over the fog: services, concept brands and free tools. <b>Drag to look around. Tap a card to step closer.</b> Please don&rsquo;t poke the man.'} />
   </div>
 
   <div class="look__stage" data-look-stage tabindex="0" aria-label="The lookout. Drag or use the arrow keys to pan; press Enter to open the card in the middle.">
@@ -92,6 +92,17 @@ const cards: Card[] = P.cards ?? [...services, ...concepts, ...(room >= extras.l
   .look__stage { position: relative; height: min(88svh, 920px); min-height: 560px; outline: none; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
   .look__stage:active { cursor: grabbing; }
   .look__stage.is-hover { cursor: pointer; }
+  /* poke his head: three small handwritten ouches */
+  .look__stage :global(.look__ouch) { position: absolute; z-index: 3; pointer-events: none; font-family: var(--f-hand); font-size: clamp(14px, 1.2vw, 18px); line-height: 1; color: #b23a22; white-space: nowrap; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); opacity: 0; animation: look-ouch 1.15s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+  @keyframes look-ouch {
+    0% { opacity: 0; transform: translate(-50%, -20%) rotate(var(--r)) scale(0.4); }
+    18% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--r)) scale(1.1); }
+    30% { transform: translate(-50%, -50%) rotate(var(--r)) scale(1); }
+    72% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -120%) rotate(var(--r)) scale(0.95); }
+  }
+  @media (prefers-reduced-motion: reduce) { .look__stage :global(.look__ouch) { animation-name: look-ouch-still; } }
+  @keyframes look-ouch-still { 0%, 100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--r)); } 10%, 80% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--r)); } }
   .look__stage:focus-visible { box-shadow: inset 0 0 0 3px var(--p); }
   .look__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .look__pan {
