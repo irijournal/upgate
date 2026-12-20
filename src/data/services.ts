@@ -20,18 +20,18 @@ export const SERVICES: Service[] = [
   {
     slug: 'website-design-development',
     name: 'Websites',
-    short: 'Fast, good-looking business websites that turn visitors into enquiries — designed, written for and built in-house.',
+    short: 'Fast, good-looking business websites that bring in enquiries. We design, write and build them in-house.',
     emoji: 'laptop',
     color: 'var(--blue)',
     timeline: '3–6 weeks',
     seo: {
       title: 'Website Design & Development Studio in India',
       description:
-        'Custom business websites designed and coded by Upgate — fast, mobile-first, SEO-ready and built to bring you enquiries. India & worldwide, free demo call.',
+        'Custom business websites designed and coded by Upgate: fast, mobile-first, SEO-ready and built to bring you enquiries. India & worldwide, free demo call.',
       h1: 'Website design & development that brings you enquiries',
     },
     intro:
-      'Your website is usually the first meeting a client has with you. We design and build sites that load fast, explain what you do in five seconds and make it easy to say “let’s talk” — on a phone first, then everywhere else.',
+      'Your website is usually the first meeting a client has with you. We design and build sites that load fast, explain what you do in five seconds and make it easy to say “let’s talk”, on a phone first and then everywhere else.',
     forWho: [
       'Service businesses, clinics, studios, coaches and consultants',
       'Founders replacing a slow or dated site',
@@ -56,7 +56,7 @@ export const SERVICES: Service[] = [
     ],
     process: [
       { step: 'Listen', text: 'A 45-minute call about your business, customers and what a “good enquiry” looks like.' },
-      { step: 'Shape', text: 'Sitemap, wireframes and the key headlines — agreed before any pixel is pushed.' },
+      { step: 'Shape', text: 'Sitemap, wireframes and the key headlines, agreed before we design anything.' },
       { step: 'Build', text: 'Design and development in weekly rounds on a live link you can open on your phone.' },
       { step: 'Launch', text: 'Speed, SEO and form checks, domain hookup, and a calm launch day.' },
     ],
@@ -64,7 +64,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: 'How do you price a website?',
-        a: 'We don’t publish price lists, because no two businesses need the same site. It starts with a free demo call: we show you relevant work, understand your goals and then send a written proposal with scope and timeline — no hourly surprises.',
+        a: 'We don’t publish price lists, because no two businesses need the same site. It starts with a free demo call: we show you relevant work, understand your goals and then send a written proposal with scope and timeline.',
       },
       {
         q: 'Will I be able to update the website myself?',
@@ -91,11 +91,11 @@ export const SERVICES: Service[] = [
     seo: {
       title: '3D & Animated Website Design (GSAP, Three.js)',
       description:
-        'Interactive 3D websites and scroll-animated experiences built with GSAP and Three.js — memorable, fast and still SEO-friendly. Upgate, India.',
+        'Interactive 3D websites and scroll-animated experiences built with GSAP and Three.js. Memorable, fast and still SEO-friendly. Upgate, India.',
       h1: '3D & animated websites people actually remember',
     },
     intro:
-      'Some brands need more than a clean page — they need a moment. We build scroll stories, interactive 3D and playful motion with GSAP and Three.js, and we keep them fast, accessible and readable by Google.',
+      'Some brands need more than a clean page. They need a moment. We build scroll stories, interactive 3D and playful motion with GSAP and Three.js, and we keep them fast, accessible and readable by Google.',
     forWho: [
       'Launches, product drops and campaign sites',
       'Creative studios, artists and personal brands',
@@ -130,7 +130,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: 'Can Google read an animated website?',
-        a: 'Yes — we keep all real content as HTML text, so search engines and screen readers see everything even if the visuals are 3D.',
+        a: 'Yes. We keep all real content as HTML text, so search engines and screen readers see everything even if the visuals are 3D.',
       },
       {
         q: 'Can you animate my existing website?',
@@ -149,7 +149,7 @@ export const SERVICES: Service[] = [
     seo: {
       title: 'E-commerce Website & Shopify Store Development',
       description:
-        'Shopify, WooCommerce and custom online stores for D2C brands — beautiful product pages, smooth checkout, Indian payment gateways and SEO. Upgate.',
+        'Shopify, WooCommerce and custom online stores for D2C brands: beautiful product pages, smooth checkout, Indian payment gateways and SEO. Upgate.',
       h1: 'Online stores that look premium and sell smoothly',
     },
     intro:
@@ -177,19 +177,19 @@ export const SERVICES: Service[] = [
     ],
     process: [
       { step: 'Listen', text: 'Your products, margins, customers and how you ship today.' },
-      { step: 'Shape', text: 'Platform choice and page plan — Shopify, WooCommerce or custom.' },
+      { step: 'Shape', text: 'Platform choice (Shopify, WooCommerce or custom) and a page plan.' },
       { step: 'Build', text: 'Theme design, product setup and integrations on a staging store.' },
       { step: 'Launch', text: 'Test orders, payment checks, speed and SEO before going live.' },
     ],
     stack: ['Shopify', 'WooCommerce', 'Razorpay / Cashfree / Stripe', 'Shiprocket', 'Klaviyo / WhatsApp'],
     faqs: [
       {
-        q: 'Shopify or WooCommerce — which should I choose?',
-        a: 'Shopify is quicker to run with less maintenance; WooCommerce gives more control and lower platform fees. We recommend one after looking at your catalogue, team and budget — and we have a journal article comparing them.',
+        q: 'Shopify or WooCommerce: which should I choose?',
+        a: 'Shopify is quicker to run with less maintenance; WooCommerce gives more control and lower platform fees. We recommend one after looking at your catalogue, team and budget. There’s also a journal article comparing them.',
       },
       {
         q: 'Can you connect Indian payment gateways and UPI?',
-        a: 'Yes — Razorpay, Cashfree, PayU, Stripe and UPI-friendly checkouts, plus COD rules if you need them.',
+        a: 'Yes. Razorpay, Cashfree, PayU, Stripe and UPI-friendly checkouts, plus COD rules if you need them.',
       },
       {
         q: 'Do you upload products?',
@@ -201,18 +201,18 @@ export const SERVICES: Service[] = [
   {
     slug: 'branding-identity',
     name: 'Brand identity',
-    short: 'Names, logos, colours, type and a voice — a whole brand world you can actually use on Tuesday.',
+    short: 'Names, logos, colours, type and a way of speaking, ready to use from day one.',
     emoji: 'palette',
     color: 'var(--mustard)',
     timeline: '2–5 weeks',
     seo: {
       title: 'Brand Identity & Logo Design Studio',
       description:
-        'Brand strategy, logo design, colour and type systems, packaging and brand guidelines for startups and small businesses. Upgate — India & worldwide.',
+        'Brand strategy, logo design, colour and type systems, packaging and brand guidelines for startups and small businesses. Upgate, India & worldwide.',
       h1: 'Brand identities with a point of view',
     },
     intro:
-      'A logo is the tip of it. We help you decide what you stand for and how you sound, then build the visual system — logo, colours, type, patterns and templates — so everything you post, print and ship looks like the same confident brand.',
+      'A logo is the tip of it. We help you decide what you stand for and how you sound, then build the visual system (logo, colours, type, patterns and templates) so everything you post, print and ship looks like the same confident brand.',
     forWho: [
       'New businesses about to launch',
       'Brands that outgrew a DIY logo',
@@ -244,7 +244,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: 'How many logo options will I see?',
-        a: 'Two well-developed creative directions, each shown on real mock-ups — not twenty half-ideas. Then we refine the one you choose.',
+        a: 'Two well-developed creative directions, each shown on real mock-ups, instead of twenty half-ideas. Then we refine the one you choose.',
       },
       {
         q: 'Do I get the source files?',
@@ -252,7 +252,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: 'Can you do the website too?',
-        a: 'Yes — brand + website together is our favourite kind of project because everything is designed as one system.',
+        a: 'Yes. Brand + website together is our favourite kind of project because everything is designed as one system.',
       },
     ],
     related: ['kesar-and-kettle', 'hara', 'kora-threads'],
@@ -260,7 +260,7 @@ export const SERVICES: Service[] = [
   {
     slug: 'ui-ux-app-design',
     name: 'UI/UX & app design',
-    short: 'Research-led interfaces for apps and dashboards that feel obvious to use — plus design systems that scale.',
+    short: 'Interfaces for apps and dashboards that feel obvious to use, and design systems that grow with you.',
     emoji: 'phone',
     color: 'var(--p)',
     timeline: '3–8 weeks',
@@ -314,18 +314,18 @@ export const SERVICES: Service[] = [
   {
     slug: 'web-apps-saas',
     name: 'Web apps & SaaS',
-    short: 'MVPs, dashboards, portals and internal tools — scoped tightly, built properly and shipped in weeks.',
+    short: 'MVPs, dashboards, portals and internal tools. Small scope, solid build, shipped in weeks.',
     emoji: 'puzzle',
     color: 'var(--sage)',
     timeline: '6–16 weeks',
     seo: {
       title: 'Web App & SaaS MVP Development',
       description:
-        'Custom web applications, SaaS MVPs, dashboards, customer portals and internal tools — product thinking, clean code and fast delivery. Upgate, India.',
+        'Custom web applications, SaaS MVPs, dashboards, customer portals and internal tools, with product thinking, clean code and fast delivery. Upgate, India.',
       h1: 'Web apps & SaaS MVPs, from idea to first users',
     },
     intro:
-      'We help you cut an idea down to the version worth building first, then design and develop it with a modern stack — authentication, payments, dashboards and all the boring-but-vital parts.',
+      'We help you cut an idea down to the version worth building first, then design and develop it with a modern stack: authentication, payments, dashboards and all the boring-but-vital parts.',
     forWho: [
       'Founders validating a SaaS idea',
       'Businesses replacing spreadsheets with a real tool',
@@ -348,7 +348,7 @@ export const SERVICES: Service[] = [
     ],
     process: [
       { step: 'Listen', text: 'Discovery sprint: users, must-haves and what can wait.' },
-      { step: 'Shape', text: 'Scope, roadmap and prototype — so the build is predictable.' },
+      { step: 'Shape', text: 'Scope, roadmap and a prototype, so the build has no guesswork.' },
       { step: 'Build', text: 'Two-week sprints with demos on a staging link.' },
       { step: 'Launch', text: 'Production launch, first-user onboarding and iteration plan.' },
     ],
@@ -356,7 +356,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: 'How long does an MVP take?',
-        a: 'Most focused MVPs take 6–12 weeks. We agree the scope in writing first so the timeline stays honest.',
+        a: 'Most focused MVPs take 6–12 weeks. We agree the scope in writing first, so the timeline holds.',
       },
       {
         q: 'Who owns the code?',
@@ -368,7 +368,7 @@ export const SERVICES: Service[] = [
   {
     slug: 'ai-assistants-automation',
     name: 'AI assistants & automation',
-    short: 'Website and WhatsApp assistants that answer, qualify and book — plus automations that kill repetitive work.',
+    short: 'Website and WhatsApp assistants that answer, qualify and book, and automations that take boring work off your plate.',
     emoji: 'robot',
     color: 'var(--blue)',
     timeline: '2–6 weeks',
@@ -379,7 +379,7 @@ export const SERVICES: Service[] = [
       h1: 'AI assistants & automation that save real hours',
     },
     intro:
-      'We build practical AI: assistants trained on your own documents that answer customers at 2 a.m., qualify leads, book appointments and hand over to a human when it matters — plus automations that move data between your tools without copy-paste.',
+      'We build practical AI: assistants trained on your own documents that answer customers at 2 a.m., qualify leads, book appointments and hand over to a person when it matters. Plus automations that move data between your tools without copy-paste.',
     forWho: [
       'Clinics, coaching institutes and service businesses',
       'Teams answering the same questions all day',
@@ -418,7 +418,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: 'What does it cost to run each month?',
-        a: 'Usually a small usage-based AI cost plus messaging fees. We estimate this before building so there are no surprises.',
+        a: 'Usually a small usage-based AI cost plus messaging fees. We estimate it with you before we build.',
       },
     ],
     related: ['saathi', 'hisaab'],

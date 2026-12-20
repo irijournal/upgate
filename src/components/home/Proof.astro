@@ -1,16 +1,18 @@
 ---
 /**
  * Why trust us: real numbers and client logos when there are some (edit them in Pages CMS → "Proof"),
- * otherwise honest facts about the studio and the tools we build with. Never invented numbers.
+ * otherwise plain facts about the studio and the tools we build with. Never invented numbers.
  */
 import * as si from 'simple-icons';
 import { PROJECTS } from '../../data/work';
+import { SERVICES } from '../../data/services';
 import { getCollection } from 'astro:content';
 import { url } from '../../lib/url';
 import proof from '../../data/proof.json';
 
 type Stat = { value: string; label: string };
 const systems = (await getCollection('projects', (p) => !p.data.draft)).length;
+const guides = (await getCollection('journal')).length;
 type Logo = { name: string; image: string; url?: string };
 type SI = { title: string; path: string; hex: string };
 const real = ((proof.stats ?? []) as Stat[]).filter((s) => s.value?.trim() && s.label?.trim());
@@ -19,8 +21,8 @@ const stats: Stat[] = real.length
   : [
       { value: String(PROJECTS.length), label: 'concept brands designed and built end to end' },
       { value: String(systems), label: 'backend systems documented, each with a live demo' },
-      { value: '1 day', label: 'to a reply from a real person' },
-      { value: '100%', label: 'yours: code, domain, files and logins' },
+      { value: String(SERVICES.length), label: 'kinds of work we take on, from logos to web apps' },
+      { value: String(guides), label: 'free guides in the journal' },
     ];
 const logos = ((proof.logos ?? []) as Logo[]).filter((l) => l.name && l.image);
 const lib = si as unknown as Record<string, SI | undefined>;
@@ -33,8 +35,8 @@ const src = (p: string) => (/^https?:/.test(p) ? p : url(p.replace(/^\//, '')));
 <section class="proof" aria-labelledby="proof-title">
   <div class="wrap proof__wrap">
     <div class="proof__head">
-      <span class="eyebrow">Why trust a studio you just met</span>
-      <h2 id="proof-title" class="proof__title">Small studio. <span class="serif">Grown-up standards.</span></h2>
+      <span class="eyebrow">So far</span>
+      <h2 id="proof-title" class="proof__title">What we’ve built <span class="serif">so far.</span></h2>
       <p class="proof__lead">A free demo before you decide, a fixed quote in writing, a live progress link every week, and everything in your name.</p>
     </div>
     <ul class="proof__stats" role="list">

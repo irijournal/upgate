@@ -7,8 +7,8 @@ import { breadcrumbs } from '../lib/schema';
 const goals = ['More enquiries', 'More sales', 'Faster site', 'Better Google ranking', 'A complete redesign', 'Just curious'];
 ---
 
-<Base title="Free website audit — speed, SEO & accessibility check | Upgate Creative" description="Check your website’s speed, SEO, accessibility and best practices in 30 seconds with Google’s Lighthouse — explained in plain English. Then get a free human review from Upgate." path="audit/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free website audit', path: 'audit/' }], Astro.site)]}>
-  <PageHero eyebrow="Free tool · 30 seconds" title={`How healthy is <span class="serif">your website?</span>`} lead="We run Google’s Lighthouse test on your homepage (mobile) and translate the results into plain English. No sign-up needed." crumbs={[{ name: 'Free audit', path: 'audit/' }]} stickers={['magnifier', 'stopwatch', 'shield']}>
+<Base title="Free website audit — speed, SEO & accessibility check | Upgate Creative" description="Check your website’s speed, SEO, accessibility and best practices in 30 seconds with Google’s Lighthouse, explained simply. Then get a free human review from Upgate." path="audit/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free website audit', path: 'audit/' }], Astro.site)]}>
+  <PageHero eyebrow="Free tool · 30 seconds" title={`How healthy is <span class="serif">your website?</span>`} lead="We run Google’s Lighthouse test on your homepage (mobile) and explain the results simply. No sign-up needed." crumbs={[{ name: 'Free audit', path: 'audit/' }]} stickers={['magnifier', 'stopwatch', 'shield']}>
     <form class="au-form" data-audit-form>
       <label class="sr-only" for="au-url">Website address</label>
       <input id="au-url" class="input" name="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required />
@@ -37,9 +37,9 @@ const goals = ['More enquiries', 'More sales', 'Faster site', 'Better Google ran
   <section class="section--tight">
     <div class="wrap au-human">
       <div>
-        <span class="eyebrow">Free human review</span>
+        <span class="eyebrow">Free video review</span>
         <h2 class="h2">Robots measure. <span class="serif">People notice.</span></h2>
-        <p class="lead">Want a person to look? We’ll record a short video walkthrough of your site — what’s working, what’s costing you enquiries, and three fixes in priority order. Free, no obligation, within two working days.</p>
+        <p class="lead">Want us to take a look? We’ll record a short video walkthrough of your site: what’s working, what’s costing you enquiries, and three fixes in priority order. Free, no obligation, within two working days.</p>
       </div>
       <form class="au-human__form" data-form="audit" data-success="inline" data-success-text="Thanks! Your video review will land in your inbox within two working days." action="#" method="post">
         <div class="hp" aria-hidden="true"><input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></div>

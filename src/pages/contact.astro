@@ -10,7 +10,7 @@ import { art } from '../lib/url';
 
 <Base
   title="Start a project — Upgate | Design & technology studio, India"
-  description="Tell Upgate about your website, online store, web app or AI project. One short form, under a minute. A person replies within one working day with honest next steps and a free demo call."
+  description="Tell Upgate about your website, online store, web app or AI project. The form takes a minute. We reply within a working day with next steps and a free demo call."
   path="contact/"
   schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Start a project', path: 'contact/' }], Astro.site)]}
 >
@@ -19,7 +19,7 @@ import { art } from '../lib/url';
       <div class="ct__main">
         <span class="eyebrow">07 — Let’s talk</span>
         <h1 class="h1 ct__title" data-split>Something interesting <span class="serif">on your mind?</span></h1>
-        <p class="lead">Under a minute: your name, your email, and what you need. A person (not a bot) reads every message and replies {SITE.replyPromise}.</p>
+        <p class="lead">Your name, your email and what you need. That’s enough to start.</p>
 
         <form class="ct-form" data-form="enquiry" action={SITE.formsEndpoint || `mailto:${SITE.email}`} method="post" enctype={SITE.formsEndpoint ? undefined : 'text/plain'}>
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></label></div>
@@ -48,7 +48,7 @@ import { art } from '../lib/url';
           <input type="hidden" name="plan" data-label="Brief" />
           <div class="ct-send">
             <button type="submit" class="btn btn--dark btn--lg"><span>Send to Upgate</span><span class="btn__chip"><Icon name="paper-plane-tilt" size={18} /></span></button>
-            <p class="ct-send__note"><Icon name="lock-simple" size={14} /> A real person replies {SITE.replyPromise}. No spam, no newsletters.</p>
+            <p class="ct-send__note"><Icon name="clock" size={14} /> We usually reply {SITE.replyPromise}.</p>
           </div>
           <p class="ct-form__status" data-form-status aria-live="polite"></p>
         </form>
@@ -60,7 +60,7 @@ import { art } from '../lib/url';
           <figcaption class="museum-label"><b>Girl with a Pearl Earring</b>Johannes Vermeer, c. 1665 · listening closely</figcaption>
         </figure>
         <ol class="next" role="list">
-          <li><b>We read it.</b> A person, not a bot.</li>
+          <li><b>We read it</b> and look at your current site, if you have one.</li>
           <li><b>We reply {SITE.replyPromise}</b> with questions or a call slot.</li>
           <li><b>A free 30-minute call</b> on Google Meet or WhatsApp.</li>
           <li><b>A written proposal.</b> Scope and timeline, no pressure.</li>

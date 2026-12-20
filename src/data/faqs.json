@@ -2,11 +2,11 @@
   "items": [
     {
       "q": "What does Upgate do?",
-      "a": "Upgate is a remote design & technology studio. We design and build websites, brand identities, online stores, web apps and AI assistants — and stay after launch to keep them fast and growing."
+      "a": "Upgate is a remote design & technology studio. We design and build websites, brand identities, online stores, web apps and AI assistants, and we stick around after launch to keep them fast and growing."
     },
     {
       "q": "How do you price projects?",
-      "a": "We don’t publish price lists — every business needs something different. Every project starts with a free demo call: we show you work that fits, talk through your goals, then send a written proposal with scope, timeline and payment milestones. No hourly surprises."
+      "a": "We don’t publish price lists because every business needs something different. Every project starts with a free demo call: we show you work that fits, talk through your goals, then send a written proposal with scope, timeline and payment milestones. No hourly surprises."
     },
     {
       "q": "How long does a website take?",
@@ -30,7 +30,7 @@
     },
     {
       "q": "Are the projects in your portfolio real clients?",
-      "a": "Our portfolio currently shows concept projects — fictional brands we designed and built to show our process. Each one is clearly labelled. Real client case studies are added with permission as projects complete."
+      "a": "Our portfolio currently shows concept projects: fictional brands we designed and built to show our process. Each one is clearly labelled. Real client case studies are added with permission as projects complete."
     }
   ]
 }

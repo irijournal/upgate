@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
   const lines = [
     `# ${SITE.name}`,
     '',
-    `> ${SITE.description} Contact: ${SITE.email}. A person replies ${SITE.replyPromise}. No price lists: every project starts with a free demo call, then a fixed written proposal.`,
+    `> ${SITE.description} Contact: ${SITE.email}. We reply ${SITE.replyPromise}. No price lists: every project starts with a free demo call, then a fixed written proposal.`,
     '',
     '## Services',
     ...SERVICES.map((s) => `- [${s.name}](${u(`services/${s.slug}/`)}): ${s.short} Typical timeline: ${s.timeline}.`),
@@ -28,7 +28,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...posts.map((p) => `- [${p.data.title}](${u(`journal/${p.id}/`)}): ${p.data.description}`),
     '',
     '## Start here',
-    `- [Start a project](${u('contact/')}): a short form; a person replies ${SITE.replyPromise}`,
+    `- [Start a project](${u('contact/')}): a short form; we reply ${SITE.replyPromise}`,
     `- [Project planner](${u('plan/')}): build a brief in two minutes`,
     `- [Free website audit](${u('audit/')}): speed, SEO and accessibility check`,
     `- [FAQ](${u('faq/')})`,

@@ -33,15 +33,9 @@ import { BASE, art } from '../../lib/url';
           <Button href="contact/" variant="dark" size="lg" cursor="let's go">Book a free demo</Button>
           <Button href="work/" variant="ghost" icon="arrow-down-right">See the work</Button>
         </div>
-        <ul class="hero__trust" role="list">
-          <li><Icon name="check-circle" weight="fill" size={16} /> Free demo before you decide</li>
-          <li><Icon name="check-circle" weight="fill" size={16} /> Reply {SITE.replyPromise}</li>
-          <li><Icon name="check-circle" weight="fill" size={16} /> Fixed quote in writing</li>
-          <li><Icon name="check-circle" weight="fill" size={16} /> You own everything</li>
-        </ul>
       </div>
 
-      <p class="hero__hint hand" data-hero-fly="0" aria-hidden="true">scroll — the window opens ↓</p>
+      <p class="hero__hint hand" data-hero-fly="0" aria-hidden="true">scroll, the window opens ↓</p>
       <p class="hero__label museum-label" data-hero-fly="0"><b>The Starry Night</b>Vincent van Gogh, 1889<br />oil on canvas · public domain<br />re-animated by Upgate Creative</p>
       <p class="hero__drag hand" data-hero-fly="0" aria-hidden="true">← drag me</p>
 
@@ -51,7 +45,7 @@ import { BASE, art } from '../../lib/url';
           <span class="serif">Welcome to the other side.</span><br />Where good ideas go up.
         </p>
         <p class="hero__statement-sub pretty">
-          Websites, brands, online stores, web apps and AI tools — designed with taste, built properly and made to be remembered.
+          Websites, brands, online stores, web apps and AI tools. Designed with taste, built properly, made to be remembered.
         </p>
       </div>
     </div>
@@ -95,10 +89,6 @@ import { BASE, art } from '../../lib/url';
   .hero__h1 .serif { font-size: 1.14em; color: var(--p2); }
   .hero__sub { max-width: 44ch; color: var(--muted-2); font-size: clamp(16px, 1.15vw, 19px); }
   .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
-  .hero__trust { display: grid; grid-template-columns: repeat(2, max-content); max-width: 440px; gap: 8px 22px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 14px; font-weight: 500; color: var(--muted); }
-  .hero__trust li { display: inline-flex; align-items: center; gap: 6px; }
-  .hero__trust :global(svg) { color: var(--p2); flex: none; }
-  @media (max-width: 600px) { .hero__trust { display: flex; flex-wrap: wrap; font-size: 12.5px; gap: 6px 12px; margin-top: 12px; } .hero__trust li:nth-child(n + 3) { display: none; } }
 
   .hero__hint { position: absolute; z-index: 3; right: var(--pad); bottom: 3vh; font-size: clamp(18px, 1.4vw, 22px); color: var(--p2); rotate: -3deg; white-space: nowrap; }
   .hero__drag { position: absolute; z-index: 3; right: calc(var(--pad) + 1vw); top: 47%; font-size: 22px; color: var(--muted-2); rotate: 6deg; white-space: nowrap; }

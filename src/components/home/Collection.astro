@@ -12,7 +12,7 @@ const images = ART.map((a) => ({ src: art(a.key, 'm'), alt: `${a.title}, ${a.art
       <span class="eyebrow">The Upgate collection</span>
       <h2 id="coll-title" class="h2" data-split>The museum <span class="serif">we work in.</span></h2>
     </div>
-    <p class="lead">We borrow from six centuries of image-making — Vermeer’s light, Hokusai’s rhythm, Mondrian’s grid. <b>Drag the dome.</b> Click a work to look closer.</p>
+    <p class="lead">We borrow from six centuries of image-making: Vermeer’s light, Hokusai’s rhythm, Mondrian’s grid. <b>Drag the dome.</b> Click a work to look closer.</p>
   </div>
   <div class="coll__dome" data-cursor="drag">
     <DomeGallery client:only="react" images={images} grayscale={false} overlayBlurColor="#1c194e" imageBorderRadius="3px" openedImageBorderRadius="4px" openedImageWidth="min(560px, 82vw)" openedImageHeight="min(560px, 72vh)" fit={0.62} minRadius={520} segments={30} dragDampening={2.4} />

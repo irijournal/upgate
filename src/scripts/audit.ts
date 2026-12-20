@@ -38,7 +38,7 @@ if (sec && form) {
       box.hidden = false;
       box.textContent = '';
       const p = document.createElement('p');
-      p.textContent = `Google’s free test couldn’t finish (${(err as Error).message.slice(0, 120)}). It’s busy sometimes — try again in a minute, or request the free human review below and we’ll run it for you.`;
+      p.textContent = `Google’s free test couldn’t finish (${(err as Error).message.slice(0, 120)}). It’s busy sometimes. Try again in a minute, or ask for the free video review below and we’ll run it for you.`;
       box.appendChild(p);
     } finally {
       clearInterval(tick);
@@ -75,7 +75,7 @@ if (sec && form) {
       if (a.displayValue) li.append(` — ${a.displayValue}`);
       ol.appendChild(li);
     });
-    if (!ol.children.length) { const li = document.createElement('li'); li.textContent = 'No big automated issues. Nice! A human review can still spot conversion leaks.'; ol.appendChild(li); }
+    if (!ol.children.length) { const li = document.createElement('li'); li.textContent = 'No big issues found. Nice! A video review can still spot what’s costing you enquiries.'; ol.appendChild(li); }
     $('[data-au-results]').hidden = false;
     const hs = human?.querySelector<HTMLInputElement>('[name="audit_scores"]'); if (hs) hs.value = summary.join(' · ');
   }
