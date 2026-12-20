@@ -229,21 +229,29 @@ const lin = (a: number, b: number, s: number) => clamp((s - a) / (b - a), 0, 1);
 /** Up on the toes by angle p: how far the ankle rises and slides forward so the toe stays put. */
 const toeUp = (p: number) => [-0.071 + 0.071 * Math.cos(p) + 0.17 * Math.sin(p), -0.17 - 0.071 * Math.sin(p) + 0.17 * Math.cos(p)] as const;
 type Foot = { x: number; y: number; z: number; p: number };
-type Pose = { w: number; yaw: number; x: number; z: number; lift: number; R: Foot; L: Foot; wave: number; tilt: number; say: boolean };
-const DANCE = 9.7;
+type Pose = { w: number; yaw: number; x: number; z: number; lift: number; lean: number; arch: number; R: Foot; L: Foot; wave: number; tilt: number; say: boolean };
+const DANCE = 15.6;
 /**
  * The little show, s seconds in: he steps down off his rock, turns round to us, waves and asks his question,
- * turns side-on and glides backwards in a moonwalk, spins, rises onto his toes, walks back and turns to the view again.
+ * then dances: a moonwalk, a double spin, a toe stand, a kick with a hip freeze, a lean far past falling over,
+ * a sideglide back to the middle and a slide round in a circle, then turns to the view again.
  */
 function choreo(s: number, o: Pose) {
-  const PI = Math.PI;
-  o.w = ss(0, 0.35, s) * (1 - ss(9.25, 9.7, s));
-  o.yaw = PI * ss(0.35, 1.15, s) - (PI / 2) * ss(3.75, 4.2, s) + 2 * PI * (1 - (1 - lin(6, 6.5, s)) ** 3) - (PI / 2) * ss(8.9, 9.6, s);
-  o.x = 0.06 * ss(3.75, 4.2, s) + 0.36 * lin(4.2, 6, s) - 0.42 * lin(7.6, 8.9, s);
-  o.z = -0.06 * ss(0.2, 1, s) * (1 - ss(9, 9.6, s));
-  o.lift = 0.045 * Math.sin(PI * lin(0.35, 1.15, s)) + 0.03 * Math.sin(PI * lin(6, 6.5, s));
-  o.R.x = 0.105; o.R.y = 0.09; o.R.z = 0; o.R.p = 0;
-  o.L.x = -0.105; o.L.y = 0.09; o.L.z = 0; o.L.p = 0;
+  const PI = Math.PI, E = DANCE;
+  const u = lin(12.9, 14.5, s), r = 0.36 / (2 * PI); // the circle slide: once round, gliding backwards
+  const kick = ss(7.8, 7.95, s) * (1 - ss(8.05, 8.3, s));
+  const hip = ss(8.3, 8.38, s) * (1 - ss(8.75, 8.9, s));
+  const lean = ss(9, 9.5, s) * (1 - ss(10, 10.4, s));
+  o.w = ss(0, 0.35, s) * (1 - ss(E - 0.45, E, s));
+  o.yaw = PI * ss(0.35, 1.15, s) - (PI / 2) * ss(3.75, 4.2, s) + 4 * PI * (1 - (1 - lin(6, 6.7, s)) ** 3)
+    + (PI / 2) * ss(10.4, 10.8, s) - 2 * PI * u - PI * ss(14.7, 15.4, s);
+  o.x = 0.06 * ss(3.75, 4.2, s) + 0.36 * lin(4.2, 6, s) - 0.42 * lin(10.8, 12.6, s) - 0.04 * hip + r * (1 - Math.cos(2 * PI * u));
+  o.z = -0.06 * ss(0.2, 1, s) * (1 - ss(E - 0.7, E - 0.1, s)) - r * Math.sin(2 * PI * u);
+  o.lift = 0.045 * Math.sin(PI * lin(0.35, 1.15, s)) + 0.05 * Math.sin(PI * lin(6, 6.7, s));
+  o.lean = 0.08 * kick - 0.72 * lean; // pivots on his heels; the feet tip the other way so the soles stay on the rock
+  o.arch = 0.2 * hip;
+  o.R.x = 0.105; o.R.y = 0.09; o.R.z = 0.04 * hip; o.R.p = -0.72 * lean;
+  o.L.x = -0.105; o.L.y = 0.09; o.L.z = 0.04 * hip; o.L.p = -0.72 * lean;
   // moonwalk: one foot flat and sliding back, the other up on its toes, swapping every 0.6 s
   if (s > 3.75 && s < 6.3) {
     if (s < 4.2) { const g = ss(3.75, 4.2, s); o.R.z = -0.06 * g; o.L.z = 0.06 * g; o.L.p = 0.6 * g; }
@@ -255,22 +263,32 @@ function choreo(s: number, o: Pose) {
     } else { const g = 1 - ss(6, 6.3, s); o.R.z = 0.06 * g; o.L.z = -0.06 * g; o.L.p = 0.6 * g; }
   }
   // the toe stand
-  const up = 0.65 * ss(6.5, 6.7, s) * (1 - ss(7.3, 7.6, s));
+  const up = 0.65 * ss(6.7, 6.9, s) * (1 - ss(7.4, 7.7, s));
   if (up > 0) { const [dy, dz] = toeUp(up); o.lift += dy; o.R.p = o.L.p = up; o.R.z += dz; o.L.z += dz; o.R.y = o.L.y = 0.09; }
-  // walking back: three ordinary steps
-  if (s > 7.6 && s < 9.25) {
-    if (s < 8.9) {
-      const q = (s - 7.6) / (1.3 / 3), k = Math.floor(q), f = q - k, e = f * f * (3 - 2 * f);
-      const [swing, stand] = k % 2 ? [o.R, o.L] : [o.L, o.R];
-      const from = k ? 0.07 : 0;
-      swing.z = from - (from + 0.07) * e; swing.y += 0.06 * Math.sin(PI * f);
-      stand.z = -from + (from + 0.07) * f;
-    } else { const g = 1 - ss(8.9, 9.25, s); o.R.z = -0.07 * g; o.L.z = 0.07 * g; }
+  // the kick: the near leg snaps out, toe pointed, and back
+  if (kick > 0) { o.L.y += 0.53 * kick; o.L.z -= 0.68 * kick; o.L.p = 0.6 * kick; }
+  // sideglide, facing us: one foot slides out flat while the other rides its toes, then they swap
+  if (s > 10.5 && s < 12.9) {
+    if (s < 10.8) o.L.p = 0.55 * ss(10.5, 10.8, s);
+    else if (s < 12.6) {
+      const q = (s - 10.8) / 0.6, k = Math.floor(q), f = q - k, d = 0.14 * (k % 2 ? 1 - f : f);
+      o.R.x = 0.105 + d; o.L.x = -0.105 - d;
+      const [slide, tip] = k % 2 ? [o.L, o.R] : [o.R, o.L];
+      tip.p = 0.55 * (k ? ss(0, 0.25, f) : 1); slide.p = k ? 0.55 * (1 - ss(0, 0.25, f)) : 0;
+    } else { const g = 1 - ss(12.6, 12.9, s); o.R.x = 0.105 + 0.14 * g; o.L.x = -0.105 - 0.14 * g; o.L.p = 0.55 * g; }
+  }
+  // circle slide: the moonwalk again, turning as he goes
+  if (s > 12.9 && s < 14.7) {
+    const g = ss(12.9, 13.05, s) * (1 - ss(14.45, 14.7, s)), a = 0.045;
+    const q = Math.min((s - 12.9) / 0.4, 3.999), k = Math.floor(q), f = q - k;
+    const [slide, tip] = k % 2 ? [o.L, o.R] : [o.R, o.L];
+    slide.z = (-a + 2 * a * f) * g; slide.p = k ? 0.6 * (1 - ss(0, 0.3, f)) * g : 0;
+    tip.z = (a - 2 * a * f) * g; tip.p = (k ? 0.6 * ss(0, 0.3, f) : 0.6) * g;
   }
   // the tip-toe foot keeps its toe on the ground while the heel is up
   for (const F of [o.R, o.L]) if (F.p > 0 && up === 0) { const [dy, dz] = toeUp(F.p); F.y += dy; F.z += dz; }
   o.wave = ss(1.2, 1.55, s) * (1 - ss(3.35, 3.75, s));
-  o.tilt = 0.13 * ss(1.3, 1.6, s) * (1 - ss(3.4, 3.7, s));
+  o.tilt = 0.13 * ss(1.3, 1.6, s) * (1 - ss(3.4, 3.7, s)) + 0.12 * hip;
   o.say = s > 1.3 && s < 3.9;
 }
 
@@ -670,6 +688,7 @@ async function lookout(root: HTMLElement) {
   fig.body.position.y = ground;
   scene.add(fig.body);
   const home = fig.body.position.clone();
+  fig.body.rotation.order = 'YXZ'; // lean in his own frame, whichever way he faces
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.55), new THREE.MeshBasicMaterial({ map: blot(), transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.set(0.08, ground + 0.015, -0.05);
@@ -783,7 +802,7 @@ async function lookout(root: HTMLElement) {
   };
   const say = root.querySelector<HTMLElement>('[data-look-say]');
   let danceAt = -1, sayUntil = -9;
-  const pose: Pose = { w: 0, yaw: 0, x: 0, z: 0, lift: 0, R: { x: 0, y: 0, z: 0, p: 0 }, L: { x: 0, y: 0, z: 0, p: 0 }, wave: 0, tilt: 0, say: false };
+  const pose: Pose = { w: 0, yaw: 0, x: 0, z: 0, lift: 0, lean: 0, arch: 0, R: { x: 0, y: 0, z: 0, p: 0 }, L: { x: 0, y: 0, z: 0, p: 0 }, wave: 0, tilt: 0, say: false };
   function dance() {
     if (danceAt >= 0) return;
     if (reduce) { sayUntil = sec() + 3.2; return; }
@@ -904,7 +923,9 @@ async function lookout(root: HTMLElement) {
     fig.neck.rotation.set(headPitch * 0.35, -headYaw * 0.45, 0);
     fig.head.rotation.set(headPitch * 0.5, -headYaw * 0.55, Math.sin(since * 24) * 0.09 * jolt + (show ? pose.tilt : 0));
     fig.spine.rotation.y = -headYaw * 0.06;
-    fig.spine.position.y = -0.018 * jolt;
+    const arch = show ? pose.arch : 0; // the hip freeze: chest back, hips forward, bending at the waist
+    fig.spine.rotation.x = arch;
+    fig.spine.position.set(0, 0.95 * (1 - Math.cos(arch)) - 0.018 * jolt, -0.95 * Math.sin(arch));
     armW = damp(armW, sore ? 1 : 0, reduce ? 40 : sore ? 11 : 4, raw); // real time, so a slow phone still gets there
     const wv = show ? pose.wave * (1 - armW) : 0;
     fig.shoulder.quaternion.slerpQuaternions(Q0, fig.waveS, wv).slerp(fig.reachS, armW);
@@ -912,7 +933,7 @@ async function lookout(root: HTMLElement) {
     if (wv > 0.001) fig.elbow.quaternion.premultiply(rubQ.setFromAxisAngle(fig.waveAxis, Math.sin((s - 1.2) * 13.8) * 0.4 * wv));
     fig.elbow.quaternion.slerp(fig.reachE, armW);
     // turning, gliding and the legs under him
-    fig.body.rotation.y = show ? pose.yaw : 0;
+    fig.body.rotation.set(show ? pose.lean : 0, show ? pose.yaw : 0, 0);
     fig.body.position.set(home.x + (show ? pose.x : 0), home.y + (show ? pose.lift : 0), home.z + (show ? pose.z : 0));
     const lw = show ? pose.w : 0;
     poseLeg(fig.legR, tmp.set(pose.R.x, pose.R.y, pose.R.z), pose.R.p, lw);
