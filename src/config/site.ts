@@ -50,6 +50,7 @@ export const SITE = {
 
 export const NAV = [
   { label: 'Work', href: 'work/', emoji: 'gem' },
+  { label: 'Projects', href: 'projects/', emoji: 'gear' },
   { label: 'Services', href: 'services/', emoji: 'palette' },
   { label: 'About', href: 'about/', emoji: 'wave' },
   { label: 'Journal', href: 'journal/', emoji: 'books' },

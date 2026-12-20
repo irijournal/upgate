@@ -5,11 +5,12 @@
  */
 import * as si from 'simple-icons';
 import { PROJECTS } from '../../data/work';
-import { SERVICES } from '../../data/services';
+import { getCollection } from 'astro:content';
 import { url } from '../../lib/url';
 import proof from '../../data/proof.json';
 
 type Stat = { value: string; label: string };
+const systems = (await getCollection('projects', (p) => !p.data.draft)).length;
 type Logo = { name: string; image: string; url?: string };
 type SI = { title: string; path: string; hex: string };
 const real = ((proof.stats ?? []) as Stat[]).filter((s) => s.value?.trim() && s.label?.trim());
@@ -17,7 +18,7 @@ const stats: Stat[] = real.length
   ? real
   : [
       { value: String(PROJECTS.length), label: 'concept brands designed and built end to end' },
-      { value: String(SERVICES.length), label: 'services, one senior team' },
+      { value: String(systems), label: 'backend systems documented, each with a live demo' },
       { value: '1 day', label: 'to a reply from a real person' },
       { value: '100%', label: 'yours: code, domain, files and logins' },
     ];

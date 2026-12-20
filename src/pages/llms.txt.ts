@@ -9,6 +9,7 @@ import { absolute } from '../lib/url';
 export const GET: APIRoute = async ({ site }) => {
   const u = (p: string) => absolute(p, site);
   const posts = (await getCollection('journal', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const systems = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
   const lines = [
     `# ${SITE.name}`,
     '',
@@ -19,6 +20,9 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Concept work (self-initiated projects, clearly labelled, not paying clients)',
     ...PROJECTS.map((p) => `- [${p.name}](${u(`work/${p.slug}/`)}): ${p.summary}`),
+    '',
+    '## Backend projects (detailed sample builds with live demos, not client work)',
+    ...systems.map((p) => `- [${p.data.title}](${u(`projects/${p.id}/`)}): ${p.data.summary} Typical timeline: ${p.data.timeline}.`),
     '',
     '## Guides',
     ...posts.map((p) => `- [${p.data.title}](${u(`journal/${p.id}/`)}): ${p.data.description}`),

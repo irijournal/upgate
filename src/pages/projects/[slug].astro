@@ -1,0 +1,218 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import Sticker from '../../components/Sticker.astro';
+import { breadcrumbs, faqSchema } from '../../lib/schema';
+import { absolute, url } from '../../lib/url';
+import '../../styles/sysdemo.css';
+
+export async function getStaticPaths() {
+  const items = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+  return items.map((p, i) => ({ params: { slug: p.id }, props: { p, next: items[(i + 1) % items.length] } }));
+}
+const { p, next } = Astro.props as { p: CollectionEntry<'projects'>; next: CollectionEntry<'projects'> };
+const d = p.data;
+const work = {
+  '@type': 'CreativeWork',
+  name: `${d.title} (sample project)`,
+  description: d.summary,
+  url: absolute(`projects/${p.id}/`, Astro.site),
+  creator: { '@type': 'Organization', name: 'Upgate' },
+  about: d.sector,
+  keywords: d.stack.join(', '),
+};
+---
+
+<Base
+  title={`${d.seoTitle} | Upgate`}
+  description={d.seoDescription}
+  path={`projects/${p.id}/`}
+  schema={[work, faqSchema(d.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Projects', path: 'projects/' }, { name: d.title, path: `projects/${p.id}/` }], Astro.site)]}
+>
+  <section class="pd-hero">
+    <div class="wrap pd-hero__wrap">
+      <div>
+        <a class="pd-back" href={url('projects/')}>← All backend projects</a>
+        <span class="eyebrow">Backend project · sample build · {d.sector}</span>
+        <h1 class="h1 pd-title" data-split>{d.title}</h1>
+        <p class="lead pd-lead">{d.summary}</p>
+        <ul class="pd-meta" role="list">
+          <li><b>Timeline</b>{d.timeline}</li>
+          <li><b>Sector</b>{d.sector}</li>
+          <li><b>Built with</b>{d.stack.slice(0, 3).join(', ')}</li>
+        </ul>
+      </div>
+      <Sticker name={d.sticker} size={150} rotate={-8} class="pd-sticker" />
+    </div>
+  </section>
+
+  <section class="pd-demo" aria-label="Live demo">
+    <div class="wrap">
+      <div class="sd" data-sysdemo={d.demo}>
+        <div class="sd__bar"><span></span><span></span><span></span><b>{d.title}</b><i>live demo · sample data</i></div>
+        <div class="sd__body" data-sd-body><noscript>Turn on JavaScript to try the live demo.</noscript></div>
+      </div>
+      <p class="pd-demo__cap">This demo runs in your browser with sample data. Click around.</p>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap pd-two">
+      <div>
+        <span class="eyebrow">The problem</span>
+        <p class="pd-problem">{d.problem}</p>
+      </div>
+      <div>
+        <span class="eyebrow">What it does for the business</span>
+        <ul class="pd-ticks" role="list">{d.outcomes.map((o) => <li>{o}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <span class="eyebrow">Key features</span>
+      <h2 class="h2 pd-h2">What we would build</h2>
+      <ul class="pd-feats" role="list">
+        {
+          d.features.map((f, i) => (
+            <li data-reveal>
+              <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <span class="eyebrow">Architecture</span>
+      <h2 class="h2 pd-h2">How it fits together</h2>
+      <ol class="pd-arch" role="list">
+        {
+          d.architecture.map((l) => (
+            <li>
+              <b>{l.layer}</b>
+              <ul role="list">{l.items.map((it) => <li>{it}</li>)}</ul>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="pd-stack">{d.stack.map((s) => <span>{s}</span>)}</p>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap pd-two pd-two--top">
+      <div>
+        <span class="eyebrow">Data model</span>
+        <h2 class="h3 pd-h3">The main tables</h2>
+        <ul class="pd-tables" role="list">{d.data.map((t) => <li><code class="pd-tname">{t.table}</code><code>{t.fields}</code></li>)}</ul>
+      </div>
+      <div>
+        <span class="eyebrow">API</span>
+        <h2 class="h3 pd-h3">Key endpoints</h2>
+        <ul class="pd-api" role="list">
+          {d.api.map((a) => <li><span class={`pd-m pd-m--${a.method.toLowerCase()}`}>{a.method}</span><code>{a.path}</code><span>{a.text}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap pd-two pd-two--top">
+      <div>
+        <span class="eyebrow">Security & reliability</span>
+        <ul class="pd-ticks pd-ticks--shield" role="list">{d.security.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div>
+        <span class="eyebrow">Delivery plan · {d.timeline}</span>
+        <ol class="pd-plan" role="list">{d.plan.map((s) => <li><b>{s.when}</b><span>{s.what}</span></li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={d.faqs} title={`${d.title}: <span class="serif">questions</span>`} id="project-faq" />
+
+  <section class="section--tight">
+    <div class="wrap pd-next">
+      <p class="pd-note">Sample project: written and built by Upgate to show how we work. Not a client case study; demo numbers are sample data.</p>
+      <a class="pd-next__a" href={url(`projects/${next.id}/`)}><span>Next project</span><b>{next.data.title} →</b></a>
+    </div>
+  </section>
+
+  <CtaBig title='Want a system <span class="serif">like this?</span>' sub="Tell us how the work happens today. We will show you a demo and a written plan, free." />
+</Base>
+
+<script>
+  import '../../scripts/sysdemo';
+</script>
+
+<style>
+  .pd-hero { padding: calc(var(--header-h) + clamp(30px, 5vw, 76px)) 0 clamp(24px, 3vw, 40px); }
+  .pd-hero__wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 30px; align-items: end; }
+  .pd-back { display: inline-block; margin-bottom: 18px; font-weight: 600; color: var(--p2); }
+  .pd-title { font-size: clamp(38px, 5vw, 80px); max-width: 17ch; margin: 12px 0 16px; }
+  .pd-lead { max-width: 60ch; }
+  .pd-meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .pd-meta li { display: grid; gap: 2px; padding: 10px 14px; border-radius: 10px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); font-size: 15px; }
+  .pd-meta b { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-2); font-weight: 500; }
+  .pd-demo { padding: 0 0 clamp(40px, 5vw, 70px); }
+  .pd-demo__cap { text-align: center; color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+  .pd-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); }
+  .pd-problem { font-family: var(--f-display); font-size: clamp(22px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.01em; margin: 12px 0 0; }
+  .pd-ticks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 11px; }
+  .pd-ticks li { position: relative; padding-left: 30px; line-height: 1.45; }
+  .pd-ticks li::before { content: '✓'; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--p2); color: #fff; font-size: 12px; display: grid; place-items: center; }
+  .pd-ticks--shield li::before { content: '■'; font-size: 8px; background: var(--ink); }
+  .pd-h2 { margin: 10px 0 clamp(20px, 3vw, 36px); }
+  .pd-h3 { margin: 8px 0 0; }
+  .pd-feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+  .pd-feats li { background: var(--white); border-radius: 12px; padding: 20px; box-shadow: 0 0 0 1px var(--line-2); display: grid; gap: 8px; align-content: start; }
+  .pd-feats h3 { font-size: 19px; margin: 0; }
+  .pd-feats p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .pd-arch { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+  .pd-arch > li { position: relative; background: var(--ink); color: #fff; border-radius: 12px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .pd-arch > li:not(:last-child)::after { content: '→'; position: absolute; right: -7px; top: 50%; transform: translate(50%, -50%); color: var(--p2); font-weight: 700; z-index: 1; }
+  .pd-arch b { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #cfc9ff; font-weight: 500; }
+  .pd-arch ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .pd-arch ul li { background: rgba(255, 255, 255, 0.09); border-radius: 8px; padding: 7px 9px; font-size: 13.5px; line-height: 1.3; }
+  .pd-stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+  .pd-stack span { font-family: var(--f-mono); font-size: 12px; padding: 6px 10px; border-radius: 999px; box-shadow: 0 0 0 1px var(--line-2); background: var(--white); }
+  .pd-tables, .pd-api { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+  .pd-tables li { display: grid; gap: 4px; padding: 12px 14px; border-radius: 10px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); }
+  .pd-tables code, .pd-api code { font-family: var(--f-mono); font-size: 13px; color: var(--muted); word-break: break-word; }
+  .pd-tables .pd-tname { color: var(--ink); font-weight: 600; }
+  .pd-api li { display: grid; grid-template-columns: 54px 1fr; gap: 4px 10px; align-items: baseline; padding: 10px 12px; border-radius: 10px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); }
+  .pd-api li > span:last-child { grid-column: 2; font-size: 14px; color: var(--muted); }
+  .pd-api code { color: var(--ink); }
+  .pd-m { font-family: var(--f-mono); font-size: 11px; font-weight: 700; text-align: center; padding: 4px 0; border-radius: 6px; color: #fff; background: #5a5f73; }
+  .pd-m--get { background: #2f8f5b; }
+  .pd-m--post { background: #4b3fd1; }
+  .pd-m--patch { background: #b8700f; }
+  .pd-m--ws { background: #0f7c95; }
+  .pd-plan { list-style: none; margin: 16px 0 0 6px; padding: 0; border-left: 2px solid var(--line-2); }
+  .pd-plan li { display: grid; gap: 2px; padding: 0 0 18px 20px; position: relative; }
+  .pd-plan li::before { content: ''; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--p2); box-shadow: 0 0 0 3px var(--paper); }
+  .pd-plan b { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--p2); }
+  .pd-next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .pd-note { color: var(--muted); font-size: 14px; max-width: 52ch; margin: 0; }
+  .pd-next__a { display: grid; gap: 2px; text-align: right; }
+  .pd-next__a span { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; color: var(--muted-2); letter-spacing: 0.06em; }
+  .pd-next__a b { font-family: var(--f-display); font-weight: 400; font-size: clamp(22px, 2vw, 30px); }
+  @media (max-width: 1000px) {
+    .pd-arch { grid-template-columns: 1fr 1fr; }
+    .pd-arch > li::after { display: none; }
+    .pd-feats { grid-template-columns: 1fr 1fr; }
+    .pd-hero__wrap :global(.pd-sticker) { display: none; }
+  }
+  @media (max-width: 700px) {
+    .pd-two, .pd-feats, .pd-arch { grid-template-columns: 1fr; }
+    .pd-hero__wrap { grid-template-columns: 1fr; }
+  }
+</style>

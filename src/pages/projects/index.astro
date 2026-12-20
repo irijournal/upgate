@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import Sticker from '../../components/Sticker.astro';
+import { breadcrumbs } from '../../lib/schema';
+import { absolute, url } from '../../lib/url';
+
+const items = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const list = {
+  '@type': 'CollectionPage',
+  name: 'Upgate backend projects',
+  url: absolute('projects/', Astro.site),
+  hasPart: items.map((p) => ({ '@type': 'CreativeWork', name: `${p.data.title} (sample project)`, url: absolute(`projects/${p.id}/`, Astro.site) })),
+};
+---
+
+<Base
+  title="Backend Projects: Booking Systems, CRMs, Dashboards & AI | Upgate Creative"
+  description="Seven detailed sample projects showing how Upgate designs and builds backends: clinic booking, inventory and orders, real estate CRM, restaurant QR ordering, a school portal, SaaS billing and an AI support assistant."
+  path="projects/"
+  schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Projects', path: 'projects/' }], Astro.site)]}
+>
+  <PageHero
+    eyebrow="Backend projects"
+    title='Systems that run <span class="serif">the business.</span>'
+    lead="Booking engines, CRMs, dashboards, ordering systems and AI assistants. Each one is a detailed sample project: the problem, the architecture, the data model, the API, security, the delivery plan, and a live demo you can click."
+    crumbs={[{ name: 'Projects', path: 'projects/' }]}
+  />
+  <section class="section--tight">
+    <div class="wrap">
+      <ul class="pj-grid" role="list">
+        {
+          items.map((p, i) => (
+            <li data-reveal>
+              <a class="pj-card" href={url(`projects/${p.id}/`)}>
+                <span class="pj-card__top">
+                  <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="pj-tag">{p.data.sector}</span>
+                </span>
+                <Sticker name={p.data.sticker} size={60} rotate={i % 2 ? 8 : -6} />
+                <h2 class="h3">{p.data.title}</h2>
+                <p>{p.data.summary}</p>
+                <span class="pj-stack">{p.data.stack.slice(0, 4).join(' · ')}</span>
+                <span class="pj-card__foot">{p.data.timeline} · live demo inside <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="pj-note"><b>Honesty note:</b> these are sample projects, written and built by us to show how we work. They are not client case studies, and the numbers in the demos are sample data.</p>
+    </div>
+  </section>
+  <CtaBig title='Need a system <span class="serif">like these?</span>' sub="Tell us how the work happens today. We will show you a demo and a written plan, free." />
+</Base>
+
+<style>
+  .pj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+  .pj-card { height: 100%; display: grid; gap: 10px; align-content: start; padding: 22px; border-radius: 14px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); transition: transform 0.35s var(--ease-out), box-shadow 0.35s; }
+  .pj-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--line-2), 0 30px 50px -30px rgba(28, 25, 78, 0.45); }
+  .pj-card__top { display: flex; justify-content: space-between; align-items: center; }
+  .pj-tag { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--paper); box-shadow: 0 0 0 1px var(--line-2); }
+  .pj-card h2 { margin: 4px 0 0; }
+  .pj-card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .pj-stack { font-family: var(--f-mono); font-size: 12px; color: var(--muted-2); }
+  .pj-card__foot { margin-top: 6px; font-weight: 600; color: var(--p2); }
+  .pj-note { margin: 28px 0 0; color: var(--muted); font-size: 15px; max-width: 72ch; }
+</style>

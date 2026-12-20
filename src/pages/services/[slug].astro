@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Button from '../../components/Button.astro';
 import Sticker from '../../components/Sticker.astro';
@@ -30,6 +31,14 @@ const serviceLd = {
   provider: { '@id': `${home}#studio` },
   areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
 };
+const REL: Record<string, string[]> = {
+  'web-apps-saas': ['saas-dashboard-subscription-billing', 'clinic-appointment-booking-system', 'real-estate-lead-crm', 'school-fees-attendance-portal'],
+  'ecommerce-online-stores': ['ecommerce-inventory-order-management', 'restaurant-qr-ordering-kitchen-display'],
+  'ai-assistants-automation': ['ai-support-assistant-knowledge-base', 'real-estate-lead-crm'],
+  'ui-ux-app-design': ['saas-dashboard-subscription-billing', 'school-fees-attendance-portal'],
+};
+const allSystems = await getCollection('projects', (p) => !p.data.draft);
+const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === id)).filter((p) => !!p);
 ---
 
 <Base
@@ -120,6 +129,28 @@ const serviceLd = {
     )
   }
 
+  {
+    systems.length > 0 && (
+      <section class="section--tight">
+        <div class="wrap">
+          <span class="eyebrow">Backend projects with live demos</span>
+          <h2 class="h2 sd-rel__h">See how we would <span class="serif">build it</span></h2>
+          <ul class="sd-rel" role="list">
+            {systems.map((p) => (
+              <li>
+                <a href={url(`projects/${p.id}/`)}>
+                  <small>{p.data.sector} · {p.data.timeline}</small>
+                  <b>{p.data.title}</b>
+                  <span>{p.data.summary}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
   <Faq items={s.faqs} title={`${s.name}: <span class="serif">questions</span>`} id="service-faq" />
 
   <section class="section--tight">
@@ -136,6 +167,13 @@ const serviceLd = {
 </Base>
 
 <style>
+  .sd-rel__h { margin: 10px 0 clamp(18px, 2.5vw, 30px); }
+  .sd-rel { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+  .sd-rel a { height: 100%; display: grid; gap: 6px; align-content: start; padding: 20px; border-radius: 14px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); transition: transform 0.3s var(--ease-out), box-shadow 0.3s; }
+  .sd-rel a:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--line-2), 0 26px 44px -28px rgba(28, 25, 78, 0.45); }
+  .sd-rel small { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted-2); }
+  .sd-rel b { font-family: var(--f-display); font-weight: 400; font-size: 22px; line-height: 1.15; }
+  .sd-rel span { color: var(--muted); font-size: 15px; line-height: 1.5; }
   .sd-hero { padding: calc(var(--header-h) + clamp(40px, 6vw, 90px)) 0 clamp(40px, 5vw, 70px); overflow: hidden; }
   .sd-hero__wrap { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 40px; align-items: center; }
   .sd-hero__copy { display: grid; gap: 20px; justify-items: start; }

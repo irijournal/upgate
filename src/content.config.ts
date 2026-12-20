@@ -16,4 +16,30 @@ const journal = defineCollection({
   }),
 });
 
-export const collections = { journal };
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    order: z.number().default(99),
+    sector: z.string(),
+    sticker: z.string().default('gear'),
+    demo: z.enum(['bookings', 'orders', 'kanban', 'kds', 'school', 'metrics', 'chat']),
+    timeline: z.string(),
+    summary: z.string(),
+    seoTitle: z.string(),
+    seoDescription: z.string(),
+    problem: z.string(),
+    outcomes: z.array(z.string()).default([]),
+    features: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+    stack: z.array(z.string()).default([]),
+    architecture: z.array(z.object({ layer: z.string(), items: z.array(z.string()) })).default([]),
+    data: z.array(z.object({ table: z.string(), fields: z.string() })).default([]),
+    api: z.array(z.object({ method: z.string(), path: z.string(), text: z.string() })).default([]),
+    security: z.array(z.string()).default([]),
+    plan: z.array(z.object({ when: z.string(), what: z.string() })).default([]),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { journal, projects };

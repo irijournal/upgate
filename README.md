@@ -45,6 +45,7 @@ The repo has a `.pages.yml`, so [Pages CMS](https://pagescms.org) can edit the s
 | In the CMS | What it changes |
 | --- | --- |
 | Journal | Blog posts (`src/content/journal`) |
+| Backend projects | The sample backend projects and their pages (`src/content/projects`) |
 | Proof | Real numbers and client logos on the home page; empty = honest studio facts and the tools we use |
 | Testimonials | The “Kind words” section; empty = the honest “first stories loading” block |
 | Team | People on the About page; hidden while empty |
