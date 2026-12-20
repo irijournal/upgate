@@ -1,8 +1,8 @@
 ---
 /**
- * "The lookout": a wooden artist's mannequin sits on a crag above a sea of fog (after Friedrich's
- * "Wanderer above the Sea of Fog", 1818, sitting down this time) and looks out at a floating grid of
- * everything Upgate makes: services, concept brands and free tools. Drag to pan; tap a card to look closer.
+ * "The lookout": Friedrich's wanderer ("Wanderer above the Sea of Fog", c. 1818) stands on his summit and
+ * looks out at a floating grid of everything Upgate makes: services, concept brands and free tools. The sky is
+ * the painting itself; he, his rock and the fog are rebuilt in 3D. Drag to pan; tap a card to look closer.
  * The 3D lives in src/scripts/lookout.ts; every card is also a plain link in the list below for
  * keyboards, screen readers and search engines.
  */
@@ -51,7 +51,7 @@ const room = 18 - services.length - concepts.length;
 const cards: Card[] = P.cards ?? [...services, ...concepts, ...(room >= extras.length ? extras : extras.filter((e) => e.title !== 'The journal'))].slice(0, 18);
 ---
 
-<section class="look" data-lookout aria-labelledby="look-title">
+<section class="look" data-lookout data-look-sky={url('look/wanderer-sky.webp')} data-look-coat={url('look/coat.webp')} data-look-rock={url('look/rock.webp')} aria-labelledby="look-title">
   <div class="wrap look__head">
     <div>
       <span class="eyebrow">{P.eyebrow ?? 'The lookout'}</span>
@@ -63,7 +63,7 @@ const cards: Card[] = P.cards ?? [...services, ...concepts, ...(room >= extras.l
   <div class="look__stage" data-look-stage tabindex="0" aria-label="The lookout. Drag or use the arrow keys to pan; press Enter to open the card in the middle.">
     <canvas class="look__gl" aria-hidden="true"></canvas>
     <span class="look__pan" aria-hidden="true"><i>‹</i><i>›</i> Pan</span>
-    <p class="look__credit museum-label">After Caspar David Friedrich, <i>Wanderer above the Sea of Fog</i>, 1818. Sitting down, because it’s been a long week.</p>
+    <p class="look__credit museum-label">Caspar David Friedrich, <i>Wanderer above the Sea of Fog</i>, c.&nbsp;1818, Hamburger Kunsthalle (public domain). His sky; the wanderer and his rock rebuilt in 3D.</p>
 
     <div class="look__panel" data-look-panel role="dialog" aria-labelledby="look-panel-title" hidden>
       <button class="look__close" type="button" data-look-close aria-label="Close">×</button>
@@ -85,9 +85,9 @@ const cards: Card[] = P.cards ?? [...services, ...concepts, ...(room >= extras.l
 </section>
 
 <style>
-  .look { position: relative; background: #cfd3ea; color: var(--ink); overflow: clip; }
+  .look { position: relative; background: #b6c2d3; color: var(--ink); overflow: clip; }
   .look__head { display: grid; grid-template-columns: 1fr minmax(0, 0.8fr); gap: 20px 60px; align-items: end; padding-top: clamp(90px, 9vw, 140px); padding-bottom: clamp(10px, 2vw, 30px); position: relative; z-index: 1; }
-  .look .lead { color: #3d3a66; }
+  .look .lead { color: #353a48; }
   .look .lead b { color: var(--ink); }
   .look__stage { position: relative; height: min(88svh, 920px); min-height: 560px; outline: none; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
   .look__stage:active { cursor: grabbing; }
@@ -102,7 +102,7 @@ const cards: Card[] = P.cards ?? [...services, ...concepts, ...(room >= extras.l
   .look__pan i { font-style: normal; font-size: 15px; letter-spacing: 0; animation: look-nudge 2.4s var(--ease) infinite; }
   .look__pan i:last-of-type { animation-direction: reverse; }
   @keyframes look-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-3px); } }
-  .look__credit { position: absolute; left: var(--pad); bottom: 20px; max-width: 30ch; color: #4a476e; pointer-events: none; }
+  .look__credit { position: absolute; left: var(--pad); bottom: 20px; max-width: 30ch; color: #3c4150; pointer-events: none; }
 
   .look__panel {
     position: absolute; top: 24px; right: 24px; bottom: 24px; width: min(400px, calc(100% - 48px)); overflow: auto;

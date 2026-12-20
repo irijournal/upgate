@@ -1,9 +1,10 @@
 /**
- * The lookout: a wooden artist's mannequin sits on a crag above a sea of fog and looks out at a
- * floating grid of cards (services, concept brands, free tools), the way the figure in Friedrich's
- * "Wanderer above the Sea of Fog" looks out over the mist. Drag (or arrow keys) to pan around the arc;
- * hover a card and the mannequin turns its head to it; tap to open the card's panel.
- * Everything is built from three.js primitives: crags are displaced icosahedra, the fog is two fbm planes.
+ * The lookout, after Caspar David Friedrich's "Wanderer above the Sea of Fog" (c. 1818): the wanderer stands on
+ * his summit with his back to us and looks out over the mist at a floating grid of cards (services, concept
+ * brands, free tools). Drag (or arrow keys) to pan round the arc; hover a card and he turns his head to it;
+ * tap to open the card's panel. The sky and far mountains are the painting itself (the figure painted out),
+ * wrapped on a cylinder; the wanderer, his rock, the stacks and the fog are three.js, his coat and the rock
+ * dressed in the painting's own brushwork.
  */
 import * as THREE from 'three';
 
@@ -51,7 +52,7 @@ function noise3(seed: number) {
 }
 
 /** A rock: a displaced icosahedron with flat facets; `top` flattens a ledge to sit on. */
-function crag(seed: number, size: THREE.Vector3, detail: number, tones: [string, string, string], top?: number, spire = 0, seat?: THREE.Vector2) {
+function crag(seed: number, size: THREE.Vector3, detail: number, tones: [string, string, string], top?: number, spire = 0, seat?: THREE.Vector2, map?: THREE.Texture) {
   const geo = new THREE.IcosahedronGeometry(1, detail);
   const n = noise3(seed);
   const pos = geo.attributes.position;
@@ -80,10 +81,11 @@ function crag(seed: number, size: THREE.Vector3, detail: number, tones: [string,
     col.set([o.r, o.g, o.b], i * 3);
   }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.96, metalness: 0 }));
+  if (map) boxUV(geo, 0.55);
+  return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.96, metalness: 0, map: map ?? null }));
 }
 
-/** A limb segment for the mannequin: a capsule tapering from r1 at a to r2 at b. */
+/** A limb segment for the figure: a capsule tapering from r1 at a to r2 at b. */
 function limb(a: THREE.Vector3, b: THREE.Vector3, r1: number, r2: number, mat: THREE.Material) {
   const len = a.distanceTo(b);
   const pts: THREE.Vector2[] = [];
@@ -101,57 +103,142 @@ function egg(c: THREE.Vector3, r: THREE.Vector3, mat: THREE.Material) {
   return m;
 }
 
-/** The studio's wooden artist mannequin, sitting on the edge, facing -z. */
-function mannequin() {
-  const wood = new THREE.MeshPhysicalMaterial({ color: 0xd9b48a, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.45, sheen: 0.3, sheenColor: new THREE.Color(0xffe2bf) });
-  const joint = new THREE.MeshPhysicalMaterial({ color: 0xb88a5e, roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.35 });
+/** Box-projected UVs per face, so a painted texture wraps a displaced rock without stretching. */
+function boxUV(geo: THREE.BufferGeometry, k: number) {
+  const p = geo.attributes.position, uv = geo.attributes.uv as THREE.BufferAttribute;
+  const a = new V(), b = new V(), c = new V(), n = new V(), e = new V();
+  for (let i = 0; i < p.count; i += 3) {
+    a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); c.fromBufferAttribute(p, i + 2);
+    n.copy(b).sub(a).cross(e.copy(c).sub(a));
+    const ax = Math.abs(n.x), ay = Math.abs(n.y), az = Math.abs(n.z);
+    [a, b, c].forEach((v, j) => {
+      const [u, w] = ax >= ay && ax >= az ? [v.z, v.y] : ay >= az ? [v.x, v.z] : [v.x, v.y];
+      uv.setXY(i + j, u * k, w * k);
+    });
+  }
+  uv.needsUpdate = true;
+}
+
+/** A soft dark blot for a contact shadow. */
+function blot() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d')!;
+  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, 'rgba(18,14,12,0.6)');
+  r.addColorStop(0.55, 'rgba(18,14,12,0.25)');
+  r.addColorStop(1, 'rgba(18,14,12,0)');
+  g.fillStyle = r;
+  g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+
+/**
+ * Friedrich's wanderer, standing on the summit with his back to us: a dark green frock coat (its cloth is
+ * the painting's own brushwork), windblown red-gold hair, left boot up on a rock, a stick in his right hand.
+ */
+function wanderer(coatTex: THREE.Texture | null) {
+  const coat = new THREE.MeshStandardMaterial({ map: coatTex, color: coatTex ? 0xffffff : 0x2a332c, roughness: 1, metalness: 0 });
+  const cloth = new THREE.MeshStandardMaterial({ color: 0x2b332d, roughness: 1 });
+  const boot = new THREE.MeshStandardMaterial({ color: 0x14110e, roughness: 0.75 });
+  const skin = new THREE.MeshStandardMaterial({ color: 0xcf9c7b, roughness: 0.7 });
+  const linen = new THREE.MeshStandardMaterial({ color: 0xe8e4d8, roughness: 0.8 });
+  const wood = new THREE.MeshStandardMaterial({ color: 0x3d2b1b, roughness: 0.65 });
+  const seam = new THREE.MeshStandardMaterial({ color: 0x0d100d, roughness: 0.9 });
+  const hairM = [0xb4733f, 0x8e5530, 0x6a3c21, 0xcf9152].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 1, emissive: new THREE.Color(c).multiplyScalar(0.05) }));
   const body = new THREE.Group();
-  // hips and legs (world-ish coordinates: seat at y = 0, knees at the edge, shins over the drop)
-  body.add(egg(new V(0, 0.11, 0.02), new V(0.165, 0.1, 0.12), wood));
-  const legs: THREE.Group[] = [];
-  for (const s of [-1, 1]) {
-    const hip = new V(0.09 * s, 0.08, -0.02), knee = new V(0.115 * s, 0.11, -0.44), ankle = new V(0.125 * s, -0.33, -0.56);
-    body.add(egg(hip, new V(0.072, 0.072, 0.072), joint));
-    body.add(limb(hip, knee, 0.078, 0.056, wood));
-    body.add(egg(knee, new V(0.056, 0.056, 0.056), joint));
-    const shin = new THREE.Group();
-    shin.position.copy(knee);
-    shin.add(limb(new V(), ankle.clone().sub(knee), 0.052, 0.036, wood));
-    const foot = egg(ankle.clone().sub(knee).add(new V(0, -0.035, -0.06)), new V(0.042, 0.032, 0.1), wood);
-    foot.rotation.x = 0.5;
-    shin.add(foot);
-    body.add(shin);
-    legs.push(shin);
-  }
-  // spine: leans forward from the hips
+  // coat pieces: lathes turned so their back seam faces us (u = 0.5), v following height so the painted cloth sits right
+  const lath = (pts: number[][], mat: THREE.Material, depth = 0.7, seg = 40) => {
+    const geo = new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg, Math.PI, Math.PI * 2);
+    const p = geo.attributes.position, uv = geo.attributes.uv as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) uv.setY(i, (p.getY(i) - 0.55) / 1.01);
+    const m = new THREE.Mesh(geo, mat);
+    m.scale.z = depth;
+    return m;
+  };
+
+  // legs and boots: weight on the right, left boot up on a rock
+  const leg = (hip: THREE.Vector3, knee: THREE.Vector3, ankle: THREE.Vector3, toe: number) => {
+    body.add(limb(hip, knee, 0.092, 0.07, cloth));
+    body.add(egg(knee, new V(0.07, 0.07, 0.07), cloth));
+    body.add(limb(knee, ankle, 0.066, 0.052, cloth));
+    const b = egg(ankle.clone().add(new V(0, -0.035, -0.07)), new V(0.05, 0.047, 0.125), boot);
+    b.rotation.y = toe;
+    body.add(b);
+  };
+  leg(new V(0.09, 0.95, 0), new V(0.11, 0.5, 0.012), new V(0.122, 0.085, 0.03), -0.12);
+  leg(new V(-0.09, 0.95, 0), new V(-0.21, 0.6, -0.1), new V(-0.3, 0.335, -0.04), 0.35);
+
   const spine = new THREE.Group();
-  spine.position.set(0, 0.17, 0.02);
-  spine.rotation.x = -0.2;
   body.add(spine);
-  spine.add(egg(new V(0, 0.12, 0), new V(0.118, 0.09, 0.088), joint));
-  const chest = egg(new V(0, 0.33, 0), new V(0.18, 0.16, 0.115), wood);
+  // the coat's skirt hangs from the waist and lifts a little in the wind
+  const skirt = new THREE.Group();
+  skirt.position.y = 1.04;
+  spine.add(skirt);
+  const tails = lath([[0.242, 0.46], [0.232, 0.6], [0.207, 0.8], [0.18, 0.95], [0.157, 1.06]], coat, 0.74);
+  tails.position.y = -1.04;
+  skirt.add(tails);
+  const vent = limb(new V(0, 0.47 - 1.04, 0.18), new V(0, 1.0 - 1.04, 0.12), 0.004, 0.004, seam);
+  skirt.add(vent);
+  // the body of the coat, its collar and a glimpse of white shirt collar
+  const chest = new THREE.Group();
   spine.add(chest);
-  spine.add(limb(new V(0, 0.46, 0), new V(0, 0.57, 0), 0.042, 0.04, wood));
+  chest.add(lath([[0.152, 1.0], [0.153, 1.08], [0.167, 1.2], [0.193, 1.32], [0.214, 1.41], [0.207, 1.47], [0.172, 1.52], [0.115, 1.55], [0.072, 1.57]], coat, 0.68));
+  const waist = new THREE.Mesh(new THREE.TorusGeometry(0.157, 0.005, 6, 48), seam);
+  waist.rotation.x = Math.PI / 2;
+  waist.scale.y = 0.7;
+  waist.position.y = 1.04;
+  chest.add(waist);
+  chest.add(lath([[0.079, 1.53], [0.082, 1.62], [0.077, 1.675]], coat, 0.9, 24));
+  const shirt = new THREE.Mesh(new THREE.TorusGeometry(0.066, 0.008, 6, 28), linen);
+  shirt.rotation.x = Math.PI / 2;
+  shirt.position.y = 1.676;
+  chest.add(shirt);
+  // arms: the right one akimbo with the hand on the hip, the left hanging
+  const arm = (sh: THREE.Vector3, el: THREE.Vector3, wr: THREE.Vector3, hand: THREE.Vector3) => {
+    spine.add(limb(sh, el, 0.068, 0.058, coat));
+    spine.add(egg(el, new V(0.058, 0.058, 0.058), coat));
+    spine.add(limb(el, wr, 0.056, 0.047, coat));
+    spine.add(egg(hand, new V(0.036, 0.05, 0.03), skin));
+  };
+  arm(new V(0.18, 1.42, 0), new V(0.345, 1.2, 0.05), new V(0.218, 1.025, 0.02), new V(0.205, 0.995, 0));
+  arm(new V(-0.18, 1.42, 0), new V(-0.248, 1.17, -0.02), new V(-0.207, 0.94, -0.07), new V(-0.2, 0.9, -0.09));
+  // the walking stick, from the right hand down to the rock
+  body.add(limb(new V(0.4, 0.0, -0.13), new V(0.206, 1.0, -0.012), 0.0095, 0.012, wood));
+
+  // neck, head and hair
   const neck = new THREE.Group();
-  neck.position.set(0, 0.56, 0);
+  neck.position.set(0, 1.58, 0);
   spine.add(neck);
+  neck.add(limb(new V(0, -0.04, 0), new V(0, 0.08, -0.005), 0.052, 0.048, skin));
   const head = new THREE.Group();
+  head.position.y = 0.07;
   neck.add(head);
-  head.add(egg(new V(0, 0.105, -0.01), new V(0.086, 0.112, 0.098), wood));
-  // arms: worked out in body space so the forearms rest on the knees and the hands meet in front
-  body.updateMatrixWorld(true);
-  for (const s of [-1, 1]) {
-    const sh = spine.localToWorld(new V(0.205 * s, 0.43, 0));
-    const elbow = new V(0.19 * s, 0.2, -0.33), wrist = new V(0.07 * s, 0.22, -0.5);
-    body.add(egg(sh, new V(0.056, 0.056, 0.056), joint));
-    body.add(limb(sh, elbow, 0.052, 0.042, wood));
-    body.add(egg(elbow, new V(0.043, 0.043, 0.043), joint));
-    body.add(limb(elbow, wrist, 0.04, 0.03, wood));
-    const hand = egg(wrist.clone().add(new V(-0.012 * s, 0, -0.045)), new V(0.034, 0.048, 0.026), wood);
-    hand.rotation.x = -0.9;
-    body.add(hand);
+  head.add(egg(new V(0, 0.1, -0.01), new V(0.09, 0.115, 0.1), skin));
+  for (const s of [-1, 1]) head.add(egg(new V(0.088 * s, 0.095, -0.004), new V(0.014, 0.028, 0.02), skin));
+  const hair = new THREE.Group();
+  hair.position.y = 0.11;
+  head.add(hair);
+  const HC = new V(0, 0.012, 0.014), HRd = new V(0.104, 0.108, 0.104);
+  hair.add(egg(HC, HRd, hairM[2]));
+  // locks lie along the head and stream left in the wind, the ones on the crown lifting off it
+  const hr = rng(11), wind = new V(-0.8, 0.3, 0.12);
+  for (let n = 0, tries = 0; n < 150 && tries < 1200; tries++) {
+    const th = hr() * Math.PI * 2, ph = Math.acos(1 - hr() * 1.6);
+    const d = new V(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th));
+    if (d.z < -0.3 && d.y < 0.55) continue; // keep the face clear
+    const c = HC.clone().add(d.clone().multiply(HRd));
+    const along = wind.clone().addScaledVector(d, -wind.dot(d));
+    const lift = d.y > 0.55 ? 0.55 : 0.22;
+    const dir = along.addScaledVector(d, lift).add(new V(hr() - 0.5, hr() - 0.5, hr() - 0.5).multiplyScalar(0.35)).normalize();
+    const len = 0.032 + hr() * 0.038 + (d.y > 0.55 ? 0.012 : 0);
+    const tone = d.y > 0.6 ? (hr() < 0.6 ? 3 : 0) : Math.floor(hr() * 3);
+    const lock = egg(c.addScaledVector(dir, len * 0.45).addScaledVector(d, 0.004), new V(0.019 + hr() * 0.008, len, 0.011 + hr() * 0.005), hairM[tone]);
+    lock.quaternion.setFromUnitVectors(Y, dir);
+    hair.add(lock);
+    n++;
   }
-  return { body, spine, neck, head, chest, legs };
+  return { body, spine, neck, head, chest, hair, skirt };
 }
 
 function sky() {
@@ -159,11 +246,11 @@ function sky() {
   c.width = 4; c.height = 512;
   const g = c.getContext('2d')!;
   const gr = g.createLinearGradient(0, 0, 0, 512);
-  gr.addColorStop(0, '#cfd3ea');
-  gr.addColorStop(0.45, '#e2e1f0');
-  gr.addColorStop(0.62, '#f3efea');
-  gr.addColorStop(0.8, '#ebe8f1');
-  gr.addColorStop(1, '#dcdcec');
+  gr.addColorStop(0, '#b6c2d3');
+  gr.addColorStop(0.45, '#c6ccdc');
+  gr.addColorStop(0.62, '#cfd1da');
+  gr.addColorStop(0.8, '#c3c6ce');
+  gr.addColorStop(1, '#b9bdc6');
   g.fillStyle = gr;
   g.fillRect(0, 0, 4, 512);
   const t = new THREE.CanvasTexture(c);
@@ -193,8 +280,8 @@ function fogSea(y: number, opacity: number, scale: number, drift: [number, numbe
     depthWrite: false,
     uniforms: {
       uTime: { value: 0 }, uOpacity: { value: opacity }, uScale: { value: scale }, uDrift: { value: new THREE.Vector2(...drift) },
-      uLight: { value: new THREE.Color('#fbf9f6').convertLinearToSRGB() }, uShade: { value: new THREE.Color(shade).convertLinearToSRGB() },
-      uFar: { value: new THREE.Color('#efebee').convertLinearToSRGB() },
+      uLight: { value: new THREE.Color('#eceef2').convertLinearToSRGB() }, uShade: { value: new THREE.Color(shade).convertLinearToSRGB() },
+      uFar: { value: new THREE.Color('#cdd1d9').convertLinearToSRGB() },
     },
     vertexShader: /* glsl */ `
       varying vec3 vW; varying float vD;
@@ -305,33 +392,80 @@ async function lookout(root: HTMLElement) {
   renderer.toneMappingExposure = 1.1;
   const scene = new THREE.Scene();
   scene.background = sky();
-  scene.fog = new THREE.FogExp2(0xebe8f0, 0.017);
+  scene.fog = new THREE.FogExp2(0xc9cdd5, 0.016);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 400);
 
-  scene.add(new THREE.HemisphereLight(0xf1f0ff, 0x6c5a64, 1.5));
+  scene.add(new THREE.HemisphereLight(0xe2e8f2, 0x564a40, 1.55));
   const sun = new THREE.DirectionalLight(0xfff0dc, 2.4);
   sun.position.set(-4, 6, -10);
-  const fill = new THREE.DirectionalLight(0xc9ceff, 0.9);
+  const fill = new THREE.DirectionalLight(0xd3dbe8, 0.85);
   fill.position.set(3, 4, 8);
   scene.add(sun, fill);
 
-  // the crag and the far peaks
-  const rock = crag(7, new V(1.55, 2.3, 1.75), 24, ['#3f3434', '#6b5852', '#8c7d74'], 1.28, 0, new THREE.Vector2(-0.12, -1.05));
+  // Friedrich's own sky, mountains and far fog (the wanderer painted out), wrapped round the view
+  const tl = new THREE.TextureLoader();
+  const load = (u?: string) => new Promise<THREE.Texture | null>((res) => (u ? tl.load(u, res, undefined, () => res(null)) : res(null)));
+  const [skyTex, coatTex, rockTex] = await Promise.all([load(root.dataset.lookSky), load(root.dataset.lookCoat), load(root.dataset.lookRock)]);
+  for (const t of [skyTex, coatTex, rockTex]) if (t) t.colorSpace = THREE.SRGBColorSpace;
+  if (coatTex) {
+    coatTex.wrapS = coatTex.wrapT = THREE.MirroredRepeatWrapping;
+    coatTex.repeat.set(2, 1); // the painted coat covers the back half; the sides mirror it
+    coatTex.offset.set(-0.5, 0);
+  }
+  if (rockTex) rockTex.wrapS = rockTex.wrapT = THREE.MirroredRepeatWrapping;
+  if (skyTex) {
+    skyTex.repeat.x = -1; // seen from inside the cylinder
+    skyTex.offset.x = 1;
+    const SR = 70, EYE = 1.45, deg = Math.PI / 180, arc = 150 * deg;
+    const yTop = EYE + SR * Math.tan(26.1 * deg), yBot = EYE - SR * Math.tan(7.1 * deg);
+    const backdrop = new THREE.Mesh(
+      new THREE.CylinderGeometry(SR, SR, yTop - yBot, 120, 1, true, Math.PI - arc / 2, arc),
+      new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, transparent: true, depthWrite: false, fog: false, toneMapped: false }),
+    );
+    backdrop.position.y = (yTop + yBot) / 2;
+    backdrop.renderOrder = -10;
+    scene.add(backdrop);
+  }
+
+  // the summit: dark sandstone dressed in the painting's rock
+  const RT: [string, string, string] = ['#d2c8bb', '#e6dccd', '#fbf1e0'];
+  const rockMap = rockTex ?? undefined;
+  const rock = crag(7, new V(1.55, 2.3, 1.75), 24, RT, 1.28, 0, new THREE.Vector2(-0.12, -1.05), rockMap);
   rock.position.set(0.12, -1.28, 1.05);
   scene.add(rock);
-  const side = crag(19, new V(1.1, 1.6, 1.2), 14, ['#3d3436', '#65564f', '#857870']);
+  rock.updateMatrixWorld();
+  const hit = new THREE.Raycaster(new V(0.12, 4, -0.03), new V(0, -1, 0)).intersectObject(rock)[0];
+  const ground = hit ? hit.point.y : 0.06;
+  const side = crag(19, new V(1.1, 1.6, 1.2), 14, RT, undefined, 0, undefined, rockMap);
   side.position.set(-2.3, -2.3, 1.2);
   scene.add(side);
-  const peaks: [number, number, number, number, number][] = [
-    [-30, -7, -56, 9, 15], [22, -7, -62, 10, 17], [-7, -8, -84, 13, 16], [46, -7, -86, 12, 14], [-54, -7, -72, 11, 15], [9, -6, -40, 4, 7.5],
-  ];
-  peaks.forEach(([x, y, z, w, h], i) => {
-    const pk = crag(31 + i * 7, new V(w, h, w * 0.8), 10, ['#6a6377', '#8c859a', '#b5afc2'], undefined, 0.72);
-    pk.position.set(x, y, z);
-    scene.add(pk);
+  // boulders: one under his left boot, one between his feet, a jagged rim nearer us
+  ([[41, -0.31, ground + 0.04, -0.07, 0.24, 0.2, 0.22], [43, -0.02, ground - 0.03, 0.3, 0.22, 0.15, 0.18], [59, 1.25, -0.3, 0.2, 0.42, 0.42, 0.38]] as number[][]).forEach(([sd, x, y, z, w, h, d]) => {
+    const b = crag(sd, new V(w, h, d), 6, RT, undefined, 0, undefined, rockMap);
+    b.position.set(x, y, z);
+    scene.add(b);
   });
-  const seaA = fogSea(-2.25, 0.97, 0.085, [0.05, 0.012], '#bdb9d4');
-  const seaB = fogSea(-1.55, 0.5, 0.14, [-0.035, 0.02], '#d9d6e6');
+  // the near lip of the summit, so the rock fills the foot of the view as it does in the painting
+  const lip = crag(81, new V(2.6, 1.3, 1.2), 12, RT, 0.95, 0, undefined, rockMap);
+  lip.position.set(0.15, -0.95, 2.4);
+  scene.add(lip);
+  // sandstone stacks standing out of the fog, left and right as in the painting, a few pines on the right
+  ([[-6.2, -11, 0.8, 1.9, 0.42, 71], [-7.6, -12.6, 1.0, 2.3, 0.36, 72], [-5.0, -13.4, 0.6, 1.5, 0.5, 73], [-9.8, -14.5, 1.2, 2.0, 0.3, 74],
+    [6.6, -15.5, 1.7, 1.5, 0.18, 75], [9.2, -17.4, 1.2, 1.8, 0.3, 76], [4.9, -18.6, 0.9, 1.2, 0.35, 77], [-14, -24, 2.2, 2.8, 0.25, 78], [15, -27, 2.6, 2.6, 0.22, 79]] as number[][]).forEach(([x, z, w, h, sp, sd]) => {
+    const o = crag(sd, new V(w, h, w * 0.85), 8, RT, undefined, sp, undefined, rockMap);
+    o.position.set(x, -2.6 + h * 0.35, z);
+    scene.add(o);
+  });
+  const pine = new THREE.MeshStandardMaterial({ color: 0x3b4136, roughness: 1, flatShading: true });
+  const pr0 = rng(9);
+  for (let i = 0; i < 7; i++) {
+    const hgt = 0.35 + pr0() * 0.35;
+    const tr = new THREE.Mesh(new THREE.ConeGeometry(0.1 + pr0() * 0.06, hgt, 6), pine);
+    tr.position.set(5.9 + pr0() * 1.5, -0.62 + hgt / 2 + pr0() * 0.1, -15.1 - pr0() * 1.0);
+    scene.add(tr);
+  }
+  const seaA = fogSea(-2.25, 0.97, 0.085, [0.05, 0.012], '#8d95a2');
+  const seaB = fogSea(-1.55, 0.5, 0.14, [-0.035, 0.02], '#c4c9d1');
   seaA.m.renderOrder = -3;
   seaB.m.renderOrder = -2;
   scene.add(seaA.m, seaB.m);
@@ -348,15 +482,19 @@ async function lookout(root: HTMLElement) {
     puffs.push({ s, x, v: (pr() - 0.5) * 0.25 });
   }
 
-  // the mannequin on the ledge
-  const fig = mannequin();
-  fig.body.position.set(0, 0.0, 0);
+  // the wanderer on his summit, with a soft shadow at his feet
+  const fig = wanderer(coatTex);
+  fig.body.position.y = ground;
   scene.add(fig.body);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.55), new THREE.MeshBasicMaterial({ map: blot(), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.set(0.08, ground + 0.015, -0.05);
+  scene.add(shadow);
 
-  // the cards on an arc around the mannequin's head
-  const P = new V(0, 0.75, 0);
+  // the cards on an arc around the wanderer
+  const P = new V(0, 0.35, 0);
   const R = 9;
-  const COLS = 6, STEP = 0.345;
+  const COLS = 6, STEP = 0.345, GAP = 0.36, EYE_Z = 5.6;
   const rows = [3.7, 1.9, 0.1];
   await Promise.race([
     Promise.all([
@@ -369,23 +507,24 @@ async function lookout(root: HTMLElement) {
   const aniso = renderer.capabilities.getMaxAnisotropy();
   const cardGeo = new THREE.PlaneGeometry(2.92, 2.92 * (CH / CW));
   const edgeGeo = new THREE.EdgesGeometry(new THREE.PlaneGeometry(2.86, 2.86 * (CH / CW) - 0.08));
-  type CardMesh = { m: THREE.Mesh; edge: THREE.LineSegments; i: number; theta: number; y: number; base: THREE.Vector3; lift: number };
+  type CardMesh = { m: THREE.Mesh; edge: THREE.LineSegments; i: number; theta: number; view: number; y: number; base: THREE.Vector3; lift: number };
   const cms: CardMesh[] = cards.slice(0, COLS * rows.length).map((c, i) => {
     const col = i % COLS, row = Math.floor(i / COLS);
-    const theta = (col - (COLS - 1) / 2) * STEP;
+    // three columns either side, leaving the middle of the view to him and the painting
+    const theta = Math.sign(col - (COLS - 1) / 2) * (GAP + (Math.abs(col - (COLS - 1) / 2) - 0.5) * STEP);
     const tex = cardTexture(c);
     tex.anisotropy = aniso;
     const m = new THREE.Mesh(cardGeo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.04, toneMapped: false }));
     const base = new V(P.x + Math.sin(theta) * R, rows[row], P.z - Math.cos(theta) * R);
     m.position.copy(base);
-    m.lookAt(P.x, rows[row], P.z);
+    m.lookAt(P.x, rows[row], P.z + EYE_Z);
     m.userData.i = i;
     const edge = new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: 0x1c194e, transparent: true, opacity: 0, toneMapped: false }));
     edge.position.z = 0.002;
     edge.position.y = -0.04;
     m.add(edge);
     scene.add(m);
-    return { m, edge, i, theta, y: rows[row], base, lift: 0 };
+    return { m, edge, i, theta, view: Math.atan2(base.x - P.x, P.z + EYE_Z - base.z), y: rows[row], base, lift: 0 };
   });
 
   /* panel */
@@ -404,7 +543,7 @@ async function lookout(root: HTMLElement) {
     const links = panel.querySelector<HTMLElement>('[data-look-links]')!;
     links.replaceChildren(...c.links.map((l) => { const a = document.createElement('a'); a.href = l.href; a.textContent = `${l.label} →`; return a; }));
     panel.hidden = false;
-    yawTarget = clamp(cms[i].theta, -yawMax, yawMax);
+    yawTarget = clamp(cms[i].view, -yawMax, yawMax);
     panel.querySelector<HTMLElement>('[data-look-close]')?.focus({ preventScroll: true });
   }
   function closeCard() {
@@ -421,8 +560,9 @@ async function lookout(root: HTMLElement) {
     if (e.key === 'ArrowLeft') { yawTarget = clamp(yawTarget - STEP, -yawMax, yawMax); e.preventDefault(); }
     if (e.key === 'ArrowRight') { yawTarget = clamp(yawTarget + STEP, -yawMax, yawMax); e.preventDefault(); }
     if (e.key === 'Enter') {
-      const col = clamp(Math.round(yawTarget / STEP + (COLS - 1) / 2), 0, COLS - 1);
-      openCard(COLS + col);
+      const mid = cms.filter((c) => c.i >= COLS && c.i < 2 * COLS);
+      const best = mid.reduce((a, c) => (Math.abs(c.view - yawTarget) < Math.abs(a.view - yawTarget) ? c : a), mid[0]);
+      if (best) openCard(best.i);
     }
   });
 
@@ -493,17 +633,16 @@ async function lookout(root: HTMLElement) {
       camera.fov = W / H < 0.8 ? 36 : W / H < 1.2 ? 40 : 38;
       camera.updateProjectionMatrix();
       const hHalf = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
-      yawMax = Math.max(0.15, ((COLS - 1) / 2) * STEP - hHalf * 0.62);
+      yawMax = Math.max(0.15, Math.max(...cms.map((c) => Math.abs(c.view))) + 0.2 - hHalf);
       // on a phone, start centred on a column rather than on the gap between two
-      if (!framed && W / H < 0.8) yaw = yawTarget = -STEP / 2;
       framed = true;
     }
     if (!dragging) yawTarget = clamp(yawTarget, -yawMax, yawMax);
     yaw = damp(yaw, yawTarget, reduce ? 30 : 4, dt);
     const near = open >= 0 ? 0.84 : 1;
     const back = W / H < 0.8 ? 6.6 : 5.6;
-    camPos.set(0.3, 1.1, back * near).applyAxisAngle(Y, -yaw).add(P);
-    look.set(0, 0.25, -R).applyAxisAngle(Y, -yaw).add(P);
+    camPos.set(0, 1.1, back * near).add(P);
+    look.set(0, -0.85, -(R + back * near)).applyAxisAngle(Y, -yaw).add(camPos);
     camera.position.copy(camPos);
     camera.lookAt(look);
 
@@ -516,18 +655,21 @@ async function lookout(root: HTMLElement) {
       c.m.position.y += Math.sin(t * 0.6 + c.i * 1.3) * 0.04;
       (c.edge.material as THREE.LineBasicMaterial).opacity = c.lift * 0.9;
     });
-    // the mannequin looks at what you look at
+    // the wanderer looks at what you look at
     const focus = open >= 0 ? cms[open] : hover >= 0 ? cms[hover] : null;
-    const wantYaw = focus ? focus.theta : yaw * 0.9;
-    const wantPitch = focus ? Math.atan2(focus.y - 1.3, R) : 0.12;
+    const wantYaw = focus ? focus.theta : yaw * 1.6;
+    const wantPitch = focus ? Math.atan2(focus.y - 1.75, R) : 0.04;
     headYaw = damp(headYaw, clamp(wantYaw, -0.75, 0.75), 3, dt);
     headPitch = damp(headPitch, clamp(wantPitch, -0.25, 0.35), 3, dt);
-    fig.neck.rotation.set(0.2 + headPitch * 0.4, -headYaw * 0.45, 0);
-    fig.head.rotation.set(headPitch * 0.6, -headYaw * 0.55, 0);
-    fig.spine.rotation.y = -headYaw * 0.12;
-    fig.chest.scale.y = 0.16 * (1 + Math.sin(t * 1.6) * 0.015);
-    fig.legs[1].rotation.x = Math.sin(t * 1.1) * 0.12;
-    fig.legs[0].rotation.x = Math.sin(t * 1.1 + 2.4) * 0.06;
+    fig.neck.rotation.set(headPitch * 0.35, -headYaw * 0.45, 0);
+    fig.head.rotation.set(headPitch * 0.5, -headYaw * 0.55, 0);
+    fig.spine.rotation.y = -headYaw * 0.06;
+    const breath = 1 + Math.sin(t * 1.4) * 0.01;
+    fig.chest.scale.set(breath, 1, breath);
+    // the wind off the fog: hair streaming, coat tails lifting
+    const gust = Math.sin(t * 0.9) * 0.5 + Math.sin(t * 2.3) * 0.3 + Math.sin(t * 5.7) * 0.2;
+    fig.hair.rotation.set(gust * 0.03, 0, gust * 0.05);
+    fig.skirt.rotation.set(-0.02 - Math.abs(gust) * 0.035, 0, gust * 0.012);
 
     seaA.mat.uniforms.uTime.value = t;
     seaB.mat.uniforms.uTime.value = t;
