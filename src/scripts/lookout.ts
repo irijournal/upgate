@@ -7,6 +7,7 @@
  * dressed in the painting's own brushwork; the stacks and the fog are three.js too.
  */
 import * as THREE from 'three';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 type Card = { tag: string; title: string; line: string; desc: string; note?: string; accent: string; links: { label: string; href: string }[] };
 
@@ -193,6 +194,85 @@ function inked<T extends THREE.Mesh>(m: T) {
   m.add(new THREE.Mesh(m.geometry, OUTLINE));
   return m;
 }
+/** A smooth-normalled copy of a faceted mesh, for its ink outline (faceted normals would crack the outline apart). */
+function hullOf(geo: THREE.BufferGeometry) {
+  const g = new THREE.BufferGeometry().setAttribute('position', geo.attributes.position.clone());
+  const m = mergeVertices(g, 1e-4);
+  m.computeVertexNormals();
+  return m;
+}
+
+type Leg = { hipG: THREE.Group; kneeG: THREE.Group; ankleG: THREE.Group; hip: THREE.Vector3; knee: THREE.Vector3; ankle: THREE.Vector3; side: number };
+const QI = new THREE.Quaternion(), XAX = new V(1, 0, 0);
+const _u = new V(), _p = new V(), _k = new V(), _a = new V(), _t = new V(), _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), _qf = new THREE.Quaternion();
+/** Bends a leg so its ankle lands on A (body space), with the foot tipped up onto its toes by `pitch`; w blends from the standing-on-the-rock pose. */
+function poseLeg(L: Leg, A: THREE.Vector3, pitch: number, w: number) {
+  if (w <= 0.001) { L.hipG.quaternion.identity(); L.kneeG.quaternion.identity(); L.ankleG.quaternion.identity(); return; }
+  const L1 = L.hip.distanceTo(L.knee), L2 = L.knee.distanceTo(L.ankle);
+  _u.copy(A).sub(L.hip);
+  const d = clamp(_u.length(), Math.abs(L1 - L2) + 1e-3, L1 + L2 - 1e-3);
+  _u.normalize();
+  const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+  _p.set(0.15 * L.side, 0, -1);
+  _p.addScaledVector(_u, -_p.dot(_u)).normalize(); // knees bend forward, a touch outward
+  _k.copy(L.hip).addScaledVector(_u, a).addScaledVector(_p, Math.sqrt(Math.max(0, L1 * L1 - a * a)));
+  _q1.setFromUnitVectors(_t.copy(L.knee).sub(L.hip).normalize(), _a.copy(_k).sub(L.hip).normalize());
+  _a.copy(L.hip).addScaledVector(_u, d).sub(_k).normalize().applyQuaternion(_q3.copy(_q1).invert());
+  _q2.setFromUnitVectors(_t.copy(L.ankle).sub(L.knee).normalize(), _a);
+  _q3.copy(_q1).multiply(_q2).invert().multiply(_qf.setFromAxisAngle(XAX, -pitch));
+  L.hipG.quaternion.slerpQuaternions(QI, _q1, w);
+  L.kneeG.quaternion.slerpQuaternions(QI, _q2, w);
+  L.ankleG.quaternion.slerpQuaternions(QI, _q3, w);
+}
+const ss = (a: number, b: number, s: number) => { const f = clamp((s - a) / (b - a), 0, 1); return f * f * (3 - 2 * f); };
+const lin = (a: number, b: number, s: number) => clamp((s - a) / (b - a), 0, 1);
+/** Up on the toes by angle p: how far the ankle rises and slides forward so the toe stays put. */
+const toeUp = (p: number) => [-0.071 + 0.071 * Math.cos(p) + 0.17 * Math.sin(p), -0.17 - 0.071 * Math.sin(p) + 0.17 * Math.cos(p)] as const;
+type Foot = { x: number; y: number; z: number; p: number };
+type Pose = { w: number; yaw: number; x: number; z: number; lift: number; R: Foot; L: Foot; wave: number; tilt: number; say: boolean };
+const DANCE = 9.7;
+/**
+ * The little show, s seconds in: he steps down off his rock, turns round to us, waves and asks his question,
+ * turns side-on and glides backwards in a moonwalk, spins, rises onto his toes, walks back and turns to the view again.
+ */
+function choreo(s: number, o: Pose) {
+  const PI = Math.PI;
+  o.w = ss(0, 0.35, s) * (1 - ss(9.25, 9.7, s));
+  o.yaw = PI * ss(0.35, 1.15, s) - (PI / 2) * ss(3.75, 4.2, s) + 2 * PI * (1 - (1 - lin(6, 6.5, s)) ** 3) - (PI / 2) * ss(8.9, 9.6, s);
+  o.x = 0.06 * ss(3.75, 4.2, s) + 0.36 * lin(4.2, 6, s) - 0.42 * lin(7.6, 8.9, s);
+  o.z = -0.06 * ss(0.2, 1, s) * (1 - ss(9, 9.6, s));
+  o.lift = 0.045 * Math.sin(PI * lin(0.35, 1.15, s)) + 0.03 * Math.sin(PI * lin(6, 6.5, s));
+  o.R.x = 0.105; o.R.y = 0.09; o.R.z = 0; o.R.p = 0;
+  o.L.x = -0.105; o.L.y = 0.09; o.L.z = 0; o.L.p = 0;
+  // moonwalk: one foot flat and sliding back, the other up on its toes, swapping every 0.6 s
+  if (s > 3.75 && s < 6.3) {
+    if (s < 4.2) { const g = ss(3.75, 4.2, s); o.R.z = -0.06 * g; o.L.z = 0.06 * g; o.L.p = 0.6 * g; }
+    else if (s < 6) {
+      const q = (s - 4.2) / 0.6, k = Math.floor(q), f = q - k;
+      const [slide, tip] = k % 2 ? [o.L, o.R] : [o.R, o.L];
+      slide.z = -0.06 + 0.12 * f; slide.p = k ? 0.6 * (1 - ss(0, 0.3, f)) : 0;
+      tip.z = 0.06 - 0.12 * f; tip.p = k ? 0.6 * ss(0, 0.3, f) : 0.6;
+    } else { const g = 1 - ss(6, 6.3, s); o.R.z = 0.06 * g; o.L.z = -0.06 * g; o.L.p = 0.6 * g; }
+  }
+  // the toe stand
+  const up = 0.65 * ss(6.5, 6.7, s) * (1 - ss(7.3, 7.6, s));
+  if (up > 0) { const [dy, dz] = toeUp(up); o.lift += dy; o.R.p = o.L.p = up; o.R.z += dz; o.L.z += dz; o.R.y = o.L.y = 0.09; }
+  // walking back: three ordinary steps
+  if (s > 7.6 && s < 9.25) {
+    if (s < 8.9) {
+      const q = (s - 7.6) / (1.3 / 3), k = Math.floor(q), f = q - k, e = f * f * (3 - 2 * f);
+      const [swing, stand] = k % 2 ? [o.R, o.L] : [o.L, o.R];
+      const from = k ? 0.07 : 0;
+      swing.z = from - (from + 0.07) * e; swing.y += 0.06 * Math.sin(PI * f);
+      stand.z = -from + (from + 0.07) * f;
+    } else { const g = 1 - ss(8.9, 9.25, s); o.R.z = -0.07 * g; o.L.z = 0.07 * g; }
+  }
+  // the tip-toe foot keeps its toe on the ground while the heel is up
+  for (const F of [o.R, o.L]) if (F.p > 0 && up === 0) { const [dy, dz] = toeUp(F.p); F.y += dy; F.z += dz; }
+  o.wave = ss(1.2, 1.55, s) * (1 - ss(3.35, 3.75, s));
+  o.tilt = 0.13 * ss(1.3, 1.6, s) * (1 - ss(3.4, 3.7, s));
+  o.say = s > 1.3 && s < 3.9;
+}
 
 /**
  * Friedrich's wanderer, redrawn as a crayon cartoon: back to us on the summit in his green frock coat,
@@ -210,15 +290,23 @@ function wanderer() {
     return m;
   };
 
-  // legs: weight on the right, left boot up on a rock
-  const leg = (hip: THREE.Vector3, knee: THREE.Vector3, ankle: THREE.Vector3, toe: number) => {
-    put(body, limb(hip, knee, 0.1, 0.078, trousers));
-    put(body, egg(knee, new V(0.077, 0.077, 0.077), trousers));
-    put(body, limb(knee, ankle, 0.073, 0.059, trousers));
-    put(body, egg(ankle.clone().add(new V(0, -0.03, -0.075)), new V(0.062, 0.056, 0.14), boot)).rotation.y = toe;
+  // legs: weight on the right, left boot up on a rock; hip, knee and ankle are joints, so he can dance
+  const leg = (hip: THREE.Vector3, knee: THREE.Vector3, ankle: THREE.Vector3, toe: number, side: number): Leg => {
+    const hipG = new THREE.Group(), kneeG = new THREE.Group(), ankleG = new THREE.Group();
+    hipG.position.copy(hip);
+    kneeG.position.copy(knee).sub(hip);
+    ankleG.position.copy(ankle).sub(knee);
+    body.add(hipG);
+    hipG.add(kneeG);
+    kneeG.add(ankleG);
+    put(hipG, limb(new V(), kneeG.position, 0.1, 0.078, trousers));
+    put(kneeG, egg(new V(), new V(0.077, 0.077, 0.077), trousers));
+    put(kneeG, limb(new V(), ankleG.position, 0.073, 0.059, trousers));
+    put(ankleG, egg(new V(0, -0.03, -0.075), new V(0.062, 0.056, 0.14), boot)).rotation.y = toe;
+    return { hipG, kneeG, ankleG, hip: hip.clone(), knee: knee.clone(), ankle: ankle.clone(), side };
   };
-  leg(new V(0.095, 0.95, 0), new V(0.115, 0.5, 0.012), new V(0.125, 0.09, 0.03), -0.12);
-  leg(new V(-0.095, 0.95, 0), new V(-0.215, 0.6, -0.1), new V(-0.3, 0.34, -0.04), 0.35);
+  const legR = leg(new V(0.095, 0.95, 0), new V(0.115, 0.5, 0.012), new V(0.125, 0.09, 0.03), -0.12, 1);
+  const legL = leg(new V(-0.095, 0.95, 0), new V(-0.215, 0.6, -0.1), new V(-0.3, 0.34, -0.04), 0.35, -1);
 
   const spine = new THREE.Group();
   body.add(spine);
@@ -260,16 +348,23 @@ function wanderer() {
   put(elbow, egg(new V(), new V(0.064, 0.064, 0.064), coat));
   put(elbow, limb(new V(), LW.clone().sub(LE), 0.062, 0.053, coat));
   put(elbow, egg(LH.clone().sub(LE), new V(0.043, 0.056, 0.037), skin));
-  // where it goes: palm on the back of his head, elbow out to the side (two-bone IK, worked out once)
-  const palm = new V(-0.1, 1.87, 0.15), L1 = LS.distanceTo(LE), L2 = LE.distanceTo(LH);
-  const u = palm.clone().sub(LS), d = Math.min(u.length(), L1 + L2 - 1e-3);
-  u.normalize();
-  const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
-  const pole = new V(-1, -0.2, 0.3);
-  pole.addScaledVector(u, -pole.dot(u)).normalize();
-  const E = LS.clone().addScaledVector(u, a).addScaledVector(pole, Math.sqrt(Math.max(0, L1 * L1 - a * a)));
-  const reachS = new THREE.Quaternion().setFromUnitVectors(LE.clone().sub(LS).normalize(), E.clone().sub(LS).normalize());
-  const reachE = new THREE.Quaternion().setFromUnitVectors(LH.clone().sub(LE).normalize(), palm.clone().sub(E).normalize().applyQuaternion(reachS.clone().invert()));
+  // arm poses (two-bone IK, worked out once): the palm on the back of his head, and a wave beside it
+  const armPose = (palm: THREE.Vector3, pole: THREE.Vector3) => {
+    const L1 = LS.distanceTo(LE), L2 = LE.distanceTo(LH);
+    const u = palm.clone().sub(LS), d = Math.min(u.length(), L1 + L2 - 1e-3);
+    u.normalize();
+    const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+    const p = pole.clone().addScaledVector(u, -pole.dot(u)).normalize();
+    const E = LS.clone().addScaledVector(u, a).addScaledVector(p, Math.sqrt(Math.max(0, L1 * L1 - a * a)));
+    const qS = new THREE.Quaternion().setFromUnitVectors(LE.clone().sub(LS).normalize(), E.clone().sub(LS).normalize());
+    const qE = new THREE.Quaternion().setFromUnitVectors(LH.clone().sub(LE).normalize(), palm.clone().sub(E).normalize().applyQuaternion(qS.clone().invert()));
+    return [qS, qE] as const;
+  };
+  const palm = new V(-0.1, 1.87, 0.15);
+  const [reachS, reachE] = armPose(palm, new V(-1, -0.2, 0.3));
+  const [waveS, waveE] = armPose(new V(-0.37, 1.84, -0.07), new V(-1, -0.8, 0.1));
+  // waving swings the forearm side to side, about the line through his chest
+  const waveAxis = new V(0, 0, 1).applyQuaternion(waveS.clone().invert());
   // turning the arm about the scalp's normal slides the palm across it: a rub
   const rubAxis = palm.clone().sub(new V(-0.012, 1.79, 0.03)).normalize();
   // the walking stick, from the right hand down to the rock
@@ -285,6 +380,22 @@ function wanderer() {
   neck.add(head);
   put(head, egg(new V(0, 0.13, -0.01), new V(0.135, 0.15, 0.138), skin));
   for (const s of [-1, 1]) put(head, egg(new V(0.132 * s, 0.115, -0.002), new V(0.022, 0.038, 0.028), skin));
+  // a face, for when he turns round: dot eyes with a shine, a button nose, rosy cheeks and a small smile
+  const ink = toon('#231c2c', 0.3), rosy = toon('#f2a08f', 0.6), shine = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const eyes: THREE.Group[] = [];
+  for (const s of [-1, 1]) {
+    const eye = new THREE.Group();
+    eye.position.set(0.05 * s, 0.142, -0.134);
+    eye.add(egg(new V(), new V(0.017, 0.025, 0.012), ink), egg(new V(0.006, 0.009, -0.011), new V(0.0055, 0.0055, 0.003), shine));
+    head.add(eye);
+    eyes.push(eye);
+    head.add(egg(new V(0.083 * s, 0.096, -0.117), new V(0.026, 0.015, 0.01), rosy));
+  }
+  put(head, egg(new V(0, 0.112, -0.15), new V(0.02, 0.018, 0.016), skin));
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.0055, 6, 18, Math.PI), ink);
+  smile.rotation.set(-0.35, 0, Math.PI);
+  smile.position.set(0, 0.082, -0.135);
+  head.add(smile);
   // hair: a rounded mop over the crown and the back, its crayon locks lying along it and streaming left in the wind
   const hair = new THREE.Group();
   hair.position.set(0, 0.13, -0.01);
@@ -312,7 +423,7 @@ function wanderer() {
     hair.add(pivot);
     tufts.push(sway);
   }
-  return { body, spine, neck, head, chest, hair, skirt, tufts, shoulder, elbow, reachS, reachE, rubAxis };
+  return { body, spine, neck, head, chest, hair, skirt, tufts, shoulder, elbow, reachS, reachE, rubAxis, waveS, waveE, waveAxis, legR, legL, eyes };
 }
 
 function sky() {
@@ -411,7 +522,7 @@ function cardTexture(c: Card) {
   cv.width = CW; cv.height = CH;
   const g = cv.getContext('2d')!;
   roundRect(g, 6, 22, CW - 12, CH - 28, 12);
-  g.fillStyle = 'rgba(253,252,255,0.66)';
+  g.fillStyle = '#fbfaff';
   g.fill();
   g.setLineDash([12, 9]);
   g.lineWidth = 3;
@@ -518,11 +629,14 @@ async function lookout(root: HTMLElement) {
   const lip = crag(81, new V(2.6, 1.3, 1.2), 12, RT, 0.95, 0, undefined, rockMap);
   lip.position.set(0.15, -0.95, 2.4);
   scene.add(lip);
-  // sandstone stacks standing out of the fog, left and right as in the painting, a few pines on the right
+  // sandstone stacks standing out of the fog, left and right as in the painting, a few pines on the right;
+  // a shade darker than the summit, so their sunlit and shaded sides read through the haze
+  const FT: [string, string, string] = ['#9a8d7d', '#bcae9a', '#e6dcc9'];
   ([[-6.2, -11, 0.8, 1.9, 0.42, 71], [-7.6, -12.6, 1.0, 2.3, 0.36, 72], [-5.0, -13.4, 0.6, 1.5, 0.5, 73], [-9.8, -14.5, 1.2, 2.0, 0.3, 74],
     [6.6, -15.5, 1.7, 1.5, 0.18, 75], [9.2, -17.4, 1.2, 1.8, 0.3, 76], [4.9, -18.6, 0.9, 1.2, 0.35, 77], [-14, -24, 2.2, 2.8, 0.25, 78], [15, -27, 2.6, 2.6, 0.22, 79]] as number[][]).forEach(([x, z, w, h, sp, sd]) => {
-    const o = crag(sd, new V(w, h, w * 0.85), 8, RT, undefined, sp, undefined, rockMap);
+    const o = crag(sd, new V(w, h, w * 0.85), 8, FT, undefined, sp, undefined, rockMap);
     o.position.set(x, -2.6 + h * 0.35, z);
+    o.add(new THREE.Mesh(hullOf(o.geometry), OUTLINE)); // an ink edge, so each stack reads as a solid form in the mist
     scene.add(o);
   });
   const pine = new THREE.MeshStandardMaterial({ color: 0x3b4136, roughness: 1, flatShading: true });
@@ -531,7 +645,7 @@ async function lookout(root: HTMLElement) {
     const hgt = 0.35 + pr0() * 0.35;
     const tr = new THREE.Mesh(new THREE.ConeGeometry(0.1 + pr0() * 0.06, hgt, 6), pine);
     tr.position.set(5.9 + pr0() * 1.5, -0.62 + hgt / 2 + pr0() * 0.1, -15.1 - pr0() * 1.0);
-    scene.add(tr);
+    scene.add(inked(tr));
   }
   const seaA = fogSea(-2.25, 0.97, 0.085, [0.05, 0.012], '#8d95a2');
   const seaB = fogSea(-1.55, 0.5, 0.14, [-0.035, 0.02], '#c4c9d1');
@@ -555,6 +669,7 @@ async function lookout(root: HTMLElement) {
   const fig = wanderer();
   fig.body.position.y = ground;
   scene.add(fig.body);
+  const home = fig.body.position.clone();
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.55), new THREE.MeshBasicMaterial({ map: blot(), transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.set(0.08, ground + 0.015, -0.05);
@@ -660,6 +775,20 @@ async function lookout(root: HTMLElement) {
   };
   const sec = () => performance.now() / 1000;
   let ouchAt = -9, ouchUntil = -9, armW = 0;
+  // tap the rest of him and he turns round to say hello (and shows off a little)
+  const torso = [new THREE.Sphere(new V(), 0.24), new THREE.Sphere(new V(), 0.27), new THREE.Sphere(new V(), 0.27)];
+  const onBody = (x: number, y: number) => {
+    aim(x, y);
+    return torso.some((b, i) => (fig.body.localToWorld(b.center.set(0, 0.45 + i * 0.47, 0)), ray.ray.intersectsSphere(b)));
+  };
+  const say = root.querySelector<HTMLElement>('[data-look-say]');
+  let danceAt = -1, sayUntil = -9;
+  const pose: Pose = { w: 0, yaw: 0, x: 0, z: 0, lift: 0, R: { x: 0, y: 0, z: 0, p: 0 }, L: { x: 0, y: 0, z: 0, p: 0 }, wave: 0, tilt: 0, say: false };
+  function dance() {
+    if (danceAt >= 0) return;
+    if (reduce) { sayUntil = sec() + 3.2; return; }
+    danceAt = sec();
+  }
   function ouch() {
     const now = sec();
     if (now - ouchAt < 0.35) return;
@@ -693,7 +822,7 @@ async function lookout(root: HTMLElement) {
       vel = -dx * k;
     } else if (e.pointerType === 'mouse') {
       hover = pick(e.clientX, e.clientY);
-      stage.classList.toggle('is-hover', hover >= 0 || onHead(e.clientX, e.clientY));
+      stage.classList.toggle('is-hover', hover >= 0 || onHead(e.clientX, e.clientY) || onBody(e.clientX, e.clientY));
     }
   });
   const up = (e: PointerEvent) => {
@@ -701,6 +830,7 @@ async function lookout(root: HTMLElement) {
     dragging = false;
     if (moved < 7 && performance.now() - downAt < 500) {
       if (onHead(e.clientX, e.clientY)) return ouch();
+      if (onBody(e.clientX, e.clientY)) return dance();
       const i = pick(e.clientX, e.clientY);
       if (i >= 0) openCard(i); else closeCard();
     } else {
@@ -760,19 +890,46 @@ async function lookout(root: HTMLElement) {
     // the wanderer looks at what you look at
     // (unless he's just been poked: then he winces, rubs the spot and lets the hand drop again)
     const sore = clock < ouchUntil;
+    // the show: where he stands and how he moves, s seconds in
+    const s = danceAt >= 0 ? clock - danceAt : -1;
+    if (s >= DANCE) danceAt = -1;
+    const show = s >= 0 && s < DANCE;
+    if (show) choreo(s, pose);
     const focus = open >= 0 ? cms[open] : hover >= 0 ? cms[hover] : null;
-    const wantYaw = sore ? 0 : focus ? focus.theta : yaw * 1.6;
-    const wantPitch = sore ? -0.16 : focus ? Math.atan2(focus.y - 1.75, R) : 0.04;
+    const wantYaw = sore || show ? 0 : focus ? focus.theta : yaw * 1.6;
+    const wantPitch = sore ? -0.16 : show ? -0.04 : focus ? Math.atan2(focus.y - 1.75, R) : 0.04;
     headYaw = damp(headYaw, clamp(wantYaw, -0.75, 0.75), sore ? 9 : 3, dt);
     headPitch = damp(headPitch, clamp(wantPitch, -0.25, 0.35), sore ? 9 : 3, dt);
     const since = clock - ouchAt, jolt = reduce || since < 0 ? 0 : Math.exp(-since * 6);
     fig.neck.rotation.set(headPitch * 0.35, -headYaw * 0.45, 0);
-    fig.head.rotation.set(headPitch * 0.5, -headYaw * 0.55, Math.sin(since * 24) * 0.09 * jolt);
+    fig.head.rotation.set(headPitch * 0.5, -headYaw * 0.55, Math.sin(since * 24) * 0.09 * jolt + (show ? pose.tilt : 0));
     fig.spine.rotation.y = -headYaw * 0.06;
     fig.spine.position.y = -0.018 * jolt;
     armW = damp(armW, sore ? 1 : 0, reduce ? 40 : sore ? 11 : 4, raw); // real time, so a slow phone still gets there
-    fig.shoulder.quaternion.slerpQuaternions(Q0, fig.reachS, armW);
-    fig.elbow.quaternion.slerpQuaternions(Q0, fig.reachE, armW);
+    const wv = show ? pose.wave * (1 - armW) : 0;
+    fig.shoulder.quaternion.slerpQuaternions(Q0, fig.waveS, wv).slerp(fig.reachS, armW);
+    fig.elbow.quaternion.slerpQuaternions(Q0, fig.waveE, wv);
+    if (wv > 0.001) fig.elbow.quaternion.premultiply(rubQ.setFromAxisAngle(fig.waveAxis, Math.sin((s - 1.2) * 13.8) * 0.4 * wv));
+    fig.elbow.quaternion.slerp(fig.reachE, armW);
+    // turning, gliding and the legs under him
+    fig.body.rotation.y = show ? pose.yaw : 0;
+    fig.body.position.set(home.x + (show ? pose.x : 0), home.y + (show ? pose.lift : 0), home.z + (show ? pose.z : 0));
+    const lw = show ? pose.w : 0;
+    poseLeg(fig.legR, tmp.set(pose.R.x, pose.R.y, pose.R.z), pose.R.p, lw);
+    poseLeg(fig.legL, tmp.set(pose.L.x, pose.L.y, pose.L.z), pose.L.p, lw);
+    // he blinks now and then; you only see it once he has turned round
+    const blink = clock % 4.3 < 0.13 ? 0.12 : 1;
+    fig.eyes.forEach((e) => (e.scale.y = blink));
+    // his question, in a speech bubble over his head
+    if (say) {
+      const on = (show && pose.say) || clock < sayUntil;
+      if (say.hidden === on) say.hidden = !on;
+      if (on) {
+        fig.head.localToWorld(hv.set(0, 0.42, 0)).project(camera);
+        say.style.left = `${(((hv.x + 1) / 2) * W).toFixed(1)}px`;
+        say.style.top = `${(((1 - hv.y) / 2) * H).toFixed(1)}px`;
+      }
+    }
     if (!reduce && armW > 0.001) fig.shoulder.quaternion.premultiply(rubQ.setFromAxisAngle(fig.rubAxis, Math.sin(since * 15) * 0.09 * armW * armW));
     const breath = 1 + Math.sin(t * 1.4) * 0.01;
     fig.chest.scale.set(breath, 1, breath);
@@ -788,11 +945,12 @@ async function lookout(root: HTMLElement) {
     renderer.render(scene, camera);
   }
 
-  let running = false;
+  let running = false, greeted = false;
   new IntersectionObserver((es) => {
     const on = es.some((e) => e.isIntersecting);
     if (on === running) return;
     running = on;
     renderer.setAnimationLoop(on ? frame : null);
+    if (on && !greeted) { greeted = true; setTimeout(() => running && dance(), 2600); }
   }).observe(stage);
 }

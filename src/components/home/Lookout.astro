@@ -11,7 +11,7 @@ import { SERVICES } from '../../data/services';
 import { url } from '../../lib/url';
 
 type Card = { tag: string; title: string; line: string; desc: string; note?: string; accent: string; links: { label: string; href: string }[] };
-const P = Astro.props as { cards?: Card[]; eyebrow?: string; heading?: string; lead?: string };
+const P = Astro.props as { cards?: Card[]; eyebrow?: string; heading?: string; lead?: string; say?: string };
 const first = (s: string) => (s.match(/^[^.!?—]+/)?.[0] ?? s).trim();
 const svc = ['website-design-development', 'branding-identity', 'ecommerce-online-stores', 'web-apps-saas', 'ai-assistants-automation', '3d-animated-websites'];
 const services: Card[] = svc.map((slug) => {
@@ -57,11 +57,12 @@ const cards: Card[] = P.cards ?? [...services, ...concepts, ...(room >= extras.l
       <span class="eyebrow">{P.eyebrow ?? 'The lookout'}</span>
       <h2 id="look-title" class="h2" data-split set:html={P.heading ?? 'Sit with us <span class="serif">for a minute.</span>'} />
     </div>
-    <p class="lead" set:html={P.lead ?? 'Everything Upgate makes, floating over the fog: services, concept brands and free tools. <b>Drag to look around. Tap a card to step closer.</b> Please don&rsquo;t poke the man.'} />
+    <p class="lead" set:html={P.lead ?? 'Everything Upgate makes, floating over the fog: services, concept brands and free tools. <b>Drag to look around. Tap a card to step closer.</b> Tap the man to say hi (just don&rsquo;t poke his head).'} />
   </div>
 
   <div class="look__stage" data-look-stage tabindex="0" aria-label="The lookout. Drag or use the arrow keys to pan; press Enter to open the card in the middle.">
     <canvas class="look__gl" aria-hidden="true"></canvas>
+    <p class="look__say" data-look-say aria-live="polite" hidden>{P.say ?? 'Upgate explore kiya?'}</p>
     <span class="look__pan" aria-hidden="true"><i>‹</i><i>›</i> Pan</span>
     <p class="look__credit museum-label">Caspar David Friedrich, <i>Wanderer above the Sea of Fog</i>, c.&nbsp;1818, Hamburger Kunsthalle (public domain). His sky; the wanderer and his rock rebuilt in 3D.</p>
 
@@ -92,6 +93,11 @@ const cards: Card[] = P.cards ?? [...services, ...concepts, ...(room >= extras.l
   .look__stage { position: relative; height: min(88svh, 920px); min-height: 560px; outline: none; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
   .look__stage:active { cursor: grabbing; }
   .look__stage.is-hover { cursor: pointer; }
+  /* his question, in a speech bubble that follows his head */
+  .look__say { position: absolute; z-index: 4; left: 0; top: 0; margin: 0; padding: 8px 15px 10px; font-family: var(--f-hand); font-size: clamp(16px, 1.45vw, 21px); line-height: 1.1; color: var(--ink); white-space: nowrap; pointer-events: none; background: #fff; border: 2px solid var(--ink); border-radius: 20px; box-shadow: 3px 4px 0 rgba(28, 25, 78, 0.16); transform: translate(-50%, calc(-100% - 14px)); animation: look-say 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+  .look__say::after { content: ''; position: absolute; left: 50%; bottom: -8px; width: 13px; height: 13px; background: #fff; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateX(-50%) rotate(45deg); }
+  .look__say[hidden] { display: none; }
+  @keyframes look-say { from { opacity: 0; transform: translate(-50%, calc(-100% - 2px)) scale(0.5); } }
   /* poke his head: three small handwritten ouches */
   .look__stage :global(.look__ouch) { position: absolute; z-index: 3; pointer-events: none; font-family: var(--f-hand); font-size: clamp(14px, 1.2vw, 18px); line-height: 1; color: #b23a22; white-space: nowrap; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); opacity: 0; animation: look-ouch 1.15s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
   @keyframes look-ouch {
