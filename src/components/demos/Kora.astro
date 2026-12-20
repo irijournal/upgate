@@ -1,4 +1,5 @@
 ---
+import DemoMore from './DemoMore.astro';
 import '@fontsource-variable/inter-tight';
 /* The cloth is real: museum textiles from The Cleveland Museum of Art's Open Access
    collection (CC0), standing in for the label's fabrics and credited in the footer. */
@@ -70,6 +71,7 @@ const credits = ['textiles-14', ...looks.map((l) => l.k), ...steps.map((st) => s
       {steps.map((st) => <li><img src={pic(st.k)} alt="" width="80" height="80" loading="lazy" /><b>{st.b}</b><p>{st.p}</p></li>)}
     </ol>
   </section>
+  <DemoMore slug="kora-threads" />
   <footer class="ko-foot">
     <p>KORA threads is a fictional label · brand &amp; lookbook concept by Upgate</p>
     <p class="ko-credit">
