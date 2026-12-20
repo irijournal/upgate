@@ -14,6 +14,8 @@ import Menu from '../components/Menu.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config/site';
 import { graph, orgGraph } from '../lib/schema';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/url';
 
 interface Props {
   title: string;
@@ -29,6 +31,7 @@ interface Props {
 }
 const { title, description, path, image, noindex, type, schema = [], published, bodyClass = '', hideFooter = false } = Astro.props;
 const ld = graph(orgGraph(Astro.site), ...schema);
+const mobileCta = !noindex && !/^(contact|thank-you|plan|audit)\//.test(path);
 ---
 
 <!doctype html>
@@ -67,10 +70,37 @@ const ld = graph(orgGraph(Astro.site), ...schema);
       <slot />
     </main>
     {!hideFooter && <Footer />}
+    {
+      mobileCta && (
+        <div class="mcta" data-mcta>
+          <a class="mcta__btn" href={url('contact/')}>Book a free demo call <Icon name="arrow-up-right" size={16} /></a>
+          <a class="mcta__mail" href={`mailto:${SITE.email}`} aria-label={`Email ${SITE.email}`}><Icon name="envelope-simple" size={20} /></a>
+        </div>
+      )
+    }
     <div class="grain" aria-hidden="true"></div>
     <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__label"></div></div>
     <script>
       import '../scripts/app';
+      const bar = document.querySelector<HTMLElement>('[data-mcta]');
+      if (bar) {
+        let raf = 0;
+        const tick = () => {
+          raf = 0;
+          const y = scrollY, left = document.documentElement.scrollHeight - y - innerHeight;
+          bar.classList.toggle('is-on', y > innerHeight * 0.9 && left > innerHeight * 0.8);
+        };
+        addEventListener('scroll', () => (raf ||= requestAnimationFrame(tick)), { passive: true });
+        tick();
+      }
     </script>
+    <style is:global>
+      .mcta { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 85; display: none; gap: 8px; transform: translateY(140%); transition: transform 0.45s var(--ease-out); }
+      .mcta.is-on { transform: none; }
+      .mcta__btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 16px; box-shadow: 0 14px 30px -12px rgba(20, 18, 60, 0.6); }
+      .mcta__mail { width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line-2), 0 14px 30px -14px rgba(20, 18, 60, 0.5); }
+      @media (max-width: 900px) { .mcta { display: flex; } }
+      @media (prefers-reduced-motion: reduce) { .mcta { transition: none; } }
+    </style>
   </body>
 </html>
