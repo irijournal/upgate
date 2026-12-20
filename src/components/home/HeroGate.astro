@@ -1,4 +1,5 @@
 ---
+import H from '../../data/home.json';
 import Icon from '../Icon.astro';
 import Button from '../Button.astro';
 import { SITE } from '../../config/site';
@@ -23,15 +24,11 @@ import { BASE, art } from '../../lib/url';
 
       <div class="hero__content wrap" data-hero-fly="0">
         <span class="pill hero__pill"><span class="dot"></span>{SITE.availability}</span>
-        <h1 id="hero-title" class="hero__h1 balance">
-          Websites &amp; brands <span class="serif">worth stepping into.</span>
-        </h1>
-        <p class="hero__sub">
-          We design and build websites, online stores, web apps and AI&nbsp;assistants that bring you enquiries, for businesses in India and worldwide.
-        </p>
+        <h1 id="hero-title" class="hero__h1 balance" set:html={H.hero.heading} />
+        <p class="hero__sub" set:html={H.hero.sub} />
         <div class="hero__ctas">
-          <Button href="contact/" variant="dark" size="lg" cursor="let's go">Book a free demo</Button>
-          <Button href="work/" variant="ghost" icon="arrow-down-right">See the work</Button>
+          <Button href="contact/" variant="dark" size="lg" cursor="let's go">{H.hero.cta}</Button>
+          <Button href="work/" variant="ghost" icon="arrow-down-right">{H.hero.cta2}</Button>
         </div>
       </div>
 
@@ -40,13 +37,9 @@ import { BASE, art } from '../../lib/url';
       <p class="hero__drag hand" data-hero-fly="0" aria-hidden="true">← drag me</p>
 
       <div class="hero__inside" data-hero-inside>
-        <span class="eyebrow">Through the window · after Van Gogh</span>
-        <p class="hero__statement balance">
-          <span class="serif">Welcome to the other side.</span><br />Where good ideas go up.
-        </p>
-        <p class="hero__statement-sub pretty">
-          Websites, brands, online stores, web apps and AI tools. Designed with taste, built properly, made to be remembered.
-        </p>
+        <span class="eyebrow">{H.hero.windowEyebrow}</span>
+        <p class="hero__statement balance" set:html={H.hero.statement} />
+        <p class="hero__statement-sub pretty" set:html={H.hero.statementSub} />
       </div>
     </div>
   </div>

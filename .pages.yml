@@ -5,6 +5,239 @@ media:
   output: /media
 
 content:
+  - name: home
+    label: Home page
+    type: file
+    path: src/data/home.json
+    description: 'Every heading and line on the home page. Headings can wrap words in <span class="serif">…</span> to set them in the italic serif.'
+    fields:
+      - name: seo
+        label: Google title and description
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: description, label: Description, type: text }
+      - name: hero
+        label: Hero (the window)
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: sub, label: Line under the heading, type: text }
+          - { name: cta, label: Main button, type: string }
+          - { name: cta2, label: Second button, type: string }
+          - { name: windowEyebrow, label: Small label inside the window, type: string }
+          - { name: statement, label: Big line inside the window, type: string }
+          - { name: statementSub, label: Line under it, type: text }
+      - name: proof
+        label: Numbers strip
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lead, label: Text, type: text }
+      - name: intro
+        label: Studio intro
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: lines, label: Big sentence (a sticker sits between each piece), type: string, list: true }
+      - name: services
+        label: Services section
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lead, label: Text, type: text }
+      - name: work
+        label: Concept work (TV)
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lead, label: Text, type: text, description: '{count} becomes the number of concept brands.' }
+          - { name: badge, label: Badge, type: string }
+          - { name: honest, label: Line next to the badge, type: string }
+      - name: collection
+        label: Museum dome
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lead, label: Text, type: text }
+      - name: brandwall
+        label: Brand wall
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+      - name: capsule
+        label: Capsule (studio pharmacy)
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lead, label: Text, type: text }
+      - name: process
+        label: Process
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - name: steps
+            label: Steps
+            type: object
+            list: true
+            fields:
+              - { name: key, label: Step name, type: string }
+              - { name: emoji, label: Sticker, type: string }
+              - { name: time, label: When, type: string }
+              - { name: text, label: What happens, type: text }
+              - { name: out, label: What you get, type: string, list: true }
+      - name: promises
+        label: Promises
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lead, label: Text, type: text }
+          - name: cards
+            label: Cards
+            type: object
+            list: true
+            fields:
+              - { name: n, label: Number, type: string }
+              - { name: title, label: Promise, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: emoji, label: Sticker, type: string }
+              - { name: bg, label: Card colour, type: string }
+              - { name: fg, label: Text colour, type: string }
+      - name: lookout
+        label: The lookout (3D man on the cliff)
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lead, label: Text, type: text }
+          - { name: say, label: What the man says when he turns round, type: string }
+      - name: playground
+        label: Sticker playground
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lead, label: Text, type: text }
+      - name: kind
+        label: Kind words
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading when there are testimonials, type: string }
+          - { name: emptyHeading, label: Heading while there are none yet, type: string }
+      - name: tools
+        label: Free tools
+        type: object
+        fields:
+          - { name: auditEyebrow, label: Audit label, type: string }
+          - { name: auditTitle, label: Audit heading, type: string }
+          - { name: planEyebrow, label: Planner label, type: string }
+          - { name: planTitle, label: Planner heading, type: string }
+      - { name: faqTitle, label: FAQ heading, type: string }
+
+  - name: services
+    label: Services
+    type: file
+    path: src/data/services.json
+    fields:
+      - name: items
+        label: Services
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: Page address, type: string, required: true, description: 'Changing it changes the page URL.' }
+          - { name: name, label: Name, type: string, required: true }
+          - { name: short, label: One-line pitch, type: text }
+          - { name: emoji, label: Sticker, type: string }
+          - { name: color, label: Colour, type: string }
+          - { name: timeline, label: Typical timeline, type: string }
+          - name: seo
+            label: Google
+            type: object
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: description, label: Description, type: text }
+              - { name: h1, label: Page heading, type: string }
+          - { name: intro, label: Intro, type: text }
+          - { name: forWho, label: Who it is for, type: string, list: true }
+          - { name: problems, label: Problems it solves, type: string, list: true }
+          - { name: deliverables, label: What you get, type: string, list: true }
+          - name: process
+            label: Process
+            type: object
+            list: true
+            fields:
+              - { name: step, label: Step, type: string }
+              - { name: text, label: What happens, type: text }
+          - { name: stack, label: Tools we use, type: string, list: true }
+          - name: faqs
+            label: FAQs
+            type: object
+            list: true
+            fields:
+              - { name: q, label: Question, type: string }
+              - { name: a, label: Answer, type: text }
+          - { name: related, label: Related services (page addresses), type: string, list: true }
+
+  - name: work
+    label: Concept brands
+    type: file
+    path: src/data/work.json
+    description: 'Brands we invented to show our range. They are always labelled as concepts. Real client work goes in with "Concept" switched off.'
+    fields:
+      - name: items
+        label: Brands
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: Page address, type: string, required: true }
+          - { name: concept, label: Concept project, type: boolean, default: true }
+          - { name: name, label: Name, type: string, required: true }
+          - { name: tagline, label: Tagline, type: string }
+          - { name: industry, label: Industry, type: string }
+          - { name: place, label: Place, type: string }
+          - { name: year, label: Year, type: string }
+          - { name: services, label: Services (page addresses), type: string, list: true }
+          - { name: emoji, label: Main sticker, type: string }
+          - { name: emojis, label: More stickers, type: string, list: true }
+          - name: palette
+            label: Palette
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Colour name, type: string }
+              - { name: hex, label: Hex, type: string }
+          - { name: ink, label: Text colour, type: string }
+          - { name: bg, label: Background colour, type: string }
+          - { name: accent, label: Accent colour, type: string }
+          - name: fonts
+            label: Fonts
+            type: object
+            fields:
+              - { name: display, label: Headings, type: string }
+              - { name: text, label: Body, type: string }
+          - { name: summary, label: Summary, type: text }
+          - { name: challenge, label: The challenge, type: text }
+          - { name: approach, label: Our approach, type: text, list: true }
+          - { name: direction, label: Creative direction, type: text }
+          - name: experience
+            label: The experience
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: build, label: How it is built, type: string, list: true }
+          - { name: deliverables, label: Deliverables, type: string, list: true }
+          - { name: measure, label: What we would measure, type: string, list: true }
+
   - name: journal
     label: Journal
     type: collection
@@ -307,3 +540,130 @@ content:
       - name: bingSiteVerification
         label: Bing Webmaster code
         type: string
+
+  - name: demos
+    label: Concept demo extras
+    type: file
+    path: src/data/demo-more.json
+    description: 'How it works, FAQ, closing call to action and footer for each concept demo. Every brand is fictional; keep emails on the .example domain.'
+    fields:
+      - name: items
+        label: Demos
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: Demo (brand page address), type: string, required: true }
+          - { name: howKick, label: How-it-works label, type: string }
+          - { name: howTitle, label: How-it-works heading, type: string }
+          - name: steps
+            label: Steps
+            type: object
+            list: true
+            fields:
+              - { name: t, label: Step, type: string }
+              - { name: d, label: Text, type: text }
+          - name: faqs
+            label: FAQs
+            type: object
+            list: true
+            fields:
+              - { name: q, label: Question, type: string }
+              - { name: a, label: Answer, type: text }
+          - name: cta
+            label: Closing call to action
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: button, label: Button, type: string }
+              - { name: href, label: Button link, type: string }
+          - { name: blurb, label: Footer blurb, type: text }
+          - name: cols
+            label: Footer columns
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: links, label: Links, type: string, list: true }
+          - name: contact
+            label: Footer contact
+            type: object
+            fields:
+              - { name: email, label: Email (.example only), type: string }
+              - { name: place, label: Place, type: string }
+              - { name: hours, label: Hours, type: string }
+          - name: social
+            label: Social icons
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: Icon, type: string }
+              - { name: label, label: Label, type: string }
+
+  - name: planner
+    label: Project planner
+    type: file
+    path: src/data/planner.json
+    fields:
+      - { name: goals, label: Goals, type: string, list: true }
+      - name: scopes
+        label: Sizes
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Id, type: string }
+          - { name: label, label: Name, type: string }
+          - { name: note, label: Note, type: string }
+      - name: features
+        label: Extras
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Id, type: string }
+          - { name: label, label: Name, type: string }
+      - { name: timings, label: Timings, type: string, list: true }
+
+  - name: chat
+    label: Chat assistant (Udaan)
+    type: file
+    path: src/data/chat.json
+    description: 'What Udaan says. Keys are the words that trigger an answer. {reply} becomes the reply promise and {email} the studio email.'
+    fields:
+      - { name: start, label: First suggestion chips, type: string, list: true }
+      - name: pages
+        label: Hello on special pages
+        type: object
+        list: true
+        fields:
+          - { name: page, label: Page, type: string }
+          - { name: hello, label: First message, type: text }
+          - { name: chips, label: Chips, type: string, list: true }
+      - name: intents
+        label: Answers
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Id, type: string, required: true }
+          - { name: label, label: Chip label, type: string }
+          - { name: keys, label: Trigger words, type: string, list: true }
+          - { name: en, label: Answer, type: text }
+          - { name: hi, label: Answer in Hinglish, type: text }
+          - { name: chips, label: Follow-up chips, type: string, list: true }
+      - name: faqIntents
+        label: Answers taken from the FAQs
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Id, type: string }
+          - { name: needle, label: Words in the FAQ question, type: string }
+          - { name: label, label: Chip label, type: string }
+          - { name: keys, label: Trigger words, type: string, list: true }
+      - name: services
+        label: Services in the chat
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: Service page address, type: string }
+          - { name: chip, label: Short name for the quote chips, type: string }
+          - { name: keys, label: Trigger words, type: string, list: true }
+      - { name: hinglish, label: Words that mean the visitor writes Hinglish, type: string, list: true }

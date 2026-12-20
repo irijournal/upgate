@@ -1,4 +1,5 @@
 ---
+import H from '../../data/home.json';
 import '../../styles/brand-fonts.css';
 import { PROJECTS } from '../../data/work';
 import { fontStack } from '../../lib/brand-fonts';
@@ -25,7 +26,7 @@ const treat: Record<string, string> = {
 <section class="wall section" aria-labelledby="wall-title">
   <div class="wrap">
     <div class="wall__head">
-      <h2 id="wall-title" class="display display--md" data-split>In good <span class="serif">(imaginary)</span> company.</h2>
+      <h2 id="wall-title" class="display display--md" data-split set:html={H.brandwall.heading} />
       <p class="wall__note">
         <span class="hand">the fine print ↓</span>
         These are concept brands we made up from scratch: names, logos, websites and all. Your logo could be the first real one on this wall.

@@ -1,50 +1,15 @@
 ---
+import H from '../../data/home.json';
 import { emoji } from '../../lib/url';
 
-const steps = [
-  {
-    key: 'Listen',
-    emoji: 'ear',
-    time: 'Week 0',
-    text: 'A friendly 30–45 minute call. We ask about your business, your customers and what a great enquiry looks like. Then we send a written plan and proposal.',
-    out: ['Discovery call', 'Goals & audience notes', 'Written proposal'],
-  },
-  {
-    key: 'Shape',
-    emoji: 'pencil',
-    time: 'Week 1–2',
-    text: 'We map the pages, write the key messages and design the look on real content. You review clickable designs on desktop and mobile, not static PDFs.',
-    out: ['Sitemap & wireframes', 'Visual direction', 'Clickable prototype'],
-  },
-  {
-    key: 'Build',
-    emoji: 'tools',
-    time: 'Week 2–5',
-    text: 'Hand-coded, fast and accessible. Every Friday you get a live link to click around and leave comments.',
-    out: ['Weekly live preview', 'SEO & analytics setup', 'Forms wired to your inbox'],
-  },
-  {
-    key: 'Launch',
-    emoji: 'rocket',
-    time: 'Launch week',
-    text: 'We test on real phones, connect your domain, submit to Google and hand over every login. Then a recorded walkthrough so your team can edit with confidence.',
-    out: ['QA on real devices', 'Domain & Search Console', 'Training video'],
-  },
-  {
-    key: 'Grow',
-    emoji: 'seedling',
-    time: 'Every month',
-    text: 'Launch is the start. On a care plan we keep things fast and secure, publish SEO content and improve what the numbers say needs improving.',
-    out: ['Updates & backups', 'Monthly report', 'Small improvements'],
-  },
-];
+const steps = H.process.steps;
 ---
 
 <section class="proc section lav" aria-labelledby="proc-title" data-process>
   <div class="wrap">
     <div class="proc__head">
-      <span class="eyebrow">How we work</span>
-      <h2 id="proc-title" class="h2" data-split>A calm process, <span class="serif">start to launch</span></h2>
+      <span class="eyebrow">{H.process.eyebrow}</span>
+      <h2 id="proc-title" class="h2" data-split set:html={H.process.heading} />
     </div>
 
     <div class="proc__tabs" role="tablist" aria-label="Process steps">

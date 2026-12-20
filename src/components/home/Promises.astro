@@ -1,57 +1,17 @@
 ---
+import H from '../../data/home.json';
 /** WHY UPGATE — honest promises as cards that stack on top of each other while you scroll (depth). */
 import Sticker from '../Sticker.astro';
 
-const cards = [
-  {
-    n: '01',
-    title: 'Senior hands, start to finish',
-    text: 'The people on your first call are the people who design and build your project. No hand-offs to a junior team you never meet.',
-    emoji: 'handshake',
-    bg: 'var(--p-light)',
-    fg: 'var(--ink)',
-  },
-  {
-    n: '02',
-    title: 'Demo first, weekly demos after',
-    text: 'You see real work on a free demo call before anything is decided. Once we start, a live link every week, so you always know where things stand.',
-    emoji: 'receipt',
-    bg: 'var(--mustard)',
-    fg: 'var(--ink)',
-  },
-  {
-    n: '03',
-    title: 'Fast by default',
-    text: 'Performance budgets, clean code and technical SEO are part of every build, so Google and your visitors on 4G are both happy.',
-    emoji: 'zap',
-    bg: 'var(--coral)',
-    fg: '#fff',
-  },
-  {
-    n: '04',
-    title: 'It’s all in your name',
-    text: 'Domain, hosting, code, design files and logins. If you ever leave, you take all of it with you.',
-    emoji: 'key',
-    bg: 'var(--sage)',
-    fg: '#fff',
-  },
-  {
-    n: '05',
-    title: 'We stay after launch',
-    text: 'Optional care plans for updates, backups, content and monthly improvements. Websites are gardens, not statues.',
-    emoji: 'potted-plant',
-    bg: 'var(--ink)',
-    fg: 'var(--p-xlight)',
-  },
-];
+const cards = H.promises.cards;
 ---
 
 <section class="why section" aria-labelledby="why-title">
   <div class="wrap why__wrap">
     <div class="why__intro">
-      <span class="eyebrow">Why Upgate</span>
-      <h2 id="why-title" class="h2" data-split>Five promises <span class="serif">we put in writing</span></h2>
-      <p class="lead">These go into every proposal we send.</p>
+      <span class="eyebrow">{H.promises.eyebrow}</span>
+      <h2 id="why-title" class="h2" data-split set:html={H.promises.heading} />
+      <p class="lead" set:html={H.promises.lead} />
       <p class="hand why__scribble" aria-hidden="true">keep scrolling, they stack ↓</p>
     </div>
 

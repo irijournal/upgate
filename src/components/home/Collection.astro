@@ -1,4 +1,5 @@
 ---
+import H from '../../data/home.json';
 /** "The museum we work in" — a drag-to-explore dome of public-domain artworks (React Bits DomeGallery). */
 import DomeGallery from '../reactbits/DomeGallery';
 import { ART } from '../../data/art';
@@ -9,10 +10,10 @@ const images = ART.map((a) => ({ src: art(a.key, 'm'), alt: `${a.title}, ${a.art
 <section class="coll dark" id="collection" aria-labelledby="coll-title">
   <div class="wrap coll__head">
     <div>
-      <span class="eyebrow">The Upgate collection</span>
-      <h2 id="coll-title" class="h2" data-split>The museum <span class="serif">we work in.</span></h2>
+      <span class="eyebrow">{H.collection.eyebrow}</span>
+      <h2 id="coll-title" class="h2" data-split set:html={H.collection.heading} />
     </div>
-    <p class="lead">We borrow from six centuries of image-making: Vermeer’s light, Hokusai’s rhythm, Mondrian’s grid. <b>Drag the dome.</b> Click a work to look closer.</p>
+    <p class="lead" set:html={H.collection.lead} />
   </div>
   <div class="coll__dome" data-cursor="drag">
     <DomeGallery client:only="react" images={images} grayscale={false} overlayBlurColor="#1c194e" imageBorderRadius="3px" openedImageBorderRadius="4px" openedImageWidth="min(560px, 82vw)" openedImageHeight="min(560px, 72vh)" fit={0.62} minRadius={520} segments={30} dragDampening={2.4} />

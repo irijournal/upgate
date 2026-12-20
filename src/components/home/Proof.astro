@@ -1,4 +1,5 @@
 ---
+import H from '../../data/home.json';
 /**
  * Why trust us: real numbers and client logos when there are some (edit them in Pages CMS → "Proof"),
  * otherwise plain facts about the studio and the tools we build with. Never invented numbers.
@@ -35,9 +36,9 @@ const src = (p: string) => (/^https?:/.test(p) ? p : url(p.replace(/^\//, '')));
 <section class="proof" aria-labelledby="proof-title">
   <div class="wrap proof__wrap">
     <div class="proof__head">
-      <span class="eyebrow">So far</span>
-      <h2 id="proof-title" class="proof__title">What we’ve built <span class="serif">so far.</span></h2>
-      <p class="proof__lead">A free demo before you decide, a fixed quote in writing, a live progress link every week, and everything in your name.</p>
+      <span class="eyebrow">{H.proof.eyebrow}</span>
+      <h2 id="proof-title" class="proof__title" set:html={H.proof.heading} />
+      <p class="proof__lead" set:html={H.proof.lead} />
     </div>
     <ul class="proof__stats" role="list">
       {stats.map((s) => (<li data-reveal><b>{s.value}</b><span>{s.label}</span></li>))}

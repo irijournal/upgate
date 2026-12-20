@@ -1,4 +1,5 @@
 ---
+import H from '../../data/home.json';
 import { url } from '../../lib/url';
 import Sticker from '../Sticker.astro';
 import Button from '../Button.astro';
@@ -8,11 +9,11 @@ import { SITE } from '../../config/site';
 
 <section class="kind section" aria-labelledby="kind-title">
   <div class="wrap">
-    <span class="eyebrow">Kind words</span>
+    <span class="eyebrow">{H.kind.eyebrow}</span>
     {
       TESTIMONIALS.length ? (
         <>
-          <h2 id="kind-title" class="h2 kind__title" data-split>What clients <span class="serif">say</span></h2>
+          <h2 id="kind-title" class="h2 kind__title" data-split set:html={H.kind.heading} />
           <ul class="kind__grid" role="list">
             {TESTIMONIALS.map((t) => (
               <li class="quote card" data-reveal>
@@ -25,9 +26,7 @@ import { SITE } from '../../config/site';
         </>
       ) : (
         <div class="kind__empty">
-          <h2 id="kind-title" class="h2 kind__title" data-split>
-            No fake reviews. <span class="serif">Just promises we keep.</span>
-          </h2>
+          <h2 id="kind-title" class="h2 kind__title" data-split set:html={H.kind.emptyHeading} />
           <div class="kind__cards">
             <figure class="slot card" data-reveal>
               <span class="slot__q" aria-hidden="true">“</span>

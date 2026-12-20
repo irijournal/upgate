@@ -1,4 +1,5 @@
 ---
+import H from '../../data/home.json';
 /**
  * UPGATE TV — an arch-shaped retro television that plays our concept work.
  * Channel buttons / knob / arrow keys switch projects with a burst of static;
@@ -27,20 +28,19 @@ const channels = PROJECTS.map((p, i) => ({
   href: url(`work/${p.slug}/`),
 }));
 const first = channels[0];
+const workLead = H.work.lead.replace('{count}', String(channels.length));
 ---
 
 <section class="tvs dark section" id="work" aria-labelledby="tv-title" data-gate-viewer>
   <div class="wrap">
     <div class="tvs__head">
       <div>
-        <span class="eyebrow">Concept work</span>
-        <h2 id="tv-title" class="h2 tvs__title" data-split>Tune into <span class="serif">the work</span></h2>
+        <span class="eyebrow">{H.work.eyebrow}</span>
+        <h2 id="tv-title" class="h2 tvs__title" data-split set:html={H.work.heading} />
       </div>
       <div class="tvs__aside">
-        <p class="lead">
-          {channels.length} brands we dreamed up and built end to end. Each one is a working website you can play with.
-        </p>
-        <p class="tvs__honest"><span class="concept-badge">Concept projects</span> Brands we invented to show our range. Client stories are on the way.</p>
+        <p class="lead" set:html={workLead} />
+        <p class="tvs__honest"><span class="concept-badge">{H.work.badge}</span> {H.work.honest}</p>
       </div>
     </div>
 

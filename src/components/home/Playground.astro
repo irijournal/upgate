@@ -1,4 +1,5 @@
 ---
+import H from '../../data/home.json';
 import Button from '../Button.astro';
 import { emoji } from '../../lib/url';
 
@@ -14,10 +15,10 @@ const stickers = [
   <div class="wrap">
     <div class="play__head">
       <div>
-        <span class="eyebrow">Creativity break</span>
-        <h2 id="play-title" class="h2" data-split>Go on, <span class="serif">throw things.</span></h2>
+        <span class="eyebrow">{H.playground.eyebrow}</span>
+        <h2 id="play-title" class="h2" data-split set:html={H.playground.heading} />
       </div>
-      <p class="lead">Every sticker here is something we make. Drag them, toss them, stack them. We do this between meetings too.</p>
+      <p class="lead" set:html={H.playground.lead} />
     </div>
 
     <div class="play__box" data-playground>

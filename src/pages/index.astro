@@ -17,6 +17,7 @@ import Tools from '../components/home/Tools.astro';
 import Faq from '../components/Faq.astro';
 import CtaBig from '../components/CtaBig.astro';
 import { SITE } from '../config/site';
+import H from '../data/home.json';
 import { FAQS } from '../data/faqs';
 import { faqSchema } from '../lib/schema';
 
@@ -24,8 +25,8 @@ const homeFaqs = FAQS.slice(0, 7);
 ---
 
 <Base
-  title={`Website Design & Development Company in India — ${SITE.name}`}
-  description="Websites, online stores, web apps, SaaS dashboards and AI assistants for businesses in India and worldwide. Book a free demo call and see what yours could look like."
+  title={`${H.seo.title} — ${SITE.name}`}
+  description={H.seo.description}
   path=""
   schema={[faqSchema(homeFaqs)]}
 >
@@ -39,10 +40,10 @@ const homeFaqs = FAQS.slice(0, 7);
   <Capsule />
   <Process />
   <Promises />
-  <Lookout />
+  <Lookout {...H.lookout} />
   <Playground />
   <KindWords />
   <Tools />
-  <Faq items={homeFaqs} title='Questions, <span class="serif">answered</span>' />
+  <Faq items={homeFaqs} title={H.faqTitle} />
   <CtaBig />
 </Base>

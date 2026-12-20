@@ -1,4 +1,5 @@
 ---
+import H from '../../data/home.json';
 import Sticker from '../Sticker.astro';
 import ImageTrail from '../reactbits/ImageTrail';
 import { ART } from '../../data/art';
@@ -11,12 +12,15 @@ const trail = ART.map((a) => art(a.key, 'm'));
     <ImageTrail client:only="react" items={trail} size={168} aspectRatio={0.8} radius={2} threshold={95} lifetime={0.7} rotation={7} sizeVariance={0.35} exitScale={0.4} />
   </div>
   <div class="wrap intro__wrap">
-    <span class="eyebrow">02 — The studio</span>
+    <span class="eyebrow">{H.intro.eyebrow}</span>
     <h2 id="intro-title" class="intro__text" data-words>
-      Not another digital agency.
-        <Sticker name="palette" size={0} class="inl" rotate={-8} /> We make websites, brands
-        <Sticker name="wave" size={0} class="inl" rotate={10} /> and AI&nbsp;tools people
-        <Sticker name="star" size={0} class="inl" rotate={8} /> remember.
+      <Fragment set:html={H.intro.lines[0]} />
+      <Sticker name="palette" size={0} class="inl" rotate={-8} />
+      <Fragment set:html={H.intro.lines[1]} />
+      <Sticker name="wave" size={0} class="inl" rotate={10} />
+      <Fragment set:html={H.intro.lines[2]} />
+      <Sticker name="star" size={0} class="inl" rotate={8} />
+      <Fragment set:html={H.intro.lines[3]} />
       <Sticker name="rocket" size={0} class="inl" rotate={-14} />
     </h2>
 
