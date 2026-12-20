@@ -1,50 +1,13 @@
 ---
 /**
  * Udaan, the site chat. A small, friendly assistant that lives in the corner.
- * It answers from the site's own knowledge right away (src/data/chat-kb.ts + FAQs + services).
- * If the Apps Script backend has an Anthropic API key (see backend/SETUP.md), questions go to the AI instead.
+ * It answers right away from the site's own content (src/pages/chat-kb.json.ts, loaded on first open),
+ * and its quote helper fills in the contact form in three taps.
+ * If the Apps Script backend has an Anthropic API key (see backend/SETUP.md), what it isn't sure of goes to the AI.
  */
 import Icon from './Icon.astro';
 import Udaan from './Udaan.astro';
 import { SITE } from '../config/site';
-import { SERVICES } from '../data/services';
-import { FAQS } from '../data/faqs';
-import { INTENTS, SERVICE_KEYS, START_CHIPS, HINGLISH } from '../data/chat-kb';
-
-const faq = (needle: string) => FAQS.find((f) => f.q.toLowerCase().includes(needle))?.a;
-const FAQ_INTENTS = [
-  { id: 'payment', needle: 'payment', keys: ['payment', 'payments', 'pay', 'advance', 'upi', 'invoice', 'installment', 'emi', 'milestone'] },
-  { id: 'team', needle: 'work with', keys: ['who will i work', 'who works', 'freelancer', 'outsource', 'team size', 'how many people', 'who will'] },
-  { id: 'after', needle: 'after launch', keys: ['after launch', 'after the launch', 'post launch', 'once it is live', 'after it goes live'] },
-  { id: 'real', needle: 'real clients', keys: ['real clients', 'real client', 'fake', 'are they real', 'concept brands', 'concept projects', 'clients'] },
-];
-const intents = [
-  ...INTENTS.filter((i) => !FAQ_INTENTS.some((f) => f.id === i.id)),
-  ...FAQ_INTENTS.map((f) => {
-    const a = faq(f.needle) ?? INTENTS.find((i) => i.id === f.id)?.en;
-    return a ? { id: f.id, keys: f.keys, en: `${a} [More answers](faq/)` } : null;
-  }).filter(Boolean),
-];
-const services = SERVICES.map((s) => ({
-  id: `svc:${s.slug}`,
-  name: s.name,
-  timeline: s.timeline,
-  keys: [s.name.toLowerCase(), ...(SERVICE_KEYS[s.slug] ?? [])],
-  en: `${s.short} [More about ${s.name.toLowerCase()}](services/${s.slug}/)`,
-  slug: s.slug,
-}));
-const kb = {
-  intents,
-  services,
-  start: START_CHIPS,
-  hinglish: HINGLISH,
-  email: SITE.email,
-  fallback: {
-    en: `Hmm, I’m not sure about that one. The team will know: [write to us](contact/) or email ${SITE.email}.`,
-    hi: `Hmm, ye mujhe pakka nahi pata. Team bata degi: [yahan likhiye](contact/) ya ${SITE.email} pe mail kijiye.`,
-  },
-};
-const json = JSON.stringify(kb).replace(/</g, '\\u003c');
 ---
 
 <div class="cb" data-chat data-endpoint={SITE.formsEndpoint || undefined}>
@@ -64,6 +27,7 @@ const json = JSON.stringify(kb).replace(/</g, '\\u003c');
         <p class="cb-title" id="cb-title">Udaan</p>
         <p class="cb-sub">the little plane from Upgate</p>
       </div>
+      <button class="cb-x" type="button" aria-label="Start over" title="Start over" data-chat-reset><Icon name="arrow-counter-clockwise" size={17} /></button>
       <button class="cb-x" type="button" aria-label="Close chat" data-chat-close><Icon name="x" size={18} /></button>
     </header>
     <div class="cb-log" data-chat-log aria-live="polite" data-lenis-prevent></div>
@@ -75,7 +39,6 @@ const json = JSON.stringify(kb).replace(/</g, '\\u003c');
     </form>
   </section>
 
-  <script type="application/json" data-chat-kb set:html={json} />
 </div>
 
 <script>
@@ -149,6 +112,9 @@ const json = JSON.stringify(kb).replace(/</g, '\\u003c');
   .cb-chips:empty { display: none; }
   .cb-chip { border: 0; padding: 8px 12px; border-radius: 999px; background: #fff; color: var(--ink); font: 600 13.5px/1.1 var(--f-sans); box-shadow: inset 0 0 0 1px var(--line-2); cursor: pointer; transition: background 0.2s, box-shadow 0.2s; }
   .cb-chip:hover { background: #efe9fb; box-shadow: inset 0 0 0 1px rgba(109, 75, 195, 0.4); }
+  .cb-chip--go { background: var(--ink); color: #fff; box-shadow: none; }
+  .cb-chip--go:hover { background: #3a2380; box-shadow: none; }
+  .cb-chip--ghost { background: transparent; color: #5a5878; box-shadow: inset 0 0 0 1px var(--line-2); font-weight: 500; }
 
   .cb-form { display: flex; gap: 8px; padding: 10px 12px 12px; background: #fff; border-top: 1px solid var(--line-2); }
   .cb-form input { flex: 1; min-width: 0; padding: 12px 16px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--paper); color: var(--ink); font: 400 16px/1.2 var(--f-sans); outline: none; }
