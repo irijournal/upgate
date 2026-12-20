@@ -1,0 +1,173 @@
+---
+/**
+ * Udaan, the site chat. A small, friendly assistant that lives in the corner.
+ * It answers from the site's own knowledge right away (src/data/chat-kb.ts + FAQs + services).
+ * If the Apps Script backend has an Anthropic API key (see backend/SETUP.md), questions go to the AI instead.
+ */
+import Icon from './Icon.astro';
+import Udaan from './Udaan.astro';
+import { SITE } from '../config/site';
+import { SERVICES } from '../data/services';
+import { FAQS } from '../data/faqs';
+import { INTENTS, SERVICE_KEYS, START_CHIPS, HINGLISH } from '../data/chat-kb';
+
+const faq = (needle: string) => FAQS.find((f) => f.q.toLowerCase().includes(needle))?.a;
+const FAQ_INTENTS = [
+  { id: 'payment', needle: 'payment', keys: ['payment', 'payments', 'pay', 'advance', 'upi', 'invoice', 'installment', 'emi', 'milestone'] },
+  { id: 'team', needle: 'work with', keys: ['who will i work', 'who works', 'freelancer', 'outsource', 'team size', 'how many people', 'who will'] },
+  { id: 'after', needle: 'after launch', keys: ['after launch', 'after the launch', 'post launch', 'once it is live', 'after it goes live'] },
+  { id: 'real', needle: 'real clients', keys: ['real clients', 'real client', 'fake', 'are they real', 'concept brands', 'concept projects', 'clients'] },
+];
+const intents = [
+  ...INTENTS.filter((i) => !FAQ_INTENTS.some((f) => f.id === i.id)),
+  ...FAQ_INTENTS.map((f) => {
+    const a = faq(f.needle) ?? INTENTS.find((i) => i.id === f.id)?.en;
+    return a ? { id: f.id, keys: f.keys, en: `${a} [More answers](faq/)` } : null;
+  }).filter(Boolean),
+];
+const services = SERVICES.map((s) => ({
+  id: `svc:${s.slug}`,
+  name: s.name,
+  timeline: s.timeline,
+  keys: [s.name.toLowerCase(), ...(SERVICE_KEYS[s.slug] ?? [])],
+  en: `${s.short} [More about ${s.name.toLowerCase()}](services/${s.slug}/)`,
+  slug: s.slug,
+}));
+const kb = {
+  intents,
+  services,
+  start: START_CHIPS,
+  hinglish: HINGLISH,
+  email: SITE.email,
+  fallback: {
+    en: `Hmm, I’m not sure about that one. The team will know: [write to us](contact/) or email ${SITE.email}.`,
+    hi: `Hmm, ye mujhe pakka nahi pata. Team bata degi: [yahan likhiye](contact/) ya ${SITE.email} pe mail kijiye.`,
+  },
+};
+const json = JSON.stringify(kb).replace(/</g, '\\u003c');
+---
+
+<div class="cb" data-chat data-endpoint={SITE.formsEndpoint || undefined}>
+  <p class="cb-teaser" data-chat-teaser>
+    <button type="button" class="cb-teaser__msg" data-chat-open>Hi! Got a project in mind?</button>
+    <button type="button" class="cb-teaser__x" aria-label="Hide message" data-chat-teaser-x><Icon name="x" size={12} /></button>
+  </p>
+
+  <button class="cb-fab" type="button" aria-label="Chat with Udaan" aria-expanded="false" aria-controls="cb-panel" data-chat-toggle>
+    <Udaan id="ud-fab" size={52} />
+  </button>
+
+  <section class="cb-panel" id="cb-panel" role="dialog" aria-labelledby="cb-title" data-chat-panel data-lenis-prevent>
+    <header class="cb-head">
+      <span class="cb-ava" data-chat-ava><Udaan id="ud-head" size={42} /></span>
+      <div class="cb-head__txt">
+        <p class="cb-title" id="cb-title">Udaan</p>
+        <p class="cb-sub">the little plane from Upgate</p>
+      </div>
+      <button class="cb-x" type="button" aria-label="Close chat" data-chat-close><Icon name="x" size={18} /></button>
+    </header>
+    <div class="cb-log" data-chat-log aria-live="polite" data-lenis-prevent></div>
+    <div class="cb-chips" data-chat-chips></div>
+    <form class="cb-form" data-chat-form>
+      <label class="sr-only" for="cb-input">Your message</label>
+      <input id="cb-input" name="q" type="text" autocomplete="off" maxlength="500" placeholder="Ask about websites, stores, apps…" />
+      <button type="submit" aria-label="Send"><Icon name="paper-plane-tilt" weight="fill" size={20} /></button>
+    </form>
+  </section>
+
+  <script type="application/json" data-chat-kb set:html={json} />
+</div>
+
+<script>
+  import '../scripts/chat';
+</script>
+
+<style is:global>
+  .cb { --cb-gap: 18px; font-family: var(--f-sans); }
+  .udaan { display: block; overflow: visible; }
+  .udaan__eyes { transform-box: fill-box; transform-origin: center; animation: ud-blink 5s infinite; }
+  .udaan__pupils { transition: transform 0.25s ease-out; }
+  @keyframes ud-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.1); } }
+  @keyframes ud-bob { 0%, 100% { transform: translateY(1px) rotate(-4deg); } 50% { transform: translateY(-3px) rotate(4deg); } }
+
+  .cb-fab {
+    position: fixed; right: var(--cb-gap); bottom: calc(var(--cb-gap) + env(safe-area-inset-bottom)); z-index: 90;
+    width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; border: 0; cursor: pointer;
+    background: #fff; box-shadow: 0 0 0 1px var(--line-2), 0 18px 40px -16px rgba(28, 25, 78, 0.55);
+    transition: transform 0.35s var(--ease-out), bottom 0.45s var(--ease-out), box-shadow 0.3s;
+  }
+  .cb-fab .udaan { animation: ud-bob 3.4s ease-in-out infinite; }
+  .cb-fab:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 0 0 1px var(--line-2), 0 0 0 6px rgba(109, 75, 195, 0.14), 0 22px 44px -16px rgba(28, 25, 78, 0.6); }
+  .cb-fab:hover .udaan { animation-duration: 1.3s; }
+  .cb-fab:focus-visible, .cb-x:focus-visible, .cb-chip:focus-visible, .cb-form button:focus-visible, .cb-teaser button:focus-visible { outline: 3px solid var(--p); outline-offset: 3px; }
+  .cb.is-open .cb-fab { transform: scale(0.92); }
+
+  .cb-teaser {
+    position: fixed; right: calc(var(--cb-gap) + 76px); bottom: calc(var(--cb-gap) + 14px + env(safe-area-inset-bottom)); z-index: 89; margin: 0;
+    display: flex; align-items: center; gap: 2px; padding: 4px 4px 4px 2px; border-radius: 18px 18px 4px 18px; background: #fff;
+    box-shadow: 0 0 0 1px var(--line-2), 0 16px 34px -18px rgba(28, 25, 78, 0.5);
+    opacity: 0; transform: translateY(8px) scale(0.96); transform-origin: 100% 100%; pointer-events: none; visibility: hidden;
+    transition: opacity 0.35s, transform 0.45s var(--ease-out), visibility 0.35s, bottom 0.45s var(--ease-out);
+  }
+  .cb-teaser.is-on { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+  .cb-teaser__msg { border: 0; background: none; padding: 8px 6px 8px 12px; font: 600 14.5px/1.2 var(--f-sans); color: var(--ink); cursor: pointer; }
+  .cb-teaser__x { border: 0; background: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); cursor: pointer; }
+  .cb-teaser__x:hover { background: var(--paper); }
+
+  .cb-panel {
+    position: fixed; right: var(--cb-gap); bottom: calc(var(--cb-gap) + 76px + env(safe-area-inset-bottom)); z-index: 95;
+    width: min(384px, calc(100vw - 24px)); height: min(590px, calc(100dvh - 120px));
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; overflow: hidden; border-radius: 26px; background: var(--paper);
+    box-shadow: 0 0 0 1px var(--line-2), 0 40px 90px -30px rgba(28, 25, 78, 0.6);
+    opacity: 0; visibility: hidden; transform: translateY(14px) scale(0.97); transform-origin: 100% 100%; pointer-events: none;
+    transition: opacity 0.3s, transform 0.45s var(--ease-out), visibility 0.3s;
+  }
+  .cb.is-open .cb-panel { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+  .cb-head { display: flex; align-items: center; gap: 12px; padding: 14px 12px 14px 14px; color: #fff; background: linear-gradient(135deg, #1c194e, #3a2380 70%, #5535a8); }
+  .cb-ava { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18); }
+  .cb-head__txt { flex: 1; min-width: 0; }
+  .cb-title { margin: 0; font: 400 22px/1 var(--f-display); letter-spacing: -0.01em; }
+  .cb-sub { margin: 4px 0 0; font-size: 13px; opacity: 0.75; }
+  .cb-x { width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.12); color: #fff; cursor: pointer; }
+  .cb-x:hover { background: rgba(255, 255, 255, 0.22); }
+
+  .cb-log { overflow-y: auto; overscroll-behavior: contain; padding: 16px 14px 8px; display: flex; flex-direction: column; gap: 10px; }
+  .cb-row { display: flex; align-items: flex-end; gap: 8px; max-width: 100%; }
+  .cb-row--user { justify-content: flex-end; }
+  .cb-mini { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--line-2); }
+  .cb-msg { max-width: 82%; padding: 10px 14px; font-size: 15px; line-height: 1.45; color: var(--ink); background: #fff; border-radius: 18px 18px 18px 6px; box-shadow: 0 0 0 1px var(--line-2); white-space: pre-line; overflow-wrap: anywhere; animation: cb-in 0.35s var(--ease-out) both; }
+  .cb-row--user .cb-msg { color: #fff; background: var(--ink); border-radius: 18px 18px 6px 18px; box-shadow: none; }
+  .cb-msg a { color: var(--p2); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  @keyframes cb-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .cb-typing { display: inline-flex; gap: 4px; padding: 14px 16px; }
+  .cb-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--p); opacity: 0.35; animation: cb-dot 1s infinite; }
+  .cb-typing i:nth-child(2) { animation-delay: 0.15s; }
+  .cb-typing i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes cb-dot { 0%, 100% { opacity: 0.35; transform: none; } 40% { opacity: 1; transform: translateY(-4px); } }
+
+  .cb-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 14px 10px; }
+  .cb-chips:empty { display: none; }
+  .cb-chip { border: 0; padding: 8px 12px; border-radius: 999px; background: #fff; color: var(--ink); font: 600 13.5px/1.1 var(--f-sans); box-shadow: inset 0 0 0 1px var(--line-2); cursor: pointer; transition: background 0.2s, box-shadow 0.2s; }
+  .cb-chip:hover { background: #efe9fb; box-shadow: inset 0 0 0 1px rgba(109, 75, 195, 0.4); }
+
+  .cb-form { display: flex; gap: 8px; padding: 10px 12px 12px; background: #fff; border-top: 1px solid var(--line-2); }
+  .cb-form input { flex: 1; min-width: 0; padding: 12px 16px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--paper); color: var(--ink); font: 400 16px/1.2 var(--f-sans); outline: none; }
+  .cb-form input:focus { border-color: var(--p); box-shadow: 0 0 0 3px rgba(109, 75, 195, 0.15); }
+  .cb-form button { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--ink); color: #fff; cursor: pointer; transition: transform 0.25s var(--ease-out), background 0.2s; }
+  .cb-form button:hover { background: var(--p2); transform: rotate(-12deg) scale(1.05); }
+
+  @media (max-width: 900px) {
+    .cb { --cb-gap: 14px; }
+    html.mcta-on .cb-fab { bottom: calc(78px + env(safe-area-inset-bottom)); }
+    html.mcta-on .cb-teaser { bottom: calc(92px + env(safe-area-inset-bottom)); }
+    .cb-fab { width: 58px; height: 58px; }
+    .cb-teaser { right: calc(var(--cb-gap) + 68px); }
+  }
+  @media (max-width: 560px) {
+    .cb-panel { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; height: min(80dvh, 640px); border-radius: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .udaan__eyes, .cb-fab .udaan, .cb-msg, .cb-typing i { animation: none !important; }
+  }
+  @media print { .cb { display: none; } }
+</style>

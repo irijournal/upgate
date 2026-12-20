@@ -15,6 +15,7 @@ import Footer from '../components/Footer.astro';
 import { SITE } from '../config/site';
 import { graph, orgGraph } from '../lib/schema';
 import Icon from '../components/Icon.astro';
+import Chat from '../components/Chat.astro';
 import { url } from '../lib/url';
 
 interface Props {
@@ -78,6 +79,7 @@ const mobileCta = !noindex && !/^(contact|thank-you|plan|audit)\//.test(path);
         </div>
       )
     }
+    <Chat />
     <div class="grain" aria-hidden="true"></div>
     <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__label"></div></div>
     <script>
@@ -88,7 +90,9 @@ const mobileCta = !noindex && !/^(contact|thank-you|plan|audit)\//.test(path);
         const tick = () => {
           raf = 0;
           const y = scrollY, left = document.documentElement.scrollHeight - y - innerHeight;
-          bar.classList.toggle('is-on', y > innerHeight * 0.9 && left > innerHeight * 0.8);
+          const on = y > innerHeight * 0.9 && left > innerHeight * 0.8;
+          bar.classList.toggle('is-on', on);
+          document.documentElement.classList.toggle('mcta-on', on);
         };
         addEventListener('scroll', () => (raf ||= requestAnimationFrame(tick)), { passive: true });
         tick();

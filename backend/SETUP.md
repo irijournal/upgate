@@ -43,6 +43,15 @@ In the sheet, change **Status** (New → Replied → Call booked → Quoted → 
 ## Settings (optional)
 Script editor → Project Settings → **Script properties**: `OWNER_EMAIL`, `STUDIO_NAME`, `SITE_URL`, `REPLY_PROMISE`.
 
+## Turn on AI answers in the chat (optional, 5 min)
+The chat bubble (Udaan, the little plane) already answers common questions from the site's own notes. To let it answer anything with AI:
+- [ ] Sign in at <https://platform.claude.com> → **API keys** → create a key (it starts with `sk-ant-`). Add a little credit under **Billing**.
+- [ ] Script editor → Project Settings → **Script properties** → add `ANTHROPIC_API_KEY` = your key. Never put the key in the website code.
+- [ ] Optional: `CHAT_DAILY_LIMIT` (default 300 replies a day) caps the bill. Each visitor also gets at most 30 replies every 6 hours.
+- [ ] Deploy a new version (see below). Make sure `formsEndpoint` is set in the site settings.
+
+If the key is missing, the limit is reached or the AI is slow, the chat quietly falls back to its built-in answers.
+
 ## Changed `Code.gs` later?
 **Deploy → Manage deployments → ✏️ → Version: New version → Deploy.** The URL stays the same.
 
