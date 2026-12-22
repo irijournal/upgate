@@ -7,12 +7,34 @@
  * The key below is public by design; it only proves that the sender controls the site (https://www.indexnow.org).
  * Nothing here can fail a deploy; problems show up as warnings on the run.
  */
+import { Resolver } from 'node:dns/promises';
+
 const KEY = 'ce340348ad67dfc21092955dd4a7ccb5';
 const site = (process.env.SITE || '').replace(/\/?$/, '/');
 const warn = (/** @type {string} */ m) => console.log(`::warning::${m}`);
 const get = (/** @type {string} */ u) => fetch(u, { redirect: 'follow', headers: { 'Cache-Control': 'no-cache' } });
 
+/** What the domain's DNS says, next to what GitHub Pages needs. GitHub issues the https certificate only when these match. */
+async function dns() {
+  const host = new URL(site).host;
+  if (host.endsWith('.github.io')) return;
+  const r = new Resolver();
+  r.setServers(['8.8.8.8', '1.1.1.1']);
+  const ask = (/** @type {Promise<unknown>} */ p) => p.then((v) => /** @type {any} */ (v), (e) => (e.code === 'ENODATA' || e.code === 'ENOTFOUND' ? [] : [`error ${e.code}`]));
+  const [a, aaaa, caa, ns, www, wwwA] = await Promise.all([ask(r.resolve4(host)), ask(r.resolve6(host)), ask(r.resolveCaa(host)), ask(r.resolveNs(host)), ask(r.resolveCname(`www.${host}`)), ask(r.resolve4(`www.${host}`))]);
+  console.log(`DNS for ${host}\n  A     ${a.join(', ') || 'none'}\n  AAAA  ${aaaa.join(', ') || 'none'}\n  CAA   ${caa.length ? JSON.stringify(caa) : 'none'}\n  NS    ${ns.join(', ') || 'none'}\n  www   ${www.join(', ') || wwwA.join(', ') || 'none'}`);
+  const want = ['185.199.108.153', '185.199.109.153', '185.199.110.153', '185.199.111.153'];
+  const wrong = a.filter((/** @type {string} */ x) => !want.includes(x));
+  const missing = want.filter((x) => !a.includes(x));
+  if (wrong.length) warn(`Remove these A records from ${host}, they are not GitHub's: ${wrong.join(', ')}`);
+  if (missing.length) warn(`Add these A records to ${host}: ${missing.join(', ')}`);
+  const wrong6 = aaaa.filter((/** @type {string} */ x) => !x.startsWith('2606:50c0:800'));
+  if (wrong6.length) warn(`Remove these AAAA records from ${host}: ${wrong6.join(', ')}`);
+  if (caa.length && !JSON.stringify(caa).includes('letsencrypt.org')) warn(`The CAA record on ${host} does not allow letsencrypt.org, which GitHub uses for the certificate.`);
+}
+
 async function main() {
+  await dns();
   let html = '';
   for (let i = 0; i < 4 && !html; i++) {
     try {
@@ -25,8 +47,8 @@ async function main() {
     if (!html) await new Promise((k) => setTimeout(k, 8000));
   }
   if (!html) {
-    const plain = await get(site.replace('https:', 'http:')).then((r) => r.status, () => 0);
-    return warn(`${site} did not open over https (http answers ${plain || 'nothing'}). If http works, turn on Settings → Pages → Enforce HTTPS.`);
+    const plain = await fetch(site.replace('https:', 'http:'), { redirect: 'manual' }).then((r) => r.status, () => 0);
+    return warn(`${site} did not open over https (http answers ${plain || 'nothing'}). GitHub has not issued the certificate yet: check the DNS lines above, then in Settings → Pages remove the custom domain, save, and add it again.`);
   }
   const css = html.match(/<link rel="stylesheet" href="([^"]+)"/)?.[1];
   for (const u of [css, 'robots.txt', 'sitemap.xml', `${KEY}.txt`].filter(Boolean)) {
