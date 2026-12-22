@@ -6,8 +6,8 @@ sticker: plate
 demo: kds
 timeline: 5–7 weeks
 summary: Guests order and pay from a QR code at the table; orders appear on the kitchen screen instantly, and the owner sees what sells.
-seoTitle: Restaurant QR Ordering & Kitchen Display System (KDS)
-seoDescription: "How we build QR table ordering with a real-time kitchen display: menu, live orders by station, UPI payments, split bills, reports, data model and API. A detailed sample project with a live demo."
+seoTitle: "Restaurant QR Ordering & Kitchen Display System (KDS)"
+seoDescription: "Guests scan, order and pay by UPI; the kitchen sees tickets by station. Send an order in the live demo and watch it arrive, then see how it is built."
 problem: On busy nights, orders get lost between the table, the waiter’s notepad and the kitchen. Guests wait to order, then wait again to pay.
 outcomes:
   - A QR menu with photos, add-ons and dietary tags

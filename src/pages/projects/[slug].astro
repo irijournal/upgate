@@ -26,7 +26,7 @@ const work = {
 ---
 
 <Base
-  title={`${d.seoTitle} | Upgate`}
+  title={d.seoTitle}
   description={d.seoDescription}
   path={`projects/${p.id}/`}
   schema={[work, faqSchema(d.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Projects', path: 'projects/' }, { name: d.title, path: `projects/${p.id}/` }], Astro.site)]}

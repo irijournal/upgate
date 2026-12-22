@@ -6,8 +6,8 @@ sticker: robot
 demo: chat
 timeline: 4–6 weeks
 summary: An assistant on the website and WhatsApp that answers from your own documents, books calls, and hands over to a person when it should.
-seoTitle: AI Customer Support Chatbot Trained on Your Documents
-seoDescription: How we build an AI support assistant that answers from your own documents with sources, hands over to a human, works on WhatsApp, and is tested before launch. A detailed sample project with a live demo.
+seoTitle: "AI Customer Support Chatbot Trained on Your Documents"
+seoDescription: "A support assistant that answers from your own documents, shows its sources and calls a human when unsure. Try the live demo and see how it is built."
 problem: The support team answers the same twenty questions every day, customers wait hours for simple answers, and nobody knows what people actually ask.
 outcomes:
   - Instant answers from your policies, FAQs and catalogue, with the source shown

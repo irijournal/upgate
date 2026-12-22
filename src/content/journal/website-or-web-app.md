@@ -1,6 +1,7 @@
 ---
 title: 'Website or web app? A plain-English guide for founders'
-description: 'The difference between a website and a web app, the signs your business needs a backend, logins or dashboards, and how to scope a first version (MVP) without overbuilding.'
+seoTitle: "Website vs Web App: The Difference in Plain English"
+description: "Do you need pages people read, or a system people use? The signs that you need logins and a backend, and how to plan a first version that stays small."
 date: 2026-12-20
 tags: ['web apps', 'saas', 'planning']
 art: 'melencolia'

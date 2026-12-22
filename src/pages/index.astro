@@ -16,7 +16,6 @@ import KindWords from '../components/home/KindWords.astro';
 import Tools from '../components/home/Tools.astro';
 import Faq from '../components/Faq.astro';
 import CtaBig from '../components/CtaBig.astro';
-import { SITE } from '../config/site';
 import H from '../data/home.json';
 import { FAQS } from '../data/faqs';
 import { faqSchema } from '../lib/schema';
@@ -25,7 +24,7 @@ const homeFaqs = FAQS.slice(0, 7);
 ---
 
 <Base
-  title={`${H.seo.title} — ${SITE.name}`}
+  title={H.seo.title}
   description={H.seo.description}
   path=""
   schema={[faqSchema(homeFaqs)]}

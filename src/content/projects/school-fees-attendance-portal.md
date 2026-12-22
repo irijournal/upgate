@@ -7,7 +7,7 @@ demo: school
 timeline: 8–12 weeks
 summary: Attendance in two taps, online fees with automatic reminders, and one parent login for results and notices.
 seoTitle: "School Management Portal: Fees, Attendance & Results"
-seoDescription: "How we build a school portal: mobile attendance, online fee collection with reminders, dues dashboard, report cards and a parent app, with data model and API. A detailed sample project with a live demo."
+seoDescription: "Attendance on a phone, online fees with reminders, a dues list and report cards for parents. Try the live demo and see the data model and plan."
 problem: Teachers take attendance on paper, the office chases fees with phone calls, and parents hear about results and holidays through forwarded WhatsApp messages.
 outcomes:
   - Attendance on a phone in a minute, with parents told about absences

@@ -1,6 +1,7 @@
 ---
 title: 'Before you hire a web designer: a 15-minute checklist'
-description: 'Ten questions to answer before you talk to any studio — so you get better proposals, a faster project and a website that actually brings enquiries.'
+seoTitle: "Hiring a Web Designer? 10 Questions to Answer First"
+description: "Ten questions to answer before you talk to any studio. You get clearer proposals, a quicker project and a website that brings enquiries. 15 minutes."
 date: 2026-11-26
 tags: ['process', 'checklist']
 art: 'hare'

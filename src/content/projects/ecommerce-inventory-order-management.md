@@ -6,8 +6,8 @@ sticker: package
 demo: orders
 timeline: 8–10 weeks
 summary: A fast storefront plus one stock count across the website, marketplaces and the shop counter, and an order desk that ships faster.
-seoTitle: E-commerce Inventory & Order Management System (Multi-channel)
-seoDescription: "How we build multi-channel inventory and order management for a D2C brand: one stock ledger, order desk, shipping labels, GST invoices, data model and API. A detailed sample project with a live demo."
+seoTitle: "Inventory & Order Management System for Online Stores"
+seoDescription: "One stock count for your store, Amazon and Instagram, plus an order desk, shipping labels and GST invoices. Try the live demo and see how it works."
 problem: "Stock lives in three places: the store admin, a marketplace seller panel and an Excel sheet at the shop. Items oversell, refunds pile up, and packing slips are written by hand on busy days."
 outcomes:
   - One stock count for every channel, updated within seconds

@@ -42,7 +42,7 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
 ---
 
 <Base
-  title={`${s.seo.title} | Upgate`}
+  title={s.seo.title}
   description={s.seo.description}
   path={`services/${s.slug}/`}
   schema={[serviceLd, faqSchema(s.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Services', path: 'services/' }, { name: s.name, path: `services/${s.slug}/` }], Astro.site)]}

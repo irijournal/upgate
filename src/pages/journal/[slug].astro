@@ -36,7 +36,7 @@ const ld = {
 };
 ---
 
-<Base title={`${post.data.title} | Upgate Journal`} description={post.data.description} path={`journal/${post.id}/`} type="article" published={post.data.date.toISOString()} schema={[ld, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }, { name: post.data.title, path: `journal/${post.id}/` }], Astro.site)]}>
+<Base title={post.data.seoTitle || post.data.title} description={post.data.description} path={`journal/${post.id}/`} type="article" published={post.data.date.toISOString()} modified={(post.data.updated || post.data.date).toISOString()} lang={post.data.lang} schema={[ld, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }, { name: post.data.title, path: `journal/${post.id}/` }], Astro.site)]}>
   <div class="jp-progress" aria-hidden="true"><i data-jp-bar></i></div>
   <article class="jp">
     <header class="wrap jp__head">

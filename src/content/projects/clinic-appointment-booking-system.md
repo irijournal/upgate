@@ -6,8 +6,8 @@ sticker: stethoscope
 demo: bookings
 timeline: 6–8 weeks
 summary: Online booking for a multi-doctor clinic, with WhatsApp reminders, a front-desk dashboard and far fewer no-shows.
-seoTitle: Clinic Appointment Booking System with WhatsApp Reminders
-seoDescription: "How we design and build a clinic appointment booking system: online slots, WhatsApp reminders, front-desk dashboard, reports, data model and API. A detailed sample project with a live demo."
+seoTitle: "Clinic Appointment Booking System with WhatsApp Reminders"
+seoDescription: "Online slots, WhatsApp reminders and a front-desk dashboard for a multi-doctor clinic. Try the live demo, then read the data model, API and plan."
 problem: Patients call during the busiest hours, the receptionist juggles a paper diary and WhatsApp, double bookings happen, and no-shows leave doctors idle. Nobody can see which doctor is booked out next week.
 outcomes:
   - Patients book a genuinely free slot in under a minute, from the website or a WhatsApp link

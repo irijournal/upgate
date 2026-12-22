@@ -6,7 +6,12 @@ const journal = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/journal' }),
   schema: z.object({
     title: z.string(),
+    /** Shorter title for Google (about 60 characters). Falls back to `title`. */
+    seoTitle: z.string().optional(),
     description: z.string(),
+    /** 'hi-Latn' for posts written in Hinglish. */
+    lang: z.string().optional(),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),

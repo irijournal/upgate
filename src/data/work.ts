@@ -13,6 +13,8 @@ export type Project = {
   concept: boolean;
   name: string;
   tagline: string;
+  seoTitle?: string;
+  seoDescription?: string;
   industry: string;
   place: string;
   year: string;

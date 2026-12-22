@@ -12,7 +12,7 @@ const svc = SERVICES.map((s) => ({ slug: s.slug, name: s.name, emoji: s.emoji, t
 const demos = PROJECTS.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagline, services: p.services, href: url(`work/${p.slug}/`) }));
 ---
 
-<Base title="Plan your project in 2 minutes — Upgate Creative" description="Plan your website, online store, brand, web app or AI assistant in two minutes. Get a clear project brief and the demos we would show you, then book a free demo call." path="plan/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Project planner', path: 'plan/' }], Astro.site)]}>
+<Base title="Website Planner: Get a Project Brief in 2 Minutes" description="Answer five quick questions and get a clear brief for your website, store, app or AI assistant, plus the demos worth seeing first. Free to use." path="plan/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Project planner', path: 'plan/' }], Astro.site)]}>
   <PageHero eyebrow="Free tool · 2 minutes" title={`Plan it in two minutes. <span class="serif">Discuss it over a demo.</span>`} lead="No price lists, no pressure. Pick what you need and you’ll get a clear brief, the demos we’d show you, and a one-click way to book a free demo call." crumbs={[{ name: 'Project planner', path: 'plan/' }]} stickers={['compass', 'calendar', 'target']} />
 
   <section class="section--tight pl" data-planner data-svc={JSON.stringify(svc)} data-demos={JSON.stringify(demos)}>

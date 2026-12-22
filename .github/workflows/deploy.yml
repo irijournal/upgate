@@ -18,8 +18,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      site: https://${{ steps.pages.outputs.host }}${{ steps.pages.outputs.base_path }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the sitemap reads each page's real "last changed" date from git
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -53,3 +57,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts
+      - name: Check the live site and tell search engines what changed
+        run: node scripts/after-deploy.mjs
+        env:
+          SITE: ${{ needs.build.outputs.site }}

@@ -24,16 +24,19 @@ interface Props {
   type?: 'website' | 'article';
   schema?: Record<string, unknown>[];
   published?: string;
+  modified?: string;
+  /** Page language, e.g. 'hi-Latn' for Hinglish posts. */
+  lang?: string;
   bodyClass?: string;
   hideFooter?: boolean;
 }
-const { title, description, path, image, noindex, type, schema = [], published, bodyClass = '', hideFooter = false } = Astro.props;
+const { title, description, path, image, noindex, type, schema = [], published, modified, lang = 'en-IN', bodyClass = '', hideFooter = false } = Astro.props;
 const ld = graph(orgGraph(Astro.site), ...schema);
 const mobileCta = !noindex && !/^(contact|thank-you|plan|audit)\//.test(path);
 ---
 
 <!doctype html>
-<html lang="en-IN">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -41,7 +44,7 @@ const mobileCta = !noindex && !/^(contact|thank-you|plan|audit)\//.test(path);
     <meta name="format-detection" content="telephone=no" />
     <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={famUrl} as="font" type="font/woff2" crossorigin />
-    <Seo title={title} description={description} path={path} image={image} noindex={noindex} type={type} schema={ld} published={published} />
+    <Seo title={title} description={description} path={path} image={image} noindex={noindex} type={type} schema={ld} published={published} modified={modified} locale={lang.startsWith('hi') ? 'hi_IN' : 'en_IN'} />
     <script is:inline>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ug-logo'))document.documentElement.classList.add('logo-seen');else sessionStorage.setItem('ug-logo','1')}catch(e){}</script>
     {
       SITE.ga4Id && (

@@ -32,8 +32,8 @@ const cw = {
 ---
 
 <Base
-  title={`${p.name} — ${p.industry} concept case study | Upgate`}
-  description={`${p.summary} A self-initiated concept project by Upgate.`}
+  title={p.seoTitle || `${p.name}: ${p.industry} concept`}
+  description={p.seoDescription || p.summary}
   path={`work/${p.slug}/`}
   image={`work/${p.slug}/cover.webp`}
   schema={[cw, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Work', path: 'work/' }, { name: p.name, path: `work/${p.slug}/` }], Astro.site)]}

@@ -6,8 +6,8 @@ sticker: bar-chart
 demo: metrics
 timeline: 10–14 weeks
 summary: "A multi-tenant SaaS foundation: team accounts, roles, subscription and usage billing, and a dashboard customers actually open."
-seoTitle: "SaaS Development: Multi-tenant Dashboard & Subscription Billing"
-seoDescription: "How we build a SaaS foundation: multi-tenant workspaces, roles, Stripe or Razorpay subscriptions, usage billing, customer dashboard, admin console, data model and API. A detailed sample project with a live demo."
+seoTitle: "SaaS Development: Multi-Tenant App with Billing (Demo)"
+seoDescription: "Workspaces, roles, subscriptions with Razorpay or Stripe, usage billing and an admin console. Click through the live dashboard and the build plan."
 problem: A founder has a working prototype but no proper accounts, teams or billing. Every new customer means manual setup, and invoices are made by hand at month end.
 outcomes:
   - Self-serve sign-up, team invites and roles

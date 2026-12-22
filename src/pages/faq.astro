@@ -10,7 +10,7 @@ const serviceFaqs = SERVICES.flatMap((s) => s.faqs.slice(0, 2));
 const all = [...FAQS, ...serviceFaqs];
 ---
 
-<Base title="FAQ — process, timelines & ownership | Upgate Creative" description="Straight answers about working with Upgate: website and branding costs in India, timelines, payments, ownership, SEO, AI assistants and working with clients worldwide." path="faq/" schema={[faqSchema(all), breadcrumbs([{ name: 'Home', path: '' }, { name: 'FAQ', path: 'faq/' }], Astro.site)]}>
+<Base title="Website Design FAQ: Time, Payment, Ownership & SEO" description="How long a website takes, how payment works, who owns it, what happens after launch and how SEO is handled. Straight answers from the Upgate team." path="faq/" schema={[faqSchema(all), breadcrumbs([{ name: 'Home', path: '' }, { name: 'FAQ', path: 'faq/' }], Astro.site)]}>
   <PageHero eyebrow="Frequently asked" title={`Questions we get <span class="serif">a lot.</span>`} lead="Demos, timelines, ownership and how we work. Can’t find yours? Email us." crumbs={[{ name: 'FAQ', path: 'faq/' }]} stickers={['eyes', 'speech', 'books']} />
   <Faq items={FAQS} title={`Working <span class="serif">with us</span>`} eyebrow="The studio" id="faq-studio" />
   <Faq items={serviceFaqs} title={`About the <span class="serif">services</span>`} eyebrow="Services" id="faq-services" />

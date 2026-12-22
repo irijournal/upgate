@@ -1,6 +1,7 @@
 ---
 title: 'Shopify, WooCommerce or custom: which online store fits an Indian brand?'
-description: 'A plain comparison of Shopify, WooCommerce and a custom (headless) store for D2C brands in India: payments, shipping, GST invoices, running costs, speed, and when each one makes sense.'
+seoTitle: "Shopify vs WooCommerce vs Custom for Indian Brands"
+description: "UPI, COD, GST invoices, shipping, speed and yearly costs compared in plain words, so you can pick the right online store for your brand the first time."
 date: 2026-12-19
 tags: ['ecommerce', 'planning']
 art: 'mondrian'

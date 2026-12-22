@@ -6,8 +6,8 @@ sticker: key
 demo: kanban
 timeline: 6–8 weeks
 summary: Leads from the website, property portals and ads land in one pipeline, get assigned in seconds and never go cold.
-seoTitle: Real Estate Lead Management CRM (Custom Build)
-seoDescription: "How we build a real estate lead CRM: lead capture from website, portals and Meta ads, auto-assignment, pipeline, site visits, WhatsApp follow-ups and reports. A detailed sample project with a live demo."
+seoTitle: "Real Estate Lead Management CRM (Custom Build)"
+seoDescription: "Leads from your website, portals and Meta ads in one list, assigned in seconds, with site visits and WhatsApp follow-ups. Drag the live demo board."
 problem: Leads arrive from five places, sit in someone’s inbox and get a call two days later. The owner cannot see which campaign brought real buyers, or who is following up.
 outcomes:
   - Every lead captured automatically from site forms, portals and Meta lead ads

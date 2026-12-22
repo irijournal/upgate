@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
+import sitemap from './scripts/sitemap.mjs';
 import react from '@astrojs/react';
 
 /**
@@ -18,10 +18,7 @@ export default defineConfig({
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   integrations: [
     react(),
-    sitemap({
-      filter: (page) => !/\/(thank-you|demos|404)\//.test(page),
-      changefreq: 'weekly',
-    }),
+    sitemap(),
   ],
   vite: {
     build: { chunkSizeWarningLimit: 900 },
