@@ -1,0 +1,201 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import QuickLead from '../../components/QuickLead.astro';
+import Sticker from '../../components/Sticker.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import { INDUSTRIES, type Industry } from '../../data/industries';
+import { SERVICES } from '../../data/services';
+import { PROJECTS } from '../../data/work';
+import { breadcrumbs, faqSchema } from '../../lib/schema';
+import { og } from '../../lib/og';
+import { absolute, url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return INDUSTRIES.map((x) => ({ params: { slug: x.slug }, props: { x } }));
+}
+interface Props { x: Industry }
+const { x } = Astro.props;
+const systems = await getCollection('projects', (p) => !p.data.draft);
+const demos = x.links
+  .map((path) => {
+    const [kind, slug] = path.split('/');
+    const w = kind === 'work' && PROJECTS.find((p) => p.slug === slug);
+    const s = kind === 'projects' && systems.find((p) => p.id === slug);
+    const v = kind === 'services' && SERVICES.find((p) => p.slug === slug);
+    if (w) return { path, kind: 'Concept brand · live demo', title: w.name, text: w.summary, img: `work/${slug}/cover.webp`, sticker: '' };
+    if (s) return { path, kind: 'Sample system · live demo', title: s.data.title, text: s.data.summary, img: `projects/${slug}.webp`, sticker: '' };
+    if (v) return { path, kind: 'Service', title: v.name, text: v.short, img: '', sticker: v.emoji };
+    return null;
+  })
+  .filter((d) => !!d);
+const others = INDUSTRIES.filter((o) => o.slug !== x.slug);
+const ld = {
+  '@type': 'Service',
+  '@id': `${absolute(`for/${x.slug}/`, Astro.site)}#service`,
+  name: x.seo.title,
+  serviceType: 'Website design',
+  description: x.seo.description,
+  url: absolute(`for/${x.slug}/`, Astro.site),
+  provider: { '@id': `${absolute('', Astro.site)}#studio` },
+  audience: { '@type': 'BusinessAudience', name: x.name },
+  areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
+};
+---
+
+<Base
+  title={x.seo.title}
+  description={x.seo.description}
+  path={`for/${x.slug}/`}
+  image={og(`for-${x.slug}`)}
+  schema={[ld, faqSchema(x.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Websites for', path: 'for/' }, { name: x.name, path: `for/${x.slug}/` }], Astro.site)]}
+>
+  <section class="fi-hero">
+    <div class="wrap fi-hero__in">
+      <div class="fi-hero__copy">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol><li><a href={url('')}>Home</a></li><li><a href={url('for/')}>Websites for</a></li><li><span aria-current="page">{x.name}</span></li></ol>
+        </nav>
+        <h1 class="h1 fi-h1" data-split set:html={x.h1} />
+        <p class="lead fi-lead">{x.lead}</p>
+        <ul class="fi-ticks" role="list">
+          <li><Icon name="check" size={18} /> Free demo call before you decide anything</li>
+          <li><Icon name="check" size={18} /> A live link every week while we build</li>
+          <li><Icon name="check" size={18} /> Domain, logins and files in your name</li>
+        </ul>
+      </div>
+      <div class="fi-hero__form">
+        <Sticker name={x.emoji} size={112} rotate={10} class="fi-sticker" eager />
+        <QuickLead about={`Website for ${x.name.toLowerCase()}`} title={`See what yours <span class="serif">could look like</span>`} example={x.example} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight" aria-labelledby="fi-checks">
+    <div class="wrap">
+      <h2 class="h2 fi-h2" id="fi-checks">What they check <span class="serif">before they call you</span></h2>
+      <dl class="fi-checks">
+        {x.checks.map((c) => <div data-reveal><dt>{c.q}</dt><dd>{c.a}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section dark" aria-labelledby="fi-feats">
+    <div class="wrap">
+      <h2 class="h2 fi-h2" id="fi-feats">What we would <span class="serif">build for you</span></h2>
+      <ul class="fi-feats" role="list">
+        {x.features.map((f, i) => <li data-reveal><span class="fi-n">{String(i + 1).padStart(2, '0')}</span><h3>{f.title}</h3><p>{f.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {
+    demos.length > 0 && (
+      <section class="section" aria-labelledby="fi-demos">
+        <div class="wrap">
+          <h2 class="h2 fi-h2" id="fi-demos">Try something <span class="serif">close to it</span></h2>
+          <p class="lead fi-sub">These are our own samples, made to show how we work. They are not client projects. Click around, nothing breaks.</p>
+          <ul class:list={['fi-demos', demos.length === 3 && 'fi-demos--3']} role="list">
+            {demos.map((d) => (
+              <li>
+                <a href={url(d.path)}>
+                  <span class="fi-demos__pic">{d.img ? <img src={url(d.img)} alt={`${d.title}, sample website`} width="1200" height="750" loading="lazy" decoding="async" /> : <Sticker name={d.sticker} size={120} rotate={-6} />}</span>
+                  <small>{d.kind}</small>
+                  <b>{d.title}</b>
+                  <span class="fi-demos__t">{d.text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section--tight">
+    <div class="wrap fi-two">
+      <div>
+        <h2 class="h3">Pages we would plan</h2>
+        <ol class="fi-pages" role="list">{x.pages.map((p) => <li>{p}</li>)}</ol>
+        <p class="muted">You may need fewer. We decide together on the call, and it goes in the written proposal.</p>
+      </div>
+      <aside class="fi-rule">
+        <h2 class="h3">{x.rule.title}</h2>
+        <p>{x.rule.text}</p>
+        <p class="fi-rule__src">Source: <a class="link-u" href={x.rule.url} target="_blank" rel="noopener">{x.rule.source}</a></p>
+        {x.slug === 'schools' && <p class="fi-rule__src">Our guide: <a class="link-u" href={url('journal/cbse-mandatory-public-disclosure-website/')}>what goes on a CBSE disclosure page</a></p>}
+      </aside>
+    </div>
+  </section>
+
+  <Faq items={x.faqs} title={`Asked by <span class="serif">${x.name.toLowerCase()}</span>`} id="fi-faq" />
+
+  <section class="section--tight fi-more">
+    <div class="wrap">
+      <h2 class="h3">Something else?</h2>
+      <ul role="list">{others.map((o) => <li><a class="pill" href={url(`for/${o.slug}/`)}>{o.name}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <CtaBig about={`Website for ${x.name.toLowerCase()}`} title={`Shall we <span class="serif">start?</span>`} sub="Leave a number or an email. We’ll come to the call with ideas for your business, not a sales pitch." />
+</Base>
+
+<style>
+  .fi-hero { padding: calc(var(--header-h) + clamp(28px, 4.5vw, 70px)) 0 clamp(30px, 4vw, 60px); }
+  .fi-hero__in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+  .fi-hero__copy { display: grid; gap: 20px; justify-items: start; }
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--muted); }
+  .crumbs li + li::before { content: '/'; margin-right: 8px; opacity: 0.5; }
+  .fi-h1 { font-size: clamp(40px, 5.2vw, 84px); max-width: 13ch; }
+  .fi-h1 :global(.serif) { color: var(--p); }
+  .fi-lead { max-width: 54ch; }
+  .fi-ticks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 9px; }
+  .fi-ticks li { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+  .fi-ticks :global(svg) { flex: none; color: var(--p); }
+  .fi-hero__form { position: relative; }
+  .fi-hero__form :global(.fi-sticker) { position: absolute; right: -10px; top: -66px; z-index: 1; pointer-events: none; }
+  .fi-hero__form :global(.ql__title) { padding-right: 84px; }
+  .fi-h2 { margin-bottom: clamp(24px, 3vw, 44px); }
+  .fi-checks { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid var(--ink); }
+  .fi-checks > div { padding: 22px 22px 8px 0; display: grid; gap: 10px; align-content: start; }
+  .fi-checks > div + div { padding-left: 22px; border-left: 1px solid var(--line-2); }
+  .fi-checks dt { font-family: var(--f-serif, var(--f-display)); font-style: italic; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.15; color: var(--p2); }
+  .fi-checks dt::before { content: '“'; } .fi-checks dt::after { content: '”'; }
+  .fi-checks dd { margin: 0; color: var(--muted-2); }
+  .fi-feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(24px, 3vw, 48px); }
+  .fi-feats li { padding: 24px 0 30px; border-top: 1px solid var(--line-dark); display: grid; gap: 8px; align-content: start; }
+  .fi-n { font-family: var(--f-mono); font-size: 13px; color: var(--mustard); }
+  .fi-feats h3 { font-family: var(--f-sans); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; color: #fff; }
+  .fi-feats p { color: #cfcaea; }
+  .fi-sub { max-width: 60ch; margin: -14px 0 28px; }
+  .fi-demos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .fi-demos--3 { grid-template-columns: repeat(3, 1fr); }
+  .fi-demos a { height: 100%; display: grid; gap: 7px; align-content: start; }
+  .fi-demos__pic { display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; background: var(--p-xlight); box-shadow: 0 0 0 1px var(--line-2); margin-bottom: 8px; }
+  .fi-demos__pic img:not(.sticker) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
+  .fi-demos__pic :global(.sticker) { transition: scale 0.5s var(--ease-out); }
+  .fi-demos a:hover .fi-demos__pic img { transform: scale(1.03); }
+  .fi-demos a:hover :global(.sticker) { scale: 1.1; }
+  .fi-demos small { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted-2); }
+  .fi-demos b { font-family: var(--f-display); font-weight: 400; font-size: clamp(24px, 2vw, 32px); line-height: 1.1; }
+  .fi-demos__t { color: var(--muted-2); }
+  .fi-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .fi-pages { list-style: none; margin: 18px 0; padding: 0; columns: 2; column-gap: 30px; }
+  .fi-pages li { break-inside: avoid; padding: 11px 0; border-bottom: 1px solid var(--line-2); font-weight: 600; }
+  .fi-rule { display: grid; gap: 12px; padding: clamp(24px, 2.6vw, 36px); background: var(--cream); border-radius: 6px; box-shadow: 0 0 0 1px rgba(201, 139, 28, 0.25); }
+  .fi-rule__src { font-size: 15px; }
+  .fi-more ul { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 1000px) {
+    .fi-hero__in, .fi-two { grid-template-columns: 1fr; }
+    .fi-checks, .fi-feats { grid-template-columns: 1fr 1fr; }
+    .fi-checks > div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .fi-hero__form { margin-top: 34px; }
+  }
+  @media (max-width: 640px) {
+    .fi-checks, .fi-feats, .fi-demos, .fi-demos--3 { grid-template-columns: 1fr; }
+    .fi-checks > div, .fi-checks > div + div { padding: 18px 0; border-left: 0; border-bottom: 1px solid var(--line-2); }
+    .fi-pages { columns: 1; }
+  }
+</style>

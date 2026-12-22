@@ -48,6 +48,11 @@ content:
           - { name: eyebrow, label: Small label, type: string }
           - { name: heading, label: Heading, type: string }
           - { name: lead, label: Text, type: text }
+      - name: industries
+        label: Kinds of business (sticker shelf)
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
       - name: work
         label: Concept work (TV)
         type: object
@@ -141,6 +146,62 @@ content:
           - { name: planEyebrow, label: Planner label, type: string }
           - { name: planTitle, label: Planner heading, type: string }
       - { name: faqTitle, label: FAQ heading, type: string }
+
+  - name: industries
+    label: Websites for… (clinics, cafés, schools)
+    type: file
+    path: src/data/industries.json
+    description: 'One page for each kind of business, at upgate.in/for/…'
+    fields:
+      - name: items
+        label: Pages
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: Address (small letters and dashes), type: string }
+          - { name: name, label: Kind of business, type: string }
+          - { name: emoji, label: Sticker, type: string }
+          - name: seo
+            label: On Google
+            type: object
+            fields:
+              - { name: title, label: Title (up to 60 characters), type: string }
+              - { name: description, label: Text under it (about 150 characters), type: text }
+          - { name: h1, label: Heading, type: string }
+          - { name: lead, label: Text under the heading, type: text }
+          - { name: example, label: Example shown in the form, type: string }
+          - name: checks
+            label: What they check before they call
+            type: object
+            list: true
+            fields:
+              - { name: q, label: Question, type: string }
+              - { name: a, label: Answer, type: text }
+          - name: features
+            label: What we would build
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: pages, label: Pages we would plan, type: string, list: true }
+          - name: rule
+            label: A rule worth knowing
+            type: object
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: source, label: Name of the source, type: string }
+              - { name: url, label: Link to the source, type: string }
+          - { name: links, label: 'Samples to show (work/…, projects/… or services/…)', type: string, list: true }
+          - { name: service, label: Related service, type: string }
+          - name: faqs
+            label: Questions
+            type: object
+            list: true
+            fields:
+              - { name: q, label: Question, type: string }
+              - { name: a, label: Answer, type: text }
 
   - name: services
     label: Services

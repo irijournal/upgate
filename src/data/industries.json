@@ -1,0 +1,950 @@
+{
+  "items": [
+    {
+      "slug": "clinics",
+      "name": "Clinics & doctors",
+      "emoji": "stethoscope",
+      "seo": {
+        "title": "Clinic Website Design with Online Booking & WhatsApp",
+        "description": "Websites for doctors, dentists and clinics: free slots online, WhatsApp reminders, doctor profiles and a map. Try the live sample, then book a free demo."
+      },
+      "h1": "Clinic websites that fill the <span class=\"serif\">appointment book</span>",
+      "lead": "Someone is searching at 11 pm with a toothache. If your site shows the doctor, the timings and a free slot, you have a patient by morning.",
+      "example": "A website with booking for my dental clinic",
+      "checks": [
+        {
+          "q": "Is this the right doctor for me?",
+          "a": "Name, qualifications, registration number and what they treat, on one clear profile."
+        },
+        {
+          "q": "Can I come this week?",
+          "a": "Timings for each doctor, and a slot they can pick without calling twice."
+        },
+        {
+          "q": "Where exactly is it?",
+          "a": "A map, the landmark people actually use, and whether there is a lift and parking."
+        },
+        {
+          "q": "What should I carry, and what will it cost?",
+          "a": "The consultation fee, old reports, insurance. Silence here sends people back to Google."
+        }
+      ],
+      "features": [
+        {
+          "title": "Only free slots are shown",
+          "text": "Each doctor sets hours, breaks and leave. Two patients can never take the same time."
+        },
+        {
+          "title": "Reminders on WhatsApp",
+          "text": "A day before and two hours before, with a button to confirm or move the visit."
+        },
+        {
+          "title": "One page for each treatment",
+          "text": "Root canal, braces, PCOS, knee pain. Each page answers what patients type into Google."
+        },
+        {
+          "title": "A front desk screen",
+          "text": "Walk-ins, cancellations and today’s queue in one place, instead of a diary and three phones."
+        },
+        {
+          "title": "Your patients’ language",
+          "text": "The same page in English, Hindi or your state language."
+        },
+        {
+          "title": "Quick on a weak signal",
+          "text": "Light pages that open on an old phone in a basement waiting room."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Doctors",
+        "Treatments, one page each",
+        "Book a visit",
+        "Patient information",
+        "Reviews",
+        "Contact and map"
+      ],
+      "rule": {
+        "title": "What a doctor’s website should not say",
+        "text": "Medical ethics rules in India do not allow doctors to solicit patients. So we keep the site factual: qualifications, registration number, services and timings. No guaranteed cures, and no patient photos without written consent.",
+        "source": "National Medical Commission: code of medical ethics",
+        "url": "https://www.nmc.org.in/rules-regulations/code-of-medical-ethics-regulations-2002/"
+      },
+      "links": [
+        "projects/clinic-appointment-booking-system",
+        "work/saathi"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Can patients book without calling us?",
+          "a": "Yes. They pick a doctor, a day and a free slot, and get a confirmation on WhatsApp or SMS. Your front desk sees it at once and can still add phone bookings by hand."
+        },
+        {
+          "q": "We already get patients from Practo. Do we need a website?",
+          "a": "Keep Practo. Your own website is where a patient checks you after seeing the listing, and there your profile does not sit next to ten other doctors."
+        },
+        {
+          "q": "How long does a clinic website take?",
+          "a": "Usually three to six weeks for the website. With a full booking system and a front desk screen, six to eight weeks."
+        },
+        {
+          "q": "Can our receptionist update it?",
+          "a": "Yes. Timings, doctors, holidays and notices are simple forms. We record a short walkthrough so nobody has to remember anything."
+        }
+      ]
+    },
+    {
+      "slug": "restaurants",
+      "name": "Cafés & restaurants",
+      "emoji": "teacup",
+      "seo": {
+        "title": "Restaurant Website Design: Menu, Orders & Bookings",
+        "description": "Café and restaurant websites with a menu that opens fast, WhatsApp orders, table bookings and QR ordering. Try our live sample café, then book a free demo."
+      },
+      "h1": "Restaurant websites that make people <span class=\"serif\">hungry</span>",
+      "lead": "Someone nearby is choosing where to eat right now. They want the menu, one good photo, the timing and the way there. Give them all four in ten seconds.",
+      "example": "A website and online menu for my café",
+      "checks": [
+        {
+          "q": "Show me the menu",
+          "a": "A real page they can read, not a PDF they have to pinch and zoom."
+        },
+        {
+          "q": "Is it open now?",
+          "a": "Today’s hours, holidays and the last order time."
+        },
+        {
+          "q": "What does it look like?",
+          "a": "Honest photos of the room and the plates, taken in your place."
+        },
+        {
+          "q": "Can I book or order?",
+          "a": "One tap to call, WhatsApp, reserve or order. No app to install."
+        }
+      ],
+      "features": [
+        {
+          "title": "A menu you change in a minute",
+          "text": "Mark a dish sold out, add today’s special, hide the mango desserts in winter. From your phone."
+        },
+        {
+          "title": "WhatsApp orders, already written",
+          "text": "Guests tap what they want and the message arrives with items, quantity and address."
+        },
+        {
+          "title": "QR ordering at the table",
+          "text": "Scan, order, pay by UPI. The kitchen sees each ticket on a screen, sorted by station."
+        },
+        {
+          "title": "Table bookings without an app",
+          "text": "Guests pick a time and a party size. You approve it, or let your rules do it."
+        },
+        {
+          "title": "Found for “café near me”",
+          "text": "A page Google can read for every outlet, linked properly to your Business Profile."
+        },
+        {
+          "title": "Parties and catering",
+          "text": "A short form that asks for the date, headcount and budget, so your first call is already useful."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Menu",
+        "Book a table",
+        "Order",
+        "Private parties",
+        "Our story",
+        "Find us"
+      ],
+      "rule": {
+        "title": "Show your FSSAI number",
+        "text": "Food businesses have to print their 14-digit FSSAI licence or registration number on bills. Put it in the website footer too, next to your allergy notes. It is a small line, and careful guests look for it.",
+        "source": "Food Safety and Standards Authority of India",
+        "url": "https://www.fssai.gov.in/"
+      },
+      "links": [
+        "projects/restaurant-qr-ordering-kitchen-display",
+        "work/kesar-and-kettle"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "We are on Zomato and Swiggy. Why a website?",
+          "a": "Those apps bring new people and keep a commission on each order. Your website is for the ones who already know you: the menu, direct orders, tables and parties, with nobody in between."
+        },
+        {
+          "q": "Can I change the menu myself?",
+          "a": "Yes, from your phone. Dishes, prices, photos and “sold out” are all simple switches."
+        },
+        {
+          "q": "Can guests pay online?",
+          "a": "Yes. UPI and cards through a gateway such as Razorpay, paid into your own account. Or keep it simple and take the order on WhatsApp."
+        },
+        {
+          "q": "Do you also do the logo and the printed menu?",
+          "a": "Yes. Our sample café, Kesar & Kettle, got the name style, the cups, the menu and the website together. See it below."
+        }
+      ]
+    },
+    {
+      "slug": "schools",
+      "name": "Schools",
+      "emoji": "books",
+      "seo": {
+        "title": "School Website Design: Admissions, Fees & CBSE Disclosure",
+        "description": "School websites with admission enquiries, notices, online fees and the CBSE mandatory disclosure page. Try our live school portal sample, then a free demo."
+      },
+      "h1": "School websites parents can <span class=\"serif\">actually use</span>",
+      "lead": "Parents come for four things: admissions, fees, the calendar and a phone number that works. Everything else can wait its turn.",
+      "example": "A new website for our CBSE school",
+      "checks": [
+        {
+          "q": "Is admission open?",
+          "a": "Classes, dates, age rules and documents on one page, with an enquiry form at the end."
+        },
+        {
+          "q": "What are the fees?",
+          "a": "The fee structure, readable on a phone, without a phone call to the office."
+        },
+        {
+          "q": "Will my child be safe?",
+          "a": "Transport, staff, safety certificates and visiting rules."
+        },
+        {
+          "q": "What is a normal day like?",
+          "a": "Real photos of classrooms, sports and events, uploaded by your own staff."
+        }
+      ],
+      "features": [
+        {
+          "title": "Admission enquiries that get a call back",
+          "text": "Each form reaches the office with the class and the parent’s number, so nobody is called a month late."
+        },
+        {
+          "title": "The disclosure page, in order",
+          "text": "CBSE’s Appendix IX tables and documents on one page your office can update every year."
+        },
+        {
+          "title": "Fees and receipts",
+          "text": "UPI and cards, automatic receipts, and a list of pending dues for the accounts desk."
+        },
+        {
+          "title": "Notices that reach parents",
+          "text": "Post once. It shows on the site and goes out on WhatsApp or the parent app."
+        },
+        {
+          "title": "A gallery your staff can run",
+          "text": "They upload photos from a phone. The site resizes them, so pages stay quick."
+        },
+        {
+          "title": "English, Hindi and your state language",
+          "text": "Written properly in each, not pushed through a translator."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Admissions",
+        "Academics",
+        "Fees",
+        "Facilities",
+        "Mandatory disclosure",
+        "Notices and calendar",
+        "Gallery",
+        "Contact"
+      ],
+      "rule": {
+        "title": "CBSE asks for a public disclosure page",
+        "text": "CBSE schools have to publish a fixed set of details and documents on their website, in the Appendix IX format: affiliation, safety certificates, fees, staff, results and more. CBSE revised the format in January 2026. We build the page so your office can keep it current.",
+        "source": "CBSE Circular 1/2026 (PDF)",
+        "url": "https://saras.cbse.gov.in/saras/Circulars/Circular01_2026639038229508601060.pdf"
+      },
+      "links": [
+        "projects/school-fees-attendance-portal",
+        "work/vidya-loop"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Can you move our old website and its documents?",
+          "a": "Yes. We bring over pages, notices, photos and PDFs, and point the old addresses to the new ones so parents and Google do not land on an error."
+        },
+        {
+          "q": "Can parents pay fees on the website?",
+          "a": "Yes, by UPI, card or net banking, with a receipt by email or WhatsApp. The money goes to the school’s own account."
+        },
+        {
+          "q": "Who will upload notices and photos?",
+          "a": "Anyone you choose. There is a separate login for the office, and posting a notice takes about a minute."
+        },
+        {
+          "q": "Do you build ERP features too?",
+          "a": "We build the parts that touch parents: enquiries, fees, attendance, notices and results. If you already have an ERP, we connect to it when it allows that."
+        }
+      ]
+    },
+    {
+      "slug": "coaching",
+      "name": "Coaching institutes",
+      "emoji": "grad-cap",
+      "seo": {
+        "title": "Coaching Institute Website Design That Gets Enquiries",
+        "description": "Websites for coaching centres and tutors: batches, demo class booking, results shown the right way and quick WhatsApp follow-up. Book a free demo call."
+      },
+      "h1": "Coaching websites that fill the <span class=\"serif\">next batch</span>",
+      "lead": "Students compare three institutes in one evening, on a phone, with a parent looking over their shoulder. Your site has to answer both of them.",
+      "example": "A website for my coaching centre with demo class booking",
+      "checks": [
+        {
+          "q": "Who teaches?",
+          "a": "Faces, names, subjects and years of teaching. Students choose a teacher first, then an institute."
+        },
+        {
+          "q": "When does the next batch start?",
+          "a": "Dates, timings, days and seats left, kept true."
+        },
+        {
+          "q": "Are the results real?",
+          "a": "Name, exam, year and which course the student took. Proof, not posters."
+        },
+        {
+          "q": "Can I sit in one class?",
+          "a": "A demo class they can book in a minute, with a reminder before it."
+        }
+      ],
+      "features": [
+        {
+          "title": "Demo class booking",
+          "text": "Students pick a subject and a slot. You see who is coming, and they get a WhatsApp reminder."
+        },
+        {
+          "title": "A batch calendar",
+          "text": "One place for start dates, timings and seats. Change it once and every page is right."
+        },
+        {
+          "title": "A results page with proof",
+          "text": "Built around the disclosure rules, so it is honest and still looks good."
+        },
+        {
+          "title": "Notes and tests behind a login",
+          "text": "Upload a PDF or a test once, choose the batch, done."
+        },
+        {
+          "title": "A page for parents",
+          "text": "Fees, attendance, safety and whom to call. Written for them, not for the student."
+        },
+        {
+          "title": "Follow-up that happens",
+          "text": "Every enquiry lands in one list with a name against it, so nobody is forgotten in exam season."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Courses, one page each",
+        "Batches",
+        "Teachers",
+        "Results",
+        "Book a demo class",
+        "Study material",
+        "Contact"
+      ],
+      "rule": {
+        "title": "Toppers’ photos need written consent",
+        "text": "The 2024 guidelines from the Central Consumer Protection Authority say a coaching centre cannot use a successful student’s name, photo, video or testimonial in an advertisement without written consent. Promises of guaranteed selection are not allowed either. We design the results page around that.",
+        "source": "CCPA: guidelines for the coaching sector, 2024",
+        "url": "https://ccpa.doca.gov.in/guidelines.php"
+      },
+      "links": [
+        "work/vidya-loop",
+        "projects/school-fees-attendance-portal"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "I am a single tutor. Is a website too much?",
+          "a": "A small one is enough: who you teach, timings, two or three honest results, and a demo class button. You can add batches and notes later."
+        },
+        {
+          "q": "Can we sell recorded courses?",
+          "a": "Yes. Videos and notes can sit behind a login, with payment by UPI or card. We start simple and add test series when you need them."
+        },
+        {
+          "q": "Can enquiries come to WhatsApp?",
+          "a": "Yes. Students can message you directly, and each form also gives you a link that opens a chat with them."
+        },
+        {
+          "q": "How do we show results without getting into trouble?",
+          "a": "Real names with written consent, the exam and year, and the course the student actually took. No “100% selection”. We help you set up the consent form too."
+        }
+      ]
+    },
+    {
+      "slug": "real-estate",
+      "name": "Real estate",
+      "emoji": "key",
+      "seo": {
+        "title": "Real Estate Website Design with Lead CRM & WhatsApp",
+        "description": "Websites for builders, brokers and projects: floor plans, site visit booking, RERA details and a CRM so every lead gets a call. Try the live sample board."
+      },
+      "h1": "Real estate websites that book <span class=\"serif\">site visits</span>",
+      "lead": "A buyer fills four forms on Sunday night and often goes with whoever calls first on Monday. So we build the website and the follow-up together.",
+      "example": "A project website with site visit booking",
+      "checks": [
+        {
+          "q": "Where exactly is it?",
+          "a": "The map, the landmark, and honest travel times to the station and the school."
+        },
+        {
+          "q": "What will I get?",
+          "a": "Floor plans, sizes, the view, and what is included."
+        },
+        {
+          "q": "Is it registered?",
+          "a": "The RERA number, linked to the authority’s own page."
+        },
+        {
+          "q": "When can I see it?",
+          "a": "A site visit slot they can book on the spot, with a WhatsApp reminder."
+        }
+      ],
+      "features": [
+        {
+          "title": "A page for every project",
+          "text": "Plans, gallery, location, amenities and status. The brochure goes to WhatsApp in one tap."
+        },
+        {
+          "title": "Site visit slots",
+          "text": "Buyers choose a time. Your sales team gets the name, the budget and the project."
+        },
+        {
+          "title": "Leads reach a person in seconds",
+          "text": "Each new lead goes to the right salesperson, with a nudge if nobody has called."
+        },
+        {
+          "title": "Portals and ads in the same list",
+          "text": "Enquiries from property portals and Meta ads sit next to the ones from your website."
+        },
+        {
+          "title": "Construction updates",
+          "text": "A dated photo each month tells buyers more than any brochure."
+        },
+        {
+          "title": "3D when it helps",
+          "text": "Turn the building, walk the sample flat. Used where it answers a question, and light enough for a phone."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Projects, one page each",
+        "Floor plans",
+        "Book a site visit",
+        "Construction updates",
+        "About the builder",
+        "Contact"
+      ],
+      "rule": {
+        "title": "The RERA number belongs on the page",
+        "text": "Under section 11(2) of the RERA Act, a promoter’s advertisement has to mention the authority’s website address and the project’s registration number. Agents need their own registration. We put both where a buyer will see them.",
+        "source": "Real Estate (Regulation and Development) Act, 2016, section 11",
+        "url": "https://indiankanoon.org/doc/85425648/"
+      },
+      "links": [
+        "projects/real-estate-lead-crm",
+        "services/3d-animated-websites"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Can leads from 99acres, MagicBricks and Meta ads come to one place?",
+          "a": "Yes, in most cases, through their integrations or by reading the lead emails they send. Our sample CRM shows how the board looks."
+        },
+        {
+          "q": "We have six projects. One website or six?",
+          "a": "One website with a proper page for each project. A separate site makes sense only when a project has its own brand and its own ad campaign."
+        },
+        {
+          "q": "Can you make a 3D view of the building?",
+          "a": "Yes. If your architect has a 3D model we turn it into something a buyer can spin on a phone. If not, we start with good plans and photos."
+        },
+        {
+          "q": "How quickly can a project page go live?",
+          "a": "Once the site exists, a new project page is a form your team can fill in an hour."
+        }
+      ]
+    },
+    {
+      "slug": "fashion",
+      "name": "Boutiques & fashion brands",
+      "emoji": "sari",
+      "seo": {
+        "title": "Fashion & Boutique Website Design for Indian Brands",
+        "description": "Online stores for boutiques, handloom and D2C labels: lookbooks, size help, UPI and COD, GST invoices. Try two live sample brands, then a free demo."
+      },
+      "h1": "Boutique websites for brands that outgrew <span class=\"serif\">Instagram DMs</span>",
+      "lead": "“Price please” forty times a day is not a sales process. Give people a store where the size, the price and the pay button sit together.",
+      "example": "An online store for my clothing brand",
+      "checks": [
+        {
+          "q": "Will it fit me?",
+          "a": "Sizes in inches, the model’s height, and how the fabric falls."
+        },
+        {
+          "q": "What does the cloth look like up close?",
+          "a": "One photo near enough to see the weave, and one in daylight."
+        },
+        {
+          "q": "When will it reach me?",
+          "a": "A delivery date for their PIN code, before they pay."
+        },
+        {
+          "q": "What if I do not like it?",
+          "a": "Exchange rules in three lines, in plain words."
+        }
+      ],
+      "features": [
+        {
+          "title": "A lookbook that sells",
+          "text": "Full-page photos people enjoy, with the piece one tap away from the bag."
+        },
+        {
+          "title": "Size help in place",
+          "text": "A small guide on every product, so fewer parcels come back."
+        },
+        {
+          "title": "UPI, cards and COD",
+          "text": "Rules for cash on delivery by PIN code or order value, to cut fake orders."
+        },
+        {
+          "title": "One stock count",
+          "text": "The website, Instagram and your weekend exhibition stop selling the same last piece."
+        },
+        {
+          "title": "Order updates on WhatsApp",
+          "text": "Packed, shipped, delivered. Fewer “where is my order” messages for you."
+        },
+        {
+          "title": "Yours to run",
+          "text": "Add a new drop yourself: photos, sizes, price, done."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Collections",
+        "Product pages",
+        "Lookbook",
+        "Size guide",
+        "Our makers",
+        "Shipping and exchange",
+        "Contact"
+      ],
+      "rule": {
+        "title": "What an online store has to show",
+        "text": "India’s e-commerce rules ask online sellers to display their legal name, address and customer care, and a grievance officer who acknowledges a complaint within 48 hours. Packed goods also need details such as MRP and country of origin. We add these before launch.",
+        "source": "Department of Consumer Affairs: E-Commerce Rules, 2020",
+        "url": "https://consumeraffairs.gov.in/"
+      },
+      "links": [
+        "work/kora-threads",
+        "work/kadam",
+        "projects/ecommerce-inventory-order-management"
+      ],
+      "service": "ecommerce-online-stores",
+      "faqs": [
+        {
+          "q": "Shopify or a custom store?",
+          "a": "Shopify, for most new brands. It is quick to run and hard to break. We suggest custom when your product needs it, for example made-to-measure or a lookbook that behaves in its own way."
+        },
+        {
+          "q": "Can customers still order on WhatsApp?",
+          "a": "Yes. A product page can open a chat with the item and size already written. Many brands keep both."
+        },
+        {
+          "q": "Do you do the photos?",
+          "a": "We plan the shoot and give you a shot list. If you have a photographer, we work with them. For handloom, daylight and one close-up do most of the work."
+        },
+        {
+          "q": "How long does a store take?",
+          "a": "Four to eight weeks, depending on how many products are ready with photos and sizes."
+        }
+      ]
+    },
+    {
+      "slug": "hotels",
+      "name": "Hotels & homestays",
+      "emoji": "bell",
+      "seo": {
+        "title": "Hotel & Homestay Website Design for Direct Bookings",
+        "description": "Websites for hotels, homestays and resorts: honest photos, rooms and dates, WhatsApp enquiries and direct bookings with no commission. Free demo call."
+      },
+      "h1": "Hotel websites that win the <span class=\"serif\">direct booking</span>",
+      "lead": "Guests find you on a booking app, then search your name to check. That second search is where a direct booking is won or lost.",
+      "example": "A website with direct booking for my homestay",
+      "checks": [
+        {
+          "q": "Is it really like the photos?",
+          "a": "Every room as it is, in daylight, with the bathroom too."
+        },
+        {
+          "q": "How do I reach?",
+          "a": "The road, the last petrol pump, the station pick-up and what to do if they arrive late."
+        },
+        {
+          "q": "What is around?",
+          "a": "Walks, food and things to do, written by someone who lives there."
+        },
+        {
+          "q": "Is it cheaper to book here?",
+          "a": "One clear reason to book direct: a better rate, breakfast, or late checkout."
+        }
+      ],
+      "features": [
+        {
+          "title": "Rooms and dates",
+          "text": "Guests see what is free and book it. Your calendar stays in step with the booking apps."
+        },
+        {
+          "title": "WhatsApp for the careful ones",
+          "text": "Many guests want to ask one question first. The chat opens with their dates already filled in."
+        },
+        {
+          "title": "A page for each room",
+          "text": "Size, bed, view, who it suits. Families and couples look for different things."
+        },
+        {
+          "title": "Local guide pages",
+          "text": "“Things to do near…” pages bring people who have not chosen a place to stay yet."
+        },
+        {
+          "title": "Weddings and groups",
+          "text": "A separate form for dates, headcount and rooms, so a big enquiry does not get lost."
+        },
+        {
+          "title": "Fast on hill-station internet",
+          "text": "Big photos, small files. The page opens before the bus goes into the tunnel."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Rooms, one page each",
+        "Book",
+        "Food",
+        "Experiences",
+        "How to reach",
+        "Weddings and groups",
+        "Contact"
+      ],
+      "rule": {
+        "title": "“Only 1 room left” has to be true",
+        "text": "India’s 2023 guidelines on dark patterns list false urgency and drip pricing, where extra charges appear at the last step, as unfair practices. We show the full price early and count rooms honestly. Guests notice, and they come back.",
+        "source": "PIB: guidelines on dark patterns, 2023",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1983994"
+      },
+      "links": [
+        "services/3d-animated-websites",
+        "projects/clinic-appointment-booking-system"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Can it connect to Booking.com and MakeMyTrip?",
+          "a": "Through a channel manager, yes. It keeps room counts the same everywhere, so you do not sell one room twice."
+        },
+        {
+          "q": "We have only four rooms. Is it worth it?",
+          "a": "Four rooms need a small site: good photos, dates, directions and a WhatsApp button. That is often all a homestay needs for its first direct bookings."
+        },
+        {
+          "q": "Can guests pay an advance online?",
+          "a": "Yes, by UPI or card, for the part you choose. Your cancellation rules are shown before they pay."
+        },
+        {
+          "q": "Do you have a sample for hotels?",
+          "a": "Not a hotel yet. The booking engine is the same idea as our clinic sample, which you can try now, and our 3D page shows how we would present a place."
+        }
+      ]
+    },
+    {
+      "slug": "ca-law-firms",
+      "name": "CA & law firms",
+      "emoji": "receipt",
+      "seo": {
+        "title": "CA & Law Firm Website Design (Within ICAI & BCI Rules)",
+        "description": "Quiet, credible websites for chartered accountants and advocates, planned around what ICAI and the Bar Council allow. No hard selling. Free demo call."
+      },
+      "h1": "Websites for firms that are not allowed to <span class=\"serif\">shout</span>",
+      "lead": "Advocates cannot solicit work, and chartered accountants have their own advertising code. A good firm website respects both and still tells a worried client they are in the right place.",
+      "example": "A simple website for my CA practice",
+      "checks": [
+        {
+          "q": "Do they handle my kind of case?",
+          "a": "Practice areas in plain words, not a list of Acts."
+        },
+        {
+          "q": "Who will I speak to?",
+          "a": "Partners with a photo, qualifications and the languages they speak."
+        },
+        {
+          "q": "What happens in the first meeting?",
+          "a": "What to bring, how long it takes, and how to fix a time."
+        },
+        {
+          "q": "Can I trust them with this?",
+          "a": "Clear language, no drama, and a real address."
+        }
+      ],
+      "features": [
+        {
+          "title": "Practice area pages",
+          "text": "GST notices, property disputes, company set-up. Each explains the process, not the greatness of the firm."
+        },
+        {
+          "title": "Notes and updates",
+          "text": "Short articles on due dates and judgments. Useful to clients, and a good reason for Google to visit."
+        },
+        {
+          "title": "Appointment requests",
+          "text": "A form that asks for the matter in one line and offers a time. No case details on open forms."
+        },
+        {
+          "title": "A document checklist",
+          "text": "“What to send for your ITR” saves your staff the same call every July."
+        },
+        {
+          "title": "A private client area",
+          "text": "If you need it: clients upload papers and see the status, behind a login."
+        },
+        {
+          "title": "Calm design",
+          "text": "Good type, white space and nothing that blinks."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Practice areas",
+        "People",
+        "Articles",
+        "Resources and due dates",
+        "Contact"
+      ],
+      "rule": {
+        "title": "What the two codes say",
+        "text": "For advocates, the 2008 proviso to Rule 36 of the Bar Council of India Rules permits a website with listed details such as name, contact, enrolment, qualifications and areas of practice. For chartered accountants, ICAI’s revised Code of Ethics took effect on 1 April 2026 and widened what a firm may publish, with limits on services reserved for CAs. Please check your text against the current code. We build the pages to fit it.",
+        "source": "Government reply on Rule 36 (PIB, 2024)",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2043470"
+      },
+      "links": [
+        "work/hisaab",
+        "services/care-seo-growth"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Can an advocate have a website in India?",
+          "a": "Yes. The proviso to Rule 36 lets advocates publish set details about themselves and their practice. What it does not allow is soliciting: no “best lawyer in Delhi”, no client testimonials, no paid ads for cases."
+        },
+        {
+          "q": "What can a CA firm put on its website now?",
+          "a": "More than before. The revised ICAI code, in force since April 2026, is wider on write-ups and online presence, but still limits how services reserved for CAs are promoted. We draft inside it and you approve every line."
+        },
+        {
+          "q": "Can we publish articles?",
+          "a": "Yes, and it is the best use of the site. One clear note a month on a due date or a judgment is enough."
+        },
+        {
+          "q": "Will Google show us without ads?",
+          "a": "A firm with clear practice pages, a complete Business Profile and regular articles has a fair chance for local searches. Nobody can promise a position, and you should be careful with anyone who does."
+        }
+      ]
+    },
+    {
+      "slug": "gyms-salons",
+      "name": "Gyms, salons & studios",
+      "emoji": "scissors",
+      "seo": {
+        "title": "Gym & Salon Website Design: Bookings & Memberships",
+        "description": "Websites for gyms, salons, spas and yoga studios: class timetables, appointment slots, memberships and WhatsApp reminders. Try a live sample. Free demo."
+      },
+      "h1": "Gym and salon websites that keep the <span class=\"serif\">diary full</span>",
+      "lead": "People decide on Sunday night that this is the week. They look for a time, a price and a face they can trust. Make it easy before Monday changes their mind.",
+      "example": "A website with class booking for my gym",
+      "checks": [
+        {
+          "q": "What time is the class?",
+          "a": "A timetable they can read on a phone, always current."
+        },
+        {
+          "q": "Who will I be with?",
+          "a": "Trainers and stylists with a photo, their speciality and free slots."
+        },
+        {
+          "q": "What does it cost?",
+          "a": "Plans in one simple table, with what each one includes."
+        },
+        {
+          "q": "Can I try once?",
+          "a": "A trial class or a first visit they can book right there."
+        }
+      ],
+      "features": [
+        {
+          "title": "Slots by person",
+          "text": "Clients pick the stylist or trainer they like. Double bookings stop."
+        },
+        {
+          "title": "Fewer empty chairs",
+          "text": "A WhatsApp reminder the day before, and a waitlist that fills a cancelled slot."
+        },
+        {
+          "title": "Memberships and packs",
+          "text": "Monthly plans and ten-class packs, paid by UPI, with a count of what is left."
+        },
+        {
+          "title": "Before and after, with consent",
+          "text": "A gallery that shows real work, with permission kept on file."
+        },
+        {
+          "title": "Offers with a start and an end",
+          "text": "Set them once. They switch themselves off, so nobody argues at the counter."
+        },
+        {
+          "title": "Found nearby",
+          "text": "A page for each branch, tied to its Google Business Profile, with parking and timings."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Services or classes",
+        "Timetable",
+        "Team",
+        "Plans",
+        "Book",
+        "Gallery",
+        "Find us"
+      ],
+      "rule": {
+        "title": "Leaving should be as easy as joining",
+        "text": "India’s 2023 guidelines on dark patterns name practices such as subscription traps and false urgency. If you sell memberships online, show the renewal date and a clear way to cancel. It also saves your front desk a lot of angry calls.",
+        "source": "PIB: guidelines on dark patterns, 2023",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1983994"
+      },
+      "links": [
+        "work/monsoon-run-club",
+        "projects/clinic-appointment-booking-system"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "We use Instagram for everything. Is that not enough?",
+          "a": "Instagram shows your work. A website takes the booking while you are with a client, answers timings and prices, and shows up when someone searches “salon near me”."
+        },
+        {
+          "q": "Can clients choose their stylist or trainer?",
+          "a": "Yes. Each person has their own hours and services, and only their free slots are shown."
+        },
+        {
+          "q": "Can we sell memberships online?",
+          "a": "Yes, by UPI, card or net banking, with renewal reminders. The money goes to your account."
+        },
+        {
+          "q": "We have three branches. Do we need three websites?",
+          "a": "No. One website with a page for each branch, its own timetable and its own map."
+        }
+      ]
+    },
+    {
+      "slug": "manufacturers",
+      "name": "Manufacturers & exporters",
+      "emoji": "package",
+      "seo": {
+        "title": "Website Design for Manufacturers & Exporters in India",
+        "description": "B2B websites with a searchable product catalogue, spec sheets, certificates and a quote form overseas buyers can trust. English and more. Free demo call."
+      },
+      "h1": "Factory websites that win the <span class=\"serif\">first email</span>",
+      "lead": "A buyer has six suppliers open in six tabs. The one with clear specs, current certificates and a quick quote form gets the email.",
+      "example": "A product catalogue website for my factory",
+      "checks": [
+        {
+          "q": "Do they make exactly this?",
+          "a": "Sizes, grades, materials and tolerances in a table, not a paragraph."
+        },
+        {
+          "q": "Can they make enough of it?",
+          "a": "Capacity, minimum order and lead time, stated plainly."
+        },
+        {
+          "q": "Are they certified?",
+          "a": "ISO, CE, BIS or whatever your trade needs, with the date it is valid until."
+        },
+        {
+          "q": "Are they real?",
+          "a": "The factory, the machines and the people, in photos taken this year."
+        }
+      ],
+      "features": [
+        {
+          "title": "A catalogue people can search",
+          "text": "Filter by size, grade or use. Each product has its own page, so Google can find it too."
+        },
+        {
+          "title": "A quote form that asks the right things",
+          "text": "Product, quantity, port and deadline. Your first reply can already be a price."
+        },
+        {
+          "title": "Spec sheets that stay current",
+          "text": "Update a value once. The page and the PDF both change."
+        },
+        {
+          "title": "Export page",
+          "text": "IEC, ports, packing, Incoterms and countries you already ship to."
+        },
+        {
+          "title": "More than one language",
+          "text": "English first, then Arabic, Spanish, German or whichever market you want next."
+        },
+        {
+          "title": "Enquiries sorted by country",
+          "text": "Each one goes to the right person, with the local time next to it."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Products, one page each",
+        "Industries served",
+        "Quality and certificates",
+        "Export",
+        "About the factory",
+        "Request a quote"
+      ],
+      "rule": {
+        "title": "Make yourself easy to verify",
+        "text": "Exporters need an Importer-Exporter Code, and careful buyers check it on the DGFT website. Put your IEC, GSTIN and certificates on one page, each with its number and validity date. It answers the question before it becomes an email.",
+        "source": "Directorate General of Foreign Trade",
+        "url": "https://www.dgft.gov.in/"
+      },
+      "links": [
+        "projects/ecommerce-inventory-order-management",
+        "projects/ai-support-assistant-knowledge-base"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "We are on IndiaMART. Why our own website?",
+          "a": "IndiaMART sends you a lead and sends the same buyer to others. Your own site is where that buyer checks who you are, and where search traffic for your product comes only to you."
+        },
+        {
+          "q": "We have 400 products and no proper photos. Can we start?",
+          "a": "Yes. We begin with your top 20, set up the template, and your team adds the rest from a spreadsheet. A clean photo on a plain background is enough."
+        },
+        {
+          "q": "Can buyers download spec sheets?",
+          "a": "Yes, freely, or after leaving an email. We usually keep them open. A locked PDF sends people to the next tab."
+        },
+        {
+          "q": "Do you write the technical content?",
+          "a": "We interview your engineer for an hour, draft it, and they correct it. It ends up accurate and readable."
+        }
+      ]
+    }
+  ]
+}

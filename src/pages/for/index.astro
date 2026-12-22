@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Sticker from '../../components/Sticker.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import { INDUSTRIES } from '../../data/industries';
+import { breadcrumbs } from '../../lib/schema';
+import { absolute, url } from '../../lib/url';
+const list = { '@type': 'ItemList', itemListElement: INDUSTRIES.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: absolute(`for/${x.slug}/`, Astro.site) })) };
+---
+
+<Base
+  title="Website Design by Industry: Clinics, Cafés, Schools & More"
+  description="A clinic, a café and a factory need very different websites. Pick your kind of business and see what yours should have, with live samples you can try."
+  path="for/"
+  schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Websites for', path: 'for/' }], Astro.site)]}
+>
+  <PageHero eyebrow="Websites for" title={'Your kind of business, <span class="serif">not a template</span>'} lead="A patient, a diner and a factory buyer look for different things. Pick yours and see what your website should answer." crumbs={[{ name: 'Websites for', path: 'for/' }]} stickers={['stethoscope', 'teacup', 'package']} />
+  <section class="section--tight">
+    <div class="wrap">
+      <ul class="fx" role="list">
+        {INDUSTRIES.map((x) => (
+          <li data-reveal>
+            <a href={url(`for/${x.slug}/`)}>
+              <Sticker name={x.emoji} size={92} rotate={-6} />
+              <h2>{x.name}</h2>
+              <p>{x.checks[0].q} {x.checks[1].q}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBig title={'Not on <span class="serif">the list?</span>'} sub="Tell us what you do. We have probably thought about it over chai." />
+</Base>
+
+<style>
+  .fx { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); border-top: 1.5px solid var(--ink); }
+  .fx a { height: 100%; display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; align-items: center; padding: 22px 18px 22px 0; border-bottom: 1px solid var(--line-2); }
+  .fx a :global(.sticker) { grid-row: 1 / 3; transition: rotate 0.5s var(--ease-out), scale 0.5s var(--ease-out); }
+  .fx a:hover :global(.sticker) { scale: 1.08; }
+  .fx h2 { align-self: end; font-family: var(--f-sans); font-weight: 700; font-size: 24px; letter-spacing: -0.02em; line-height: 1.1; }
+  .fx a:hover h2 { color: var(--p); }
+  .fx p { align-self: start; color: var(--muted-2); font-size: 16px; }
+</style>
