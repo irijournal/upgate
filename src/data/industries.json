@@ -3,6 +3,7 @@
     {
       "slug": "clinics",
       "name": "Clinics & doctors",
+      "ask": "Running a clinic?",
       "emoji": "stethoscope",
       "seo": {
         "title": "Clinic Website Design with Online Booking & WhatsApp",
@@ -97,6 +98,7 @@
     {
       "slug": "restaurants",
       "name": "Cafés & restaurants",
+      "ask": "Running a café or a restaurant?",
       "emoji": "teacup",
       "seo": {
         "title": "Restaurant Website Design: Menu, Orders & Bookings",
@@ -191,6 +193,7 @@
     {
       "slug": "schools",
       "name": "Schools",
+      "ask": "Running a school?",
       "emoji": "books",
       "seo": {
         "title": "School Website Design: Admissions, Fees & CBSE Disclosure",
@@ -287,6 +290,7 @@
     {
       "slug": "coaching",
       "name": "Coaching institutes",
+      "ask": "Running a coaching centre?",
       "emoji": "grad-cap",
       "seo": {
         "title": "Coaching Institute Website Design That Gets Enquiries",
@@ -382,6 +386,7 @@
     {
       "slug": "real-estate",
       "name": "Real estate",
+      "ask": "Selling homes or plots?",
       "emoji": "key",
       "seo": {
         "title": "Real Estate Website Design with Lead CRM & WhatsApp",
@@ -476,6 +481,7 @@
     {
       "slug": "fashion",
       "name": "Boutiques & fashion brands",
+      "ask": "Running a clothing or footwear brand?",
       "emoji": "sari",
       "seo": {
         "title": "Fashion & Boutique Website Design for Indian Brands",
@@ -572,6 +578,7 @@
     {
       "slug": "hotels",
       "name": "Hotels & homestays",
+      "ask": "Running a hotel or a homestay?",
       "emoji": "bell",
       "seo": {
         "title": "Hotel & Homestay Website Design for Direct Bookings",
@@ -667,6 +674,7 @@
     {
       "slug": "ca-law-firms",
       "name": "CA & law firms",
+      "ask": "Running a CA or law firm?",
       "emoji": "receipt",
       "seo": {
         "title": "CA & Law Firm Website Design (Within ICAI & BCI Rules)",
@@ -760,6 +768,7 @@
     {
       "slug": "gyms-salons",
       "name": "Gyms, salons & studios",
+      "ask": "Running a gym, a salon or a studio?",
       "emoji": "scissors",
       "seo": {
         "title": "Gym & Salon Website Design: Bookings & Memberships",
@@ -855,6 +864,7 @@
     {
       "slug": "manufacturers",
       "name": "Manufacturers & exporters",
+      "ask": "Making or exporting something?",
       "emoji": "package",
       "seo": {
         "title": "Website Design for Manufacturers & Exporters in India",

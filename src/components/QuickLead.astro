@@ -13,7 +13,7 @@ interface Props {
   example?: string;
   button?: string;
 }
-const { about, look = 'card', title, ask = 'What do you need?', example = 'A website for my business', button = 'Book a free demo' } = Astro.props;
+const { about, look = 'card', title, ask = 'What do you need?', example = 'A website for my business', button = 'Start a project' } = Astro.props;
 const id = `ql-${look}`;
 ---
 
@@ -25,7 +25,7 @@ const id = `ql-${look}`;
   {look === 'card' && <div class="field"><label for={`${id}-m`}>{ask} <i>(optional)</i></label><input id={`${id}-m`} class="input" name="message" data-label="Message" placeholder={example} /></div>}
   <input type="hidden" name="about" value={about} data-label="Asking about" />
   <button type="submit" class:list={['btn', look === 'card' ? 'btn--dark' : 'btn--white']}><span>{button}</span><span class="btn__chip"><Icon name="arrow-right" size={18} /></span></button>
-  <p class="ql__note">Free, no obligation. We reply {SITE.replyPromise}.</p>
+  <p class="ql__note">It starts with a free demo call. We reply {SITE.replyPromise}, and use your details only for that.</p>
   <p class="ql__status" data-form-status aria-live="polite"></p>
 </form>
 

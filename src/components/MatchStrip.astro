@@ -1,0 +1,28 @@
+---
+/** Under a sample: "Running a café?" and the way to the page about that business. */
+import Button from './Button.astro';
+import { nextFor } from '../data/industries';
+interface Props { slug: string }
+const m = nextFor(Astro.props.slug);
+---
+
+{
+  m && (
+    <section class="ms">
+      <div class="wrap ms__in">
+        <div>
+          <h2 class="h2 ms__q">{m.ask}</h2>
+          <p class="lead">This one is a sample. Yours would start from your customers: what they check first, what they ask you all day, and what should happen next.</p>
+        </div>
+        <Button href={m.href} variant="dark" size="lg">{m.label}</Button>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .ms { padding: clamp(44px, 6vw, 84px) 0; background: var(--p-xlight); }
+  .ms__in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 50px; }
+  .ms__in > div { display: grid; gap: 12px; }
+  .ms__q { font-size: clamp(32px, 3.6vw, 58px); }
+</style>

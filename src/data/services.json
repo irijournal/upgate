@@ -7,6 +7,10 @@
       "emoji": "laptop",
       "color": "var(--blue)",
       "timeline": "3–6 weeks",
+      "next": {
+        "label": "Check my website, free",
+        "href": "audit/"
+      },
       "seo": {
         "title": "Website Design & Development Services in India",
         "description": "Custom business websites that load fast, read well on a phone and bring enquiries. Coded by hand, with a live link every week. Book a free demo call.",
@@ -34,6 +38,11 @@
         "Enquiry forms wired to your email + a lead sheet",
         "Analytics and Search Console setup",
         "Training video so you can edit content yourself"
+      ],
+      "notIncluded": [
+        "Domain, hosting and paid plugins. You pay the provider directly, in your own name.",
+        "Ad budgets and daily social media posts.",
+        "Legal wording. We set up the pages, your lawyer approves the text."
       ],
       "process": [
         {
@@ -90,6 +99,10 @@
       "emoji": "sparkles",
       "color": "var(--orchid)",
       "timeline": "4–8 weeks",
+      "next": {
+        "label": "Step inside a sample",
+        "href": "demos/monsoon-run-club/"
+      },
       "seo": {
         "title": "3D & Animated Website Design (GSAP, Three.js)",
         "description": "Interactive 3D websites and scroll stories built with GSAP and Three.js. They stay fast on phones and readable for Google. See live examples, free demo.",
@@ -115,6 +128,11 @@
         "Performance budget and mobile fallbacks",
         "Reduced-motion support for accessibility",
         "SEO-safe build: real text, not text baked into images"
+      ],
+      "notIncluded": [
+        "Long 3D films or games.",
+        "A 3D model of your product, if you do not have one yet. We quote that separately.",
+        "Domain and hosting fees."
       ],
       "process": [
         {
@@ -167,6 +185,10 @@
       "emoji": "bags",
       "color": "var(--coral)",
       "timeline": "4–8 weeks",
+      "next": {
+        "label": "Walk through a sample store",
+        "href": "demos/kora-threads/"
+      },
       "seo": {
         "title": "Shopify & E-commerce Website Development in India",
         "description": "Shopify, WooCommerce and custom online stores for Indian brands: clear product pages, UPI and COD, GST invoices and SEO. Try a sample store, free demo.",
@@ -193,6 +215,11 @@
         "E-commerce SEO and structured data",
         "WhatsApp, email and abandoned-cart flows",
         "Training for orders, stock and discounts"
+      ],
+      "notIncluded": [
+        "Shopify, app and payment gateway fees. They are billed to your own account.",
+        "The photographer. We plan the shoot and write the shot list.",
+        "Packing, shipping and daily customer support."
       ],
       "process": [
         {
@@ -246,6 +273,10 @@
       "emoji": "palette",
       "color": "var(--mustard)",
       "timeline": "2–5 weeks",
+      "next": {
+        "label": "See a brand we made up",
+        "href": "work/kesar-and-kettle/"
+      },
       "seo": {
         "title": "Logo & Brand Identity Design for Small Business",
         "description": "Logo, colours, type, packaging and a brand guide your printer and your team can follow. For startups and small businesses. See nine brands we made.",
@@ -272,6 +303,11 @@
         "Social media templates and key collateral",
         "Packaging or merch direction (optional)",
         "Brand guidelines PDF + all source files"
+      ],
+      "notIncluded": [
+        "Trademark search and registration. A trademark lawyer does that.",
+        "Printing costs.",
+        "Licences for paid typefaces, if you pick one."
       ],
       "process": [
         {
@@ -324,6 +360,10 @@
       "emoji": "phone",
       "color": "var(--p)",
       "timeline": "3–8 weeks",
+      "next": {
+        "label": "Click through a sample app",
+        "href": "demos/vidya-loop/"
+      },
       "seo": {
         "title": "UI/UX & Mobile App Design Agency in India",
         "description": "Research, wireframes, screens, clickable prototypes and design systems for apps, SaaS and dashboards. Clear, accessible and ready for developers.",
@@ -349,6 +389,11 @@
         "High-fidelity UI for mobile and web",
         "Design system and component library",
         "Accessibility checks and developer handoff"
+      ],
+      "notIncluded": [
+        "Building the app, unless you take that with us too.",
+        "App Store and Play Store accounts.",
+        "Paid research panels."
       ],
       "process": [
         {
@@ -397,6 +442,10 @@
       "emoji": "puzzle",
       "color": "var(--sage)",
       "timeline": "6–16 weeks",
+      "next": {
+        "label": "Open a live system",
+        "href": "projects/saas-dashboard-subscription-billing/"
+      },
       "seo": {
         "title": "Web App & SaaS MVP Development in India",
         "description": "Dashboards, customer portals, booking systems and SaaS products, from first idea to first users. Seven sample systems you can click through right now.",
@@ -422,6 +471,11 @@
         "Auth, roles, payments and email notifications",
         "Admin dashboard and analytics",
         "Deployment, monitoring and documentation"
+      ],
+      "notIncluded": [
+        "Cloud, SMS and WhatsApp message charges. They are billed to your own account.",
+        "Cleaning years of old data beyond the agreed import.",
+        "Round-the-clock support, unless it is in your care plan."
       ],
       "process": [
         {
@@ -470,6 +524,10 @@
       "emoji": "robot",
       "color": "var(--blue)",
       "timeline": "2–6 weeks",
+      "next": {
+        "label": "Talk to a sample assistant",
+        "href": "projects/ai-support-assistant-knowledge-base/"
+      },
       "seo": {
         "title": "AI Chatbot & WhatsApp Automation Services",
         "description": "Assistants for your website and WhatsApp that answer questions, sort enquiries and book appointments, then hand over to a person. Try a live sample.",
@@ -495,6 +553,11 @@
         "Lead qualification and booking flows",
         "Workflow automation (forms → CRM → email → sheets)",
         "Guardrails, testing and a monthly quality review"
+      ],
+      "notIncluded": [
+        "Usage charges from the AI and WhatsApp providers. They are billed to your own account.",
+        "Medical, legal or financial advice. The assistant hands those to a person.",
+        "Bulk promotional messages."
       ],
       "process": [
         {
@@ -547,6 +610,10 @@
       "emoji": "chart",
       "color": "var(--sage)",
       "timeline": "Monthly, cancel anytime",
+      "next": {
+        "label": "Check my website, free",
+        "href": "audit/"
+      },
       "seo": {
         "title": "Website Maintenance & SEO Plans, Month by Month",
         "description": "Updates, backups, security, speed and new pages that people search for. Monthly care for the website you already have, cancel any time. Free audit first.",
@@ -572,6 +639,11 @@
         "Blog / journal articles (on growth plans)",
         "Conversion experiments on key pages",
         "A short monthly report in plain language"
+      ],
+      "notIncluded": [
+        "New sections and redesigns. We quote them separately.",
+        "Ad budgets.",
+        "A promised position on Google. Nobody can sell you one honestly."
       ],
       "process": [
         {

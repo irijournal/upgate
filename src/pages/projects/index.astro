@@ -10,7 +10,7 @@ import { absolute, url } from '../../lib/url';
 const items = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
 const list = {
   '@type': 'CollectionPage',
-  name: 'Upgate backend projects',
+  name: 'Upgate technical projects',
   url: absolute('projects/', Astro.site),
   hasPart: items.map((p) => ({ '@type': 'CreativeWork', name: `${p.data.title} (sample project)`, url: absolute(`projects/${p.id}/`, Astro.site) })),
 };
@@ -20,13 +20,13 @@ const list = {
   title="Booking System, CRM & SaaS Project Examples (Live Demos)"
   description="Seven detailed builds you can click through: clinic booking, inventory, real estate CRM, QR ordering, a school portal, SaaS billing and an AI assistant."
   path="projects/"
-  schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Projects', path: 'projects/' }], Astro.site)]}
+  schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Technical projects', path: 'projects/' }], Astro.site)]}
 >
   <PageHero
-    eyebrow="Backend projects"
+    eyebrow="Technical projects"
     title='Systems that run <span class="serif">the business.</span>'
     lead="Booking engines, CRMs, dashboards, ordering systems and AI assistants. Each one is a detailed sample project: the problem, the architecture, the data model, the API, security, the delivery plan, and a live demo you can click."
-    crumbs={[{ name: 'Projects', path: 'projects/' }]}
+    crumbs={[{ name: 'Technical projects', path: 'projects/' }]}
   />
   <section class="section--tight">
     <div class="wrap">

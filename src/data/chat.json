@@ -210,8 +210,8 @@
         "kaam dikhao",
         "past projects"
       ],
-      "en": "Have a look at our [concept brands](work/), each with a working demo site, and the [backend projects](projects/) you can click through.",
-      "hi": "Hamare [concept brands](work/) dekhiye, har ek ki demo site chalti hai, aur [backend projects](projects/) bhi click karke dekh sakte hain.",
+      "en": "Have a look at our [concept brands](work/), each with a working demo site, and the [technical projects](projects/) you can click through.",
+      "hi": "Hamare [concept brands](work/) dekhiye, har ek ki demo site chalti hai, aur [technical projects](projects/) bhi click karke dekh sakte hain.",
       "chips": [
         "Is this a real client?",
         "What do you build?",
@@ -440,11 +440,11 @@
         "billing",
         "portal"
       ],
-      "en": "Yes, the back end too: booking systems, order and stock tools, CRMs, dashboards and billing. Each of our [backend projects](projects/) has a demo you can play with."
+      "en": "Yes, the back end too: booking systems, order and stock tools, CRMs, dashboards and billing. Each of our [technical projects](projects/) has a demo you can play with."
     },
     {
       "id": "demo",
-      "label": "Book a free demo call",
+      "label": "Start a project",
       "keys": [
         "free demo",
         "demo call",

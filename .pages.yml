@@ -160,6 +160,7 @@ content:
         fields:
           - { name: slug, label: Address (small letters and dashes), type: string }
           - { name: name, label: Kind of business, type: string }
+          - { name: ask, label: 'Question shown under matching samples', type: string }
           - { name: emoji, label: Sticker, type: string }
           - name: seo
             label: On Google
@@ -219,6 +220,12 @@ content:
           - { name: emoji, label: Sticker, type: string }
           - { name: color, label: Colour, type: string }
           - { name: timeline, label: Typical timeline, type: string }
+          - name: next
+            label: Second button
+            type: object
+            fields:
+              - { name: label, label: Words on it, type: string }
+              - { name: href, label: 'Where it goes (audit/, demos/…, projects/…)', type: string }
           - name: seo
             label: Google
             type: object
@@ -230,6 +237,7 @@ content:
           - { name: forWho, label: Who it is for, type: string, list: true }
           - { name: problems, label: Problems it solves, type: string, list: true }
           - { name: deliverables, label: What you get, type: string, list: true }
+          - { name: notIncluded, label: What is not included, type: string, list: true }
           - name: process
             label: Process
             type: object

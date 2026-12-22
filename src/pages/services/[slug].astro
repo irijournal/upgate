@@ -10,6 +10,7 @@ import WorkCard from '../../components/work/WorkCard.astro';
 import { SERVICES, type Service } from '../../data/services';
 import { PROJECTS } from '../../data/work';
 import { SITE } from '../../config/site';
+import { INDUSTRIES } from '../../data/industries';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
 import { url, absolute } from '../../lib/url';
 
@@ -61,9 +62,10 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
           <span class="pill"><Icon name="globe-hemisphere-east" size={16} /> India &amp; worldwide</span>
         </div>
         <div class="sd-ctas">
-          <Button href={`contact/?service=${s.slug}`} variant="dark" size="lg" cursor="let's talk">Book a free demo</Button>
-          <Button href={`plan/?service=${s.slug}`} variant="ghost" icon="compass">Plan your project</Button>
+          <Button href={`contact/?service=${s.slug}`} variant="dark" size="lg" cursor="let's talk">Start a project</Button>
+          <Button href={s.next.href} variant="ghost">{s.next.label}</Button>
         </div>
+        <p class="sd-or">Not ready to talk? <a class="link-u" href={url(`plan/?service=${s.slug}`)}>Plan it in two minutes</a>.</p>
       </div>
       <div class="sd-hero__art" aria-hidden="true">
         <span class="sd-blob"></span>
@@ -92,6 +94,10 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
       <ol class="sd-deliv" role="list">
         {s.deliverables.map((d, i) => <li data-reveal><span>{String(i + 1).padStart(2, '0')}</span>{d}</li>)}
       </ol>
+      <div class="sd-not">
+        <h3>Not included, so you know</h3>
+        <ul role="list">{s.notIncluded.map((x) => <li>{x}</li>)}</ul>
+      </div>
       <p class="sd-stack"><b>Typical stack:</b> {s.stack.map((t) => <span class="tag">{t}</span>)}</p>
     </div>
   </section>
@@ -133,7 +139,7 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
     systems.length > 0 && (
       <section class="section--tight">
         <div class="wrap">
-          <span class="eyebrow">Backend projects with live demos</span>
+          <span class="eyebrow">Technical projects with live demos</span>
           <h2 class="h2 sd-rel__h">See how we would <span class="serif">build it</span></h2>
           <ul class="sd-rel" role="list">
             {systems.map((p) => (
@@ -146,6 +152,17 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    ['website-design-development', 'ecommerce-online-stores'].includes(s.slug) && (
+      <section class="section--tight">
+        <div class="wrap">
+          <h2 class="h3">What your kind of business needs is different</h2>
+          <ul class="sd-for" role="list">{INDUSTRIES.map((x) => <li><a class="pill" href={url(`for/${x.slug}/`)}>{x.name}</a></li>)}</ul>
         </div>
       </section>
     )
@@ -183,6 +200,11 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
   .sd-facts { display: flex; flex-wrap: wrap; gap: 8px; }
   .sd-facts .pill { gap: 6px; }
   .sd-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+  .sd-or { color: var(--muted-2); }
+  .sd-not { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 14px 40px; margin-top: 34px; padding: clamp(20px, 2.4vw, 32px); background: var(--cream); border-radius: 6px; box-shadow: 0 0 0 1px rgba(201, 139, 28, 0.25); }
+  .sd-not h3 { font-family: var(--f-display); font-weight: 400; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.15; }
+  .sd-not ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+  .sd-for { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 16px 0 0; padding: 0; }
   .sd-hero__art { position: relative; display: grid; place-items: center; aspect-ratio: 1; }
   .sd-blob { position: absolute; inset: 8%; border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; background: var(--c); opacity: 0.18; animation: blob 12s ease-in-out infinite; }
   @keyframes blob { 50% { border-radius: 58% 42% 45% 55% / 42% 58% 42% 58%; rotate: 20deg; } }
@@ -204,14 +226,14 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
   .sd-steps__n { font-family: var(--f-display); font-weight: 400; color: var(--mustard); }
   .sd-steps h3 { font-family: var(--f-display); text-transform: none; font-size: 24px; color: #fff; }
   .sd-steps p { color: #c9c4e6; }
-  .sd-relhead { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+  .sd-relhead { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
   .sd-rel { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
   .sd-others-t { margin-bottom: 16px; }
   .sd-others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
   .sd-others a { font-size: 18px; }
   .sd-note { margin-top: 26px; font-size: 14px; }
   @media (max-width: 900px) {
-    .sd-hero__wrap, .sd-two, .sd-deliv, .sd-rel { grid-template-columns: 1fr; }
+    .sd-hero__wrap, .sd-two, .sd-deliv, .sd-rel, .sd-not { grid-template-columns: 1fr; }
     .sd-hero__art { display: none; }
   }
 </style>

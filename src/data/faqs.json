@@ -9,6 +9,10 @@
       "a": "We don’t publish price lists because every business needs something different. Every project starts with a free demo call: we show you work that fits, talk through your goals, then send a written proposal with scope, timeline and payment milestones. No hourly surprises."
     },
     {
+      "q": "What happens after I send the form?",
+      "a": "You get a reply within one working day, with a few questions or a time for a free demo call. After the call comes a written proposal with the scope, the timeline and the quote. Nothing starts until you say yes."
+    },
+    {
       "q": "How long does a website take?",
       "a": "Most websites take 3–6 weeks; stores 4–8 weeks; web apps 6–16 weeks. You see real progress on a live link every week."
     },
@@ -25,8 +29,20 @@
       "a": "Usually 40% to start, 40% at design approval and 20% at launch. Larger projects can be split into monthly milestones."
     },
     {
+      "q": "How many changes can I ask for?",
+      "a": "The proposal says how many rounds of changes are included at each stage. You also see the work on a live link every week, so most changes are small and happen early."
+    },
+    {
+      "q": "Who owns the website when it is done?",
+      "a": "You do. The domain, the hosting, the logins, the design files and the code are in your name. If you ever leave us, you leave with everything."
+    },
+    {
       "q": "What happens after launch?",
       "a": "You get 30 days of free fixes after launch, a training walkthrough, and the option of a monthly care plan for updates, speed, SEO and improvements."
+    },
+    {
+      "q": "What do you not do?",
+      "a": "Paid ads, daily social media posts, trademark work, and anything that needs a lawyer or an accountant. If your project needs one of these, we tell you on the first call."
     },
     {
       "q": "Are the projects in your portfolio real clients?",

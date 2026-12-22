@@ -6,10 +6,10 @@ import { url } from '../lib/url';
 
 const items = [
   { label: 'Home', href: '', emoji: 'door' },
-  { label: 'Work', href: 'work/', emoji: 'gem' },
-  { label: 'Projects', href: 'projects/', emoji: 'gear' },
+  { label: 'Selected work', href: 'work/', emoji: 'gem' },
+  { label: 'Technical projects', href: 'projects/', emoji: 'gear' },
   { label: 'Services', href: 'services/', emoji: 'palette' },
-  { label: 'About', href: 'about/', emoji: 'wave' },
+  { label: 'Studio', href: 'about/', emoji: 'wave' },
   { label: 'Journal', href: 'journal/', emoji: 'books' },
   { label: 'Contact', href: 'contact/', emoji: 'rocket' },
 ];
@@ -52,6 +52,7 @@ const socials = Object.entries(SITE.socials).filter(([, v]) => v);
           </span>
           <Icon name="arrow-up-right" size={20} />
         </a>
+        <p class="menu__more"><a class="link-u" href={url('for/')} data-menu-link>Websites for your kind of business</a></p>
         <div class="menu__contact">
           <span class="eyebrow eyebrow--plain">Say hello</span>
           <a href={`mailto:${SITE.email}`} class="menu__mail link-u">{SITE.email}</a>
@@ -100,6 +101,7 @@ const socials = Object.entries(SITE.socials).filter(([, v]) => v);
   .menu__audit:hover { background: rgba(255, 255, 255, 0.09); }
   .menu__audit strong { display: block; font-size: 19px; margin-bottom: 2px; }
   .menu__audit .muted { font-size: 15px; }
+  .menu__more { display: grid; gap: 10px; justify-items: start; font-weight: 600; font-size: 18px; }
   .menu__contact { display: grid; gap: 10px; justify-items: start; }
   .menu__mail { font-size: clamp(20px, 2vw, 28px); font-weight: 700; }
   .menu__socials { display: flex; flex-wrap: wrap; gap: 8px; text-transform: capitalize; }

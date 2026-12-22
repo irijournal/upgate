@@ -21,13 +21,13 @@ const list = {
   title={`Website Design Examples: ${PROJECTS.length} Concept Brands, Live Demos`}
   description={`${PROJECTS.length} concept brands designed and built end to end: a café, a ceramics store, a GST invoice app, a clinic assistant, a fashion lookbook and more. Open every demo.`}
   path="work/"
-  schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Work', path: 'work/' }], Astro.site)]}
+  schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Selected work', path: 'work/' }], Astro.site)]}
 >
   <PageHero
-    eyebrow="Work"
+    eyebrow="Selected work"
     title='Concept work, <span class="serif">built for real.</span>'
     lead="We’re a new studio, so instead of borrowed logos we made eight brands from scratch — names, identities and working websites — to show exactly how we think and build. Every one is clearly labelled as a concept."
-    crumbs={[{ name: 'Work', path: 'work/' }]}
+    crumbs={[{ name: 'Selected work', path: 'work/' }]}
     stickers={['rocket', 'palette', 'gem']}
   >
     <div class="filters" role="group" aria-label="Filter by service" data-work-filters>

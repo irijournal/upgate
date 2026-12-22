@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Button from '../../components/Button.astro';
 import Sticker from '../../components/Sticker.astro';
 import CtaBig from '../../components/CtaBig.astro';
+import MatchStrip from '../../components/MatchStrip.astro';
 import { PROJECTS, type Project } from '../../data/work';
 import { SERVICES } from '../../data/services';
 import { breadcrumbs } from '../../lib/schema';
@@ -36,7 +37,7 @@ const cw = {
   description={p.seoDescription || p.summary}
   path={`work/${p.slug}/`}
   image={`work/${p.slug}/cover.webp`}
-  schema={[cw, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Work', path: 'work/' }, { name: p.name, path: `work/${p.slug}/` }], Astro.site)]}
+  schema={[cw, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Selected work', path: 'work/' }, { name: p.name, path: `work/${p.slug}/` }], Astro.site)]}
 >
   <article style={`--b-bg:${p.bg};--b-ink:${p.ink};--b-accent:${p.accent};--b-font:${display}`}>
     <header class="cs-hero">
@@ -146,6 +147,8 @@ const cw = {
         </div>
       </div>
     </section>
+
+    <MatchStrip slug={p.slug} />
 
     <section class="cs-next">
       <a class="wrap cs-next__link" href={url(`work/${next.slug}/`)} data-cursor="next">

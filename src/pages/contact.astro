@@ -12,20 +12,20 @@ import { art } from '../lib/url';
   title="Start a Project: Book a Free Website Demo Call | Upgate"
   description="Tell us what you need in one minute: a website, store, app or AI assistant. We reply within one working day with next steps and a free demo call."
   path="contact/"
-  schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Book a free demo', path: 'contact/' }], Astro.site)]}
+  schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Start a project', path: 'contact/' }], Astro.site)]}
 >
   <section class="ct">
     <div class="wrap ct__wrap">
       <div class="ct__main">
-        <span class="eyebrow">Book a free demo</span>
+        <span class="eyebrow">Start a project</span>
         <h1 class="h1 ct__title" data-split>Something interesting <span class="serif">on your mind?</span></h1>
-        <p class="lead">Your name, your email and what you need. We’ll reply with a demo that fits your business.</p>
+        <p class="lead">Your name, a number or an email, and what you need. The first step is a free demo call, and nothing starts until you say yes.</p>
 
         <form class="ct-form" data-form="enquiry" action={SITE.formsEndpoint || `mailto:${SITE.email}`} method="post" enctype={SITE.formsEndpoint ? undefined : 'text/plain'}>
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></label></div>
           <div class="grid2">
             <div class="field"><label for="f-name">Your name</label><input id="f-name" class="input" name="name" required autocomplete="name" data-label="Name" /></div>
-            <div class="field"><label for="f-email">Email</label><input id="f-email" class="input" name="email" type="email" required autocomplete="email" inputmode="email" data-label="Email" /></div>
+            <div class="field"><label for="f-contact">WhatsApp number or email</label><input id="f-contact" class="input" name="contact" required autocomplete="email" data-label="Contact" data-msg="So we can reply to you." placeholder="98765 43210" /></div>
           </div>
           <div class="field" data-group data-label="Services">
             <span class="label">What do you need? <i>(tap any, or skip)</i></span>
@@ -39,16 +39,16 @@ import { art } from '../lib/url';
             <textarea id="f-msg" class="input" name="message" rows="3" data-label="Project" data-lenis-prevent placeholder="e.g. A website for my café in Pune, ready by March."></textarea>
           </div>
           <details class="ct-more">
-            <summary>Add a phone number or current website <i>(optional)</i></summary>
+            <summary>Add your current website or a budget <i>(optional)</i></summary>
             <div class="grid2">
-              <div class="field"><label for="f-phone">WhatsApp / phone</label><input id="f-phone" class="input" name="phone" type="tel" autocomplete="tel" data-label="Phone" placeholder="+91 …" /></div>
               <div class="field"><label for="f-url">Current website</label><input id="f-url" class="input" name="url" inputmode="url" autocomplete="url" data-label="Website" placeholder="yourbusiness.com" /></div>
+              <div class="field"><label for="f-budget">Budget in mind</label><input id="f-budget" class="input" name="budget" data-label="Budget" placeholder="Any number or range helps" /></div>
             </div>
           </details>
           <input type="hidden" name="plan" data-label="Brief" />
           <div class="ct-send">
-            <button type="submit" class="btn btn--dark btn--lg"><span>Book a free demo</span><span class="btn__chip"><Icon name="paper-plane-tilt" size={18} /></span></button>
-            <p class="ct-send__note"><Icon name="clock" size={14} /> We usually reply {SITE.replyPromise}.</p>
+            <button type="submit" class="btn btn--dark btn--lg"><span>Send my enquiry</span><span class="btn__chip"><Icon name="paper-plane-tilt" size={18} /></span></button>
+            <p class="ct-send__note"><Icon name="clock" size={14} /> We reply {SITE.replyPromise}, and use your details only for that.</p>
           </div>
           <p class="ct-form__status" data-form-status aria-live="polite"></p>
         </form>

@@ -55,11 +55,11 @@ export const SITE = {
 } as const;
 
 export const NAV = [
-  { label: 'Work', href: 'work/', emoji: 'gem' },
-  { label: 'Projects', href: 'projects/', emoji: 'gear' },
+  { label: 'Selected work', href: 'work/', emoji: 'gem' },
+  { label: 'Technical projects', href: 'projects/', emoji: 'gear' },
   { label: 'Services', href: 'services/', emoji: 'palette' },
-  { label: 'About', href: 'about/', emoji: 'wave' },
+  { label: 'Studio', href: 'about/', emoji: 'wave' },
   { label: 'Journal', href: 'journal/', emoji: 'books' },
-  { label: 'Free audit', href: 'audit/', emoji: 'gift' },
-  { label: 'Book a free demo', href: 'contact/', emoji: 'rocket' },
+  { label: 'Website audit', href: 'audit/', emoji: 'gift' },
+  { label: 'Start a project', href: 'contact/', emoji: 'rocket' },
 ] as const;

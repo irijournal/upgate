@@ -8,11 +8,15 @@ export type Service = {
   emoji: string;
   color: string;
   timeline: string;
+  /** The second button on the page: something to try before talking to us. */
+  next: { label: string; href: string };
   seo: { title: string; description: string; h1: string };
   intro: string;
   forWho: string[];
   problems: string[];
   deliverables: string[];
+  /** What the price never covers, said up front. */
+  notIncluded: string[];
   process: { step: string; text: string }[];
   stack: string[];
   faqs: { q: string; a: string }[];
