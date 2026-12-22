@@ -28,7 +28,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...posts.map((p) => `- [${p.data.title}](${u(`journal/${p.id}/`)}): ${p.data.description}`),
     '',
     '## Start here',
-    `- [Start a project](${u('contact/')}): a short form; we reply ${SITE.replyPromise}`,
+    `- [Book a free demo](${u('contact/')}): a short form; we reply ${SITE.replyPromise}`,
     `- [Project planner](${u('plan/')}): build a brief in two minutes`,
     `- [Free website audit](${u('audit/')}): speed, SEO and accessibility check`,
     `- [FAQ](${u('faq/')})`,

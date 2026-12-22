@@ -1,0 +1,53 @@
+---
+/**
+ * The two-box enquiry form: a name, and a phone number or an email. `about` tells us in the enquiry which page it came from.
+ * look="card" is the paper card in page heroes, look="strip" is the one-line version on dark backgrounds.
+ */
+import Icon from './Icon.astro';
+import { SITE } from '../config/site';
+interface Props {
+  about: string;
+  look?: 'card' | 'strip';
+  title?: string;
+  ask?: string;
+  example?: string;
+  button?: string;
+}
+const { about, look = 'card', title, ask = 'What do you need?', example = 'A website for my business', button = 'Book a free demo' } = Astro.props;
+const id = `ql-${look}`;
+---
+
+<form class:list={['ql', `ql--${look}`]} data-form="enquiry" action={`mailto:${SITE.email}`} method="post" enctype="text/plain" id={look === 'card' ? 'enquiry' : undefined}>
+  {title && <p class="ql__title" set:html={title} />}
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="field"><label for={`${id}-n`}>Your name</label><input id={`${id}-n`} class="input" name="name" required autocomplete="name" data-label="Name" /></div>
+  <div class="field"><label for={`${id}-c`}>WhatsApp number or email</label><input id={`${id}-c`} class="input" name="contact" required autocomplete="tel" data-label="Contact" data-msg="So we can reply to you." placeholder="98765 43210" /></div>
+  {look === 'card' && <div class="field"><label for={`${id}-m`}>{ask} <i>(optional)</i></label><input id={`${id}-m`} class="input" name="message" data-label="Message" placeholder={example} /></div>}
+  <input type="hidden" name="about" value={about} data-label="Asking about" />
+  <button type="submit" class:list={['btn', look === 'card' ? 'btn--dark' : 'btn--white']}><span>{button}</span><span class="btn__chip"><Icon name="arrow-right" size={18} /></span></button>
+  <p class="ql__note">Free, no obligation. We reply {SITE.replyPromise}.</p>
+  <p class="ql__status" data-form-status aria-live="polite"></p>
+</form>
+
+<script>
+  import '../scripts/forms';
+</script>
+
+<style>
+  .ql { display: grid; gap: 14px; text-align: left; }
+  .ql__title { font-family: var(--f-sans); font-weight: 700; font-size: clamp(22px, 1.8vw, 28px); line-height: 1.12; letter-spacing: -0.02em; }
+  .ql label i { font-style: normal; text-transform: none; letter-spacing: 0; opacity: 0.8; }
+  .ql .btn { justify-content: space-between; }
+  .ql__note { font-size: 14px; color: var(--muted-2); }
+  .ql__status { font-size: 15px; }
+  .ql__status:empty { display: none; }
+  .ql--card { padding: clamp(20px, 2.2vw, 32px); background: var(--white); border-radius: 6px; box-shadow: 0 0 0 1px var(--line-2), 0 40px 60px -40px rgba(28, 25, 78, 0.5); scroll-margin-top: 110px; }
+  .ql--strip { width: min(100%, 780px); grid-template-columns: 1fr 1fr auto; align-items: start; gap: 10px; padding: 14px; border-radius: 24px; background: rgba(28, 25, 78, 0.5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); backdrop-filter: blur(6px); }
+  .ql--strip .field { gap: 6px; }
+  .ql--strip .field label { padding-left: 4px; color: rgba(255, 255, 255, 0.82); }
+  .ql--strip .btn { margin-top: 24px; min-height: 54px; }
+  .ql--strip :global(.field__err) { color: #ffd9c9; }
+  .ql--strip .ql__note, .ql--strip .ql__status { grid-column: 1 / -1; padding: 0 4px; color: rgba(255, 255, 255, 0.86); }
+  .ql--strip .ql__status :global(a) { color: var(--mustard); }
+  @media (max-width: 760px) { .ql--strip { grid-template-columns: 1fr; } .ql--strip .btn { margin-top: 2px; } }
+</style>

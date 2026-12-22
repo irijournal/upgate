@@ -14,6 +14,7 @@
   "replyPromise": "within one working day",
   "availability": "Booking new projects for 2027",
   "formsEndpoint": "",
+  "emailRelay": true,
   "ga4Id": "",
   "googleSiteVerification": "",
   "bingSiteVerification": ""

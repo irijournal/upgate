@@ -12,14 +12,14 @@ import { art } from '../lib/url';
   title="Start a Project: Book a Free Website Demo Call | Upgate"
   description="Tell us what you need in one minute: a website, store, app or AI assistant. We reply within one working day with next steps and a free demo call."
   path="contact/"
-  schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Start a project', path: 'contact/' }], Astro.site)]}
+  schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Book a free demo', path: 'contact/' }], Astro.site)]}
 >
   <section class="ct">
     <div class="wrap ct__wrap">
       <div class="ct__main">
-        <span class="eyebrow">07 — Let’s talk</span>
+        <span class="eyebrow">Book a free demo</span>
         <h1 class="h1 ct__title" data-split>Something interesting <span class="serif">on your mind?</span></h1>
-        <p class="lead">Your name, your email and what you need. That’s enough to start.</p>
+        <p class="lead">Your name, your email and what you need. We’ll reply with a demo that fits your business.</p>
 
         <form class="ct-form" data-form="enquiry" action={SITE.formsEndpoint || `mailto:${SITE.email}`} method="post" enctype={SITE.formsEndpoint ? undefined : 'text/plain'}>
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></label></div>
@@ -47,7 +47,7 @@ import { art } from '../lib/url';
           </details>
           <input type="hidden" name="plan" data-label="Brief" />
           <div class="ct-send">
-            <button type="submit" class="btn btn--dark btn--lg"><span>Send to Upgate</span><span class="btn__chip"><Icon name="paper-plane-tilt" size={18} /></span></button>
+            <button type="submit" class="btn btn--dark btn--lg"><span>Book a free demo</span><span class="btn__chip"><Icon name="paper-plane-tilt" size={18} /></span></button>
             <p class="ct-send__note"><Icon name="clock" size={14} /> We usually reply {SITE.replyPromise}.</p>
           </div>
           <p class="ct-form__status" data-form-status aria-live="polite"></p>

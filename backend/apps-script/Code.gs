@@ -23,8 +23,8 @@ var DEFAULTS = {
 };
 var STATUSES = ['New', 'Replied', 'Demo booked', 'Demo done', 'Proposal sent', 'Won', 'Lost', 'Spam'];
 var COLUMNS = ['ID', 'Received (IST)', 'Type', 'Status', 'Score', 'Tier', 'Name', 'Email', 'Phone', 'Contact via', 'Company', 'Website', 'Services', 'Start with', 'Timeline', 'Message', 'Plan', 'Audit scores', 'Goal', 'Found us via', 'UTM source', 'UTM medium', 'UTM campaign', 'Referrer', 'Landing page', 'Journey', 'Pageviews', 'Device', 'Time zone', 'Language', 'Form page', 'Seconds to submit', 'Spam reasons', 'Next step', 'Notes'];
-var FIELD_OF = { 'Name': 'name', 'Email': 'email', 'Phone': 'phone', 'Contact via': 'contact_via', 'Company': 'company', 'Website': 'url', 'Services': 'services', 'Start with': 'start_with', 'Timeline': 'timeline', 'Message': 'message', 'Plan': 'plan', 'Audit scores': 'audit_scores', 'Goal': 'goal', 'Found us via': 'heard', 'UTM source': 'utm_source', 'UTM medium': 'utm_medium', 'UTM campaign': 'utm_campaign', 'Referrer': 'referrer', 'Landing page': 'landing', 'Journey': 'journey', 'Pageviews': 'pageviews', 'Device': 'device', 'Time zone': 'tz', 'Language': 'lang', 'Form page': 'page' };
-var REQUIRED = { enquiry: ['name', 'email', 'message'], plan: ['name', 'email'], audit: ['name', 'email', 'url'], newsletter: ['email'] };
+var FIELD_OF = { 'Name': 'name', 'Email': 'email', 'Phone': 'phone', 'Contact via': 'contact_via', 'Company': 'company', 'Website': 'url', 'Services': 'services', 'Start with': 'start_with', 'Timeline': 'timeline', 'Message': 'message', 'Asking about': 'about', 'Plan': 'plan', 'Audit scores': 'audit_scores', 'Goal': 'goal', 'Found us via': 'heard', 'UTM source': 'utm_source', 'UTM medium': 'utm_medium', 'UTM campaign': 'utm_campaign', 'Referrer': 'referrer', 'Landing page': 'landing', 'Journey': 'journey', 'Pageviews': 'pageviews', 'Device': 'device', 'Time zone': 'tz', 'Language': 'lang', 'Form page': 'page' };
+var REQUIRED = { enquiry: ['name'], plan: ['name', 'email'], audit: ['name', 'email', 'url'], newsletter: ['email'] };
 var LIMITS = { message: 4000, journey: 600, default: 300 };
 var SPAM_WORDS = /(crypto|bitcoin|casino|backlinks?|guest post|seo services? (at )?cheap|loan offer|viagra|forex|investment opportunity|rank (you|your site) #?1)/i;
 var DISPOSABLE = /@(mailinator|guerrillamail|10minutemail|tempmail|yopmail|trashmail|sharklasers|getnada)\./i;
@@ -90,6 +90,7 @@ function safeCell_(v) {
 
 function validate_(d) {
   var missing = (REQUIRED[d.form_type] || []).filter(function (k) { return !d[k]; });
+  if (d.form_type === 'enquiry' && !d.email && !d.phone) missing.push('email or phone');
   if (missing.length) return 'missing:' + missing.join(',');
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return 'invalid_email';
   return '';
@@ -250,7 +251,7 @@ function table_(d, keys) {
   }).join('') + '</table>';
 }
 
-var SUMMARY_KEYS = [['Services', 'services'], ['Wants to start with', 'start_with'], ['Timeline', 'timeline'], ['Project brief', 'plan'], ['Business', 'company'], ['Website', 'url'], ['Goal', 'goal'], ['Message', 'message'], ['Phone', 'phone'], ['Prefers', 'contact_via'], ['Audit scores', 'audit_scores']];
+var SUMMARY_KEYS = [['Services', 'services'], ['Wants to start with', 'start_with'], ['Timeline', 'timeline'], ['Project brief', 'plan'], ['Asking about', 'about'], ['Business', 'company'], ['Website', 'url'], ['Goal', 'goal'], ['Message', 'message'], ['Phone', 'phone'], ['Prefers', 'contact_via'], ['Audit scores', 'audit_scores']];
 
 function notifyOwner_(id, d, sc) {
   var first = (d.name || 'there').split(' ')[0];

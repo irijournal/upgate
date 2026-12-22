@@ -72,6 +72,9 @@ assert.equal(r.ok, true); assert.match(sent.at(-1).subject, /project brief/i); a
 
 r = post({ form_type: 'enquiry', email: 'x@example.com' });
 assert.equal(r.ok, false); assert.match(r.error, /missing/); console.log('✓ missing fields rejected');
+r = post({ form_type: 'enquiry', name: 'Ravi', phone: '9123456780', about: 'Clinics', _elapsed_ms: '30000' });
+assert.equal(r.ok, true, 'a phone number is enough'); assert.ok(sent.at(-1).htmlBody.includes('wa.me/919123456780')); assert.ok(sent.at(-1).htmlBody.includes('Clinics'));
+assert.equal(post({ form_type: 'enquiry', name: 'Ravi', _elapsed_ms: '30000' }).error, 'missing:email or phone'); console.log('✓ name + phone is a valid enquiry, name alone is not');
 
 assert.match(ctx.setup(), /docs\.google/); assert.ok(props.DASHBOARD_KEY); console.log('✓ setup creates sheet + dashboard key');
 const dash = ctx.doGet({ parameter: { view: 'dashboard', key: props.DASHBOARD_KEY } });

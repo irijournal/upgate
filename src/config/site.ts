@@ -37,6 +37,12 @@ export const SITE = {
    * with everything pre-filled to the address above, so no lead is ever lost.
    */
   formsEndpoint: S.formsEndpoint,
+  /**
+   * Without a backend of our own, FormSubmit (formsubmit.co, free) emails every enquiry to the address above.
+   * It needs one click: the first enquiry brings an "Activate Form" email to that inbox. Until then, and if
+   * the service is ever down, the visitor's own email app opens instead.
+   */
+  emailRelay: S.emailRelay,
 
   /** Analytics (optional). Leave '' to load nothing. */
   ga4Id: S.ga4Id,
@@ -55,5 +61,5 @@ export const NAV = [
   { label: 'About', href: 'about/', emoji: 'wave' },
   { label: 'Journal', href: 'journal/', emoji: 'books' },
   { label: 'Free audit', href: 'audit/', emoji: 'gift' },
-  { label: 'Start a project', href: 'contact/', emoji: 'rocket' },
+  { label: 'Book a free demo', href: 'contact/', emoji: 'rocket' },
 ] as const;

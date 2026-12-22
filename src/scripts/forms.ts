@@ -5,7 +5,8 @@
  * • saves drafts in sessionStorage so a refresh never loses a lead
  * • adds attribution (UTM, referrer, landing page, journey) for the CRM sheet
  * • spam: honeypot + time-to-complete are sent to the backend, which files suspects in a Spam tab (nothing is silently dropped)
- * • posts JSON to SITE.formsEndpoint (Google Apps Script). No endpoint or a network error → pre-filled email fallback.
+ * • posts JSON to SITE.formsEndpoint (Google Apps Script), or to FormSubmit while there is none (SITE.emailRelay)
+ * • if neither answers, the visitor's email app opens with everything filled in, so no lead is lost
  */
 import { gsap } from 'gsap';
 import { SITE } from '../config/site';
@@ -14,6 +15,7 @@ import { url } from '../lib/url';
 
 type Data = Record<string, string>;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const digits = (s: string) => s.replace(/\D/g, '');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TYPE_LABEL: Record<string, string> = { enquiry: 'New project enquiry', plan: 'Project brief', audit: 'Website audit request', newsletter: 'Journal signup' };
 
@@ -60,6 +62,17 @@ function setError(el: HTMLElement, msg: string) {
   else el.removeAttribute('aria-describedby');
 }
 
+/** What is wrong with one box, in a friendly sentence. Empty when it is fine. */
+function problem(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement): string {
+  const v = 'value' in el ? String(el.value).trim() : '';
+  if (el.required && el.type === 'checkbox' && !(el as HTMLInputElement).checked) return el.dataset.msg || 'Please tick this to continue.';
+  if (el.required && !v) return el.dataset.msg || 'This one’s needed.';
+  if (v && el.type === 'email' && !EMAIL.test(v)) return 'That email doesn’t look right — a typo?';
+  if (v && el.name === 'contact' && !(v.includes('@') ? EMAIL.test(v) : digits(v).length >= 10 && digits(v).length <= 15)) return v.includes('@') ? 'That email doesn’t look right. A typo?' : 'A 10-digit number, or an email address.';
+  if (v && el.dataset.min && v.length < Number(el.dataset.min)) return `A little more detail, please (${el.dataset.min}+ characters).`;
+  return '';
+}
+
 /** Returns true when every field in `scope` is fine. */
 export function validate(scope: HTMLElement): boolean {
   let first: HTMLElement | null = null;
@@ -76,12 +89,7 @@ export function validate(scope: HTMLElement): boolean {
       } else setError(el, '');
       continue;
     }
-    let msg = '';
-    const v = 'value' in el ? String(el.value).trim() : '';
-    if (el.required && el.type === 'checkbox' && !(el as HTMLInputElement).checked) msg = el.dataset.msg || 'Please tick this to continue.';
-    else if (el.required && !v) msg = el.dataset.msg || 'This one’s needed.';
-    else if (v && el.type === 'email' && !EMAIL.test(v)) msg = 'That email doesn’t look right — a typo?';
-    else if (v && el.dataset.min && v.length < Number(el.dataset.min)) msg = `A little more detail, please (${el.dataset.min}+ characters).`;
+    const msg = problem(el);
     setError(el, msg);
     if (msg) first ||= el;
   }
@@ -114,8 +122,37 @@ function mailto(form: HTMLFormElement, type: string, data: Data) {
   return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n') + '\n\n(sent from upgate website)')}`;
 }
 
-async function send(payload: Data): Promise<{ ok: boolean; id?: string; error?: string }> {
-  if (!SITE.formsEndpoint) return { ok: false, error: 'no-endpoint' };
+type Sent = { ok: boolean; id?: string; error?: string };
+
+const SHOW: [string, string][] = [
+  ['name', 'Name'], ['phone', 'Phone'], ['email', 'email'], ['about', 'Asking about'], ['services', 'Services'], ['message', 'Message'], ['url', 'Website'], ['plan', 'Brief'],
+  ['audit_scores', 'Audit scores'], ['page', 'Sent from page'], ['landing', 'First page they saw'], ['referrer', 'Came from'], ['utm_source', 'Campaign source'], ['utm_campaign', 'Campaign'], ['journey', 'Pages they read'], ['device', 'Device'],
+];
+/** FormSubmit answers {"success":"true"} once the form is activated, and {"success":"false"} before that. */
+async function relay(p: Data): Promise<Sent> {
+  const wa = p.phone ? digits(p.phone) : '';
+  const body: Data = {
+    _subject: `${p._hp || Number(p._elapsed_ms) < 2500 ? '[Possible spam] ' : ''}${TYPE_LABEL[p.form_type] || 'Website enquiry'}: ${p.name || p.email || ''}${p.about ? ` (${p.about})` : ''}`,
+    _template: 'table',
+    _captcha: 'false',
+  };
+  SHOW.forEach(([k, label]) => { if (p[k]) body[label] = p[k]; });
+  if (wa) body['Reply on WhatsApp'] = `https://wa.me/${wa.length === 10 ? `91${wa}` : wa.replace(/^0+/, '')}`;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal });
+    const json = await res.json().catch(() => null);
+    return String(json?.success) === 'true' ? { ok: true } : { ok: false, error: 'relay-not-ready' };
+  } catch {
+    return { ok: false, error: 'network' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function send(payload: Data): Promise<Sent> {
+  if (!SITE.formsEndpoint) return SITE.emailRelay ? relay(payload) : { ok: false, error: 'no-endpoint' };
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 20000);
   try {
@@ -246,18 +283,27 @@ function init(form: HTMLFormElement) {
   } catch { /* ignore */ }
   prefill(form);
   const steps = initSteps(form);
-  form.addEventListener('input', () => saveDraft(form));
-  form.addEventListener('change', (e) => {
+  // A fixed mistake clears while typing, not on blur: a message that vanishes under the finger moves the button away from the tap.
+  const recheck = (e: Event) => {
     saveDraft(form);
-    const el = e.target as HTMLElement;
-    if (el.getAttribute('aria-invalid') === 'true') validate((el.closest('[data-step]') as HTMLElement) || form);
-  });
+    const el = e.target as HTMLInputElement;
+    if (el.getAttribute('aria-invalid') !== 'true') return;
+    const group = el.closest<HTMLElement>('[data-group]');
+    if (group ? group.querySelector(':checked') : !problem(el)) setError(el, '');
+  };
+  form.addEventListener('input', recheck);
+  form.addEventListener('change', recheck);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (steps && steps.current() < steps.steps.length - 1) { steps.steps[steps.current()].querySelector<HTMLElement>('[data-next]')?.click(); return; }
     if (!validate(form)) return;
     const data = serialize(form);
+    // one box takes either a phone number or an email
+    if (data.contact) {
+      data[data.contact.includes('@') ? 'email' : 'phone'] = data.contact;
+      delete data.contact;
+    }
     const payload: Data = { ...data, ...attribution(), form_type: type, _elapsed_ms: String(Date.now() - started), _hp: data.hp_extra || '' };
     delete payload.hp_extra;
     if (submit) { submit.disabled = true; submit.classList.add('is-busy'); }
@@ -282,7 +328,7 @@ function init(form: HTMLFormElement) {
     if (status) {
       status.innerHTML = '';
       const p = document.createElement('span');
-      p.textContent = res.error === 'no-endpoint' ? 'Almost there — your email app will open with everything filled in. Just press send. ' : 'Our inbox didn’t answer. Your email app will open with everything filled in — just press send. ';
+      p.textContent = 'Almost there. Your email app will open with everything filled in, just press send. ';
       const a = document.createElement('a');
       a.href = link;
       a.className = 'link-u';

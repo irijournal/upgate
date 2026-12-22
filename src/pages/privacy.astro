@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
-const updated = '17 December 2026';
+const updated = '22 December 2026';
 ---
 
 <Base title="Privacy Policy | Upgate Creative" description="How Upgate handles the information you share through this website: what we collect, why, where it is stored and how to delete it." path="privacy/">
@@ -10,11 +10,13 @@ const updated = '17 December 2026';
     <h1 class="h1">Privacy, <span class="serif">in plain words.</span></h1>
     <p class="muted">Last updated {updated}</p>
     <h2 class="h3">What we collect</h2>
-    <p>Only what you choose to send us through a form or email: your name, email, optional phone number, business details and your message. Forms also include where you came from (for example a search engine or a campaign link), the pages you visited on this site in that session, your time zone and whether you used a phone or a computer. This helps us understand which work brings people here.</p>
+    <p>Only what you choose to send us through a form or email: your name, a phone number or email, business details and your message. Forms also include where you came from (for example a search engine or a campaign link), the pages you visited on this site in that session, your time zone and whether you used a phone or a computer. This helps us understand which work brings people here.</p>
     <h2 class="h3">Why</h2>
     <p>To reply to you, prepare a proposal or audit you asked for, and follow up about that request. We do not sell or rent your information, and we do not add you to a newsletter unless you ask.</p>
     <h2 class="h3">Where it lives</h2>
-    <p>Form messages are delivered to our Google Workspace tools ({SITE.email}): a private Google Sheet and Gmail, processed by a Google Apps Script we control. Google acts as our service provider. If the form cannot reach us, your own email app opens with the message pre-filled, so it is sent from your mailbox.</p>
+    {SITE.formsEndpoint
+      ? <p>Form messages are delivered to our Google tools ({SITE.email}): a private Google Sheet and Gmail, processed by a Google Apps Script we control. Google acts as our service provider. If the form cannot reach us, your own email app opens with the message filled in, so it is sent from your mailbox.</p>
+      : <p>{SITE.emailRelay ? <>When you send a form, a service called <a class="link-u" href="https://formsubmit.co" rel="noopener">FormSubmit</a> passes it on as an email to our Gmail inbox ({SITE.email}). FormSubmit and Google act as our service providers. </> : <>We read enquiries in our Gmail inbox ({SITE.email}). </>}If the form cannot reach us, your own email app opens with the message filled in, so it is sent from your mailbox.</p>}
     <h2 class="h3">Cookies and storage</h2>
     <p>The site stores a small first-visit note (source, landing page, time) in your browser’s local storage, plus a form draft in session storage so a refresh doesn’t lose your typing. {SITE.ga4Id ? 'We use Google Analytics 4 to count visits; you can block it with any content blocker.' : 'We do not use advertising or analytics cookies at the moment.'}</p>
     <h2 class="h3">Free website audit</h2>

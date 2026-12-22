@@ -550,6 +550,10 @@ content:
         label: Form backend URL
         description: "Google Apps Script web-app URL. Empty means forms open the visitor's email app instead."
         type: string
+      - name: emailRelay
+        label: Send enquiries straight to the inbox (FormSubmit)
+        description: "On: enquiries arrive as emails. The first one brings an “Activate Form” email to the address above, click it once. Off: the visitor's email app opens. Not used once the form backend above is filled in."
+        type: boolean
       - name: ga4Id
         label: Google Analytics 4 ID
         type: string

@@ -74,7 +74,7 @@ const mobileCta = !noindex && !/^(contact|thank-you|plan|audit)\//.test(path);
     {
       mobileCta && (
         <div class="mcta" data-mcta>
-          <a class="mcta__btn" href={url('contact/')}>Book a free demo call <Icon name="arrow-up-right" size={16} /></a>
+          <a class="mcta__btn" href={url('contact/')}>Book a free demo <Icon name="arrow-up-right" size={16} /></a>
           <a class="mcta__mail" href={`mailto:${SITE.email}`} aria-label={`Email ${SITE.email}`}><Icon name="envelope-simple" size={20} /></a>
         </div>
       )
@@ -87,16 +87,20 @@ const mobileCta = !noindex && !/^(contact|thank-you|plan|audit)\//.test(path);
       const bar = document.querySelector<HTMLElement>('[data-mcta]');
       const doc = document.documentElement;
       let raf = 0;
+      let formInView = 0; // no need for the bar while a form is on the screen
       const tick = () => {
         raf = 0;
         const y = scrollY;
         doc.classList.toggle('at-top', y < innerHeight * 0.3); // phones: the chat plane waits, so it never sits on the hero buttons
         if (!bar) return;
-        const on = y > innerHeight * 0.9 && doc.scrollHeight - y - innerHeight > innerHeight * 0.8;
+        const on = y > innerHeight * 0.9 && !formInView && doc.scrollHeight - y - innerHeight > 120;
         bar.classList.toggle('is-on', on);
         doc.classList.toggle('mcta-on', on);
       };
       addEventListener('scroll', () => (raf ||= requestAnimationFrame(tick)), { passive: true });
+      const seen = new Set<Element>();
+      const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); formInView = seen.size; tick(); });
+      document.querySelectorAll('form[data-form]').forEach((f) => io.observe(f));
       tick();
     </script>
     <style is:global>
