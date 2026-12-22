@@ -124,6 +124,7 @@ import { SITE } from '../config/site';
 
   @media (max-width: 900px) {
     .cb { --cb-gap: 14px; }
+    html.at-top .cb-fab, html.at-top .cb-teaser { opacity: 0; visibility: hidden; pointer-events: none; }
     html.mcta-on .cb-fab { bottom: calc(78px + env(safe-area-inset-bottom)); }
     html.mcta-on .cb-teaser { bottom: calc(92px + env(safe-area-inset-bottom)); }
     .cb-fab { width: 58px; height: 58px; }

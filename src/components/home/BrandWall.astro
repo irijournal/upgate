@@ -23,7 +23,7 @@ const treat: Record<string, string> = {
 };
 ---
 
-<section class="wall section" aria-labelledby="wall-title">
+<section class="wall section" data-near aria-labelledby="wall-title">
   <div class="wrap">
     <div class="wall__head">
       <h2 id="wall-title" class="display display--md" data-split set:html={H.brandwall.heading} />
@@ -71,6 +71,8 @@ const treat: Record<string, string> = {
     transition: transform 0.6s var(--ease-out); filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.18));
   }
   .brand:hover .brand__mark { transform: translate(-8%, -10%) rotate(16deg) scale(1.1); }
+  /* each concept brand's own typeface downloads only when the wall is close */
+  .wall:not(.is-near) .brand__word, .wall:not(.is-near) .brand__tag { font-family: var(--f-sans); }
   .brand__word { font-family: var(--font); font-size: clamp(22px, 2.3vw, 36px); line-height: 1; transition: opacity 0.35s, transform 0.5s var(--ease-out); }
   .brand__back {
     position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; padding: 22px; background: var(--accent); color: var(--ink);

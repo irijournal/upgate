@@ -1,10 +1,9 @@
 ---
 import H from '../../data/home.json';
 /** "The museum we work in" — a drag-to-explore dome of public-domain artworks (React Bits DomeGallery). */
-import DomeGallery from '../reactbits/DomeGallery';
 import { ART } from '../../data/art';
 import { art, url } from '../../lib/url';
-const images = ART.map((a) => ({ src: art(a.key, 'm'), alt: `${a.title}, ${a.artist}, ${a.year}` }));
+const images = ART.map((a) => ({ xs: url(`art/xs/${a.key}.webp`), m: art(a.key, 'm'), l: art(a.key), alt: `${a.title}, ${a.artist}, ${a.year}` }));
 ---
 
 <section class="coll dark" id="collection" aria-labelledby="coll-title">
@@ -16,7 +15,7 @@ const images = ART.map((a) => ({ src: art(a.key, 'm'), alt: `${a.title}, ${a.art
     <p class="lead" set:html={H.collection.lead} />
   </div>
   <div class="coll__dome" data-cursor="drag">
-    <DomeGallery client:only="react" images={images} grayscale={false} overlayBlurColor="#1c194e" imageBorderRadius="3px" openedImageBorderRadius="4px" openedImageWidth="min(560px, 82vw)" openedImageHeight="min(560px, 72vh)" fit={0.62} minRadius={520} segments={30} dragDampening={2.4} />
+    <div class="coll__mount" data-dome={JSON.stringify(images)}></div>
   </div>
   <div class="wrap coll__foot">
     <p class="museum-label"><b>On the walls</b>14 public-domain works via Wikimedia Commons · Van Gogh, Hokusai, Vermeer, Monet, Dürer, Mondrian, Kandinsky, Bruegel, Haeckel, Raja Ravi Varma.</p>
@@ -29,6 +28,7 @@ const images = ART.map((a) => ({ src: art(a.key, 'm'), alt: `${a.title}, ${a.art
   .coll__head { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: end; }
   .coll__head .lead { justify-self: end; }
   .coll__head .lead b { color: var(--paper); font-weight: 600; }
+  .coll__mount { display: contents; }
   .coll__dome { position: relative; height: min(88vh, 860px); margin-top: clamp(10px, 3vw, 40px); }
   .coll__foot { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
   .coll__foot .museum-label { max-width: 62ch; }

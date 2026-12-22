@@ -1,12 +1,9 @@
 ---
-import '@fontsource-variable/fraunces/full.css';
-import '@fontsource-variable/fraunces/full-italic.css';
 import '@fontsource-variable/familjen-grotesk/wght.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource/mansalva/400.css';
 import '../styles/global.css';
-import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url';
+import frauncesUrl from '../assets/fonts/fraunces-up.woff2?url';
 import famUrl from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
@@ -80,23 +77,24 @@ const mobileCta = !noindex && !/^(contact|thank-you|plan|audit)\//.test(path);
       )
     }
     <Chat />
-    <div class="grain" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true" style={`background-image:url(${url('grain.png')})`}></div>
     <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__label"></div></div>
     <script>
       import '../scripts/app';
       const bar = document.querySelector<HTMLElement>('[data-mcta]');
-      if (bar) {
-        let raf = 0;
-        const tick = () => {
-          raf = 0;
-          const y = scrollY, left = document.documentElement.scrollHeight - y - innerHeight;
-          const on = y > innerHeight * 0.9 && left > innerHeight * 0.8;
-          bar.classList.toggle('is-on', on);
-          document.documentElement.classList.toggle('mcta-on', on);
-        };
-        addEventListener('scroll', () => (raf ||= requestAnimationFrame(tick)), { passive: true });
-        tick();
-      }
+      const doc = document.documentElement;
+      let raf = 0;
+      const tick = () => {
+        raf = 0;
+        const y = scrollY;
+        doc.classList.toggle('at-top', y < innerHeight * 0.3); // phones: the chat plane waits, so it never sits on the hero buttons
+        if (!bar) return;
+        const on = y > innerHeight * 0.9 && doc.scrollHeight - y - innerHeight > innerHeight * 0.8;
+        bar.classList.toggle('is-on', on);
+        doc.classList.toggle('mcta-on', on);
+      };
+      addEventListener('scroll', () => (raf ||= requestAnimationFrame(tick)), { passive: true });
+      tick();
     </script>
     <style is:global>
       .mcta { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 85; display: none; gap: 8px; transform: translateY(140%); transition: transform 0.45s var(--ease-out); }

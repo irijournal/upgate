@@ -4,6 +4,39 @@
    Familjen Grotesk (text), IBM Plex Mono (museum labels & metadata),
    Mansalva (studio notes), DSEG14 (LCD readouts). Art: public-domain works. */
 
+/* Fraunces and Mansalva (OFL, licences beside the files). The -up files are trimmed to the characters this
+   site uses; a rarer accent, if one is ever typed, comes from the full files and only then are they downloaded. */
+@font-face {
+  font-family: 'Fraunces Variable'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('../assets/fonts/fraunces-up.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0, U+00A3, U+00A9, U+00AB, U+00AE, U+00B0, U+00B7, U+00BB, U+00D7, U+00E0, U+00E7-00EA, U+00F1, U+00F6, U+00FC, U+2013, U+2014, U+2018, U+2019, U+201C, U+201D, U+2022, U+2026, U+20B9, U+2122;
+}
+@font-face {
+  font-family: 'Fraunces Variable'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');
+  unicode-range: U+00A1, U+00A2, U+00A4-00A8, U+00AA, U+00AC, U+00AD, U+00AF, U+00B1-00B6, U+00B8-00BA, U+00BC-00D6, U+00D8-00DF, U+00E1-00E6, U+00EB-00F0, U+00F2-00F5, U+00F7-00FB, U+00FD-00FF, U+0131, U+0152, U+0153;
+}
+@font-face {
+  font-family: 'Fraunces Variable'; font-style: italic; font-weight: 100 900; font-display: swap;
+  src: url('../assets/fonts/fraunces-up-italic.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0, U+00A3, U+00A9, U+00AB, U+00AE, U+00B0, U+00B7, U+00BB, U+00D7, U+00E0, U+00E7-00EA, U+00F1, U+00F6, U+00FC, U+2013, U+2014, U+2018, U+2019, U+201C, U+201D, U+2022, U+2026, U+20B9, U+2122;
+}
+@font-face {
+  font-family: 'Fraunces Variable'; font-style: italic; font-weight: 100 900; font-display: swap;
+  src: url('../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');
+  unicode-range: U+00A1, U+00A2, U+00A4-00A8, U+00AA, U+00AC, U+00AD, U+00AF, U+00B1-00B6, U+00B8-00BA, U+00BC-00D6, U+00D8-00DF, U+00E1-00E6, U+00EB-00F0, U+00F2-00F5, U+00F7-00FB, U+00FD-00FF, U+0131, U+0152, U+0153;
+}
+@font-face {
+  font-family: 'Mansalva'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../assets/fonts/mansalva-up.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0, U+00A3, U+00A9, U+00AB, U+00AE, U+00B0, U+00B7, U+00BB, U+00D7, U+00E0, U+00E7-00EA, U+00F1, U+00F6, U+00FC, U+2013, U+2014, U+2018, U+2019, U+201C, U+201D, U+2022, U+2026, U+20B9, U+2122, U+2191, U+2193;
+}
+@font-face {
+  font-family: 'Mansalva'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../../node_modules/@fontsource/mansalva/files/mansalva-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+00A1, U+00A2, U+00A4-00A8, U+00AA, U+00AC, U+00AD, U+00AF, U+00B1-00B6, U+00B8-00BA, U+00BC-00D6, U+00D8-00DF, U+00E1-00E6, U+00EB-00F0, U+00F2-00F5, U+00F7-00FB, U+00FD-00FF, U+0131, U+0152, U+0153;
+}
+
 @font-face {
   font-family: 'DSEG14';
   src: url('../assets/fonts/dseg14-classic-bold.woff2') format('woff2');
@@ -114,15 +147,9 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .gridlines span:last-child { border-right: 1px solid var(--line); }
 @media (max-width: 760px) { .gridlines { grid-template-columns: repeat(2, 1fr); } .gridlines span:nth-child(n + 3) { display: none; } }
 
-.grain {
-  position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: 0.07;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.06  0 0 0 0 0.25  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain 1.2s steps(6) infinite;
-}
-@keyframes grain {
-  0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); }
-}
+/* a still, tiny tile: an animated full-screen noise layer was the heaviest thing on the page */
+.grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0.06; background-size: 96px 96px; }
+@media (max-width: 900px), (pointer: coarse) { .grain { display: none; } }
 
 main { position: relative; z-index: 1; }
 
@@ -277,11 +304,11 @@ textarea.input { min-height: 140px; resize: vertical; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
-  .grain { animation: none; }
 }
 
 /* ───────── art (public-domain works, see /credits/) ───────── */
 .sticker { filter: drop-shadow(2px 0 0 #fdfcff) drop-shadow(-2px 0 0 #fdfcff) drop-shadow(0 2px 0 #fdfcff) drop-shadow(0 -2px 0 #fdfcff) drop-shadow(0 12px 16px rgba(28, 25, 78, 0.28)); }
+@media (max-width: 900px) { .sticker { filter: drop-shadow(1.5px 0 0 #fdfcff) drop-shadow(-1.5px 0 0 #fdfcff) drop-shadow(0 1.5px 0 #fdfcff) drop-shadow(0 -1.5px 0 #fdfcff); } }
 .museum-label { font-family: var(--f-mono); font-size: 11px; line-height: 1.45; letter-spacing: 0.02em; color: var(--muted-2); }
 .museum-label b { display: block; font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: 14px; color: var(--ink); letter-spacing: 0; }
 .art-frame { position: relative; padding: 10px; background: #fdfcff; box-shadow: 0 0 0 1px rgba(28, 25, 78, 0.12), 0 24px 40px -24px rgba(28, 25, 78, 0.55); }
