@@ -30,9 +30,16 @@ jobs:
       - run: npm run test:backend
       - run: npm run build
         env:
-          # Custom domain? Add a repository variable SITE_URL (e.g. https://upgate.in) and it is used with base "/".
-          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.origin }}
-          BASE_PATH: ${{ vars.SITE_URL && '/' || steps.pages.outputs.base_path }}
+          # Built for wherever GitHub Pages serves the site: https://upgate.in (base "/") while the custom
+          # domain is set in Settings → Pages, or https://irijournal.github.io/upgate/ if it is ever removed.
+          # Always https, so canonical links and the sitemap never point at the http address.
+          SITE_URL: https://${{ steps.pages.outputs.host }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Show the address this build is for
+        run: |
+          echo "host=${{ steps.pages.outputs.host }} base=${{ steps.pages.outputs.base_path }}"
+          grep -o '<link rel="canonical"[^>]*>' dist/index.html
+          grep -o '/[a-z/]*_astro/[^"]*\.css' dist/index.html | head -2
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
