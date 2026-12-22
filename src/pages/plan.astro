@@ -2,20 +2,22 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
+import CtaBig from '../components/CtaBig.astro';
 import Sticker from '../components/Sticker.astro';
 import { SERVICES } from '../data/services';
 import { PROJECTS } from '../data/work';
-import { GOALS, SCOPES, FEATURES, TIMINGS } from '../data/planner';
+import { SITE } from '../config/site';
+import { GOALS, SCOPES, FEATURES, TIMINGS, TEMPLATE, GROUP_OF } from '../data/planner';
 import { breadcrumbs } from '../lib/schema';
 import { url } from '../lib/url';
-const svc = SERVICES.map((s) => ({ slug: s.slug, name: s.name, emoji: s.emoji, timeline: s.timeline }));
+const svc = SERVICES.map((s) => ({ slug: s.slug, name: s.name, emoji: s.emoji, timeline: s.timeline, group: GROUP_OF[s.slug] }));
 const demos = PROJECTS.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagline, services: p.services, href: url(`work/${p.slug}/`) }));
 ---
 
-<Base title="Website Planner: Get a Project Brief in 2 Minutes" description="Answer five quick questions and get a clear brief for your website, store, app or AI assistant, plus the demos worth seeing first. Free to use." path="plan/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Project planner', path: 'plan/' }], Astro.site)]}>
-  <PageHero eyebrow="Free tool · 2 minutes" title={`Plan it in two minutes. <span class="serif">Discuss it over a demo.</span>`} lead="No price lists, no pressure. Pick what you need and you’ll get a clear brief, the demos we’d show you, and a one-click way to book a free demo call." crumbs={[{ name: 'Project planner', path: 'plan/' }]} stickers={['compass', 'calendar', 'target']} />
+<Base title="Website Brief Template & Planner: Ready in 2 Minutes" description="Answer five quick questions and get a clear brief for your website, store, app or AI assistant, or copy our plain template and send it to any studio. Free." path="plan/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Project planner', path: 'plan/' }], Astro.site)]}>
+  <PageHero eyebrow="Free tool · 2 minutes" title={`Plan it in two minutes. <span class="serif">Discuss it over a demo.</span>`} lead="Pick what you need and watch the brief write itself. Send it to us, or copy it and send it to anyone you like." crumbs={[{ name: 'Project planner', path: 'plan/' }]} stickers={['compass', 'calendar', 'target']} />
 
-  <section class="section--tight pl" data-planner data-svc={JSON.stringify(svc)} data-demos={JSON.stringify(demos)}>
+  <section class="section--tight pl" data-planner data-scopes={JSON.stringify(SCOPES)} data-svc={JSON.stringify(svc)} data-demos={JSON.stringify(demos)}>
     <div class="wrap pl__wrap">
       <div class="pl__steps">
         <fieldset class="pl__block">
@@ -34,7 +36,7 @@ const demos = PROJECTS.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagl
           <legend class="pl__q"><span class="idx">03</span> How far should we take it?</legend>
           <div class="pl__scopes">
             {SCOPES.map((s) => (
-              <label class="tile tile--tall"><input type="radio" name="p_scope" value={s.label} checked={s.id === 'standard'} /><span><b>{s.label}</b><small>{s.note}</small></span></label>
+              <label class="tile tile--tall"><input type="radio" name="p_scope" value={s.label} checked={s.id === 'business'} /><span><b>{s.label}</b><small>{s.note}</small><ul class="tile__l" data-pl-inc={s.id} role="list">{s.includes[0].items.map((x) => <li>{x}</li>)}</ul></span></label>
             ))}
           </div>
         </fieldset>
@@ -42,7 +44,7 @@ const demos = PROJECTS.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagl
           <legend class="pl__q"><span class="idx">04</span> Must-haves</legend>
           <div class="pl__feats">
             {FEATURES.map((a) => (
-              <label class="feat"><input type="checkbox" name="p_feature" value={a.label} /><span>{a.label}</span></label>
+              <label class="feat" data-for={a.for.join(' ')} hidden={!a.for.includes('website')}><input type="checkbox" name="p_feature" value={a.label} /><span>{a.label}</span></label>
             ))}
           </div>
         </fieldset>
@@ -50,6 +52,24 @@ const demos = PROJECTS.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagl
           <legend class="pl__q"><span class="idx">05</span> Timing</legend>
           <div class="chips">{TIMINGS.map((t, i) => <label class="choice"><input type="radio" name="p_time" value={t} checked={i === 0} /><span>{t}</span></label>)}</div>
         </fieldset>
+        <form class="pl__block pl__send" id="send" data-form="plan" action={`mailto:${SITE.email}`} method="post" enctype="text/plain">
+          <h2 class="pl__q"><span class="idx">06</span> Where do we reply?</h2>
+          <div class="hp" aria-hidden="true"><input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></div>
+          <input type="hidden" name="plan" data-label="Brief" />
+          <input type="hidden" name="services" data-label="Services" />
+          <input type="hidden" name="goal" data-label="Goal" />
+          <input type="hidden" name="timeline" data-label="Timing" />
+          <input type="hidden" name="message" data-label="Selections" />
+          <div class="pl__send-row">
+            <div class="field"><label for="pl-n">Your name</label><input id="pl-n" class="input" name="name" required autocomplete="name" data-label="Name" /></div>
+            <div class="field"><label for="pl-c">WhatsApp number or email</label><input id="pl-c" class="input" name="contact" required autocomplete="tel" data-label="Contact" data-msg="So we can reply to you." placeholder="98765 43210" /></div>
+            <div class="field"><label for="pl-u">Current website <i>(if any)</i></label><input id="pl-u" class="input" name="url" inputmode="url" autocomplete="url" data-label="Website" placeholder="yourbusiness.com" /></div>
+            <div class="field"><label for="pl-b">Budget in mind <i>(optional)</i></label><input id="pl-b" class="input" name="budget" data-label="Budget" placeholder="Any number or range helps" /></div>
+          </div>
+          <button type="submit" class="btn btn--dark btn--lg"><span>Send my brief</span><span class="btn__chip"><Icon name="paper-plane-tilt" size={18} /></span></button>
+          <p class="pl__note">We reply {SITE.replyPromise} with a time for a free demo call, and use your details only for that.</p>
+          <p class="pl__status" data-form-status aria-live="polite"></p>
+        </form>
       </div>
 
       <aside class="pl__result" aria-live="polite">
@@ -60,25 +80,27 @@ const demos = PROJECTS.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagl
           <p class="pl__sub">In your demo call we’d show you</p>
           <ul data-pl-demos role="list"></ul>
         </div>
-        <a class="btn btn--dark pl__go" data-pl-go href={url('contact/')}><span>Book a free demo call</span><span class="btn__chip"><Icon name="arrow-up-right" size={18} /></span></a>
-        <form class="pl__mail" data-form="plan" data-success="inline" data-success-text="Sent! Check your inbox for your brief." action="#" method="post">
-          <p class="pl__mail-t">Email me this brief</p>
-          <div class="hp" aria-hidden="true"><input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></div>
-          <input type="hidden" name="plan" data-label="Brief" />
-          <input type="hidden" name="services" data-label="Services" />
-          <input type="hidden" name="goal" data-label="Goal" />
-          <input type="hidden" name="timeline" data-label="Timing" />
-          <input type="hidden" name="message" data-label="Selections" />
-          <div class="pl__mail-row">
-            <input class="input" name="name" placeholder="Name" required autocomplete="name" data-label="Name" aria-label="Your name" />
-            <input class="input" name="email" type="email" placeholder="Email" required autocomplete="email" data-label="Email" aria-label="Your email" />
-          </div>
-          <button type="submit" class="btn btn--ghost"><span>Send it to me</span><span class="btn__chip"><Icon name="envelope-simple" size={18} /></span></button>
-          <p class="pl__status" data-form-status aria-live="polite"></p>
-        </form>
+        <div class="pl__acts">
+          <a class="btn btn--white" href="#send"><span>Send it to us</span><span class="btn__chip"><Icon name="arrow-down" size={18} /></span></a>
+          <button type="button" class="btn btn--ghost" data-pl-copy><span data-pl-copy-t>Copy the brief</span></button>
+        </div>
+        <p class="pl__small">Exact scope goes into a written proposal. You can change your mind until then.</p>
       </aside>
     </div>
   </section>
+
+  <section class="section--tight pl-tpl" aria-labelledby="tpl">
+    <div class="wrap pl-tpl__in">
+      <div class="pl-tpl__copy">
+        <h2 class="h2" id="tpl">Prefer paper? <span class="serif">Copy this template</span></h2>
+        <p class="lead">Twelve lines are enough for any studio to give you a sensible answer. Short is fine. “Not sure” is a good answer too.</p>
+        <p class="muted">Two lines matter more than the rest: the one thing visitors should do, and how you will know it worked. They decide what goes on the first screen.</p>
+        <button type="button" class="btn btn--dark" data-tpl-copy><span data-tpl-copy-t>Copy the template</span></button>
+      </div>
+      <ol class="pl-tpl__list" data-tpl>{TEMPLATE.map((t) => <li>{t}</li>)}</ol>
+    </div>
+  </section>
+  <CtaBig about="Project planner" title={'Rather <span class="serif">just talk?</span>'} sub="Leave a number or an email. We’ll ask the right questions on the call." />
 </Base>
 
 <script>
@@ -118,13 +140,24 @@ const demos = PROJECTS.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagl
   .pl__demos :global(a:hover) { background: rgba(255, 255, 255, 0.06); }
   .pl__demos :global(b) { font-weight: 600; }
   .pl__demos :global(small) { color: var(--on-ink-muted, #b3add6); font-size: 13px; }
-  .pl__go { justify-self: start; --bg: var(--paper); --fg: var(--ink); }
-  .pl__mail { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line-dark); }
-  .pl__mail-t { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--on-ink-muted, #b3add6); }
-  .pl__mail-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .pl__mail .input { padding: 11px 12px; font-size: 15px; }
-  .pl__mail .btn { --fg: var(--paper); justify-self: start; box-shadow: inset 0 0 0 1.5px var(--line-dark); }
-  .pl__status { font-size: 14px; color: var(--on-ink-muted, #c9c4e6); min-height: 1.2em; }
-  .pl__mail :global(.field__err) { color: var(--p-light); }
+  .tile__l { list-style: none; margin: 8px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line-2); display: grid; gap: 5px; align-content: start; font-weight: 400; font-size: 15px; line-height: 1.35; }
+  .tile input:checked + span .tile__l { border-color: var(--line-dark); }
+  .feat[hidden] { display: none; }
+  .pl__send { scroll-margin-top: 110px; padding: clamp(20px, 2.4vw, 34px); background: var(--white); border-radius: 6px; box-shadow: 0 0 0 1px var(--line-2), 0 40px 60px -40px rgba(28, 25, 78, 0.45); }
+  .pl__send-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pl__send label i { font-style: normal; text-transform: none; letter-spacing: 0; opacity: 0.8; }
+  .pl__send .btn { justify-self: start; }
+  .pl__note { font-size: 15px; color: var(--muted-2); }
+  .pl__status { font-size: 15px; } .pl__status:empty { display: none; }
+  .pl__acts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pl__acts .btn--ghost { --fg: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line-dark); }
+  .pl__small { font-size: 14px; color: var(--on-ink-muted, #c9c4e6); }
+  .pl-tpl { background: var(--p-xlight); }
+  .pl-tpl__in { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .pl-tpl__copy { display: grid; gap: 18px; justify-items: start; }
+  .pl-tpl__list { margin: 0; padding: clamp(22px, 3vw, 40px) clamp(22px, 3vw, 40px) clamp(22px, 3vw, 40px) clamp(44px, 5vw, 66px); display: grid; gap: 12px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2), 0 40px 60px -44px rgba(28, 25, 78, 0.5); }
+  .pl-tpl__list li::marker { font-family: var(--f-mono); font-size: 13px; color: var(--p); }
+  @media (max-width: 960px) { .pl-tpl__in { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .pl__send-row { grid-template-columns: 1fr; } }
   @media (max-width: 960px) { .pl__wrap { grid-template-columns: 1fr; } .pl__result { position: static; } .pl__scopes, .pl__feats { grid-template-columns: 1fr; } }
 </style>

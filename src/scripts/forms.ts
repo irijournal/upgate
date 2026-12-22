@@ -125,25 +125,28 @@ function mailto(form: HTMLFormElement, type: string, data: Data) {
 type Sent = { ok: boolean; id?: string; error?: string };
 
 const SHOW: [string, string][] = [
-  ['name', 'Name'], ['phone', 'Phone'], ['email', 'email'], ['about', 'Asking about'], ['services', 'Services'], ['message', 'Message'], ['url', 'Website'], ['plan', 'Brief'],
+  ['name', 'Name'], ['phone', 'Phone'], ['email', 'email'], ['about', 'Asking about'], ['services', 'Services'], ['message', 'Message'], ['url', 'Website'], ['budget', 'Budget'], ['goal', 'Goal'], ['timeline', 'Timing'], ['plan', 'Brief'],
   ['audit_scores', 'Audit scores'], ['page', 'Sent from page'], ['landing', 'First page they saw'], ['referrer', 'Came from'], ['utm_source', 'Campaign source'], ['utm_campaign', 'Campaign'], ['journey', 'Pages they read'], ['device', 'Device'],
 ];
 /** FormSubmit answers {"success":"true"} once the form is activated, and {"success":"false"} before that. */
 async function relay(p: Data): Promise<Sent> {
+  // the same kind of reference the Apps Script backend gives: UPG-261223-7K2M
+  const id = `UPG-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
   const wa = p.phone ? digits(p.phone) : '';
   const body: Data = {
-    _subject: `${p._hp || Number(p._elapsed_ms) < 2500 ? '[Possible spam] ' : ''}${TYPE_LABEL[p.form_type] || 'Website enquiry'}: ${p.name || p.email || ''}${p.about ? ` (${p.about})` : ''}`,
+    _subject: `${p._hp || Number(p._elapsed_ms) < 2500 ? '[Possible spam] ' : ''}${TYPE_LABEL[p.form_type] || 'Website enquiry'}: ${p.name || p.email || ''}${p.about ? ` (${p.about})` : ''} · ${id}`,
     _template: 'table',
     _captcha: 'false',
   };
   SHOW.forEach(([k, label]) => { if (p[k]) body[label] = p[k]; });
+  body.Reference = id;
   if (wa) body['Reply on WhatsApp'] = `https://wa.me/${wa.length === 10 ? `91${wa}` : wa.replace(/^0+/, '')}`;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 12000);
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal });
     const json = await res.json().catch(() => null);
-    return String(json?.success) === 'true' ? { ok: true } : { ok: false, error: 'relay-not-ready' };
+    return String(json?.success) === 'true' ? { ok: true, id } : { ok: false, error: 'relay-not-ready' };
   } catch {
     return { ok: false, error: 'network' };
   } finally {
@@ -291,6 +294,7 @@ function init(form: HTMLFormElement) {
     const group = el.closest<HTMLElement>('[data-group]');
     if (group ? group.querySelector(':checked') : !problem(el)) setError(el, '');
   };
+  form.addEventListener('input', () => track('form_start', { form_type: type }), { once: true });
   form.addEventListener('input', recheck);
   form.addEventListener('change', recheck);
 

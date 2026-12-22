@@ -6,7 +6,7 @@
  *   2. filters spam (honeypot, time-trap, link spam, keywords) → "Spam" tab, never lost
  *   3. rate-limits floods (per email + global)
  *   4. scores the lead (how they want to start, timeline, detail, intent) → Hot / Warm / Cool
- *   5. saves it to the "Leads" sheet (your CRM: Status, Notes, Next step)
+ *   5. saves it to the "Leads" sheet (your CRM: Status, Next step, Follow up on, Proposal value, Outcome, Notes)
  *   6. emails YOU a summary with one-tap Reply / WhatsApp buttons
  *   7. emails the CLIENT a warm confirmation (+ their project brief, if any)
  *   8. sends a daily digest + follow-up reminders for leads nobody answered
@@ -22,9 +22,9 @@ var DEFAULTS = {
   TZ: 'Asia/Kolkata',
 };
 var STATUSES = ['New', 'Replied', 'Demo booked', 'Demo done', 'Proposal sent', 'Won', 'Lost', 'Spam'];
-var COLUMNS = ['ID', 'Received (IST)', 'Type', 'Status', 'Score', 'Tier', 'Name', 'Email', 'Phone', 'Contact via', 'Company', 'Website', 'Services', 'Start with', 'Timeline', 'Message', 'Plan', 'Audit scores', 'Goal', 'Found us via', 'UTM source', 'UTM medium', 'UTM campaign', 'Referrer', 'Landing page', 'Journey', 'Pageviews', 'Device', 'Time zone', 'Language', 'Form page', 'Seconds to submit', 'Spam reasons', 'Next step', 'Notes'];
-var FIELD_OF = { 'Name': 'name', 'Email': 'email', 'Phone': 'phone', 'Contact via': 'contact_via', 'Company': 'company', 'Website': 'url', 'Services': 'services', 'Start with': 'start_with', 'Timeline': 'timeline', 'Message': 'message', 'Asking about': 'about', 'Plan': 'plan', 'Audit scores': 'audit_scores', 'Goal': 'goal', 'Found us via': 'heard', 'UTM source': 'utm_source', 'UTM medium': 'utm_medium', 'UTM campaign': 'utm_campaign', 'Referrer': 'referrer', 'Landing page': 'landing', 'Journey': 'journey', 'Pageviews': 'pageviews', 'Device': 'device', 'Time zone': 'tz', 'Language': 'lang', 'Form page': 'page' };
-var REQUIRED = { enquiry: ['name'], plan: ['name', 'email'], audit: ['name', 'email', 'url'], newsletter: ['email'] };
+var COLUMNS = ['ID', 'Received (IST)', 'Type', 'Status', 'Score', 'Tier', 'Name', 'Email', 'Phone', 'Contact via', 'Company', 'Website', 'Services', 'Start with', 'Timeline', 'Budget', 'Message', 'Asking about', 'Plan', 'Audit scores', 'Goal', 'Found us via', 'UTM source', 'UTM medium', 'UTM campaign', 'Referrer', 'Landing page', 'Journey', 'Pageviews', 'Device', 'Time zone', 'Language', 'Form page', 'Seconds to submit', 'Spam reasons', 'Next step', 'Follow up on', 'Proposal value', 'Outcome', 'Notes'];
+var FIELD_OF = { 'Name': 'name', 'Email': 'email', 'Phone': 'phone', 'Contact via': 'contact_via', 'Company': 'company', 'Website': 'url', 'Services': 'services', 'Start with': 'start_with', 'Timeline': 'timeline', 'Budget': 'budget', 'Message': 'message', 'Asking about': 'about', 'Plan': 'plan', 'Audit scores': 'audit_scores', 'Goal': 'goal', 'Found us via': 'heard', 'UTM source': 'utm_source', 'UTM medium': 'utm_medium', 'UTM campaign': 'utm_campaign', 'Referrer': 'referrer', 'Landing page': 'landing', 'Journey': 'journey', 'Pageviews': 'pageviews', 'Device': 'device', 'Time zone': 'tz', 'Language': 'lang', 'Form page': 'page' };
+var REQUIRED = { enquiry: ['name'], plan: ['name'], audit: ['name', 'url'], newsletter: ['email'] };
 var LIMITS = { message: 4000, journey: 600, default: 300 };
 var SPAM_WORDS = /(crypto|bitcoin|casino|backlinks?|guest post|seo services? (at )?cheap|loan offer|viagra|forex|investment opportunity|rank (you|your site) #?1)/i;
 var DISPOSABLE = /@(mailinator|guerrillamail|10minutemail|tempmail|yopmail|trashmail|sharklasers|getnada)\./i;
@@ -90,7 +90,7 @@ function safeCell_(v) {
 
 function validate_(d) {
   var missing = (REQUIRED[d.form_type] || []).filter(function (k) { return !d[k]; });
-  if (d.form_type === 'enquiry' && !d.email && !d.phone) missing.push('email or phone');
+  if (d.form_type !== 'newsletter' && !d.email && !d.phone) missing.push('email or phone');
   if (missing.length) return 'missing:' + missing.join(',');
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return 'invalid_email';
   return '';
@@ -136,6 +136,7 @@ function score_(d) {
   if (d.url) s += 3;
   if (d.company) s += 3;
   if (d.plan) s += 8;
+  if (d.budget) s += 6;
   if (d.form_type === 'audit') s += 10;
   if (d.gclid || d.utm_campaign) s += 3;
   if (Number(d.pageviews || 0) >= 4) s += 4;
@@ -162,6 +163,7 @@ function handle_(d) {
       case 'Seconds to submit': return d._elapsed_ms ? Math.round(Number(d._elapsed_ms) / 1000) : '';
       case 'Spam reasons': return spam.join(', ');
       case 'Next step': return spam.length ? '' : 'Reply ' + cfg_('REPLY_PROMISE');
+      case 'Follow up on': return spam.length ? '' : Utilities.formatDate(new Date(Date.now() + 864e5), cfg_('TZ'), 'yyyy-MM-dd');
       default: return safeCell_(d[FIELD_OF[c]] || '');
     }
   });
@@ -251,7 +253,7 @@ function table_(d, keys) {
   }).join('') + '</table>';
 }
 
-var SUMMARY_KEYS = [['Services', 'services'], ['Wants to start with', 'start_with'], ['Timeline', 'timeline'], ['Project brief', 'plan'], ['Asking about', 'about'], ['Business', 'company'], ['Website', 'url'], ['Goal', 'goal'], ['Message', 'message'], ['Phone', 'phone'], ['Prefers', 'contact_via'], ['Audit scores', 'audit_scores']];
+var SUMMARY_KEYS = [['Services', 'services'], ['Wants to start with', 'start_with'], ['Timeline', 'timeline'], ['Budget', 'budget'], ['Project brief', 'plan'], ['Asking about', 'about'], ['Business', 'company'], ['Website', 'url'], ['Goal', 'goal'], ['Message', 'message'], ['Phone', 'phone'], ['Prefers', 'contact_via'], ['Audit scores', 'audit_scores']];
 
 function notifyOwner_(id, d, sc) {
   var first = (d.name || 'there').split(' ')[0];
@@ -319,12 +321,19 @@ function dailyDigest() {
   var all = rows_();
   var fresh = all.filter(function (o) { return ageHours_(o) <= 24; });
   var waiting = all.filter(function (o) { return o.Status === 'New' && ageHours_(o) > 24; });
-  if (!fresh.length && !waiting.length) return;
+  // anyone past the first reply whose "Follow up on" date has come: change the date in the sheet, or set Won / Lost
+  var today = Utilities.formatDate(new Date(), cfg_('TZ'), 'yyyy-MM-dd');
+  var due = all.filter(function (o) {
+    var f = o['Follow up on'];
+    f = f instanceof Date ? Utilities.formatDate(f, cfg_('TZ'), 'yyyy-MM-dd') : String(f || '').slice(0, 10);
+    return f && f <= today && ['New', 'Won', 'Lost', 'Spam'].indexOf(o.Status) < 0;
+  });
+  if (!fresh.length && !waiting.length && !due.length) return;
   var li = function (o) { return '<li>' + esc_(o.Tier) + ' · <b>' + esc_(o.Name) + '</b> — ' + esc_(o.Services || o.Type) + ' (' + esc_(o['Start with'] || 'no preference') + ') · ' + esc_(o.ID) + '</li>'; };
   MailApp.sendEmail({
     to: cfg_('OWNER_EMAIL'),
     subject: '[' + cfg_('STUDIO_NAME') + '] Daily digest: ' + fresh.length + ' new, ' + waiting.length + ' waiting for a reply',
-    htmlBody: shell_('<h1 style="font-weight:400">Good morning ☕</h1><div style="font:15px/1.6 Arial,sans-serif"><p><b>Last 24 hours:</b></p><ul>' + (fresh.map(li).join('') || '<li>No new leads.</li>') + '</ul><p><b>Still waiting for a reply (over 24h):</b></p><ul>' + (waiting.map(li).join('') || '<li>Nobody. Inbox zero!</li>') + '</ul><p><a href="' + book_().getUrl() + '" style="color:#6d4bc3">Open the CRM sheet</a></p></div>'),
+    htmlBody: shell_('<h1 style="font-weight:400">Good morning ☕</h1><div style="font:15px/1.6 Arial,sans-serif"><p><b>Last 24 hours:</b></p><ul>' + (fresh.map(li).join('') || '<li>No new leads.</li>') + '</ul><p><b>Still waiting for a reply (over 24h):</b></p><ul>' + (waiting.map(li).join('') || '<li>Nobody. Inbox zero!</li>') + '</ul><p><b>Follow up today:</b></p><ul>' + (due.map(function (o) { return li(o).replace('</li>', ' · ' + esc_(o.Status) + '</li>'); }).join('') || '<li>Nobody today.</li>') + '</ul><p><a href="' + book_().getUrl() + '" style="color:#6d4bc3">Open the CRM sheet</a></p></div>'),
   });
 }
 

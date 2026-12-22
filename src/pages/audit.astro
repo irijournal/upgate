@@ -3,12 +3,15 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../config/site';
-import { breadcrumbs } from '../lib/schema';
+import Faq from '../components/Faq.astro';
+import A from '../data/audit.json';
+import { breadcrumbs, faqSchema } from '../lib/schema';
+import { url } from '../lib/url';
 const goals = ['More enquiries', 'More sales', 'Faster site', 'Better Google ranking', 'A complete redesign', 'Just curious'];
 ---
 
-<Base title="Free Website Audit: Speed & SEO Check in 30 Seconds" description="Paste your website address and get Google Lighthouse scores for speed, SEO and accessibility, explained in plain words. Free, and no sign-up." path="audit/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free website audit', path: 'audit/' }], Astro.site)]}>
-  <PageHero eyebrow="Free tool · 30 seconds" title={`How healthy is <span class="serif">your website?</span>`} lead="We run Google’s Lighthouse test on your homepage (mobile) and explain the results simply. No sign-up needed." crumbs={[{ name: 'Free audit', path: 'audit/' }]} stickers={['magnifier', 'stopwatch', 'shield']}>
+<Base title="Free Website Audit: Speed, SEO & Enquiry Check" description="Check your website two ways: Google’s speed and SEO test, and eight quick questions about what stops people from contacting you. Free, and no sign-up." path="audit/" schema={[faqSchema(A.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free website audit', path: 'audit/' }], Astro.site)]}>
+  <PageHero eyebrow="Free tool · 2 minutes" title={`How healthy is <span class="serif">your website?</span>`} lead="First Google’s own speed and SEO test, explained in plain words. Then eight quick questions about what stops people from contacting you. No sign-up." crumbs={[{ name: 'Free audit', path: 'audit/' }]} stickers={['magnifier', 'stopwatch', 'shield']}>
     <form class="au-form" data-audit-form>
       <label class="sr-only" for="au-url">Website address</label>
       <input id="au-url" class="input" name="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required />
@@ -30,29 +33,59 @@ const goals = ['More enquiries', 'More sales', 'Faster site', 'Better Google ran
           <div><h2 class="h3">Key numbers</h2><dl class="au-metrics" data-au-metrics></dl></div>
           <div><h2 class="h3">Quick wins</h2><ol class="au-list" data-au-ops></ol></div>
         </div>
+        <div class="au-next" data-au-next data-map={JSON.stringify(A.scores.map((x) => ({ ...x, href: url(x.href) })))}></div>
       </div>
     </div>
   </section>
 
-  <section class="section--tight">
+  <section class="section--tight au-check" id="enquiry-check" aria-labelledby="auc-t" data-check data-total={A.checks.length}>
+    <div class="wrap">
+      <h2 class="h2 auc-h" id="auc-t">Now the part a robot <span class="serif">can’t measure</span></h2>
+      <p class="lead">Eight questions about what stops people from contacting you. One minute, and your answers stay in your browser.</p>
+      <ol class="auc" role="list">
+        {A.checks.map((c, i) => (
+          <li class="auc__i" data-check-item>
+            <div class="auc__q"><h3 id={`c${i}`}>{c.q}</h3><p>{c.how}</p></div>
+            <div class="auc__a" role="radiogroup" aria-labelledby={`c${i}`}>
+              {['Yes', 'Not sure', 'No'].map((o) => <label class="choice"><input type="radio" name={`c_${i}`} value={o} /><span>{o}</span></label>)}
+            </div>
+            <p class="auc__fix" data-check-fix hidden><b>Do this:</b> {c.fix} <a class="link-u" href={url(c.href)} {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{c.link}</a></p>
+          </li>
+        ))}
+      </ol>
+      <div class="auc__sum" aria-live="polite"><p><b data-check-n>0</b> of {A.checks.length} in good shape</p><p class="auc__say" data-check-say>Answer the questions above. Each “no” comes with the first thing to do.</p><a class="btn btn--dark" href="#review"><span>Get a free video review</span><span class="btn__chip"><Icon name="arrow-down" size={18} /></span></a></div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <h2 class="h2 au-mh">What the four scores <span class="serif">mean</span></h2>
+      <dl class="au-mean">{A.scores.map((x) => <div><dt>{x.name}</dt><dd>{x.means}</dd></div>)}</dl>
+      <p class="lead au-limit">What it can’t tell you: whether people understand your offer, trust you, or find your phone number. That is why the eight questions are there.</p>
+    </div>
+  </section>
+
+  <section class="section--tight" id="review">
     <div class="wrap au-human">
       <div>
         <span class="eyebrow">Free video review</span>
         <h2 class="h2">Robots measure. <span class="serif">People notice.</span></h2>
-        <p class="lead">Want us to take a look? We’ll record a short video walkthrough of your site: what’s working, what’s costing you enquiries, and three fixes in priority order. Free, no obligation, within two working days.</p>
+        <p class="lead">Want us to take a look? We’ll record a short video of your site: what works, what is costing you enquiries, and three fixes in order. Free, no obligation, within two working days.</p>
       </div>
-      <form class="au-human__form" data-form="audit" data-success="inline" data-success-text="Thanks! Your video review will land in your inbox within two working days." action="#" method="post">
+      <form class="au-human__form" data-form="audit" data-success="inline" data-success-text="Thank you! We’ll send your video review within two working days." action={`mailto:${SITE.email}`} method="post" enctype="text/plain">
         <div class="hp" aria-hidden="true"><input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></div>
-        <input type="hidden" name="audit_scores" data-label="Lighthouse scores" />
+        <input type="hidden" name="audit_scores" data-label="Audit" />
         <div class="field"><label for="ah-url">Website</label><input id="ah-url" class="input" name="url" required inputmode="url" data-label="Website" placeholder="yourbusiness.com" /></div>
-        <div class="field"><label for="ah-name">Name</label><input id="ah-name" class="input" name="name" required autocomplete="name" data-label="Name" /></div>
-        <div class="field"><label for="ah-email">Email</label><input id="ah-email" class="input" name="email" type="email" required autocomplete="email" data-label="Email" /></div>
+        <div class="field"><label for="ah-name">Your name</label><input id="ah-name" class="input" name="name" required autocomplete="name" data-label="Name" /></div>
+        <div class="field"><label for="ah-contact">WhatsApp number or email</label><input id="ah-contact" class="input" name="contact" required autocomplete="email" data-label="Contact" data-msg="So we can send you the video." placeholder="98765 43210" /></div>
         <div class="field"><label for="ah-goal">Main goal</label><select id="ah-goal" class="input" name="goal" data-label="Goal">{goals.map((g) => <option>{g}</option>)}</select></div>
         <button type="submit" class="btn btn--dark"><span>Get my free review</span><span class="btn__chip"><Icon name="arrow-up-right" size={18} /></span></button>
         <p class="au-status" data-form-status aria-live="polite"></p>
       </form>
     </div>
   </section>
+
+  <Faq items={A.faqs} title={'About the <span class="serif">audit</span>'} id="audit-faq" />
 </Base>
 
 <script>
@@ -80,10 +113,34 @@ const goals = ['More enquiries', 'More sales', 'Faster site', 'Better Google ran
   .au-metrics :global(dd) { margin: 0; font-family: var(--f-mono); }
   .au-list { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 10px; color: var(--muted-2); }
   .au-list :global(b) { color: var(--ink); font-weight: 600; }
-  .au-human { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(26px, 5vw, 70px); align-items: start; }
+  .au-error :global(p) { margin-bottom: 14px; max-width: 70ch; }
+  .au-error :global(.au-error__row) { display: flex; flex-wrap: wrap; gap: 10px; }
+  .au-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .au-next :global(.nx) { display: grid; gap: 8px; align-content: start; padding: 22px; background: var(--white); border-top: 3px solid var(--c, var(--p)); box-shadow: 0 0 0 1px var(--line-2); }
+  .au-next :global(.nx b) { font-size: 19px; }
+  .au-next :global(.nx p) { color: var(--muted-2); }
+  .au-check { background: var(--p-xlight); }
+  .auc-h, .au-mh { margin-bottom: 14px; }
+  .auc { list-style: none; margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
+  .auc__i { display: grid; grid-template-columns: 1fr auto; gap: 10px 30px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line-2); }
+  .auc__q h3 { font-family: var(--f-sans); font-weight: 700; font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -0.015em; line-height: 1.25; }
+  .auc__q p { color: var(--muted-2); font-size: 16px; }
+  .auc__a { display: flex; gap: 8px; }
+  .auc__fix { grid-column: 1 / -1; padding: 12px 16px; background: var(--cream); border-radius: 6px; }
+  .auc__fix[hidden] { display: none; }
+  .auc__sum { display: grid; grid-template-columns: auto 1fr auto; gap: 14px 34px; align-items: center; margin-top: 26px; padding: clamp(20px, 2.4vw, 30px); background: var(--white); border-radius: 6px; box-shadow: 0 0 0 1px var(--line-2), 0 40px 60px -44px rgba(28, 25, 78, 0.5); }
+  .auc__sum b { font-family: var(--f-display); font-weight: 400; font-size: 44px; line-height: 1; color: var(--p); }
+  .auc__say { color: var(--muted-2); }
+  .au-mean { margin: 26px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-dark); }
+  .au-mean > div { padding: 20px 22px 0 0; display: grid; gap: 8px; align-content: start; }
+  .au-mean dt { font-weight: 700; font-size: 20px; color: #fff; }
+  .au-mean dd { margin: 0; color: #cfcaea; }
+  .au-limit { margin-top: 40px; }
+  .au-human { scroll-margin-top: 110px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(26px, 5vw, 70px); align-items: start; }
   .au-human > div { display: grid; gap: 16px; }
   .au-human__form { display: grid; gap: 14px; padding: clamp(22px, 3vw, 34px); background: var(--white); box-shadow: 0 0 0 1px var(--line-2), 0 40px 60px -40px rgba(28, 25, 78, 0.45); }
   .au-human__form .btn { justify-self: start; }
   .au-status { font-size: 14px; color: var(--muted-2); min-height: 1.2em; }
-  @media (max-width: 900px) { .au-scores { grid-template-columns: 1fr 1fr; } .au-cols, .au-human { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .au-scores, .au-mean { grid-template-columns: 1fr 1fr; } .au-cols, .au-human, .auc__sum { grid-template-columns: 1fr; } .auc__sum .btn { justify-self: start; } }
+  @media (max-width: 700px) { .auc__i { grid-template-columns: 1fr; } }
 </style>

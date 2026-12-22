@@ -80,5 +80,13 @@ assert.match(ctx.setup(), /docs\.google/); assert.ok(props.DASHBOARD_KEY); conso
 const dash = ctx.doGet({ parameter: { view: 'dashboard', key: props.DASHBOARD_KEY } });
 assert.ok(dash.h.includes('Upgate Creative · leads')); assert.ok(ctx.doGet({ parameter: { view: 'dashboard', key: 'nope' } }).h.includes('Not authorised'));
 console.log('✓ dashboard is key-protected');
-ctx.dailyDigest(); assert.match(sent.at(-1).subject, /Daily digest/); console.log('✓ daily digest');
+r = post({ form_type: 'plan', name: 'Meera', phone: '9000000001', plan: 'Websites · Business', budget: 'around 60k', _elapsed_ms: '40000' });
+assert.equal(r.ok, true, 'a brief with only a phone number'); assert.ok(sent.at(-1).htmlBody.includes('around 60k'), 'budget reaches the owner');
+r = post({ form_type: 'audit', name: 'Kabir', phone: '9000000002', url: 'example.com', _elapsed_ms: '40000' }); assert.equal(r.ok, true, 'a review request with only a phone number');
+const head = sheets.Leads.rows[0]; const col = (n) => head.indexOf(n);
+['Budget', 'Asking about', 'Follow up on', 'Proposal value', 'Outcome'].forEach((n) => assert.ok(col(n) > 0, n));
+assert.match(String(sheets.Leads.rows.at(-1)[col('Follow up on')]), /^\d{4}-\d{2}-\d{2}/);
+const meera = sheets.Leads.rows.find((x) => x[col('Name')] === 'Meera'); meera[col('Status')] = 'Proposal sent'; meera[col('Follow up on')] = '2026-01-01';
+console.log('✓ budget, follow-up date, proposal value and outcome columns');
+ctx.dailyDigest(); assert.match(sent.at(-1).subject, /Daily digest/); assert.ok(/Follow up today[\s\S]*Meera[\s\S]*Proposal sent/.test(sent.at(-1).htmlBody), 'due follow-ups are listed'); console.log('✓ daily digest');
 console.log('\nAll backend tests passed.');

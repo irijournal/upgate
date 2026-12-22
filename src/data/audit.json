@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "q": "Does the first screen say what you do, and for whom?",
+      "how": "Show it to someone who has never heard of you. Count to five, hide it, and ask.",
+      "fix": "Write one plain line at the top: what you do, for whom, and where.",
+      "href": "services/website-design-development/",
+      "link": "How we plan a first screen"
+    },
+    {
+      "q": "Can a visitor contact you from that first screen, on a phone?",
+      "how": "No scrolling, no menu. One tap.",
+      "fix": "Put one clear button there. Call, WhatsApp or enquire, whichever you answer fastest.",
+      "href": "services/website-design-development/",
+      "link": "How we build enquiry pages"
+    },
+    {
+      "q": "Does it open within three seconds on mobile data?",
+      "how": "Switch off the Wi-Fi, open a private tab and count.",
+      "fix": "Make the images smaller first. They are the usual reason.",
+      "href": "services/care-seo-growth/",
+      "link": "Speed fixes in a care plan"
+    },
+    {
+      "q": "Does each service have its own page?",
+      "how": "One long “Services” page with six short lines does not count.",
+      "fix": "Give every service a page. Google can then match it to what people type.",
+      "href": "services/care-seo-growth/",
+      "link": "How we work on search"
+    },
+    {
+      "q": "Is there proof that you are real?",
+      "how": "Your own photos, names, an address, a licence number, finished work.",
+      "fix": "Replace stock photos with your own, and put a name next to every promise.",
+      "href": "services/website-design-development/",
+      "link": "What a website from us includes"
+    },
+    {
+      "q": "Does your form ask for four things or fewer?",
+      "how": "Count the boxes, optional ones too.",
+      "fix": "Keep the name, a number or an email, and what they need. Ask the rest on the call.",
+      "href": "services/website-design-development/",
+      "link": "How we build enquiry pages"
+    },
+    {
+      "q": "Did you send yourself a test enquiry this month?",
+      "how": "Forms break quietly. Nobody tells you.",
+      "fix": "Send one now, from your phone, and look in the spam folder too.",
+      "href": "services/care-seo-growth/",
+      "link": "Monthly checks in a care plan"
+    },
+    {
+      "q": "Does Google show your right hours, number and website?",
+      "how": "Search your business name and look at the box with the map.",
+      "fix": "Claim your Business Profile and correct it. It is free.",
+      "href": "https://business.google.com/",
+      "link": "Open Google Business Profile"
+    }
+  ],
+  "scores": [
+    {
+      "id": "performance",
+      "name": "Speed",
+      "means": "How soon a phone shows the page and lets people use it. This is the score to fix first.",
+      "fix": "Usually heavy images, too many add-ons or a slow server.",
+      "href": "services/website-design-development/",
+      "link": "How we build fast websites"
+    },
+    {
+      "id": "seo",
+      "name": "SEO basics",
+      "means": "Whether Google can read the page: titles, descriptions, links, text size. It is a basic check, not your position on Google.",
+      "fix": "Titles, descriptions, page structure and links between pages.",
+      "href": "services/care-seo-growth/",
+      "link": "How we work on search"
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility",
+      "means": "Whether everyone can use it, with weak eyesight, a cracked screen or a screen reader.",
+      "fix": "Stronger contrast, labels on buttons, bigger tap areas.",
+      "href": "services/ui-ux-app-design/",
+      "link": "How we design for people"
+    },
+    {
+      "id": "best-practices",
+      "name": "Best practices",
+      "means": "Errors, old code and security warnings that browsers notice.",
+      "fix": "Updates and a clean-up. Often a few hours of work.",
+      "href": "services/care-seo-growth/",
+      "link": "Care plans"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is the audit really free?",
+      "a": "Yes. Google’s test is free, our enquiry check runs in your browser, and the video review costs nothing either. If you want us to fix things, that is a separate conversation."
+    },
+    {
+      "q": "Why does my score change every time?",
+      "a": "Google’s test loads your page once, on a simulated phone. Your server, the network and outside scripts are a little different each time. Run it two or three times and look at the middle result."
+    },
+    {
+      "q": "What is a good score?",
+      "a": "Google counts 90 and above as good, 50 to 89 as needing work, and below 50 as poor. You do not need 100. You need a page that feels quick to your customer."
+    },
+    {
+      "q": "Will a better score put me first on Google?",
+      "a": "Not by itself. Speed helps, but a page that answers the search well usually matters more. Treat the score as a health check, not as a ranking."
+    },
+    {
+      "q": "Do you store my website address or my answers?",
+      "a": "No. The speed test runs between your browser and Google, and the enquiry check stays in your browser. We see your address only if you send us the form."
+    }
+  ]
+}

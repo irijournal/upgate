@@ -231,6 +231,7 @@ document.addEventListener('click', (e) => {
   const href = a.getAttribute('href') || '';
   if (href.startsWith('mailto:')) track('email_click', { location: location.pathname });
   if (href.includes('wa.me')) track('whatsapp_click', { location: location.pathname });
+  if (href.includes('/demos/')) track('demo_open', { demo: href.split('/demos/')[1].split('/')[0] });
   if (href.includes('/contact/')) track('cta_click', { label: a.textContent?.trim().slice(0, 40) });
   sfx('pop');
 });

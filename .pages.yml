@@ -692,6 +692,40 @@ content:
               - { name: icon, label: Icon, type: string }
               - { name: label, label: Label, type: string }
 
+  - name: audit
+    label: Website audit
+    type: file
+    path: src/data/audit.json
+    fields:
+      - name: checks
+        label: The eight questions
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Question, type: string }
+          - { name: how, label: How to check it, type: text }
+          - { name: fix, label: What to do, type: text }
+          - { name: href, label: Link, type: string }
+          - { name: link, label: Words on the link, type: string }
+      - name: scores
+        label: What the four scores mean
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Id (do not change), type: string }
+          - { name: name, label: Name, type: string }
+          - { name: means, label: What it means, type: text }
+          - { name: fix, label: What usually fixes it, type: text }
+          - { name: href, label: Service page, type: string }
+          - { name: link, label: Words on the link, type: string }
+      - name: faqs
+        label: Questions
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Question, type: string }
+          - { name: a, label: Answer, type: text }
+
   - name: planner
     label: Project planner
     type: file
@@ -706,14 +740,23 @@ content:
           - { name: id, label: Id, type: string }
           - { name: label, label: Name, type: string }
           - { name: note, label: Note, type: string }
+          - name: includes
+            label: What it contains
+            type: object
+            list: true
+            fields:
+              - { name: for, label: 'For (website, store, brand, app, assistant or care)', type: string }
+              - { name: items, label: Three things, type: string, list: true }
       - name: features
-        label: Extras
+        label: Must-haves
         type: object
         list: true
         fields:
           - { name: id, label: Id, type: string }
           - { name: label, label: Name, type: string }
+          - { name: for, label: 'Show it for (website, store, brand, app, assistant, care)', type: string, list: true }
       - { name: timings, label: Timings, type: string, list: true }
+      - { name: template, label: Brief template (lines people can copy), type: string, list: true }
 
   - name: chat
     label: Chat assistant (Udaan)

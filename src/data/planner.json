@@ -9,58 +9,367 @@
   ],
   "scopes": [
     {
-      "id": "lean",
-      "label": "Lean",
-      "note": "The essentials, done beautifully"
+      "id": "essential",
+      "label": "Essential",
+      "note": "A focused first version",
+      "includes": [
+        {
+          "for": "website",
+          "items": [
+            "Home, about, services and contact",
+            "Enquiry form and WhatsApp button",
+            "Designed for phones first"
+          ]
+        },
+        {
+          "for": "store",
+          "items": [
+            "Up to 25 products",
+            "UPI, cards and COD",
+            "Order and shipping messages"
+          ]
+        },
+        {
+          "for": "brand",
+          "items": [
+            "Logo, colours and type",
+            "Social media kit",
+            "A short guide"
+          ]
+        },
+        {
+          "for": "app",
+          "items": [
+            "One main user journey",
+            "A clickable prototype or a first release",
+            "Simple login"
+          ]
+        },
+        {
+          "for": "assistant",
+          "items": [
+            "Answers from your own FAQ",
+            "Chat on your website",
+            "Hands over to a person"
+          ]
+        },
+        {
+          "for": "care",
+          "items": [
+            "Updates, backups and monitoring",
+            "Small edits",
+            "A short monthly note"
+          ]
+        }
+      ]
     },
     {
-      "id": "standard",
-      "label": "Standard",
-      "note": "What most businesses choose"
+      "id": "business",
+      "label": "Business",
+      "note": "What most businesses choose",
+      "includes": [
+        {
+          "for": "website",
+          "items": [
+            "A page for every service",
+            "You can edit it yourself",
+            "Search setup and analytics"
+          ]
+        },
+        {
+          "for": "store",
+          "items": [
+            "Collections, size guide, reviews",
+            "WhatsApp order updates",
+            "GST invoices and stock alerts"
+          ]
+        },
+        {
+          "for": "brand",
+          "items": [
+            "Packaging or stationery",
+            "Voice and key lines",
+            "Templates your team can use"
+          ]
+        },
+        {
+          "for": "app",
+          "items": [
+            "Two or three kinds of user",
+            "Dashboard and reports",
+            "Payments and notifications"
+          ]
+        },
+        {
+          "for": "assistant",
+          "items": [
+            "WhatsApp and website",
+            "Bookings or order status",
+            "English and Hindi"
+          ]
+        },
+        {
+          "for": "care",
+          "items": [
+            "A new page or article each month",
+            "Search report in plain words",
+            "Speed kept in check"
+          ]
+        }
+      ]
     },
     {
-      "id": "ambitious",
-      "label": "Ambitious",
-      "note": "More pages, more polish, more wow"
+      "id": "custom",
+      "label": "Custom",
+      "note": "Built around what only you do",
+      "includes": [
+        {
+          "for": "website",
+          "items": [
+            "3D or interactive moments",
+            "Bookings, logins or payments",
+            "Works with tools you already use"
+          ]
+        },
+        {
+          "for": "store",
+          "items": [
+            "Made to order, or a product builder",
+            "One stock count for shop, site and marketplaces",
+            "Wholesale prices or memberships"
+          ]
+        },
+        {
+          "for": "brand",
+          "items": [
+            "Naming",
+            "Illustrations or a pattern library",
+            "A launch campaign"
+          ]
+        },
+        {
+          "for": "app",
+          "items": [
+            "Many teams or branches",
+            "An API and integrations",
+            "A phone app"
+          ]
+        },
+        {
+          "for": "assistant",
+          "items": [
+            "Connected to your CRM or stock",
+            "Several departments",
+            "Reports on what people ask"
+          ]
+        },
+        {
+          "for": "care",
+          "items": [
+            "New sections every quarter",
+            "Tests to raise enquiries",
+            "Priority support"
+          ]
+        }
+      ]
     }
   ],
   "features": [
     {
       "id": "copy",
-      "label": "Copywriting for every page"
+      "label": "Copywriting for every page",
+      "for": [
+        "website",
+        "store"
+      ]
     },
     {
       "id": "lang",
-      "label": "A second language (e.g. Hindi)"
+      "label": "A second language, e.g. Hindi",
+      "for": [
+        "website",
+        "store",
+        "app",
+        "assistant"
+      ]
     },
     {
-      "id": "motion",
-      "label": "3D or scroll-animation moments"
+      "id": "book",
+      "label": "Bookings or appointments",
+      "for": [
+        "website",
+        "app",
+        "assistant"
+      ]
     },
     {
       "id": "pay",
-      "label": "Bookings or online payments"
+      "label": "Online payments (UPI, cards)",
+      "for": [
+        "website",
+        "app"
+      ]
     },
     {
       "id": "cms",
-      "label": "Blog / CMS with training"
+      "label": "Blog, with training",
+      "for": [
+        "website"
+      ]
+    },
+    {
+      "id": "motion",
+      "label": "3D or scroll animation",
+      "for": [
+        "website",
+        "store"
+      ]
     },
     {
       "id": "ai",
-      "label": "AI chat assistant + WhatsApp handover"
+      "label": "Chat assistant with WhatsApp handover",
+      "for": [
+        "website",
+        "store",
+        "app"
+      ]
+    },
+    {
+      "id": "wa",
+      "label": "WhatsApp messages and reminders",
+      "for": [
+        "store",
+        "app",
+        "assistant"
+      ]
+    },
+    {
+      "id": "photo",
+      "label": "Shot list for a photo shoot",
+      "for": [
+        "website",
+        "store",
+        "brand"
+      ]
     },
     {
       "id": "logo",
-      "label": "Logo & brand basics"
+      "label": "Logo and brand basics",
+      "for": [
+        "website",
+        "store",
+        "app"
+      ]
     },
     {
       "id": "seo",
-      "label": "SEO articles to get found"
+      "label": "Articles to get found on Google",
+      "for": [
+        "website",
+        "store",
+        "care"
+      ]
+    },
+    {
+      "id": "gst",
+      "label": "GST invoices and accounting export",
+      "for": [
+        "store",
+        "app"
+      ]
+    },
+    {
+      "id": "stock",
+      "label": "Stock in step across shop and marketplaces",
+      "for": [
+        "store"
+      ]
+    },
+    {
+      "id": "pack",
+      "label": "Packaging design",
+      "for": [
+        "brand",
+        "store"
+      ]
+    },
+    {
+      "id": "social",
+      "label": "Social media templates",
+      "for": [
+        "brand"
+      ]
+    },
+    {
+      "id": "name",
+      "label": "Name ideas",
+      "for": [
+        "brand"
+      ]
+    },
+    {
+      "id": "roles",
+      "label": "Different access for staff and managers",
+      "for": [
+        "app"
+      ]
+    },
+    {
+      "id": "reports",
+      "label": "Dashboards and reports",
+      "for": [
+        "app",
+        "assistant",
+        "care"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Moving data from Excel or an old system",
+      "for": [
+        "app",
+        "store"
+      ]
+    },
+    {
+      "id": "test",
+      "label": "Testing with real users",
+      "for": [
+        "app"
+      ]
+    },
+    {
+      "id": "docs",
+      "label": "Answers from PDFs and manuals",
+      "for": [
+        "assistant"
+      ]
+    },
+    {
+      "id": "speed",
+      "label": "Speed fixes",
+      "for": [
+        "care"
+      ]
     }
   ],
   "timings": [
     "No rush, let’s do it right",
     "Within a month",
     "As soon as possible"
+  ],
+  "template": [
+    "Who we are: one line. What we do, where, and for whom.",
+    "Why now: what is not working today, or what is new.",
+    "The one thing visitors should do: call, book, buy or send an enquiry.",
+    "Who visits: two kinds of customers, and what each one asks first.",
+    "Pages we think we need.",
+    "Must-haves: bookings, payments, languages, editing it ourselves.",
+    "Three websites we like, and what we like in each.",
+    "What we already have: logo, photos, text, domain, current website.",
+    "Who decides, and who writes or checks the text.",
+    "A date that matters, and why: a season, an event, a launch.",
+    "Budget range.",
+    "How we will know it worked: for example, 20 enquiries a month."
   ]
 }

@@ -1,10 +1,47 @@
-/** Free audit: Google PageSpeed Insights v5 (mobile) → plain-English results. Reads ?url= so the homepage form can deep-link here. */
+/**
+ * Free audit. Part 1: Google PageSpeed Insights v5 (mobile) → plain-English results; ?url= lets the homepage form deep-link here.
+ * Without a key of our own (SITE.pagespeedApiKey) Google shares one daily allowance between everybody, and it is often used up.
+ * Then the same test opens on Google's own page, and part 2, the enquiry check, works regardless.
+ */
+import { track } from './attribution';
+
+const review = document.querySelector<HTMLFormElement>('form[data-form="audit"]');
+const notes: Record<string, string> = {};
+/** What we found travels with the review request. */
+function note(k: string, v: string) {
+  notes[k] = v;
+  const el = review?.querySelector<HTMLInputElement>('[name="audit_scores"]');
+  if (el) el.value = Object.values(notes).filter(Boolean).join(' · ');
+}
+
+const check = document.querySelector<HTMLElement>('[data-check]');
+if (check) {
+  const items = Array.from(check.querySelectorAll<HTMLElement>('[data-check-item]'));
+  const say = check.querySelector<HTMLElement>('[data-check-say]')!;
+  let begun = false;
+  check.addEventListener('change', () => {
+    if (!begun) { begun = true; track('enquiry_check_start'); }
+    const a = items.map((li) => li.querySelector<HTMLInputElement>('input:checked')?.value || '');
+    items.forEach((li, i) => { li.querySelector<HTMLElement>('[data-check-fix]')!.hidden = !a[i] || a[i] === 'Yes'; });
+    const yes = a.filter((x) => x === 'Yes').length;
+    const left = a.filter((x) => !x).length;
+    const open = items.filter((_, i) => a[i] && a[i] !== 'Yes').map((li) => li.querySelector('h3')!.textContent!);
+    check.querySelector('[data-check-n]')!.textContent = String(yes);
+    say.textContent = left
+      ? `${left} to go.${open.length ? ' The yellow notes are your to-do list.' : ''}`
+      : yes === items.length ? 'All good. If enquiries are still slow, the offer or the traffic needs a look, not the page.'
+      : `Start with this one: ${open[0]}`;
+    note('check', `Enquiry check ${yes}/${items.length - left}${open.length ? `, open: ${open.join(' / ')}` : ''}`);
+    if (!left) track('enquiry_check_done', { score: yes });
+  });
+}
+
 const sec = document.querySelector<HTMLElement>('[data-audit]');
 const form = document.querySelector<HTMLFormElement>('[data-audit-form]');
 if (sec && form) {
   const $ = <T extends Element = HTMLElement>(s: string) => sec.querySelector<T>(s)!;
   const input = form.querySelector<HTMLInputElement>('input[name="url"]')!;
-  const human = document.querySelector<HTMLFormElement>('form[data-form="audit"]');
+  const human = review;
   const MSGS = ['Knocking on your server…', 'Measuring the first paint…', 'Counting layout shifts…', 'Reading your meta tags…', 'Checking colour contrast…', 'Asking Lighthouse for a verdict…'];
   const CATS: [string, string][] = [['performance', 'Speed'], ['seo', 'SEO'], ['accessibility', 'Accessibility'], ['best-practices', 'Best practices']];
   const METRICS: [string, string][] = [['largest-contentful-paint', 'Main content visible (LCP)'], ['first-contentful-paint', 'First paint (FCP)'], ['total-blocking-time', 'Blocking time (TBT)'], ['cumulative-layout-shift', 'Layout shift (CLS)'], ['speed-index', 'Speed index']];
@@ -20,6 +57,7 @@ if (sec && form) {
   async function run(raw: string) {
     const target = normalise(raw);
     if (!target) { input.setCustomValidity('Please enter a website address, like yourbusiness.com'); input.reportValidity(); input.setCustomValidity(''); return; }
+    track('audit_run');
     sec.hidden = false;
     $('[data-au-loading]').hidden = false; $('[data-au-error]').hidden = true; $('[data-au-results]').hidden = true;
     sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -37,9 +75,16 @@ if (sec && form) {
       const box = $('[data-au-error]');
       box.hidden = false;
       box.textContent = '';
+      const msg = (err as Error).message;
       const p = document.createElement('p');
-      p.textContent = `Google’s free test couldn’t finish (${(err as Error).message.slice(0, 120)}). It’s busy sometimes. Try again in a minute, or ask for the free video review below and we’ll run it for you.`;
-      box.appendChild(p);
+      p.textContent = /quota/i.test(msg)
+        ? 'Google’s shared test is full for today. The same test runs on Google’s own page, with your address already filled in. Then come back for the eight questions below: they matter just as much.'
+        : 'Google could not finish the test on this address. Check the spelling, or run it on Google’s own page. The eight questions below work either way.';
+      const row = document.createElement('div'); row.className = 'au-error__row';
+      const link = (href: string, label: string, cls: string, out: boolean) => { const a = document.createElement('a'); a.href = href; a.className = `btn ${cls}`; if (out) { a.target = '_blank'; a.rel = 'noopener'; } const s = document.createElement('span'); s.textContent = label; a.appendChild(s); return a; };
+      row.append(link(`https://pagespeed.web.dev/analysis?url=${encodeURIComponent(target)}`, 'Run it on Google', 'btn--dark', true), link('#enquiry-check', 'Go to the eight questions', 'btn--ghost', false));
+      box.append(p, row);
+      track('audit_failed', { reason: /quota/i.test(msg) ? 'quota' : 'other' });
     } finally {
       clearInterval(tick);
       $('[data-au-loading]').hidden = true;
@@ -76,8 +121,21 @@ if (sec && form) {
       ol.appendChild(li);
     });
     if (!ol.children.length) { const li = document.createElement('li'); li.textContent = 'No big issues found. Nice! A video review can still spot what’s costing you enquiries.'; ol.appendChild(li); }
+    // what each weak score means, and who fixes it
+    const next = $('[data-au-next]');
+    const map: { id: string; name: string; means: string; fix: string; href: string; link: string }[] = JSON.parse(next.dataset.map || '[]');
+    const weak = map.map((x) => ({ ...x, n: Math.round((lh.categories?.[x.id]?.score ?? 1) * 100) })).filter((x) => x.n < 90).sort((a, b) => a.n - b.n);
+    const wait = lh.audits?.['largest-contentful-paint']?.displayValue;
+    next.replaceChildren(...weak.map((x) => {
+      const d = document.createElement('div'); d.className = 'nx'; d.style.setProperty('--c', color(x.n));
+      const b = document.createElement('b'); b.textContent = `${x.name}: ${x.n}`;
+      const p = document.createElement('p'); p.textContent = `${x.id === 'performance' && wait ? `On a phone, the main part of your page shows after ${wait}. ` : `${x.means} `}${x.fix}`;
+      const a = document.createElement('a'); a.href = x.href; a.className = 'link-u'; a.textContent = x.link;
+      d.append(b, p, a); return d;
+    }));
     $('[data-au-results]').hidden = false;
-    const hs = human?.querySelector<HTMLInputElement>('[name="audit_scores"]'); if (hs) hs.value = summary.join(' · ');
+    note('scores', summary.join(' · '));
+    track('audit_done', Object.fromEntries(CATS.map(([k]) => [k.replace('-', '_'), Math.round((lh.categories?.[k]?.score ?? 0) * 100)])));
   }
 
   form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); });

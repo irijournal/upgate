@@ -17,7 +17,7 @@
     },
     {
       "page": "audit",
-      "hello": "Paste your link above and the audit runs in about a minute. Want help fixing what it finds?",
+      "hello": "Paste your link above, then answer the eight quick questions. Want help with what they find?",
       "chips": [
         "Can you fix my site?",
         "Get a free quote",
