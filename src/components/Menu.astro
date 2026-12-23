@@ -5,13 +5,13 @@ import { SITE } from '../config/site';
 import { url } from '../lib/url';
 
 const items = [
-  { label: 'Home', href: '', emoji: 'door' },
-  { label: 'Selected work', href: 'work/', emoji: 'gem' },
-  { label: 'Technical projects', href: 'projects/', emoji: 'gear' },
-  { label: 'Services', href: 'services/', emoji: 'palette' },
-  { label: 'Studio', href: 'about/', emoji: 'wave' },
-  { label: 'Journal', href: 'journal/', emoji: 'books' },
-  { label: 'Contact', href: 'contact/', emoji: 'rocket' },
+  { label: 'Home', href: '', emoji: 'starry' },
+  { label: 'Selected work', href: 'work/', emoji: 'picturegallery' },
+  { label: 'Technical projects', href: 'projects/', emoji: 'mill' },
+  { label: 'Services', href: 'services/', emoji: 'scrapers' },
+  { label: 'Studio', href: 'about/', emoji: 'studio' },
+  { label: 'Journal', href: 'journal/', emoji: 'reading' },
+  { label: 'Contact', href: 'contact/', emoji: 'letter' },
 ];
 const socials = Object.entries(SITE.socials).filter(([, v]) => v);
 ---
@@ -45,7 +45,7 @@ const socials = Object.entries(SITE.socials).filter(([, v]) => v);
 
       <aside class="menu__side">
         <a class="menu__audit" href={url('audit/')} data-menu-link>
-          <Sticker name="gift" size={64} rotate={-10} />
+          <Sticker name="lighthouse" size={64} rotate={-10} />
           <span>
             <strong>Free website audit</strong>
             <span class="muted">Google’s speed test, an enquiry check and a free video review.</span>

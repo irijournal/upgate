@@ -4,7 +4,7 @@
       "slug": "clinics",
       "name": "Clinics & doctors",
       "ask": "Running a clinic?",
-      "emoji": "stethoscope",
+      "emoji": "doctor",
       "seo": {
         "title": "Clinic Website Design with Online Booking & WhatsApp",
         "description": "Websites for doctors, dentists and clinics: free slots online, WhatsApp reminders, doctor profiles and a map. Try the live sample, then book a free demo."
@@ -99,7 +99,7 @@
       "slug": "restaurants",
       "name": "Cafés & restaurants",
       "ask": "Running a café or a restaurant?",
-      "emoji": "teacup",
+      "emoji": "cafe",
       "seo": {
         "title": "Restaurant Website Design: Menu, Orders & Bookings",
         "description": "Café and restaurant websites with a menu that opens fast, WhatsApp orders, table bookings and QR ordering. Try our live sample café, then book a free demo."
@@ -194,7 +194,7 @@
       "slug": "schools",
       "name": "Schools",
       "ask": "Running a school?",
-      "emoji": "books",
+      "emoji": "school",
       "seo": {
         "title": "School Website Design: Admissions, Fees & CBSE Disclosure",
         "description": "School websites with admission enquiries, notices, online fees and the CBSE mandatory disclosure page. Try our live school portal sample, then a free demo."
@@ -291,7 +291,7 @@
       "slug": "coaching",
       "name": "Coaching institutes",
       "ask": "Running a coaching centre?",
-      "emoji": "grad-cap",
+      "emoji": "orrery",
       "seo": {
         "title": "Coaching Institute Website Design That Gets Enquiries",
         "description": "Websites for coaching centres and tutors: batches, demo class booking, results shown the right way and quick WhatsApp follow-up. Book a free demo call."
@@ -387,7 +387,7 @@
       "slug": "real-estate",
       "name": "Real estate",
       "ask": "Selling homes or plots?",
-      "emoji": "key",
+      "emoji": "yellowhouse",
       "seo": {
         "title": "Real Estate Website Design with Lead CRM & WhatsApp",
         "description": "Websites for builders, brokers and projects: floor plans, site visit booking, RERA details and a CRM so every lead gets a call. Try the live sample board."
@@ -482,7 +482,7 @@
       "slug": "fashion",
       "name": "Boutiques & fashion brands",
       "ask": "Running a clothing or footwear brand?",
-      "emoji": "sari",
+      "emoji": "millinery",
       "seo": {
         "title": "Fashion & Boutique Website Design for Indian Brands",
         "description": "Online stores for boutiques, handloom and D2C labels: lookbooks, size help, UPI and COD, GST invoices. Try two live sample brands, then a free demo."
@@ -579,7 +579,7 @@
       "slug": "hotels",
       "name": "Hotels & homestays",
       "ask": "Running a hotel or a homestay?",
-      "emoji": "bell",
+      "emoji": "bedroom",
       "seo": {
         "title": "Hotel & Homestay Website Design for Direct Bookings",
         "description": "Websites for hotels, homestays and resorts: honest photos, rooms and dates, WhatsApp enquiries and direct bookings with no commission. Free demo call."
@@ -675,7 +675,7 @@
       "slug": "ca-law-firms",
       "name": "CA & law firms",
       "ask": "Running a CA or law firm?",
-      "emoji": "receipt",
+      "emoji": "ledger",
       "seo": {
         "title": "CA & Law Firm Website Design (Within ICAI & BCI Rules)",
         "description": "Quiet, credible websites for chartered accountants and advocates, planned around what ICAI and the Bar Council allow. No hard selling. Free demo call."
@@ -769,7 +769,7 @@
       "slug": "gyms-salons",
       "name": "Gyms, salons & studios",
       "ask": "Running a gym, a salon or a studio?",
-      "emoji": "scissors",
+      "emoji": "dance",
       "seo": {
         "title": "Gym & Salon Website Design: Bookings & Memberships",
         "description": "Websites for gyms, salons, spas and yoga studios: class timetables, appointment slots, memberships and WhatsApp reminders. Try a live sample. Free demo."
@@ -865,7 +865,7 @@
       "slug": "manufacturers",
       "name": "Manufacturers & exporters",
       "ask": "Making or exporting something?",
-      "emoji": "package",
+      "emoji": "forge",
       "seo": {
         "title": "Website Design for Manufacturers & Exporters in India",
         "description": "B2B websites with a searchable product catalogue, spec sheets, certificates and a quote form overseas buyers can trust. English and more. Free demo call."

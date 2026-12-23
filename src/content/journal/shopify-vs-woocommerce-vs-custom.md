@@ -4,7 +4,7 @@ seoTitle: "Shopify vs WooCommerce vs Custom for Indian Brands"
 description: "UPI, COD, GST invoices, shipping, speed and yearly costs compared in plain words, so you can pick the right online store for your brand the first time."
 date: 2026-12-19
 tags: ['ecommerce', 'planning']
-art: 'mondrian'
+art: 'appleseller'
 service: 'ecommerce-online-stores'
 ---
 

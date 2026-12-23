@@ -11,7 +11,7 @@ const goals = ['More enquiries', 'More sales', 'Faster site', 'Better Google ran
 ---
 
 <Base title="Free Website Audit: Speed, SEO & Enquiry Check" description="Check your website two ways: Google’s speed and SEO test, and eight quick questions about what stops people from contacting you. Free, and no sign-up." path="audit/" schema={[faqSchema(A.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free website audit', path: 'audit/' }], Astro.site)]}>
-  <PageHero eyebrow="Free tool · 2 minutes" title={`How healthy is <span class="serif">your website?</span>`} lead="First Google’s own speed and SEO test, explained in plain words. Then eight quick questions about what stops people from contacting you. No sign-up." crumbs={[{ name: 'Free audit', path: 'audit/' }]} stickers={['magnifier', 'stopwatch', 'shield']}>
+  <PageHero eyebrow="Free tool · 2 minutes" title={`How healthy is <span class="serif">your website?</span>`} lead="First Google’s own speed and SEO test, explained in plain words. Then eight quick questions about what stops people from contacting you. No sign-up." crumbs={[{ name: 'Free audit', path: 'audit/' }]} stickers={['lighthouse', 'doctor', 'balance']}>
     <form class="au-form" data-audit-form>
       <label class="sr-only" for="au-url">Website address</label>
       <input id="au-url" class="input" name="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required />
@@ -97,6 +97,7 @@ const goals = ['More enquiries', 'More sales', 'Faster site', 'Better Google ran
   .au-form { display: flex; gap: 10px; width: min(620px, 100%); flex-wrap: wrap; }
   .au-form .input { flex: 1 1 260px; }
   .au-loading { display: flex; gap: 16px; align-items: center; padding: 30px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); }
+  .au-loading[hidden] { display: none; }
   .au-spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line-2); border-top-color: var(--p); animation: spin 0.9s linear infinite; }
   .au-msg { font-family: var(--f-mono); font-size: 14px; }
   .au-error { padding: 24px; background: var(--cream); box-shadow: 0 0 0 1px var(--line-2); }

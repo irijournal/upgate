@@ -1,7 +1,6 @@
 ---
 import Button from './Button.astro';
 import QuickLead from './QuickLead.astro';
-import Sticker from './Sticker.astro';
 import { SITE } from '../config/site';
 import { art } from '../lib/url';
 interface Props { title?: string; sub?: string; about?: string }
@@ -10,13 +9,6 @@ const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}?te
 ---
 
 <section class="cta" aria-labelledby="cta-title" data-art={art('redfuji')} data-art-var="--cta-art">
-  <div class="cta__sky" aria-hidden="true">
-    <Sticker name="rocket" size={130} rotate={-18} class="cta__s cta__s--1" data-parallax="30" />
-    <Sticker name="sparkles" size={90} rotate={8} class="cta__s cta__s--2" data-parallax="18" />
-    <Sticker name="balloon" size={100} rotate={10} class="cta__s cta__s--3" data-parallax="40" />
-    <Sticker name="star" size={70} rotate={-12} class="cta__s cta__s--4" data-parallax="22" />
-    <Sticker name="cloud" size={150} rotate={0} outline={false} class="cta__s cta__s--5" data-parallax="12" />
-  </div>
   <div class="wrap cta__wrap">
     <span class="pill pill--dark"><span class="dot"></span>{SITE.availability}</span>
     <h2 id="cta-title" class="cta__title" data-split set:html={title} />
@@ -42,15 +34,4 @@ const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}?te
   .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .cta__actions :global(.btn--ghost) { --fg: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35); }
   .cta__actions :global(.btn--ghost:hover) { --bg: rgba(255, 255, 255, 0.12); }
-  .cta__sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .cta__sky :global(.cta__s) { position: absolute; }
-  .cta__sky :global(.cta__s--1) { right: 9%; top: 14%; }
-  .cta__sky :global(.cta__s--2) { left: 10%; top: 20%; }
-  .cta__sky :global(.cta__s--3) { left: 6%; bottom: 16%; }
-  .cta__sky :global(.cta__s--4) { right: 14%; bottom: 18%; }
-  .cta__sky :global(.cta__s--5) { left: 40%; top: 4%; opacity: 0.8; }
-  @media (max-width: 700px) {
-    .cta__sky :global(.cta__s) { --s: 64px !important; }
-    .cta__sky :global(.cta__s--5) { display: none; }
-  }
 </style>

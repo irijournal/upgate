@@ -2,7 +2,7 @@
 order: 7
 title: AI support assistant with human handoff
 sector: Customer support
-sticker: robot
+sticker: librarian
 demo: chat
 timeline: 4–6 weeks
 summary: An assistant on the website and WhatsApp that answers from your own documents, books calls, and hands over to a person when it should.

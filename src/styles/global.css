@@ -260,7 +260,8 @@ main { position: relative; z-index: 1; }
 .js [data-reveal] { opacity: 0; transform: translateY(34px); }
 .js [data-reveal='fade'] { transform: none; }
 .js [data-reveal='scale'] { transform: scale(0.94); }
-.js .split-line { overflow: hidden; }
+/* the mask is a little taller than the line, so the tails of g, y and p are not cut off */
+.split-line-mask { padding: 0.06em 0.08em 0.2em; margin: -0.06em -0.08em -0.2em; }
 
 /* ───────── forms ───────── */
 .field { display: grid; gap: 8px; }

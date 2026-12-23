@@ -3,9 +3,10 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import Button from '../../components/Button.astro';
+import Faq from '../../components/Faq.astro';
 import { artBy } from '../../data/art';
 import { serviceBySlug } from '../../data/services';
-import { breadcrumbs } from '../../lib/schema';
+import { breadcrumbs, faqSchema } from '../../lib/schema';
 import { art, url, absolute } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -36,7 +37,7 @@ const ld = {
 };
 ---
 
-<Base title={post.data.seoTitle || post.data.title} description={post.data.description} path={`journal/${post.id}/`} type="article" published={post.data.date.toISOString()} modified={(post.data.updated || post.data.date).toISOString()} lang={post.data.lang} schema={[ld, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }, { name: post.data.title, path: `journal/${post.id}/` }], Astro.site)]}>
+<Base title={post.data.seoTitle || post.data.title} description={post.data.description} path={`journal/${post.id}/`} type="article" published={post.data.date.toISOString()} modified={(post.data.updated || post.data.date).toISOString()} lang={post.data.lang} schema={[ld, ...(post.data.faqs.length ? [faqSchema(post.data.faqs)] : []), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }, { name: post.data.title, path: `journal/${post.id}/` }], Astro.site)]}>
   <div class="jp-progress" aria-hidden="true"><i data-jp-bar></i></div>
   <article class="jp">
     <header class="wrap jp__head">
@@ -63,6 +64,7 @@ const ld = {
         </div>
       </aside>
     </div>
+    {post.data.faqs.length > 0 && <Faq items={post.data.faqs} title={'Short <span class="serif">answers</span>'} />}
     <div class="wrap jp__next">
       <span class="museum-label">Next in the journal</span>
       <a href={url(`journal/${next.id}/`)} class="jp__next-a">{next.data.title} →</a>

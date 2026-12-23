@@ -1,27 +1,44 @@
 {
   "seo": {
-    "title": "Website Design Company in India for Small Business",
-    "description": "We design websites, online stores and WhatsApp assistants that bring enquiries. Book a free demo call, see work like yours, then decide. India & worldwide."
+    "title": "Website & Software Development Company in India",
+    "description": "Booking systems, CRMs, billing, online stores, AI assistants and websites for small business. Try our live backend demos, then book a free demo call."
   },
   "hero": {
-    "heading": "Websites &amp; brands <span class=\"serif\">worth stepping into.</span>",
-    "sub": "We design and build websites, online stores, web apps and AI&nbsp;assistants that bring you enquiries, for businesses in India and worldwide.",
+    "heading": "Software &amp; websites <span class=\"serif\">worth stepping into.</span>",
+    "sub": "We build the systems your business runs on, like booking, billing, stock and CRM, and the websites, stores and AI&nbsp;assistants that bring people in. For businesses in India and worldwide.",
     "cta": "Start a project",
     "cta2": "Explore our work",
     "windowEyebrow": "Through the window · after Van Gogh",
     "statement": "<span class=\"serif\">Welcome to the other side.</span><br />Where good ideas go up.",
-    "statementSub": "Websites, brands, online stores, web apps and AI tools. Designed with taste, built properly, made to be remembered."
+    "statementSub": "Booking systems, CRMs, online stores, AI tools, websites and brands. Designed with taste, built properly, made to be remembered."
   },
   "proof": {
     "eyebrow": "So far",
     "heading": "What we’ve built <span class=\"serif\">so far.</span>",
     "lead": "A free demo before you decide, a fixed quote in writing, a live progress link every week, and everything in your name."
   },
+  "engine": {
+    "eyebrow": "The engine room",
+    "heading": "Try to break <span class=\"serif\">our backend.</span>",
+    "lead": "A pretty page is half the job. This is the other half: a sample shop, taking orders right now on a real database inside this page. Be mean to it.",
+    "acts": {
+      "sale": "Start a festival sale",
+      "cut": "Cut the WhatsApp line",
+      "twice": "Send one order twice",
+      "last": "200 people, one piece left",
+      "unplug": "Pull the plug on half the servers"
+    },
+    "start": "Every order becomes three jobs: a WhatsApp message, an invoice and a courier pickup. Press a button and see what happens to them.",
+    "note": "Sample shop, sample orders. Everything you see is counted from the database, and it all runs in your browser.",
+    "systemsHeading": "Seven systems you can use, and try to break",
+    "ownTitle": "Yours could be next",
+    "ownText": "Tell us what goes wrong on a busy day. We’ll show you a demo of a system that holds."
+  },
   "intro": {
     "eyebrow": "02 — The studio",
     "lines": [
       "Not another digital agency.",
-      "We make websites, brands",
+      "We make software, brands",
       "and AI&nbsp;tools people",
       "remember."
     ]
@@ -60,7 +77,7 @@
     "steps": [
       {
         "key": "Listen",
-        "emoji": "ear",
+        "emoji": "pearl-ear",
         "time": "Week 0",
         "text": "A friendly 30–45 minute call. We ask about your business, your customers and what a great enquiry looks like. Then we send a written plan and proposal.",
         "out": [
@@ -71,7 +88,7 @@
       },
       {
         "key": "Shape",
-        "emoji": "pencil",
+        "emoji": "geographer",
         "time": "Week 1–2",
         "text": "We map the pages, write the key messages and design the look on real content. You review clickable designs on desktop and mobile, not static PDFs.",
         "out": [
@@ -82,7 +99,7 @@
       },
       {
         "key": "Build",
-        "emoji": "tools",
+        "emoji": "babel",
         "time": "Week 2–5",
         "text": "Hand-coded, fast and accessible. Every Friday you get a live link to click around and leave comments.",
         "out": [
@@ -93,7 +110,7 @@
       },
       {
         "key": "Launch",
-        "emoji": "rocket",
+        "emoji": "breezing",
         "time": "Launch week",
         "text": "We test on real phones, connect your domain, submit to Google and hand over every login. Then a recorded walkthrough so your team can edit with confidence.",
         "out": [
@@ -104,7 +121,7 @@
       },
       {
         "key": "Grow",
-        "emoji": "seedling",
+        "emoji": "almond",
         "time": "Every month",
         "text": "Launch is the start. On a care plan we keep things fast and secure, publish SEO content and improve what the numbers say needs improving.",
         "out": [
@@ -124,7 +141,7 @@
         "n": "01",
         "title": "Senior hands, start to finish",
         "text": "The people on your first call are the people who design and build your project. No hand-offs to a junior team you never meet.",
-        "emoji": "handshake",
+        "emoji": "studio",
         "bg": "var(--p-light)",
         "fg": "var(--ink)"
       },
@@ -132,7 +149,7 @@
         "n": "02",
         "title": "Demo first, weekly demos after",
         "text": "You see real work on a free demo call before anything is decided. Once we start, a live link every week, so you always know where things stand.",
-        "emoji": "receipt",
+        "emoji": "orrery",
         "bg": "var(--mustard)",
         "fg": "var(--ink)"
       },
@@ -140,7 +157,7 @@
         "n": "03",
         "title": "Fast by default",
         "text": "Performance budgets, clean code and technical SEO are part of every build, so Google and your visitors on 4G are both happy.",
-        "emoji": "zap",
+        "emoji": "steam",
         "bg": "var(--coral)",
         "fg": "#fff"
       },
@@ -148,7 +165,7 @@
         "n": "04",
         "title": "It’s all in your name",
         "text": "Domain, hosting, code, design files and logins. If you ever leave, you take all of it with you.",
-        "emoji": "key",
+        "emoji": "yellowhouse",
         "bg": "var(--sage)",
         "fg": "#fff"
       },
@@ -156,7 +173,7 @@
         "n": "05",
         "title": "We stay after launch",
         "text": "Optional care plans for updates, backups, content and monthly improvements. Websites are gardens, not statues.",
-        "emoji": "potted-plant",
+        "emoji": "watering",
         "bg": "var(--ink)",
         "fg": "var(--p-xlight)"
       }
@@ -165,7 +182,7 @@
   "lookout": {
     "eyebrow": "The lookout",
     "heading": "Sit with us <span class=\"serif\">for a minute.</span>",
-    "lead": "Everything Upgate makes, floating over the fog: services, concept brands and free tools. <b>Drag to look around. Tap a card to step closer.</b> Tap the man to say hi (just don&rsquo;t poke his head).",
+    "lead": "Everything Upgate makes, floating over the fog: systems, services, concept brands and free tools. <b>Drag to look around. Tap a card to step closer.</b> Tap the man to say hi (just don&rsquo;t poke his head).",
     "say": "Upgate explore kiya?"
   },
   "playground": {

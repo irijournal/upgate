@@ -117,6 +117,7 @@ function initReveals() {
         ease: 'expo.out',
         stagger: 0.08,
         scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        onComplete: () => split.revert(), // plain text again: nothing clipped, and it can re-wrap on resize
       });
     });
   });

@@ -9,7 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test:backend": "node backend/test/run.mjs"
+    "test:backend": "node backend/test/run.mjs",
+    "test:systems": "node backend/test/systems.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -40,6 +41,8 @@
     "@types/matter-js": "^0.20.2",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "simple-icons": "^16.41.0"
+    "@types/sql.js": "^1.16.1",
+    "simple-icons": "^16.41.0",
+    "sql.js": "1.17.0"
   }
 }

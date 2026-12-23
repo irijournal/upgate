@@ -93,7 +93,7 @@ content:
             list: true
             fields:
               - { name: key, label: Step name, type: string }
-              - { name: emoji, label: Sticker, type: string }
+              - { name: emoji, label: 'Painting (a key from the Collection that shows this subject, e.g. doctor)', type: string }
               - { name: time, label: When, type: string }
               - { name: text, label: What happens, type: text }
               - { name: out, label: What you get, type: string, list: true }
@@ -112,7 +112,7 @@ content:
               - { name: n, label: Number, type: string }
               - { name: title, label: Promise, type: string }
               - { name: text, label: Text, type: text }
-              - { name: emoji, label: Sticker, type: string }
+              - { name: emoji, label: 'Painting (a key from the Collection that shows this subject, e.g. doctor)', type: string }
               - { name: bg, label: Card colour, type: string }
               - { name: fg, label: Text colour, type: string }
       - name: lookout
@@ -161,7 +161,7 @@ content:
           - { name: slug, label: Address (small letters and dashes), type: string }
           - { name: name, label: Kind of business, type: string }
           - { name: ask, label: 'Question shown under matching samples', type: string }
-          - { name: emoji, label: Sticker, type: string }
+          - { name: emoji, label: 'Painting (a key from the Collection that shows this subject, e.g. doctor)', type: string }
           - name: seo
             label: On Google
             type: object
@@ -217,7 +217,7 @@ content:
           - { name: slug, label: Page address, type: string, required: true, description: 'Changing it changes the page URL.' }
           - { name: name, label: Name, type: string, required: true }
           - { name: short, label: One-line pitch, type: text }
-          - { name: emoji, label: Sticker, type: string }
+          - { name: emoji, label: 'Painting (a key from the Collection that shows this subject, e.g. doctor)', type: string }
           - { name: color, label: Colour, type: string }
           - { name: timeline, label: Typical timeline, type: string }
           - name: next
@@ -276,8 +276,9 @@ content:
           - { name: place, label: Place, type: string }
           - { name: year, label: Year, type: string }
           - { name: services, label: Services (page addresses), type: string, list: true }
-          - { name: emoji, label: Main sticker, type: string }
-          - { name: emojis, label: More stickers, type: string, list: true }
+          - { name: icon, label: 'Icon in the demo’s browser tab (a file name from public/emoji)', type: string }
+          - { name: emoji, label: 'Painting (a key from the Collection that shows this subject, e.g. doctor)', type: string }
+          - { name: emojis, label: 'Paintings on the case study (keys from the Collection)', type: string, list: true }
           - name: palette
             label: Palette
             type: object
@@ -397,7 +398,7 @@ content:
         required: true
         options:
           values: [bookings, orders, kanban, kds, school, metrics, chat]
-      - { name: sticker, label: Sticker, type: string, default: gear }
+      - { name: sticker, label: 'Painting (a key from the Collection that shows this subject)', type: string, default: mill }
       - { name: timeline, label: Typical timeline, type: string, required: true }
       - { name: summary, label: One-line summary, type: text, required: true }
       - { name: seoTitle, label: Title for Google, type: string, required: true }

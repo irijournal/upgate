@@ -39,7 +39,7 @@ export function orgGraph(site?: URL): Json[] {
       areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
       knowsAbout: [
         'Website design', 'Web development', 'Brand identity', 'E-commerce', 'Shopify', 'UI/UX design',
-        'Web applications', 'SaaS MVP development', 'AI chatbots', 'WhatsApp automation', '3D websites', 'GSAP', 'Three.js', 'SEO',
+        'Custom business software', 'Booking systems', 'CRM development', 'Inventory and order management', 'Billing systems', 'Web applications', 'SaaS MVP development', 'AI chatbots', 'WhatsApp automation', '3D websites', 'GSAP', 'Three.js', 'SEO',
       ],
       parentOrganization: { '@id': `${home}#org` },
     },

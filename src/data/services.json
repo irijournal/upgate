@@ -1,10 +1,266 @@
 {
   "items": [
     {
+      "slug": "web-apps-saas",
+      "name": "Web apps & SaaS",
+      "short": "MVPs, dashboards, portals and internal tools. Small scope, solid build, shipped in weeks.",
+      "emoji": "mill",
+      "color": "var(--sage)",
+      "timeline": "6–16 weeks",
+      "next": {
+        "label": "Open a live system",
+        "href": "projects/saas-dashboard-subscription-billing/"
+      },
+      "seo": {
+        "title": "Web App & SaaS MVP Development in India",
+        "description": "Dashboards, customer portals, booking systems and SaaS products, from first idea to first users. Seven sample systems you can click through right now.",
+        "h1": "Web apps & SaaS MVPs, from idea to first users"
+      },
+      "intro": "We help you cut an idea down to the version worth building first, then design and develop it with a modern stack: authentication, payments, dashboards and all the boring-but-vital parts.",
+      "forWho": [
+        "Founders validating a SaaS idea",
+        "Businesses replacing spreadsheets with a real tool",
+        "Teams that need a customer or partner portal",
+        "Products that need a dashboard on top of their data"
+      ],
+      "problems": [
+        "The idea is big and the first version keeps growing",
+        "Spreadsheets and WhatsApp groups are running the business",
+        "A previous build is hard to change",
+        "No one owns product decisions"
+      ],
+      "deliverables": [
+        "Product discovery and MVP scope",
+        "User flows, UI design and clickable prototype",
+        "Full-stack development (web + API + database)",
+        "Auth, roles, payments and email notifications",
+        "Admin dashboard and analytics",
+        "Deployment, monitoring and documentation"
+      ],
+      "notIncluded": [
+        "Cloud, SMS and WhatsApp message charges. They are billed to your own account.",
+        "Cleaning years of old data beyond the agreed import.",
+        "Round-the-clock support, unless it is in your care plan."
+      ],
+      "process": [
+        {
+          "step": "Listen",
+          "text": "Discovery sprint: users, must-haves and what can wait."
+        },
+        {
+          "step": "Shape",
+          "text": "Scope, roadmap and a prototype, so the build has no guesswork."
+        },
+        {
+          "step": "Build",
+          "text": "Two-week sprints with demos on a staging link."
+        },
+        {
+          "step": "Launch",
+          "text": "Production launch, first-user onboarding and iteration plan."
+        }
+      ],
+      "stack": [
+        "Next.js / Astro",
+        "Supabase / PostgreSQL",
+        "Node.js",
+        "Stripe / Razorpay",
+        "Vercel"
+      ],
+      "faqs": [
+        {
+          "q": "How long does an MVP take?",
+          "a": "Most focused MVPs take 6–12 weeks. We agree the scope in writing first, so the timeline holds."
+        },
+        {
+          "q": "Who owns the code?",
+          "a": "You do. The repository, accounts and documentation are handed over at the end."
+        }
+      ],
+      "related": [
+        "hisaab",
+        "vidya-loop"
+      ]
+    },
+    {
+      "slug": "ai-assistants-automation",
+      "name": "AI assistants & automation",
+      "short": "Website and WhatsApp assistants that answer, qualify and book, and automations that take boring work off your plate.",
+      "emoji": "librarian",
+      "color": "var(--blue)",
+      "timeline": "2–6 weeks",
+      "next": {
+        "label": "Talk to a sample assistant",
+        "href": "projects/ai-support-assistant-knowledge-base/"
+      },
+      "seo": {
+        "title": "AI Chatbot & WhatsApp Automation Services",
+        "description": "Assistants for your website and WhatsApp that answer questions, sort enquiries and book appointments, then hand over to a person. Try a live sample.",
+        "h1": "AI assistants & automation that save real hours"
+      },
+      "intro": "We build practical AI: assistants trained on your own documents that answer customers at 2 a.m., qualify leads, book appointments and hand over to a person when it matters. Plus automations that move data between your tools without copy-paste.",
+      "forWho": [
+        "Clinics, coaching institutes and service businesses",
+        "Teams answering the same questions all day",
+        "Businesses with leads in many places (forms, DMs, WhatsApp)",
+        "Founders who want AI without the hype"
+      ],
+      "problems": [
+        "Enquiries arrive at night and go cold by morning",
+        "Staff copy data between forms, sheets and CRMs",
+        "Customers ask the same ten questions",
+        "You tried a chatbot and it made things up"
+      ],
+      "deliverables": [
+        "Use-case workshop and ROI estimate",
+        "Knowledge base from your documents and FAQs",
+        "Website and/or WhatsApp assistant with human handover",
+        "Lead qualification and booking flows",
+        "Workflow automation (forms → CRM → email → sheets)",
+        "Guardrails, testing and a monthly quality review"
+      ],
+      "notIncluded": [
+        "Usage charges from the AI and WhatsApp providers. They are billed to your own account.",
+        "Medical, legal or financial advice. The assistant hands those to a person.",
+        "Bulk promotional messages."
+      ],
+      "process": [
+        {
+          "step": "Listen",
+          "text": "We map your repetitive work and pick the highest-value use case."
+        },
+        {
+          "step": "Shape",
+          "text": "Conversation design, data sources and safety rules."
+        },
+        {
+          "step": "Build",
+          "text": "Assistant + integrations, tested on real past questions."
+        },
+        {
+          "step": "Launch",
+          "text": "Soft launch, monitoring and tuning based on real chats."
+        }
+      ],
+      "stack": [
+        "LLM APIs",
+        "RAG knowledge base",
+        "WhatsApp Business API",
+        "n8n",
+        "Google Workspace"
+      ],
+      "faqs": [
+        {
+          "q": "Will the AI assistant make things up?",
+          "a": "We ground it in your own approved content, add guardrails, and route anything uncertain to a human. You review real conversations during the soft launch."
+        },
+        {
+          "q": "Can it work on WhatsApp?",
+          "a": "Yes, through the official WhatsApp Business Platform, with handover to your team inside the same chat."
+        },
+        {
+          "q": "What does it cost to run each month?",
+          "a": "Usually a small usage-based AI cost plus messaging fees. We estimate it with you before we build."
+        }
+      ],
+      "related": [
+        "saathi",
+        "hisaab"
+      ]
+    },
+    {
+      "slug": "ecommerce-online-stores",
+      "name": "Online stores",
+      "short": "Shopify, WooCommerce or custom stores with product pages that sell and a checkout that doesn’t lose people.",
+      "emoji": "appleseller",
+      "color": "var(--coral)",
+      "timeline": "4–8 weeks",
+      "next": {
+        "label": "Walk through a sample store",
+        "href": "demos/kora-threads/"
+      },
+      "seo": {
+        "title": "Shopify & E-commerce Website Development in India",
+        "description": "Shopify, WooCommerce and custom online stores for Indian brands: clear product pages, UPI and COD, GST invoices and SEO. Try a sample store, free demo.",
+        "h1": "Online stores that look premium and sell smoothly"
+      },
+      "intro": "From your first 10 products to a growing catalogue, we design stores that feel like your brand and work like a good shop assistant: clear photos, honest details, fast checkout and payments your customers already trust.",
+      "forWho": [
+        "D2C brands launching online",
+        "Instagram sellers moving to their own store",
+        "Makers, artisans and boutique labels",
+        "Stores that get traffic but lose people at checkout"
+      ],
+      "problems": [
+        "Products look better on Instagram than on your site",
+        "Customers drop off at shipping or payment",
+        "Managing stock and orders is messy",
+        "The store is slow on mobile data"
+      ],
+      "deliverables": [
+        "Store strategy: platform, catalogue structure, collections",
+        "Custom theme design for product, collection and cart pages",
+        "Payment gateways (UPI, cards, wallets) and shipping setup",
+        "Product page copy and photo guidance",
+        "E-commerce SEO and structured data",
+        "WhatsApp, email and abandoned-cart flows",
+        "Training for orders, stock and discounts"
+      ],
+      "notIncluded": [
+        "Shopify, app and payment gateway fees. They are billed to your own account.",
+        "The photographer. We plan the shoot and write the shot list.",
+        "Packing, shipping and daily customer support."
+      ],
+      "process": [
+        {
+          "step": "Listen",
+          "text": "Your products, margins, customers and how you ship today."
+        },
+        {
+          "step": "Shape",
+          "text": "Platform choice (Shopify, WooCommerce or custom) and a page plan."
+        },
+        {
+          "step": "Build",
+          "text": "Theme design, product setup and integrations on a staging store."
+        },
+        {
+          "step": "Launch",
+          "text": "Test orders, payment checks, speed and SEO before going live."
+        }
+      ],
+      "stack": [
+        "Shopify",
+        "WooCommerce",
+        "Razorpay / Cashfree / Stripe",
+        "Shiprocket",
+        "Klaviyo / WhatsApp"
+      ],
+      "faqs": [
+        {
+          "q": "Shopify or WooCommerce: which should I choose?",
+          "a": "Shopify is quicker to run with less maintenance; WooCommerce gives more control and lower platform fees. We recommend one after looking at your catalogue, team and budget. There’s also a journal article comparing them."
+        },
+        {
+          "q": "Can you connect Indian payment gateways and UPI?",
+          "a": "Yes. Razorpay, Cashfree, PayU, Stripe and UPI-friendly checkouts, plus COD rules if you need them."
+        },
+        {
+          "q": "Do you upload products?",
+          "a": "We set up the catalogue structure and upload the first batch with you, then show your team how to add the rest."
+        }
+      ],
+      "related": [
+        "mitti-and-co",
+        "kora-threads",
+        "hara"
+      ]
+    },
+    {
       "slug": "website-design-development",
       "name": "Websites",
       "short": "Fast, good-looking business websites that bring in enquiries. We design, write and build them in-house.",
-      "emoji": "laptop",
+      "emoji": "street",
       "color": "var(--blue)",
       "timeline": "3–6 weeks",
       "next": {
@@ -93,184 +349,92 @@
       ]
     },
     {
-      "slug": "3d-animated-websites",
-      "name": "3D & animated sites",
-      "short": "Scroll stories, 3D scenes and micro-interactions that make people stop, play and remember you.",
-      "emoji": "sparkles",
-      "color": "var(--orchid)",
-      "timeline": "4–8 weeks",
+      "slug": "ui-ux-app-design",
+      "name": "UI/UX & app design",
+      "short": "Interfaces for apps and dashboards that feel obvious to use, and design systems that grow with you.",
+      "emoji": "mondrian",
+      "color": "var(--p)",
+      "timeline": "3–8 weeks",
       "next": {
-        "label": "Step inside a sample",
-        "href": "demos/monsoon-run-club/"
+        "label": "Click through a sample app",
+        "href": "demos/vidya-loop/"
       },
       "seo": {
-        "title": "3D & Animated Website Design (GSAP, Three.js)",
-        "description": "Interactive 3D websites and scroll stories built with GSAP and Three.js. They stay fast on phones and readable for Google. See live examples, free demo.",
-        "h1": "3D & animated websites people actually remember"
+        "title": "UI/UX & Mobile App Design Agency in India",
+        "description": "Research, wireframes, screens, clickable prototypes and design systems for apps, SaaS and dashboards. Clear, accessible and ready for developers.",
+        "h1": "UI/UX design that makes your product feel obvious"
       },
-      "intro": "Some brands need more than a clean page. They need a moment. We build scroll stories, interactive 3D and playful motion with GSAP and Three.js, and we keep them fast, accessible and readable by Google.",
+      "intro": "Good product design removes questions. We map how people really use your product, then design flows, screens and a design system your developers can build without guessing.",
       "forWho": [
-        "Launches, product drops and campaign sites",
-        "Creative studios, artists and personal brands",
-        "Tech products that need to explain something complex",
-        "Brands whose competitors all look the same"
+        "Startups designing their first app or MVP",
+        "SaaS teams with a confusing dashboard",
+        "Products with sign-ups but poor activation",
+        "Developers who need a proper design system"
       ],
       "problems": [
-        "Your site is correct but forgettable",
-        "Animation that feels janky or slows the page down",
-        "Fancy effects that break on mid-range phones",
-        "Motion that distracts instead of explaining"
+        "Users get stuck during onboarding",
+        "Every screen looks a little different",
+        "Developers interpret designs in different ways",
+        "Features pile up and the product feels heavy"
       ],
       "deliverables": [
-        "Motion concept and storyboard",
-        "Three.js / WebGL scenes or GSAP scroll stories",
-        "Micro-interactions, cursor and page transitions",
-        "Performance budget and mobile fallbacks",
-        "Reduced-motion support for accessibility",
-        "SEO-safe build: real text, not text baked into images"
+        "UX audit or user interviews",
+        "User flows and information architecture",
+        "Wireframes and clickable prototypes",
+        "High-fidelity UI for mobile and web",
+        "Design system and component library",
+        "Accessibility checks and developer handoff"
       ],
       "notIncluded": [
-        "Long 3D films or games.",
-        "A 3D model of your product, if you do not have one yet. We quote that separately.",
-        "Domain and hosting fees."
+        "Building the app, unless you take that with us too.",
+        "App Store and Play Store accounts.",
+        "Paid research panels."
       ],
       "process": [
         {
           "step": "Listen",
-          "text": "What should people feel and remember? We collect references together."
+          "text": "Interviews, analytics and a walkthrough of where users struggle."
         },
         {
           "step": "Shape",
-          "text": "Storyboard and motion tests before the full build."
+          "text": "Flows and wireframes tested with real people."
         },
         {
           "step": "Build",
-          "text": "GSAP + Three.js development with weekly live links."
+          "text": "Visual design and a reusable component system."
         },
         {
           "step": "Launch",
-          "text": "Device testing, frame-rate tuning and a fallback for low-power phones."
+          "text": "Handoff, QA support and design reviews during development."
         }
       ],
       "stack": [
-        "GSAP + ScrollTrigger",
-        "Three.js / WebGL",
-        "Lenis smooth scroll",
-        "Astro",
-        "Blender assets on request"
+        "Figma",
+        "Prototyping",
+        "Design tokens",
+        "Usability testing",
+        "WCAG 2.2"
       ],
       "faqs": [
         {
-          "q": "Will a 3D website be slow?",
-          "a": "Not if it is planned well. We set a performance budget, lazy-load 3D after the text appears and ship lighter versions to low-power devices."
+          "q": "Do you design for both iOS and Android?",
+          "a": "Yes. We design platform-aware screens and a shared system so both apps feel native and consistent."
         },
         {
-          "q": "Can Google read an animated website?",
-          "a": "Yes. We keep all real content as HTML text, so search engines and screen readers see everything even if the visuals are 3D."
-        },
-        {
-          "q": "Can you animate my existing website?",
-          "a": "Often, yes. We can add a 3D hero or scroll story to an existing site, or rebuild the key pages."
+          "q": "Can you also build the app?",
+          "a": "For web apps and PWAs, yes. For native apps we work alongside your developers or a trusted partner team."
         }
       ],
       "related": [
-        "monsoon-run-club",
-        "kora-threads"
-      ]
-    },
-    {
-      "slug": "ecommerce-online-stores",
-      "name": "Online stores",
-      "short": "Shopify, WooCommerce or custom stores with product pages that sell and a checkout that doesn’t lose people.",
-      "emoji": "bags",
-      "color": "var(--coral)",
-      "timeline": "4–8 weeks",
-      "next": {
-        "label": "Walk through a sample store",
-        "href": "demos/kora-threads/"
-      },
-      "seo": {
-        "title": "Shopify & E-commerce Website Development in India",
-        "description": "Shopify, WooCommerce and custom online stores for Indian brands: clear product pages, UPI and COD, GST invoices and SEO. Try a sample store, free demo.",
-        "h1": "Online stores that look premium and sell smoothly"
-      },
-      "intro": "From your first 10 products to a growing catalogue, we design stores that feel like your brand and work like a good shop assistant: clear photos, honest details, fast checkout and payments your customers already trust.",
-      "forWho": [
-        "D2C brands launching online",
-        "Instagram sellers moving to their own store",
-        "Makers, artisans and boutique labels",
-        "Stores that get traffic but lose people at checkout"
-      ],
-      "problems": [
-        "Products look better on Instagram than on your site",
-        "Customers drop off at shipping or payment",
-        "Managing stock and orders is messy",
-        "The store is slow on mobile data"
-      ],
-      "deliverables": [
-        "Store strategy: platform, catalogue structure, collections",
-        "Custom theme design for product, collection and cart pages",
-        "Payment gateways (UPI, cards, wallets) and shipping setup",
-        "Product page copy and photo guidance",
-        "E-commerce SEO and structured data",
-        "WhatsApp, email and abandoned-cart flows",
-        "Training for orders, stock and discounts"
-      ],
-      "notIncluded": [
-        "Shopify, app and payment gateway fees. They are billed to your own account.",
-        "The photographer. We plan the shoot and write the shot list.",
-        "Packing, shipping and daily customer support."
-      ],
-      "process": [
-        {
-          "step": "Listen",
-          "text": "Your products, margins, customers and how you ship today."
-        },
-        {
-          "step": "Shape",
-          "text": "Platform choice (Shopify, WooCommerce or custom) and a page plan."
-        },
-        {
-          "step": "Build",
-          "text": "Theme design, product setup and integrations on a staging store."
-        },
-        {
-          "step": "Launch",
-          "text": "Test orders, payment checks, speed and SEO before going live."
-        }
-      ],
-      "stack": [
-        "Shopify",
-        "WooCommerce",
-        "Razorpay / Cashfree / Stripe",
-        "Shiprocket",
-        "Klaviyo / WhatsApp"
-      ],
-      "faqs": [
-        {
-          "q": "Shopify or WooCommerce: which should I choose?",
-          "a": "Shopify is quicker to run with less maintenance; WooCommerce gives more control and lower platform fees. We recommend one after looking at your catalogue, team and budget. There’s also a journal article comparing them."
-        },
-        {
-          "q": "Can you connect Indian payment gateways and UPI?",
-          "a": "Yes. Razorpay, Cashfree, PayU, Stripe and UPI-friendly checkouts, plus COD rules if you need them."
-        },
-        {
-          "q": "Do you upload products?",
-          "a": "We set up the catalogue structure and upload the first batch with you, then show your team how to add the rest."
-        }
-      ],
-      "related": [
-        "mitti-and-co",
-        "kora-threads",
-        "hara"
+        "vidya-loop",
+        "hisaab"
       ]
     },
     {
       "slug": "branding-identity",
       "name": "Brand identity",
       "short": "Names, logos, colours, type and a way of speaking, ready to use from day one.",
-      "emoji": "palette",
+      "emoji": "pearl",
       "color": "var(--mustard)",
       "timeline": "2–5 weeks",
       "next": {
@@ -354,260 +518,96 @@
       ]
     },
     {
-      "slug": "ui-ux-app-design",
-      "name": "UI/UX & app design",
-      "short": "Interfaces for apps and dashboards that feel obvious to use, and design systems that grow with you.",
-      "emoji": "phone",
-      "color": "var(--p)",
-      "timeline": "3–8 weeks",
+      "slug": "3d-animated-websites",
+      "name": "3D & animated sites",
+      "short": "Scroll stories, 3D scenes and micro-interactions that make people stop, play and remember you.",
+      "emoji": "melencolia",
+      "color": "var(--orchid)",
+      "timeline": "4–8 weeks",
       "next": {
-        "label": "Click through a sample app",
-        "href": "demos/vidya-loop/"
+        "label": "Step inside a sample",
+        "href": "demos/monsoon-run-club/"
       },
       "seo": {
-        "title": "UI/UX & Mobile App Design Agency in India",
-        "description": "Research, wireframes, screens, clickable prototypes and design systems for apps, SaaS and dashboards. Clear, accessible and ready for developers.",
-        "h1": "UI/UX design that makes your product feel obvious"
+        "title": "3D & Animated Website Design (GSAP, Three.js)",
+        "description": "Interactive 3D websites and scroll stories built with GSAP and Three.js. They stay fast on phones and readable for Google. See live examples, free demo.",
+        "h1": "3D & animated websites people actually remember"
       },
-      "intro": "Good product design removes questions. We map how people really use your product, then design flows, screens and a design system your developers can build without guessing.",
+      "intro": "Some brands need more than a clean page. They need a moment. We build scroll stories, interactive 3D and playful motion with GSAP and Three.js, and we keep them fast, accessible and readable by Google.",
       "forWho": [
-        "Startups designing their first app or MVP",
-        "SaaS teams with a confusing dashboard",
-        "Products with sign-ups but poor activation",
-        "Developers who need a proper design system"
+        "Launches, product drops and campaign sites",
+        "Creative studios, artists and personal brands",
+        "Tech products that need to explain something complex",
+        "Brands whose competitors all look the same"
       ],
       "problems": [
-        "Users get stuck during onboarding",
-        "Every screen looks a little different",
-        "Developers interpret designs in different ways",
-        "Features pile up and the product feels heavy"
+        "Your site is correct but forgettable",
+        "Animation that feels janky or slows the page down",
+        "Fancy effects that break on mid-range phones",
+        "Motion that distracts instead of explaining"
       ],
       "deliverables": [
-        "UX audit or user interviews",
-        "User flows and information architecture",
-        "Wireframes and clickable prototypes",
-        "High-fidelity UI for mobile and web",
-        "Design system and component library",
-        "Accessibility checks and developer handoff"
+        "Motion concept and storyboard",
+        "Three.js / WebGL scenes or GSAP scroll stories",
+        "Micro-interactions, cursor and page transitions",
+        "Performance budget and mobile fallbacks",
+        "Reduced-motion support for accessibility",
+        "SEO-safe build: real text, not text baked into images"
       ],
       "notIncluded": [
-        "Building the app, unless you take that with us too.",
-        "App Store and Play Store accounts.",
-        "Paid research panels."
+        "Long 3D films or games.",
+        "A 3D model of your product, if you do not have one yet. We quote that separately.",
+        "Domain and hosting fees."
       ],
       "process": [
         {
           "step": "Listen",
-          "text": "Interviews, analytics and a walkthrough of where users struggle."
+          "text": "What should people feel and remember? We collect references together."
         },
         {
           "step": "Shape",
-          "text": "Flows and wireframes tested with real people."
+          "text": "Storyboard and motion tests before the full build."
         },
         {
           "step": "Build",
-          "text": "Visual design and a reusable component system."
+          "text": "GSAP + Three.js development with weekly live links."
         },
         {
           "step": "Launch",
-          "text": "Handoff, QA support and design reviews during development."
+          "text": "Device testing, frame-rate tuning and a fallback for low-power phones."
         }
       ],
       "stack": [
-        "Figma",
-        "Prototyping",
-        "Design tokens",
-        "Usability testing",
-        "WCAG 2.2"
+        "GSAP + ScrollTrigger",
+        "Three.js / WebGL",
+        "Lenis smooth scroll",
+        "Astro",
+        "Blender assets on request"
       ],
       "faqs": [
         {
-          "q": "Do you design for both iOS and Android?",
-          "a": "Yes. We design platform-aware screens and a shared system so both apps feel native and consistent."
+          "q": "Will a 3D website be slow?",
+          "a": "Not if it is planned well. We set a performance budget, lazy-load 3D after the text appears and ship lighter versions to low-power devices."
         },
         {
-          "q": "Can you also build the app?",
-          "a": "For web apps and PWAs, yes. For native apps we work alongside your developers or a trusted partner team."
+          "q": "Can Google read an animated website?",
+          "a": "Yes. We keep all real content as HTML text, so search engines and screen readers see everything even if the visuals are 3D."
+        },
+        {
+          "q": "Can you animate my existing website?",
+          "a": "Often, yes. We can add a 3D hero or scroll story to an existing site, or rebuild the key pages."
         }
       ],
       "related": [
-        "vidya-loop",
-        "hisaab"
-      ]
-    },
-    {
-      "slug": "web-apps-saas",
-      "name": "Web apps & SaaS",
-      "short": "MVPs, dashboards, portals and internal tools. Small scope, solid build, shipped in weeks.",
-      "emoji": "puzzle",
-      "color": "var(--sage)",
-      "timeline": "6–16 weeks",
-      "next": {
-        "label": "Open a live system",
-        "href": "projects/saas-dashboard-subscription-billing/"
-      },
-      "seo": {
-        "title": "Web App & SaaS MVP Development in India",
-        "description": "Dashboards, customer portals, booking systems and SaaS products, from first idea to first users. Seven sample systems you can click through right now.",
-        "h1": "Web apps & SaaS MVPs, from idea to first users"
-      },
-      "intro": "We help you cut an idea down to the version worth building first, then design and develop it with a modern stack: authentication, payments, dashboards and all the boring-but-vital parts.",
-      "forWho": [
-        "Founders validating a SaaS idea",
-        "Businesses replacing spreadsheets with a real tool",
-        "Teams that need a customer or partner portal",
-        "Products that need a dashboard on top of their data"
-      ],
-      "problems": [
-        "The idea is big and the first version keeps growing",
-        "Spreadsheets and WhatsApp groups are running the business",
-        "A previous build is hard to change",
-        "No one owns product decisions"
-      ],
-      "deliverables": [
-        "Product discovery and MVP scope",
-        "User flows, UI design and clickable prototype",
-        "Full-stack development (web + API + database)",
-        "Auth, roles, payments and email notifications",
-        "Admin dashboard and analytics",
-        "Deployment, monitoring and documentation"
-      ],
-      "notIncluded": [
-        "Cloud, SMS and WhatsApp message charges. They are billed to your own account.",
-        "Cleaning years of old data beyond the agreed import.",
-        "Round-the-clock support, unless it is in your care plan."
-      ],
-      "process": [
-        {
-          "step": "Listen",
-          "text": "Discovery sprint: users, must-haves and what can wait."
-        },
-        {
-          "step": "Shape",
-          "text": "Scope, roadmap and a prototype, so the build has no guesswork."
-        },
-        {
-          "step": "Build",
-          "text": "Two-week sprints with demos on a staging link."
-        },
-        {
-          "step": "Launch",
-          "text": "Production launch, first-user onboarding and iteration plan."
-        }
-      ],
-      "stack": [
-        "Next.js / Astro",
-        "Supabase / PostgreSQL",
-        "Node.js",
-        "Stripe / Razorpay",
-        "Vercel"
-      ],
-      "faqs": [
-        {
-          "q": "How long does an MVP take?",
-          "a": "Most focused MVPs take 6–12 weeks. We agree the scope in writing first, so the timeline holds."
-        },
-        {
-          "q": "Who owns the code?",
-          "a": "You do. The repository, accounts and documentation are handed over at the end."
-        }
-      ],
-      "related": [
-        "hisaab",
-        "vidya-loop"
-      ]
-    },
-    {
-      "slug": "ai-assistants-automation",
-      "name": "AI assistants & automation",
-      "short": "Website and WhatsApp assistants that answer, qualify and book, and automations that take boring work off your plate.",
-      "emoji": "robot",
-      "color": "var(--blue)",
-      "timeline": "2–6 weeks",
-      "next": {
-        "label": "Talk to a sample assistant",
-        "href": "projects/ai-support-assistant-knowledge-base/"
-      },
-      "seo": {
-        "title": "AI Chatbot & WhatsApp Automation Services",
-        "description": "Assistants for your website and WhatsApp that answer questions, sort enquiries and book appointments, then hand over to a person. Try a live sample.",
-        "h1": "AI assistants & automation that save real hours"
-      },
-      "intro": "We build practical AI: assistants trained on your own documents that answer customers at 2 a.m., qualify leads, book appointments and hand over to a person when it matters. Plus automations that move data between your tools without copy-paste.",
-      "forWho": [
-        "Clinics, coaching institutes and service businesses",
-        "Teams answering the same questions all day",
-        "Businesses with leads in many places (forms, DMs, WhatsApp)",
-        "Founders who want AI without the hype"
-      ],
-      "problems": [
-        "Enquiries arrive at night and go cold by morning",
-        "Staff copy data between forms, sheets and CRMs",
-        "Customers ask the same ten questions",
-        "You tried a chatbot and it made things up"
-      ],
-      "deliverables": [
-        "Use-case workshop and ROI estimate",
-        "Knowledge base from your documents and FAQs",
-        "Website and/or WhatsApp assistant with human handover",
-        "Lead qualification and booking flows",
-        "Workflow automation (forms → CRM → email → sheets)",
-        "Guardrails, testing and a monthly quality review"
-      ],
-      "notIncluded": [
-        "Usage charges from the AI and WhatsApp providers. They are billed to your own account.",
-        "Medical, legal or financial advice. The assistant hands those to a person.",
-        "Bulk promotional messages."
-      ],
-      "process": [
-        {
-          "step": "Listen",
-          "text": "We map your repetitive work and pick the highest-value use case."
-        },
-        {
-          "step": "Shape",
-          "text": "Conversation design, data sources and safety rules."
-        },
-        {
-          "step": "Build",
-          "text": "Assistant + integrations, tested on real past questions."
-        },
-        {
-          "step": "Launch",
-          "text": "Soft launch, monitoring and tuning based on real chats."
-        }
-      ],
-      "stack": [
-        "LLM APIs",
-        "RAG knowledge base",
-        "WhatsApp Business API",
-        "n8n",
-        "Google Workspace"
-      ],
-      "faqs": [
-        {
-          "q": "Will the AI assistant make things up?",
-          "a": "We ground it in your own approved content, add guardrails, and route anything uncertain to a human. You review real conversations during the soft launch."
-        },
-        {
-          "q": "Can it work on WhatsApp?",
-          "a": "Yes, through the official WhatsApp Business Platform, with handover to your team inside the same chat."
-        },
-        {
-          "q": "What does it cost to run each month?",
-          "a": "Usually a small usage-based AI cost plus messaging fees. We estimate it with you before we build."
-        }
-      ],
-      "related": [
-        "saathi",
-        "hisaab"
+        "monsoon-run-club",
+        "kora-threads"
       ]
     },
     {
       "slug": "care-seo-growth",
       "name": "Care & growth plans",
       "short": "We stay after launch: updates, speed, security, SEO content and monthly improvements.",
-      "emoji": "chart",
+      "emoji": "watering",
       "color": "var(--sage)",
       "timeline": "Monthly, cancel anytime",
       "next": {

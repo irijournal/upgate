@@ -1,263 +1,231 @@
 /**
- * Live mini demos for the backend project pages. Each runs in the browser on sample data,
- * just enough to show how the system behaves. User-typed text only ever goes in via textContent.
+ * The live systems on the project pages. Left: the app a team would use. Right: what the server is doing for it.
+ * Both sides read the same SQL database, which runs in the page (src/systems). Text from the database is always escaped.
  */
-type Toast = (msg: string) => void;
+import { Backend, DAY, inr, span, type Call, type Row } from '../systems/core.ts';
+import { DAYS, MENU, MONTHS, STAGES, SYSTEMS, TIMES } from '../systems/all.ts';
+import { openSQL, whenNear } from '../lib/sqlite';
+import { track } from './attribution';
+
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
-const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
+const esc = (v: unknown) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+type Say = (msg: string) => void;
+type View = { draw: () => void; click?: (el: HTMLButtonElement) => void; tick?: () => void };
+type Make = (b: Backend, body: HTMLElement, say: Say) => View;
 
-function bookings(body: HTMLElement, toast: Toast) {
-  const docs = ['Dr. Mehta · General', 'Dr. Rao · Paediatrics'];
-  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
-  const times = ['10:00', '10:30', '11:00', '11:30', '12:00', '12:30'];
-  const state = docs.map((_, d) => days.map((_, i) => times.map((_, j) => ((i * 7 + j * 3 + d * 5) % 4 === 0 ? 'booked' : 'free'))));
-  let doc = 0, reminders = 6;
-  body.innerHTML = '<div class="sd-tabs" role="tablist"></div><div class="sd-stats"></div><div class="sd-cal"></div>';
-  const tabs = body.querySelector('.sd-tabs')!, cal = body.querySelector('.sd-cal')!, stats = body.querySelector('.sd-stats')!;
-  const render = () => {
-    const s = state[doc];
-    tabs.innerHTML = docs.map((d, i) => `<button type="button" role="tab" aria-selected="${i === doc}" data-doc="${i}">${d}</button>`).join('');
-    cal.innerHTML = '<span></span>' + days.map((d) => `<b>${d}</b>`).join('') +
-      times.map((t, j) => `<i>${t}</i>` + days.map((d, i) => {
-        const v = s[i][j];
-        return `<button type="button" class="sd-slot is-${v}" data-i="${i}" data-j="${j}" ${v === 'free' ? '' : 'disabled'} aria-label="${d} ${t}: ${v}">${v === 'free' ? 'Free' : v === 'held' ? 'Holding…' : 'Booked'}</button>`;
+/* ───────── the seven apps ───────── */
+const bookings: Make = (b, body, say) => {
+  let doc = 1, held = '', guest = 0;
+  const people = ['Meera', 'Farhan', 'Lakshmi', 'Joseph', 'Pooja', 'Aman'];
+  body.innerHTML = '<div class="sd-tabs"></div><div class="sd-stats"></div><div class="sd-cal"></div><p class="sd-tip">Tap a free time to book it. Tap a booked one to cancel it.</p>';
+  const [tabs, stats, cal] = ['.sd-tabs', '.sd-stats', '.sd-cal'].map((s) => body.querySelector(s)!);
+  return {
+    draw() {
+      const rows = b.sql("SELECT id, slot, patient FROM bookings WHERE doctor_id = ? AND status = 'booked'", doc), by = new Map(rows.map((r) => [r.slot, r]));
+      tabs.innerHTML = b.sql('SELECT * FROM doctors').map((d) => `<button type="button" aria-pressed="${d.id === doc}" data-doc="${d.id}">${esc(d.name)}</button>`).join('');
+      cal.innerHTML = '<span></span>' + DAYS.map((d) => `<b>${d}</b>`).join('') + TIMES.map((t) => `<i>${t}</i>` + DAYS.map((d) => {
+        const s = `${d} ${t}`, x = by.get(s), st = held === s ? 'held' : x ? 'booked' : 'free';
+        return `<button type="button" class="sd-slot is-${st}" ${x ? `data-off="${x.id}"` : `data-slot="${s}"`} aria-label="${s}: ${x ? `booked for ${esc(x.patient)}` : 'free'}">${st === 'held' ? 'Holding…' : x ? esc(x.patient) : 'Free'}</button>`;
       }).join('')).join('');
-    const booked = s.flat().filter((x) => x === 'booked').length;
-    stats.innerHTML = `<span><b>${booked}</b> booked this week</span><span><b>${s.flat().length - booked}</b> free slots</span><span><b>${reminders}</b> WhatsApp reminders queued</span>`;
+      stats.innerHTML = `<span><b>${rows.length}</b> booked this week</span><span><b>${30 - rows.length}</b> free slots</span><span><b>${b.one("SELECT COUNT(*) FROM jobs WHERE state = 'waiting'")}</b> reminders waiting</span>`;
+    },
+    click(el) {
+      if (el.dataset.doc) { doc = +el.dataset.doc; this.draw(); }
+      if (el.dataset.slot) {
+        const slot = (held = el.dataset.slot), doctor = doc;
+        this.draw();
+        setTimeout(() => { held = ''; const r = b.call('POST', '/v1/bookings', { doctor, slot, patient: people[guest++ % 6] }); say(r.status === 201 ? `Booked ${slot}. A confirmation is on its way, and two reminders are in the line.` : `${r.error}. Next free: ${r.free}.`); }, 450);
+      }
+      if (el.dataset.off) { const r = b.call('POST', `/v1/bookings/${el.dataset.off}/cancel`); say(`Cancelled.${r.offered ? ` ${r.offered}, first on the waitlist, gets the offer.` : ''}`); }
+    },
   };
-  body.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (!b) return;
-    if (b.dataset.doc) { doc = +b.dataset.doc; render(); return; }
-    if (b.dataset.i) {
-      const i = +b.dataset.i, j = +b.dataset.j!, d = doc;
-      state[d][i][j] = 'held';
-      render();
-      setTimeout(() => {
-        state[d][i][j] = 'booked';
-        reminders += 2;
-        render();
-        toast(`Booked ${days[i]} ${times[j]} with ${docs[d].split(' · ')[0]}. Reminders set for the day before and 2 hours before.`);
-      }, 900);
-    }
-  });
-  render();
-}
+};
 
-function orders(body: HTMLElement, toast: Toast) {
-  const names: Record<string, string> = { 'MUG-SAGE': 'Sage mug', 'BOWL-IND': 'Indigo bowl', 'PLATE-SET': 'Plate set (4)' };
-  const stock: Record<string, number> = { 'MUG-SAGE': 9, 'BOWL-IND': 6, 'PLATE-SET': 4 };
-  const chans = ['Website', 'Marketplace', 'Shop counter'];
-  type Order = { id: number; sku: string; ch: string; q: number; status: string; awb?: string };
-  let n = 1041;
-  const mk = (sku: string, ch: string, q: number): Order => ({ id: n++, sku, ch, q, status: 'New' });
-  const list: Order[] = [mk('MUG-SAGE', 'Website', 2), mk('BOWL-IND', 'Marketplace', 1), mk('PLATE-SET', 'Website', 1), mk('MUG-SAGE', 'Shop counter', 1)];
+const orders: Make = (b, body, say) => {
   body.innerHTML = '<div class="sd-head"><b>Order desk</b><button type="button" class="sd-btn" data-new>+ New order arrives</button></div><div class="sd-scroll"><table class="sd-table"><thead><tr><th>Order</th><th>Channel</th><th>Item</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div><div class="sd-stock"></div>';
   const tb = body.querySelector('tbody')!, st = body.querySelector('.sd-stock')!;
-  const render = () => {
-    tb.innerHTML = list.slice(0, 6).map((o) => `<tr><td>#${o.id}</td><td>${o.ch}</td><td>${o.q} × ${names[o.sku]}</td><td><span class="sd-pill ${o.status === 'New' ? 'is-new' : 'is-done'}">${o.status}</span></td><td>${o.status === 'New' ? `<button type="button" class="sd-btn sd-btn--sm" data-ship="${o.id}">Pack &amp; ship</button>` : `<small>${o.awb}</small>`}</td></tr>`).join('');
-    st.innerHTML = '<b>One stock count, every channel</b>' + Object.keys(stock).map((k) => `<span class="${stock[k] < 5 ? 'is-low' : ''}">${names[k]} <em>${stock[k]}</em>${stock[k] < 5 ? ' · low' : ''}</span>`).join('');
+  let n = 0;
+  const buy = () => b.call('POST', '/v1/orders', { event: `demo-${b.now()}-${n++}`, channel: pick(['Website', 'Marketplace', 'Shop counter']), sku: pick(['MUG-SAGE', 'BOWL-IND', 'PLATE-SET']), qty: 1 });
+  buy(); buy();
+  return {
+    draw() {
+      tb.innerHTML = b.sql('SELECT o.*, v.name FROM orders o JOIN variants v USING (sku) ORDER BY o.id DESC LIMIT 6').map((o) => `<tr><td>#${o.id}</td><td>${esc(o.channel)}</td><td>${o.qty} × ${esc(o.name)}</td><td><span class="sd-pill ${o.status === 'new' ? 'is-new' : 'is-done'}">${o.status === 'new' ? 'New' : 'Shipped'}</span></td><td>${o.status === 'new' ? `<button type="button" class="sd-btn sd-btn--sm" data-ship="${o.id}">Pack &amp; ship</button>` : `<small>${esc(o.awb || 'earlier')}</small>`}</td></tr>`).join('');
+      st.innerHTML = '<b>One stock count, every channel. It is a sum of every unit in and out, never a typed number.</b>' + b.sql('SELECT * FROM stock ORDER BY name').map((s) => `<span class="${Number(s.on_hand) < 4 ? 'is-low' : ''}">${esc(s.name)} <em>${s.on_hand}</em>${Number(s.on_hand) < 4 ? ' · low' : ''}</span>`).join('');
+    },
+    click(el) {
+      if (el.hasAttribute('data-new')) { const r = buy(); say(r.status === 201 ? `Order #${r.id} is in the queue. ${r.left} left, and every channel knows.` : 'Sold out, so the order was refused before anyone paid.'); }
+      if (el.dataset.ship) { const r = b.call('POST', `/v1/orders/${el.dataset.ship}/fulfil`); say(r.status === 200 ? `Shipped. Label ${r.awb}, invoice ${r.invoice}, tracking link on its way.` : String(r.error)); }
+    },
   };
-  body.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (!b) return;
-    if (b.hasAttribute('data-new')) { list.unshift(mk(pick(Object.keys(stock)), pick(chans), 1 + Math.floor(Math.random() * 2))); render(); toast('New order synced: every channel lands in one queue.'); return; }
-    if (b.dataset.ship) {
-      const o = list.find((x) => x.id === +b.dataset.ship!)!;
-      if (stock[o.sku] < o.q) { toast(`Only ${stock[o.sku]} left: the system blocks overselling and drafts a purchase order.`); return; }
-      stock[o.sku] -= o.q;
-      o.status = 'Shipped';
-      o.awb = 'AWB ' + (7712000000 + o.id * 37);
-      render();
-      toast(stock[o.sku] < 5 ? `Shipped. ${names[o.sku]} is running low, so a purchase order was drafted.` : 'Shipped: label printed, GST invoice made, stock updated on every channel.');
-    }
-  });
-  render();
-}
+};
 
-function kanban(body: HTMLElement, toast: Toast) {
-  const cols = ['New', 'Contacted', 'Site visit', 'Booked'];
-  const acts = ['Log call', 'Book visit', 'Mark booked'];
-  const team = ['Asha', 'Rohan', 'Imran'];
-  let k = 0;
-  type Lead = { n: string; src: string; p: string; c: number; o: string };
-  const leads: Lead[] = [
-    { n: 'Priya S.', src: 'Website', p: '2BHK · Baner', c: 0, o: '' },
-    { n: 'Arjun K.', src: 'Meta ad', p: '3BHK · Wakad', c: 0, o: '' },
-    { n: 'Neha & Sameer', src: 'Portal', p: 'Villa · Hinjewadi', c: 1, o: '' },
-    { n: 'Vikram T.', src: 'Website', p: '2BHK · Baner', c: 2, o: '' },
-    { n: 'Fatima R.', src: 'Portal', p: '1BHK · Kharadi', c: 1, o: '' },
-  ].map((l) => ({ ...l, o: team[k++ % 3] }));
-  body.innerHTML = '<div class="sd-head"><b>Lead pipeline</b><button type="button" class="sd-btn" data-new>+ Lead from a Meta ad</button></div><div class="sd-kb"></div>';
+const kanban: Make = (b, body, say) => {
+  const act = ['Log call', 'Book visit', 'Mark booked'];
+  let n = 0;
+  const add = () => b.call('POST', '/v1/leads', { phone: `9${String(b.now()).slice(-5)} ${String(10000 + n++).slice(-5)}`, name: pick(['Priya S.', 'Sana P.', 'Dev J.', 'Rahul B.', 'Arjun K.']), wants: pick(['2BHK · Baner', '3BHK · Wakad', '1BHK · Kharadi']), source: pick(['Meta ad', 'Website', 'Portal']) });
+  add();
+  body.innerHTML = '<div class="sd-head"><b>Lead pipeline</b><button type="button" class="sd-btn" data-new>+ A new enquiry</button></div><div class="sd-kb"></div>';
   const kb = body.querySelector('.sd-kb')!;
-  const render = () => {
-    kb.innerHTML = cols.map((c, ci) => `<div class="sd-kb__col"><h4>${c} <span>${leads.filter((l) => l.c === ci).length}</span></h4>${leads.map((l, i) => (l.c === ci ? `<div class="sd-kb__card"><b>${l.n}</b><span>${l.p}</span><small>${l.src} · ${l.o}</small>${ci < 3 ? `<button type="button" class="sd-btn sd-btn--sm" data-mv="${i}">${acts[ci]} →</button>` : '<em>Booked ✓</em>'}</div>` : '')).join('')}</div>`).join('');
+  return {
+    draw() {
+      const all = b.sql('SELECT * FROM leads ORDER BY id DESC');
+      kb.innerHTML = STAGES.map((c, i) => { const mine = all.filter((l) => l.stage === i); return `<div class="sd-kb__col"><h4>${c} <span>${mine.length}</span></h4>${mine.slice(0, 4).map((l) => `<div class="sd-kb__card"><b>${esc(l.name)}</b><span>${esc(l.wants)}</span><small>${esc(l.sources)} · ${esc(l.owner)}</small>${l.call_by ? `<small class="sd-due" data-by="${l.call_by}"></small>` : ''}${i < 3 ? `<button type="button" class="sd-btn sd-btn--sm" data-mv="${l.id}">${act[i]} →</button>` : '<em>Booked ✓</em>'}</div>`).join('')}</div>`; }).join('');
+      this.tick!();
+    },
+    tick() { kb.querySelectorAll<HTMLElement>('[data-by]').forEach((e) => { const s = Math.max(0, Math.round((+e.dataset.by! - b.now()) / 1000)); e.textContent = `call within ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }); },
+    click(el) {
+      if (el.hasAttribute('data-new')) { const r = add(); say(`Given to ${r.owner}, who has the fewest open leads. The five-minute clock is running.`); }
+      if (el.dataset.mv) { const l = b.call('POST', `/v1/leads/${el.dataset.mv}/move`).lead as Row; say(l.stage === 1 ? `Call logged for ${l.name}. The clock stopped.` : l.stage === 2 ? `Visit booked. ${l.name} gets the time and a map pin.` : `Booked. The credit goes to: ${l.sources}.`); }
+    },
   };
-  body.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (!b) return;
-    if (b.hasAttribute('data-new')) {
-      const o = team[k++ % 3];
-      leads.unshift({ n: pick(['Karan M.', 'Sana P.', 'Dev J.', 'Meera L.', 'Rahul B.']), src: 'Meta ad', p: pick(['2BHK · Baner', '3BHK · Wakad', '1BHK · Kharadi']), c: 0, o });
-      render();
-      toast(`New lead assigned to ${o} in 2 seconds. First-call timer started: 5:00.`);
-      return;
-    }
-    if (b.dataset.mv) {
-      const l = leads[+b.dataset.mv];
-      l.c++;
-      render();
-      toast(l.c === 1 ? `Call logged for ${l.n}. Next action: book a site visit.` : l.c === 2 ? `Site visit booked. ${l.n} gets a WhatsApp confirmation with the location pin.` : `Booked! “${l.src}” gets the credit in the source report.`);
-    }
-  });
-  render();
-}
+};
 
-function kds(body: HTMLElement, toast: Toast, root: HTMLElement) {
-  const stations = ['Tandoor', 'Curry', 'Bar'];
-  const menu: [string, number][] = [['Paneer tikka', 0], ['Butter naan ×2', 0], ['Tandoori roti ×3', 0], ['Dal makhani', 1], ['Kadai chicken', 1], ['Veg biryani', 1], ['Masala chaas', 2], ['Fresh lime soda', 2]];
-  type Tk = { id: number; name: string; st: number; table: number; at: number };
-  let id = 101;
-  const tickets: Tk[] = [];
-  const add = (ageS = 0) => { const [name, st] = pick(menu); tickets.push({ id: id++, name, st, table: 1 + Math.floor(Math.random() * 12), at: Date.now() - ageS * 1000 }); };
-  [34, 18, 9, 3].forEach(add);
+const kds: Make = (b, body, say) => {
   body.innerHTML = '<div class="sd-head"><b>Kitchen display</b><span class="sd-live"><i></i>live</span><button type="button" class="sd-btn" data-new>+ A table orders</button></div><div class="sd-kds"></div>';
-  const wrap = body.querySelector('.sd-kds')!;
-  const age = (t: Tk) => Math.round((Date.now() - t.at) / 1000);
-  const cls = (a: number) => (a > 45 ? 'is-late' : a > 25 ? 'is-warm' : '');
-  const render = () => {
-    wrap.innerHTML = stations.map((s, si) => `<div class="sd-kds__col"><h4>${s}</h4>${tickets.filter((t) => t.st === si).map((t) => `<div class="sd-tk ${cls(age(t))}" data-tk="${t.id}"><b>Table ${t.table} · #${t.id}</b><span>${t.name}</span><small data-age>${age(t)}s</small><button type="button" class="sd-btn sd-btn--sm" data-ready="${t.id}">Ready</button></div>`).join('') || '<p class="sd-empty">All clear</p>'}</div>`).join('');
+  const wrap = body.querySelector('.sd-kds')!, age = (t: number) => Math.max(0, Math.round((b.now() - t) / 1000)), look = (s: number) => (s > 60 ? 'is-late' : s > 30 ? 'is-warm' : '');
+  return {
+    draw() {
+      const all = b.sql('SELECT * FROM tickets WHERE ready_at IS NULL ORDER BY placed_at');
+      wrap.innerHTML = ['Tandoor', 'Curry', 'Bar'].map((s) => `<div class="sd-kds__col"><h4>${s}</h4>${all.filter((t) => t.station === s).slice(0, 4).map((t) => `<div class="sd-tk" data-at="${t.placed_at}"><b>Table ${t.table_no} · ${esc(t.id).slice(0, 10)}</b><span>${esc(t.item)}</span><small></small><button type="button" class="sd-btn sd-btn--sm" data-ready="${esc(t.id)}">Ready</button></div>`).join('') || '<p class="sd-empty">All clear</p>'}</div>`).join('');
+      this.tick!();
+    },
+    tick() { wrap.querySelectorAll<HTMLElement>('[data-at]').forEach((e) => { const s = age(+e.dataset.at!); e.className = `sd-tk ${look(s)}`; e.querySelector('small')!.textContent = `${s}s`; }); },
+    click(el) {
+      if (el.hasAttribute('data-new')) { const r = b.call('POST', '/v1/tickets', { table: 1 + Math.floor(Math.random() * 12), item: Math.floor(Math.random() * MENU.length) }); say(`Straight to the ${r.station} screen. No notepad, no shouting.`); }
+      if (el.dataset.ready) { const r = b.call('POST', `/v1/tickets/${encodeURIComponent(el.dataset.ready)}/ready`), t = r.ticket as Row; say(t ? `Table ${t.table_no}: ${t.item} is ready. The waiter’s phone buzzes.` : String(r.error)); }
+    },
   };
-  body.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (!b) return;
-    if (b.hasAttribute('data-new')) { add(); render(); toast('Order placed from the QR menu: it went straight to the right station.'); return; }
-    if (b.dataset.ready) {
-      const i = tickets.findIndex((t) => t.id === +b.dataset.ready!);
-      if (i < 0) return;
-      const [t] = tickets.splice(i, 1);
-      render();
-      toast(`Table ${t.table}: ${t.name} is ready. The waiter’s phone buzzes.`);
-    }
-  });
-  let visible = false;
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(root);
-  setInterval(() => {
-    if (!visible) return;
-    if (tickets.length < 8 && Math.random() < 0.3) { add(); render(); return; }
-    wrap.querySelectorAll<HTMLElement>('[data-tk]').forEach((el) => {
-      const t = tickets.find((x) => x.id === +el.dataset.tk!);
-      if (!t) return;
-      el.querySelector('[data-age]')!.textContent = `${age(t)}s`;
-      el.className = `sd-tk ${cls(age(t))}`;
-    });
-  }, 1000);
-  render();
-}
+};
 
-function school(body: HTMLElement, toast: Toast) {
-  const kids = ['Aarav', 'Diya', 'Kabir', 'Anaya', 'Vihaan', 'Isha', 'Reyansh', 'Myra', 'Arjun', 'Sara'];
-  const present = kids.map((_, i) => i !== 3 && i !== 7);
-  const dues = [{ n: 'Kabir · 5-B', amt: 18500, s: 'due' }, { n: 'Myra · 5-B', amt: 9250, s: 'due' }, { n: 'Sara · 5-B', amt: 18500, s: 'reminded' }];
-  let receipt = 2041;
-  body.innerHTML = '<div class="sd-sc"><div><div class="sd-head"><b>Class 5-B · attendance</b><span data-count></span></div><div class="sd-kids"></div><button type="button" class="sd-btn" data-save>Save &amp; alert parents of absentees</button></div><div><div class="sd-head"><b>Fee dues</b><span data-total></span></div><ul class="sd-dues"></ul></div></div>';
-  const kidsEl = body.querySelector('.sd-kids')!, duesEl = body.querySelector('.sd-dues')!;
-  const render = () => {
-    kidsEl.innerHTML = kids.map((k, i) => `<button type="button" class="sd-kid ${present[i] ? 'is-p' : 'is-a'}" data-kid="${i}" aria-pressed="${present[i]}"><b>${present[i] ? 'P' : 'A'}</b>${k}</button>`).join('');
-    body.querySelector('[data-count]')!.textContent = `${present.filter(Boolean).length}/${kids.length} present`;
-    duesEl.innerHTML = dues.map((d, i) => `<li><span><b>${d.n}</b><small>${inr(d.amt)} · ${d.s === 'paid' ? 'paid' : d.s === 'reminded' ? 'reminder sent' : 'due 10 Jan'}</small></span>${d.s === 'paid' ? `<em>${(d as { r?: string }).r}</em>` : `<span class="sd-row"><button type="button" class="sd-btn sd-btn--sm sd-btn--ghost" data-remind="${i}" ${d.s === 'reminded' ? 'disabled' : ''}>Remind</button><button type="button" class="sd-btn sd-btn--sm" data-pay="${i}">Paid by UPI</button></span>`}</li>`).join('');
-    body.querySelector('[data-total]')!.textContent = `${inr(dues.filter((d) => d.s !== 'paid').reduce((a, d) => a + d.amt, 0))} outstanding`;
+const school: Make = (b, body, say) => {
+  const absent = new Set([4, 8]);
+  body.innerHTML = '<div class="sd-sc"><div><div class="sd-head"><b>Class 5-B · attendance</b><span data-count></span></div><div class="sd-kids"></div><button type="button" class="sd-btn" data-save>Save &amp; tell the parents</button></div><div><div class="sd-head"><b>Fee dues</b><span data-total></span></div><ul class="sd-dues"></ul></div></div>';
+  const q = (s: string) => body.querySelector(s)!;
+  return {
+    draw() {
+      q('.sd-kids').innerHTML = b.sql('SELECT * FROM students').map((s) => { const p = !absent.has(Number(s.id)); return `<button type="button" class="sd-kid ${p ? 'is-p' : 'is-a'}" data-kid="${s.id}" aria-pressed="${p}"><b>${p ? 'P' : 'A'}</b>${esc(s.name)}</button>`; }).join('');
+      q('[data-count]').textContent = `${10 - absent.size}/10 present`;
+      const dues = b.sql('SELECT i.*, s.name, MIN(p.receipt) AS receipt FROM invoices i JOIN students s ON s.id = i.student_id LEFT JOIN payments p ON p.invoice_id = i.id GROUP BY i.id');
+      q('.sd-dues').innerHTML = dues.map((d) => `<li><span><b>${esc(d.name)} · 5-B</b><small>${inr(Number(d.amount))} · ${d.status === 'paid' ? 'paid' : d.status === 'reminded' ? 'reminder sent' : 'due 10 Jan'}</small></span>${d.status === 'paid' ? `<em>${esc(d.receipt)}</em>` : `<span class="sd-row"><button type="button" class="sd-btn sd-btn--sm sd-btn--ghost" data-remind="${d.id}" ${d.status === 'reminded' ? 'disabled' : ''}>Remind</button><button type="button" class="sd-btn sd-btn--sm" data-pay="${d.id}">Parent pays</button></span>`}</li>`).join('');
+      q('[data-total]').textContent = `${inr(dues.filter((d) => d.status !== 'paid').reduce((a, d) => a + Number(d.amount), 0))} outstanding`;
+    },
+    click(el) {
+      if (el.dataset.kid) { const i = +el.dataset.kid; absent.has(i) ? absent.delete(i) : absent.add(i); this.draw(); }
+      if (el.hasAttribute('data-save')) { b.call('POST', '/v1/attendance', { absent: [...absent] }); say(absent.size ? `Saved. ${absent.size} parent${absent.size > 1 ? 's are' : ' is'} being told on WhatsApp.` : 'Saved. Everyone is in today.'); }
+      if (el.dataset.remind) { b.call('POST', `/v1/invoices/${el.dataset.remind}/remind`); say('A polite reminder with a payment link is on its way.'); }
+      if (el.dataset.pay) { const r = b.call('POST', '/v1/webhooks/payments', { gateway_id: `pay_${b.now()}`, invoice: +el.dataset.pay }); say(`The bank confirmed it. Receipt ${r.receipt} sent.`); }
+    },
   };
-  body.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (!b) return;
-    if (b.dataset.kid) { const i = +b.dataset.kid; present[i] = !present[i]; render(); return; }
-    if (b.hasAttribute('data-save')) { const a = present.filter((p) => !p).length; toast(a ? `Attendance saved. ${a} parent${a > 1 ? 's' : ''} notified on WhatsApp.` : 'Attendance saved. Everyone is in today!'); return; }
-    if (b.dataset.remind) { dues[+b.dataset.remind].s = 'reminded'; render(); toast('A polite reminder went out on WhatsApp and email, with a payment link.'); return; }
-    if (b.dataset.pay) { const d = dues[+b.dataset.pay] as { s: string; r?: string; n: string }; d.s = 'paid'; d.r = `Receipt R-${receipt++}`; render(); toast(`Payment confirmed by the gateway. ${d.r} sent to the parent.`); }
-  });
-  render();
-}
+};
 
-function metrics(body: HTMLElement, toast: Toast) {
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const series = (seed: number, base: number, g: number) => { let s = seed; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647); let v = base; return months.map(() => (v = Math.round(v * (1 + g + (r() - 0.45) * 0.06)))); };
-  const T: Record<string, { mrr: number[]; seats: number; churn: string }> = {
-    'All workspaces': { mrr: series(7, 182000, 0.07), seats: 1284, churn: '1.9%' },
-    'Teams plan': { mrr: series(11, 96000, 0.08), seats: 812, churn: '1.4%' },
-    'Starter plan': { mrr: series(5, 54000, 0.05), seats: 472, churn: '3.1%' },
+const metrics: Make = (b, body, say) => {
+  let plan = 'All plans', range = 12;
+  body.innerHTML = '<div class="sd-head"><b>Revenue dashboard</b><span class="sd-seg" data-seg></span></div><div class="sd-tabs"></div><div class="sd-kpis"></div><div class="sd-chart"></div>';
+  const q = (s: string) => body.querySelector(s)!;
+  return {
+    draw() {
+      const like = plan === 'All plans' ? '%' : plan;
+      const t = performance.now(), all = b.sql<{ month: number; total: number; customers: number }>("SELECT i.month, SUM(i.amount) AS total, COUNT(*) AS customers FROM invoices i JOIN subscriptions s USING (workspace_id) WHERE s.plan LIKE ? AND i.status <> 'proration' GROUP BY i.month ORDER BY i.month", like), ms = performance.now() - t;
+      const m = all.slice(-range), last = m.at(-1)!, prev = m.at(-2)!, rows = b.one('SELECT COUNT(*) FROM invoices');
+      q('.sd-tabs').innerHTML = ['All plans', 'Starter', 'Teams', 'Business'].map((k) => `<button type="button" aria-pressed="${k === plan}" data-plan="${k}">${k}</button>`).join('');
+      q('[data-seg]').innerHTML = [6, 12].map((r) => `<button type="button" aria-pressed="${r === range}" data-r="${r}">${r}m</button>`).join('');
+      const g = ((last.total - prev.total) / prev.total) * 100;
+      q('.sd-kpis').innerHTML = `<span><small>This month</small><b>${inr(last.total)}</b></span><span><small>vs last month</small><b class="${g >= 0 ? 'up' : ''}">${g >= 0 ? '+' : ''}${g.toFixed(1)}%</b></span><span><small>Paying customers</small><b>${last.customers}</b></span><span><small>Rows added up</small><b>${rows.toLocaleString('en-IN')}</b><i>in ${ms < 1 ? 'under 1' : Math.round(ms)} ms</i></span>`;
+      const W = 640, H = 200, vals = m.map((x) => x.total), max = Math.max(...vals) * 1.08, x = (i: number) => 20 + (i * (W - 40)) / (m.length - 1), y = (v: number) => H - 24 - (v / max) * (H - 40);
+      const line = vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+      q('.sd-chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenue by month, ${plan}, sample data"><defs><linearGradient id="sdg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="${line} L${x(m.length - 1)},${H - 24} L${x(0)},${H - 24} Z" fill="url(#sdg)"/><path d="${line}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>${m.map((v, i) => `<circle cx="${x(i)}" cy="${y(v.total)}" r="4" fill="#fff" stroke="currentColor" stroke-width="2"><title>${MONTHS[v.month]}: ${inr(v.total)}, ${v.customers} customers</title></circle><text x="${x(i)}" y="${H - 6}" text-anchor="middle">${MONTHS[v.month]}</text>`).join('')}</svg>`;
+    },
+    click(el) {
+      if (el.dataset.plan) { plan = el.dataset.plan; b.call('GET', `/v1/metrics/${encodeURIComponent(plan)}`); say(`${plan}: added up again from the invoices themselves.`); }
+      if (el.dataset.r) { range = +el.dataset.r; this.draw(); }
+    },
   };
-  let cur = 'All workspaces', range = 12;
-  body.innerHTML = '<div class="sd-head"><b>Revenue dashboard</b><span class="sd-seg" data-seg></span></div><div class="sd-tabs" data-tabs></div><div class="sd-kpis"></div><div class="sd-chart"></div>';
-  const render = () => {
-    const d = T[cur], m = d.mrr.slice(-range), ms = months.slice(-range);
-    const last = m[m.length - 1], prev = m[m.length - 2];
-    body.querySelector('[data-tabs]')!.innerHTML = Object.keys(T).map((k) => `<button type="button" role="tab" aria-selected="${k === cur}" data-t="${k}">${k}</button>`).join('');
-    body.querySelector('[data-seg]')!.innerHTML = [6, 12].map((r) => `<button type="button" aria-pressed="${r === range}" data-r="${r}">${r}m</button>`).join('');
-    body.querySelector('.sd-kpis')!.innerHTML = `<span><small>MRR</small><b>${inr(last)}</b></span><span><small>vs last month</small><b class="up">+${(((last - prev) / prev) * 100).toFixed(1)}%</b></span><span><small>Active seats</small><b>${d.seats.toLocaleString('en-IN')}</b></span><span><small>Monthly churn</small><b>${d.churn}</b></span>`;
-    const W = 640, H = 200, max = Math.max(...m) * 1.08, min = Math.min(...m) * 0.85;
-    const x = (i: number) => 20 + (i * (W - 40)) / (m.length - 1), y = (v: number) => H - 24 - ((v - min) / (max - min)) * (H - 40);
-    const line = m.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-    body.querySelector('.sd-chart')!.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly recurring revenue, ${cur}, sample data"><defs><linearGradient id="sdg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="${line} L${x(m.length - 1)},${H - 24} L${x(0)},${H - 24} Z" fill="url(#sdg)"/><path d="${line}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>${m.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="#fff" stroke="currentColor" stroke-width="2"><title>${ms[i]}: ${inr(v)}</title></circle>`).join('')}${ms.map((mo, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${mo}</text>`).join('')}</svg>`;
-  };
-  body.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (!b) return;
-    if (b.dataset.t) { cur = b.dataset.t; render(); toast(`Filtered to “${cur}”. Each customer only ever sees their own workspace.`); }
-    if (b.dataset.r) { range = +b.dataset.r; render(); }
-  });
-  render();
-}
+};
 
-function chat(body: HTMLElement, toast: Toast) {
-  const KB = [
-    { k: ['return', 'refund', 'exchange'], a: 'You can return unused items within 7 days of delivery. Refunds reach the original payment method in 5–7 working days.', src: 'Returns policy · section 2' },
-    { k: ['ship', 'deliver', 'delivery', 'dispatch', 'days'], a: 'Orders ship within 24 hours on working days. Metro cities usually receive them in 2–4 days, other areas in 4–7.', src: 'Shipping FAQ' },
-    { k: ['cod', 'cash'], a: 'Yes. Cash on delivery is available on orders up to ₹5,000, with a small handling fee shown at checkout.', src: 'Payments FAQ · cash on delivery' },
-    { k: ['track', 'where', 'status', 'order'], a: 'Order #1042 left our studio yesterday with Delhivery and is out for delivery today.', src: 'Order lookup (read-only tool)' },
-    { k: ['wash', 'clean', 'microwave', 'dishwasher', 'care'], a: 'Our stoneware is dishwasher and microwave safe. Hand-painted pieces last longest with a gentle hand wash.', src: 'Product care guide' },
-  ];
-  const chips = ['What is your return policy?', 'Do you offer cash on delivery?', 'Where is my order?', 'Can I get a bulk discount for my café?'];
-  body.innerHTML = '<div class="sd-chat"><div class="sd-msgs" aria-live="polite"></div><div class="sd-chips"></div><form class="sd-ask"><input type="text" maxlength="160" placeholder="Ask about returns, delivery, care…" aria-label="Your question" /><button type="submit" class="sd-btn">Send</button></form></div>';
-  const msgs = body.querySelector<HTMLElement>('.sd-msgs')!, chipsEl = body.querySelector<HTMLElement>('.sd-chips')!, form = body.querySelector('form')!, input = form.querySelector('input')!;
-  const bubble = (who: 'me' | 'bot' | 'sys', text: string, src?: string) => {
-    const b = document.createElement('div');
-    b.className = `sd-b sd-b--${who}`;
-    b.textContent = text;
-    if (src) { const s = document.createElement('small'); s.textContent = `Source: ${src}`; b.appendChild(s); }
-    msgs.appendChild(b);
+const chat: Make = (b, body, say) => {
+  body.innerHTML = '<div class="sd-chat"><div class="sd-msgs" aria-live="polite" data-lenis-prevent></div><div class="sd-chips"></div><form class="sd-ask"><input type="text" maxlength="160" placeholder="Ask about returns, delivery, care…" aria-label="Your question" /><button type="submit" class="sd-btn">Send</button></form></div>';
+  const msgs = body.querySelector<HTMLElement>('.sd-msgs')!, form = body.querySelector('form')!, input = form.querySelector('input')!;
+  const bubble = (who: string, text: string, src = '') => {
+    const d = document.createElement('div');
+    d.className = `sd-b sd-b--${who}`;
+    d.textContent = text;
+    if (src) { const s = document.createElement('small'); s.textContent = src; d.appendChild(s); }
+    msgs.appendChild(d);
     msgs.scrollTop = msgs.scrollHeight;
-    return b;
+    return d;
   };
   const ask = (q: string) => {
     if (!q.trim()) return;
     bubble('me', q);
-    const typing = bubble('bot', '…');
-    typing.classList.add('is-typing');
-    const words = q.toLowerCase();
-    const best = KB.map((e) => ({ e, n: e.k.filter((k) => words.includes(k)).length })).sort((a, b) => b.n - a.n)[0];
+    const wait = bubble('bot', '…');
     setTimeout(() => {
-      typing.remove();
-      if (best.n > 0 && !/discount|bulk|wholesale|price/.test(words)) bubble('bot', best.e.a, best.e.src);
-      else {
-        bubble('bot', 'I’m not sure about that, and I don’t want to guess. I’ve passed it to Riya from the team with a summary; she’ll reply on WhatsApp within the hour.');
-        bubble('sys', 'Handed over to a person · conversation and summary attached');
-        toast('No approved answer, so it handed over instead of making one up.');
-      }
-    }, 750);
+      wait.remove();
+      const r = b.call('POST', '/v1/ask', { text: q });
+      if (r.ok) bubble('bot', String(r.answer), `Source: ${r.source}`);
+      else { bubble('bot', 'I’m not sure, and I don’t want to guess. I’ve passed this to Riya from the team, with our chat attached.'); bubble('sys', String(r.why)); say('It said “I don’t know” and called a person.'); }
+    }, 500);
   };
-  chipsEl.innerHTML = chips.map((c) => `<button type="button" class="sd-chip">${c}</button>`).join('');
-  chipsEl.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (b) ask(b.textContent || ''); });
+  body.querySelector('.sd-chips')!.innerHTML = ['What is your return policy?', 'Do you offer cash on delivery?', 'Where is my order?', 'Can I get a bulk discount?'].map((c) => `<button type="button" class="sd-chip">${c}</button>`).join('');
   form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); input.value = ''; });
-  bubble('bot', 'Hi! I’m the help assistant for Mitti & Co. (a sample store). Ask me about returns, delivery, payments or caring for your ceramics.');
+  bubble('bot', 'Hi! I’m the help assistant of Mitti & Co., a sample store. Ask me about returns, delivery, payments or washing up.');
+  return { draw() {}, click(el) { if (el.classList.contains('sd-chip')) ask(el.textContent || ''); } };
+};
+
+const VIEWS: Record<string, Make> = { bookings, orders, kanban, kds, school, metrics, chat };
+
+/* ───────── the server side ───────── */
+const LINE_STATE: Record<string, string> = { waiting: 'waiting', done: 'done', dropped: 'dropped' };
+const tableHtml = (rows: Row[], max = 8) => {
+  if (!rows.length) return '<p class="srv__none">No rows.</p>';
+  const cols = Object.keys(rows[0]);
+  return `<div class="srv__scroll" data-lenis-prevent><table><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(0, max).map((r) => `<tr>${cols.map((c) => `<td>${r[c] === null ? '<i>null</i>' : esc(r[c]).slice(0, 60)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+};
+const callHtml = (c: Call, open: boolean) => `<details class="srv__call" ${open ? 'open' : ''}><summary><b>${c.method}</b><code>${esc(decodeURIComponent(c.path))}</code><em class="s${String(c.status)[0]}">${c.status}</em><small>${c.ms < 1 ? '<1' : Math.round(c.ms)} ms</small></summary><ol>${c.steps.map((s) => `<li class="${s.error ? 'is-no' : s.job ? 'is-job' : ''}"><code>${esc(s.job ? `queue ← ${s.job}` : s.sql)}</code><small>${s.error ? esc(s.error) : s.job ? 'saved in the line' : `${s.rows} row${s.rows === 1 ? '' : 's'}`}</small></li>`).join('')}${c.why ? `<li class="is-why">${esc(c.why)}</li>` : ''}</ol></details>`;
+
+function panel(el: HTMLElement, b: Backend, tables: string[], redraw: () => void) {
+  let tab = 'requests', table = tables[0], query = `SELECT * FROM ${tables[0]} ORDER BY 1 DESC LIMIT 5`, answer = '';
+  el.innerHTML = '<p class="srv__h"><i></i>What the server is doing</p><div class="srv__tabs"></div><div class="srv__view" data-lenis-prevent></div>';
+  const tabs = el.querySelector('.srv__tabs')!, view = el.querySelector<HTMLElement>('.srv__view')!;
+  const NAMES: Record<string, string> = { requests: 'Requests', database: 'Database', line: 'Job line', sql: 'Ask in SQL' };
+  const draw = () => {
+    tabs.innerHTML = Object.entries(NAMES).map(([k, n]) => `<button type="button" aria-pressed="${k === tab}" data-tab="${k}">${n}</button>`).join('');
+    if (tab === 'requests') view.innerHTML = b.calls.length ? b.calls.slice(0, 12).map((c, i) => callHtml(c, i === 0)).join('') : '<p class="srv__none">Quiet. Press something on the left, or one of the buttons above.</p>';
+    if (tab === 'database') view.innerHTML = `<div class="srv__pick">${tables.map((t) => `<button type="button" aria-pressed="${t === table}" data-table="${t}">${t} <small>${b.one(`SELECT COUNT(*) FROM ${t}`)}</small></button>`).join('')}</div>${tableHtml(b.sql(`SELECT * FROM ${table} ORDER BY rowid DESC LIMIT 8`))}`;
+    if (tab === 'line') view.innerHTML = `<div class="srv__pick"><button type="button" data-skip>Move the clock a day ahead</button></div><ol class="srv__line">${b.sql("SELECT * FROM jobs ORDER BY (state = 'waiting') DESC, run_at LIMIT 9").map((j) => `<li class="is-${LINE_STATE[String(j.state)]}"><b>${esc(j.kind)}</b><span>${esc(j.about)}</span><small>${j.state === 'waiting' ? (Number(j.run_at) <= b.now() ? 'now' : `in ${span(Number(j.run_at) - b.now())}`) : esc(j.state)}</small></li>`).join('') || '<p class="srv__none">Nothing is waiting.</p>'}</ol>`;
+    if (tab === 'sql' && !view.querySelector('textarea')) {
+      view.innerHTML = '<form class="srv__sql"><label for="sd-sql">This is a real SQL database, and this copy is yours. Change it, break it.</label><textarea id="sd-sql" rows="3" spellcheck="false" autocapitalize="off"></textarea><button type="submit" class="sd-btn sd-btn--sm">Run</button></form><div data-out></div>';
+      const area = view.querySelector('textarea')!;
+      area.value = query;
+      const run = () => {
+        query = area.value;
+        try { const t = performance.now(), res = b.db.exec(query)[0], ms = performance.now() - t; answer = `${res ? tableHtml(res.values.map((v) => Object.fromEntries(res.columns.map((c, i) => [c, v[i]]))), 30) : `<p class="srv__none">Done. ${b.db.getRowsModified()} row(s) changed.</p>`}<p class="srv__none">${ms.toFixed(1)} ms</p>`; }
+        catch (e) { answer = `<p class="srv__none is-no">The database says: ${esc((e as Error).message)}</p>`; }
+        view.querySelector('[data-out]')!.innerHTML = answer;
+        try { redraw(); } catch { /* the visitor may have dropped a table; “Start again” brings it back */ }
+      };
+      view.querySelector('form')!.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+      area.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); run(); } });
+      run();
+    }
+  };
+  const click = (e: Event) => {
+    const x = (e.target as HTMLElement).closest('button');
+    if (!x) return;
+    if (x.dataset.tab) { tab = x.dataset.tab; if (tab === 'sql') view.textContent = ''; draw(); }
+    if (x.dataset.table) { table = x.dataset.table; draw(); }
+    if (x.hasAttribute('data-skip')) { b.skip(DAY); redraw(); draw(); }
+  };
+  el.addEventListener('click', click);
+  return { draw, close: () => el.removeEventListener('click', click) };
 }
 
-const DEMOS: Record<string, (body: HTMLElement, toast: Toast, root: HTMLElement) => void> = { bookings, orders, kanban, kds, school, metrics, chat };
+/* ───────── put together ───────── */
 document.querySelectorAll<HTMLElement>('[data-sysdemo]').forEach((root) => {
-  const body = root.querySelector<HTMLElement>('[data-sd-body]');
-  const run = DEMOS[root.dataset.sysdemo || ''];
-  if (!body || !run) return;
-  const toast: Toast = (msg) => {
+  const key = root.dataset.sysdemo || '', sys = SYSTEMS[key], make = VIEWS[key];
+  const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const body = q('[data-sd-body]'), srv = q('[data-sd-srv]'), told = q('[data-sd-told]');
+  if (!sys || !make) return;
+  const say: Say = (msg) => {
     root.querySelector('.sd-toast')?.remove();
     const t = document.createElement('div');
     t.className = 'sd-toast';
@@ -265,7 +233,40 @@ document.querySelectorAll<HTMLElement>('[data-sysdemo]').forEach((root) => {
     t.textContent = msg;
     root.appendChild(t);
     requestAnimationFrame(() => t.classList.add('on'));
-    setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 400); }, 3200);
+    setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 400); }, 3400);
   };
-  run(body, toast, root);
+  let b: Backend, view: View, side: { draw: () => void; close: () => void } | undefined, seen = false, queued = 0, touched = false;
+  const refresh = () => { queued ||= requestAnimationFrame(() => { queued = 0; try { view.draw(); side?.draw(); } catch { say('That table is gone. Press “Start again” for a fresh copy.'); } }); };
+
+  whenNear(root, () => openSQL(root.dataset.base || '/').then((SQL) => {
+    const start = () => {
+      side?.close();
+      b?.close();
+      b = new Backend(SQL, sys.schema);
+      sys.start(b);
+      body.textContent = '';
+      view = make(b, body, say);
+      side = panel(srv, b, sys.tables, refresh);
+      b.onCall = refresh;
+      told.textContent = '';
+      view.draw();
+      side.draw();
+    };
+    start();
+    root.classList.add('is-on');
+    body.addEventListener('click', (e) => { const el = (e.target as HTMLElement).closest('button'); if (el && !(el as HTMLButtonElement).disabled) view.click?.(el as HTMLButtonElement); });
+    q('.sd__break').addEventListener('click', (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (!el) return;
+      if (el.hasAttribute('data-again')) { start(); return; }
+      if (!touched) { touched = true; track('system_break', { system: key }); }
+      root.querySelector('.sd-toast')?.remove();
+      try { told.textContent = sys.breaks[Number(el.dataset.break)].run(b); } catch { say('Press “Start again” for a fresh copy.'); }
+      told.classList.remove('on');
+      requestAnimationFrame(() => told.classList.add('on'));
+      refresh();
+    });
+    new IntersectionObserver(([e]) => (seen = e.isIntersecting)).observe(root);
+    setInterval(() => { if (!seen || document.hidden) return; try { if (b.work()) refresh(); view.tick?.(); } catch { /* a table the visitor dropped */ } }, 1000);
+  }).catch(() => { body.innerHTML = '<p>The live demo could not start in this browser. The write-up below covers the same ground.</p>'; }));
 });

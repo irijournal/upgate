@@ -52,7 +52,7 @@ const cw = {
         <div class="cs-hero__art" aria-hidden="true">
           <span class="cs-hero__disc"></span>
           <span data-parallax="16"><Sticker name={p.emoji} size={250} rotate={-10} eager /></span>
-          <span class="cs-hero__mini" data-parallax="40"><Sticker name={p.emojis[1] ?? 'sparkles'} size={96} rotate={12} eager /></span>
+          <span class="cs-hero__mini" data-parallax="40"><Sticker name={p.emojis[1] ?? p.emoji} size={96} rotate={12} eager /></span>
         </div>
         <h1 class="cs-title">{p.name}</h1>
         <p class="cs-tagline">{p.tagline}</p>

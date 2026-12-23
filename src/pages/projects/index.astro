@@ -18,15 +18,16 @@ const list = {
 
 <Base
   title="Booking System, CRM & SaaS Project Examples (Live Demos)"
-  description="Seven detailed builds you can click through: clinic booking, inventory, real estate CRM, QR ordering, a school portal, SaaS billing and an AI assistant."
+  description="Seven working systems you can use and try to break: clinic booking, inventory, real estate CRM, QR ordering, school fees, SaaS billing, AI support."
   path="projects/"
   schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Technical projects', path: 'projects/' }], Astro.site)]}
 >
   <PageHero
     eyebrow="Technical projects"
     title='Systems that run <span class="serif">the business.</span>'
-    lead="Booking engines, CRMs, dashboards, ordering systems and AI assistants. Each one is a detailed sample project: the problem, the architecture, the data model, the API, security, the delivery plan, and a live demo you can click."
+    lead="Booking engines, CRMs, dashboards, ordering systems and AI assistants. Open one and use it: a real SQL database and a real job queue run inside the page, and you can watch every request, table and query. Then press the buttons that usually break a system like it."
     crumbs={[{ name: 'Technical projects', path: 'projects/' }]}
+    stickers={['mill', 'cotton', 'balance']}
   />
   <section class="section--tight">
     <div class="wrap">
@@ -43,7 +44,7 @@ const list = {
                 <h2 class="h3">{p.data.title}</h2>
                 <p>{p.data.summary}</p>
                 <span class="pj-stack">{p.data.stack.slice(0, 4).join(' · ')}</span>
-                <span class="pj-card__foot">{p.data.timeline} · live demo inside <span aria-hidden="true">→</span></span>
+                <span class="pj-card__foot">{p.data.timeline} · use it, break it <span aria-hidden="true">→</span></span>
               </a>
             </li>
           ))

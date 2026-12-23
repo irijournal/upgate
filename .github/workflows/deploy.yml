@@ -32,6 +32,7 @@ jobs:
         uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run test:backend
+      - run: npm run test:systems
       - run: npm run build
         env:
           # Built for wherever GitHub Pages serves the site: https://upgate.in (base "/") while the custom

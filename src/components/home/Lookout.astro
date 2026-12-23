@@ -13,7 +13,7 @@ import { url } from '../../lib/url';
 type Card = { tag: string; title: string; line: string; desc: string; note?: string; accent: string; links: { label: string; href: string }[] };
 const P = Astro.props as { cards?: Card[]; eyebrow?: string; heading?: string; lead?: string; say?: string };
 const first = (s: string) => (s.match(/^[^.!?—]+/)?.[0] ?? s).trim();
-const svc = ['website-design-development', 'branding-identity', 'ecommerce-online-stores', 'web-apps-saas', 'ai-assistants-automation', '3d-animated-websites'];
+const svc = ['web-apps-saas', 'ai-assistants-automation', 'ecommerce-online-stores', 'website-design-development', 'branding-identity', '3d-animated-websites'];
 const services: Card[] = svc.map((slug) => {
   const s = SERVICES.find((x) => x.slug === slug)!;
   return {

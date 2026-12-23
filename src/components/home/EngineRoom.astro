@@ -1,0 +1,162 @@
+---
+/**
+ * "Try to break our backend": a sample shop on a busy day, running for real inside the page. The database is SQLite,
+ * the rules are in src/systems/engine.ts, the picture of it is in src/scripts/engine-room.ts. Behind it: Menzel's
+ * Iron Rolling Mill, the great painting of machines and the people who keep them running.
+ */
+import { getCollection } from 'astro:content';
+import Sticker from '../Sticker.astro';
+import H from '../../data/home.json';
+import { SYSTEMS } from '../../systems/all';
+import { art, url } from '../../lib/url';
+
+const E = H.engine;
+const items = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const counters = [
+  ['placed', 'orders in'], ['finished', 'jobs finished'], ['waiting', 'waiting in line'], ['twice', 'repeats stopped'], ['oversold', 'sold twice'], ['lost', 'orders lost'],
+];
+---
+
+<section class="er dark" id="engine-room" aria-labelledby="er-title" data-engine data-base={url('')} data-art={art('mill')} data-art-var="--er-art">
+  <div class="wrap">
+    <div class="er__head">
+      <div>
+        <span class="eyebrow">{E.eyebrow}</span>
+        <h2 class="h2" id="er-title" data-split set:html={E.heading} />
+      </div>
+      <p class="lead" set:html={E.lead} />
+    </div>
+
+    <div class="er__room">
+      <canvas class="er__flow" data-er-flow aria-hidden="true"></canvas>
+      <div class="er__stations">
+        <div class="er__st er__st--shop" data-st="shop"><Sticker name="appleseller" size={78} rotate={-5} class="er__pic" /><small>The shop</small><b>Orders</b><i data-er-rate>starting…</i></div>
+        <div class="er__st" data-st="door"><Sticker name="watch" size={78} rotate={4} class="er__pic" /><small>The door</small><b>API</b><i>checks every order</i></div>
+        <div class="er__st" data-st="db"><Sticker name="librarian" size={78} rotate={-4} class="er__pic" /><small>The memory</small><b>Database</b><i><span data-er-sql>0</span> statements</i></div>
+        <div class="er__st er__st--line" data-st="line"><small>The line</small><b data-er-wait>0</b><i>jobs waiting</i></div>
+        <div class="er__st er__st--hands" data-st="hands"><small>The workers</small><div class="er__hands" data-er-hands></div></div>
+        <div class="er__outs">
+          <div class="er__st er__out" data-st="whatsapp"><Sticker name="parrot" size={50} rotate={-4} /><b>WhatsApp</b><i data-er-line="whatsapp">line is up</i></div>
+          <div class="er__st er__out" data-st="invoice"><Sticker name="moneylender" size={50} rotate={3} /><b>Invoice</b><i>PDF by email</i></div>
+          <div class="er__st er__out" data-st="courier"><Sticker name="steam" size={50} rotate={-3} /><b>Courier</b><i>pickup booked</i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="er__desk">
+      <div class="er__acts" role="group" aria-label="Try to break it">
+        <button type="button" data-act="sale">{E.acts.sale}</button>
+        <button type="button" data-act="cut" aria-pressed="false">{E.acts.cut}</button>
+        <button type="button" data-act="twice">{E.acts.twice}</button>
+        <button type="button" data-act="last">{E.acts.last}</button>
+        <button type="button" data-act="unplug">{E.acts.unplug}</button>
+      </div>
+      <p class="er__said" data-er-said role="status" set:html={E.start} />
+      <dl class="er__count">
+        {counters.map(([k, label]) => <div class={k === 'lost' || k === 'oversold' ? 'is-zero' : ''}><dt>{label}</dt><dd data-er={k}>0</dd></div>)}
+      </dl>
+    </div>
+    <p class="er__note"><span set:html={E.note} /> <span class="museum-label">Behind: The Iron Rolling Mill, Adolph Menzel, 1875</span></p>
+
+    <div class="er__sys">
+      <h3 class="h3">{E.systemsHeading}</h3>
+      <ul role="list">
+        {
+          items.map((p, i) => (
+            <li>
+              <a href={url(`projects/${p.id}/`)}>
+                <Sticker name={p.data.sticker} size={76} rotate={i % 2 ? 6 : -6} />
+                <span><b>{p.data.title}</b><i>{SYSTEMS[p.data.demo].breaks[0].label}</i></span>
+              </a>
+            </li>
+          ))
+        }
+        <li class="er__own"><a href={url('contact/?service=web-apps-saas')}><span><b>{E.ownTitle}</b><i>{E.ownText}</i></span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/engine-room';
+</script>
+
+<style>
+  .er { position: relative; isolation: isolate; padding: clamp(72px, 8vw, 128px) 0 clamp(60px, 7vw, 110px); background: var(--ink-2); overflow: hidden; }
+  .er::before { content: ''; position: absolute; inset: 0 0 auto; z-index: -1; height: calc(100vw * 0.62); background: linear-gradient(180deg, rgba(17, 15, 51, 0.5) 0%, rgba(17, 15, 51, 0.3) 30%, rgba(17, 15, 51, 0.42) 62%, var(--ink-2) 100%), var(--er-art, none) center / cover no-repeat; }
+  .er__head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 20px clamp(28px, 5vw, 80px); align-items: end; margin-bottom: clamp(26px, 3.4vw, 48px); }
+  .er__head .h2 { margin: 12px 0 0; }
+  .er__head .lead { margin: 0; max-width: 46ch; color: #fff; text-shadow: 0 1px 14px rgba(17, 15, 51, 0.9); }
+  .er__room { position: relative; border-radius: 18px; background: rgba(17, 15, 51, 0.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); padding: clamp(18px, 2.4vw, 34px); }
+  .er__flow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .er__stations { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr 0.9fr 1.5fr 1.15fr; gap: clamp(20px, 3.2vw, 54px); align-items: center; min-height: 300px; }
+  .er__st { position: relative; display: grid; gap: 2px; justify-items: center; text-align: center; padding: 14px 10px; border-radius: 14px; background: #221e5c; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); transition: box-shadow 0.25s, background 0.25s; }
+  .er__st small { font: 11.5px var(--f-mono); color: #bdb5e6; }
+  .er__st b { font-family: var(--f-display); font-weight: 400; font-size: clamp(20px, 1.7vw, 27px); line-height: 1.1; color: #fff; }
+  .er__st i { font-style: normal; font-size: 13px; line-height: 1.3; color: #cfc8ee; }
+  .er__st.is-hit { box-shadow: inset 0 0 0 2px var(--mustard); }
+  .er__st--line b { font-family: var(--f-lcd); font-size: clamp(24px, 2.2vw, 34px); color: var(--mustard); padding: 4px 0; }
+  .er__st--hands { padding: 14px; }
+  .er__hands { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 6px; width: 100%; }
+  .er__hands :global(span) { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font: 600 12px var(--f-mono); color: var(--ink); background: #cfc6f1; transition: background 0.2s, transform 0.2s, opacity 0.3s; }
+  .er__hands :global(span.is-busy) { background: var(--mustard); transform: scale(1.06); }
+  .er__hands :global(span.is-off) { background: transparent; color: #ff9d82; box-shadow: inset 0 0 0 1.5px #ff9d82; }
+  .er__hands :global(span.is-new) { animation: er-in 0.5s var(--ease-out); }
+  @keyframes er-in { from { transform: scale(0); } }
+  .er__outs { display: grid; gap: 12px; }
+  .er__out { grid-template-columns: auto 1fr; justify-items: start; text-align: left; column-gap: 11px; padding: 10px 12px; }
+  .er__st :global(.er__pic) { margin: -44px 0 4px; }
+  .er__out :global(.sticker) { grid-row: 1 / 3; align-self: center; }
+  .er__out b { font-size: 18px; }
+  .er__out.is-down { background: #6b2a1c; box-shadow: inset 0 0 0 1.5px #ff9d82; }
+  .er__desk { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 16px clamp(20px, 3vw, 44px); align-items: start; }
+  .er__acts { display: flex; flex-wrap: wrap; gap: 9px; align-content: start; }
+  .er__acts button { appearance: none; border: 0; cursor: pointer; font: 600 16px/1.2 var(--f-sans); min-height: 48px; padding: 11px 18px; border-radius: 999px; background: var(--mustard); color: var(--ink); transition: background 0.2s, transform 0.2s; }
+  .er__acts button:hover { background: #fff; }
+  .er__acts button:active { transform: scale(0.97); }
+  .er__acts button[aria-pressed='true'] { background: var(--coral); color: var(--ink-2); }
+  .er__said { margin: 0; min-height: 5.6em; font-family: var(--f-display); font-weight: 350; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.4; color: #fff; }
+  .er__count { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 6px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+  .er__count div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; padding: 18px 12px 0 0; }
+  .er__count dt { font-size: 14px; color: #d5cff0; }
+  .er__count dd { margin: 0; font-family: var(--f-lcd); font-size: clamp(22px, 2.3vw, 36px); line-height: 1; color: #fff; }
+  .er__count .is-zero dd { color: #8fe0b0; }
+  .er__note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 30px; margin: 26px 0 0; font-size: 14px; color: #cfc8ee; }
+  .er__sys { margin-top: clamp(44px, 5vw, 76px); }
+  .er__sys .h3 { margin: 0 0 18px; }
+  .er__sys ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .er__sys a { height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); transition: background 0.25s; }
+  .er__sys a:hover { background: rgba(255, 255, 255, 0.14); }
+  .er__sys a > span:last-child { display: grid; gap: 5px; }
+  .er__sys b { font-weight: 600; font-size: 16px; line-height: 1.25; color: #fff; }
+  .er__sys i { font-style: normal; font-size: 14px; line-height: 1.35; color: #cfc8ee; }
+  .er__own a { grid-template-columns: 1fr; background: var(--p); }
+  .er__own a:hover { background: #7d5cd0; }
+  .er__own i { color: #f0ebff; }
+  @media (max-width: 1180px) {
+    .er__stations { gap: 18px; }
+    .er__sys ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .er::before { height: 860px; background-position: center, 62% center; }
+    .er__head, .er__desk { grid-template-columns: minmax(0, 1fr); }
+    .er__room { padding: 18px 14px; }
+    .er__stations { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 46px 10px; min-height: 0; padding-top: 26px; }
+    .er__st--line { grid-column: 1; }
+    .er__st--hands { grid-column: 2 / -1; }
+    .er__outs { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .er__out { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 10px 6px; }
+    .er__out :global(.sticker) { grid-row: auto; margin-top: -30px; }
+    .er__st :global(.er__pic) { --s: 60px !important; margin-top: -36px; }
+    .er__st b { font-size: 18px; }
+    .er__out b { font-size: 16px; }
+    .er__st i { font-size: 12px; }
+    .er__count { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 6px; }
+    .er__said { min-height: 7em; }
+  }
+  @media (max-width: 560px) {
+    .er__sys ul { grid-template-columns: minmax(0, 1fr); }
+    .er__acts button { font-size: 15px; padding: 10px 15px; }
+    .er__note .museum-label { width: 100%; }
+  }
+</style>

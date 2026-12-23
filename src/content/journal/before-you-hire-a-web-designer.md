@@ -4,7 +4,7 @@ seoTitle: "Hiring a Web Designer? 10 Questions to Answer First"
 description: "Ten questions to answer before you talk to any studio. You get clearer proposals, a quicker project and a website that brings enquiries. 15 minutes."
 date: 2026-11-26
 tags: ['process', 'checklist']
-art: 'hare'
+art: 'fortune'
 ---
 
 A good brief saves weeks. You don’t need a 20-page document — just honest answers to these ten questions. Set a timer for 15 minutes.

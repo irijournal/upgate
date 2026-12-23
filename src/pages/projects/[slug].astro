@@ -7,6 +7,7 @@ import MatchStrip from '../../components/MatchStrip.astro';
 import Sticker from '../../components/Sticker.astro';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
 import { absolute, url } from '../../lib/url';
+import { SYSTEMS } from '../../systems/all';
 import '../../styles/sysdemo.css';
 
 export async function getStaticPaths() {
@@ -51,11 +52,20 @@ const work = {
 
   <section class="pd-demo" aria-label="Live demo">
     <div class="wrap">
-      <div class="sd" data-sysdemo={d.demo}>
-        <div class="sd__bar"><span></span><span></span><span></span><b>{d.title}</b><i>live demo · sample data</i></div>
-        <div class="sd__body" data-sd-body><noscript>Turn on JavaScript to try the live demo.</noscript></div>
+      <div class="sd" data-sysdemo={d.demo} data-base={url('')}>
+        <div class="sd__bar"><span></span><span></span><span></span><b>{d.title}</b><i>live system · sample data</i></div>
+        <div class="sd__break">
+          <b>Try to break it</b>
+          {SYSTEMS[d.demo].breaks.map((x, i) => <button type="button" data-break={i}>{x.label}</button>)}
+          <button type="button" class="sd__again" data-again>Start again</button>
+        </div>
+        <p class="sd__told" data-sd-told role="status"></p>
+        <div class="sd__cols">
+          <div class="sd__body" data-sd-body><p class="sd__load">Starting the database…</p><noscript>Turn on JavaScript to use the live system.</noscript></div>
+          <div class="srv" data-sd-srv></div>
+        </div>
       </div>
-      <p class="pd-demo__cap">This demo runs in your browser with sample data. Click around.</p>
+      <p class="pd-demo__cap">Not a video. A real SQL database and a real job queue are running inside this page, with sample data. Nothing you do here is saved or sent.</p>
     </div>
   </section>
 

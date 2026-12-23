@@ -460,9 +460,9 @@ async function init(root: HTMLElement) {
 
   type Word = { text: string; italic?: boolean; color?: string };
   const WALLS: { q: THREE.Quaternion; span: number; at: (z: number) => THREE.Vector3; start: number; words: Word[] }[] = [
-    { q: R_LEFT, span: TH, at: (z) => new THREE.Vector3(-TW / 2 + 0.01, OPEN_CY, z), start: -0.4, words: [{ text: 'upgate' }, { text: 'websites', italic: true }, { text: 'brands' }, { text: 'online stores', italic: true }] },
-    { q: R_RIGHT, span: TH, at: (z) => new THREE.Vector3(TW / 2 - 0.01, OPEN_CY, z), start: -2.2, words: [{ text: 'creative', italic: true }, { text: 'web apps' }, { text: '3D worlds', italic: true }, { text: 'AI tools' }] },
-    { q: R_CEIL, span: TW, at: (z) => new THREE.Vector3(0, OPEN_CY + TH / 2 - 0.01, z), start: -3.6, words: [{ text: 'big ideas', italic: true }, { text: 'upgate' }, { text: 'stories', italic: true }] },
+    { q: R_LEFT, span: TH, at: (z) => new THREE.Vector3(-TW / 2 + 0.01, OPEN_CY, z), start: -0.4, words: [{ text: 'upgate' }, { text: 'software', italic: true }, { text: 'websites' }, { text: 'online stores', italic: true }] },
+    { q: R_RIGHT, span: TH, at: (z) => new THREE.Vector3(TW / 2 - 0.01, OPEN_CY, z), start: -2.2, words: [{ text: 'creative', italic: true }, { text: 'booking' }, { text: 'billing', italic: true }, { text: 'AI tools' }] },
+    { q: R_CEIL, span: TW, at: (z) => new THREE.Vector3(0, OPEN_CY + TH / 2 - 0.01, z), start: -3.6, words: [{ text: 'brands', italic: true }, { text: 'upgate' }, { text: '3D worlds', italic: true }] },
     { q: R_FLOOR, span: TW, at: (z) => new THREE.Vector3(0, OPEN_CY - TH / 2 + 0.01, z), start: -1.2, words: [{ text: 'come in', italic: true }, { text: 'craft' }, { text: 'upgate' }, { text: 'care', italic: true }] },
   ];
 
@@ -540,27 +540,50 @@ async function init(root: HTMLElement) {
     document.fonts.load('italic 340 100px "Fraunces Variable"'),
   ]).catch(() => null);
 
-  /* ── fragments escaping the painting (public-domain cut-outs, not stencilled) ── */
-  const tex = (name: string) => {
-    const t = loader.load(`${base}art/s/${name}.webp`);
+  /* ── four paintings around the frame, each with the name of what it stands for ── */
+  const tex = (name: string, label: string) => {
+    const c = document.createElement('canvas');
+    c.width = 360;
+    c.height = 400;
+    const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 4;
+    new THREE.ImageLoader().load(`${base}art/s/${name}.webp`, (img) => {
+      const g = c.getContext('2d')!;
+      const draw = () => {
+        g.clearRect(0, 0, 360, 400);
+        g.drawImage(img, 10, 0, 340, 340);
+        g.font = '600 46px "Familjen Grotesk Variable", system-ui, sans-serif';
+        const w = g.measureText(label).width + 52;
+        g.fillStyle = '#1c194e';
+        g.beginPath();
+        g.roundRect(180 - w / 2, 312, w, 70, 35);
+        g.fill();
+        g.fillStyle = '#ffffff';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(label, 180, 349);
+        t.needsUpdate = true;
+      };
+      draw();
+      document.fonts.load('600 46px "Familjen Grotesk Variable"').then(draw, () => {});
+    });
     return t;
   };
   const escapees: { s: THREE.Sprite; base: THREE.Vector3; phase: number; amp: number }[] = [];
-  const addEscapee = (name: string, x: number, y: number, z: number, size: number, rot: number) => {
-    const m = new THREE.SpriteMaterial({ map: tex(name), transparent: true, depthWrite: false, toneMapped: false, rotation: rot, fog: false });
+  const addEscapee = (name: string, label: string, x: number, y: number, z: number, size: number, rot: number) => {
+    const m = new THREE.SpriteMaterial({ map: tex(name, label), transparent: true, depthWrite: false, toneMapped: false, rotation: rot, fog: false });
     const s = new THREE.Sprite(m);
-    s.scale.setScalar(size);
+    s.scale.set(size, (size * 400) / 360, 1);
     s.position.set(x, y, z);
     s.renderOrder = 5;
     gate.add(s);
     escapees.push({ s, base: s.position.clone(), phase: Math.random() * 6.28, amp: 0.05 + Math.random() * 0.04 });
   };
-  addEscapee('moon', 1.42, 1.32, 0.75, 0.58, -0.2);
-  addEscapee('palette', -1.5, 1.02, 0.6, 0.64, 0.16);
-  addEscapee('wave', -1.52, -1.3, 0.9, 0.58, 0.1);
-  addEscapee('phone', 1.5, -1.12, 0.55, 0.52, 0.28);
+  addEscapee('librarian', 'AI', 1.42, 1.32, 0.75, 0.62, -0.12);
+  addEscapee('mill', 'software', -1.5, 1.02, 0.6, 0.66, 0.1);
+  addEscapee('pearl', 'brands', -1.52, -1.3, 0.9, 0.6, 0.08);
+  addEscapee('appleseller', 'stores', 1.5, -0.55, 0.55, 0.6, -0.1);
 
   /* ── layout ── */
   const hint = root.querySelector<HTMLElement>('.hero__hint');

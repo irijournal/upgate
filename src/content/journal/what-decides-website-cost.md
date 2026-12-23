@@ -3,7 +3,7 @@ title: 'What actually decides the cost of a website? An honest guide'
 description: 'The real things that make a business website, online store or web app bigger or smaller — and how to compare studios fairly, without getting lost in price lists.'
 date: 2026-12-10
 tags: ['planning', 'websites']
-art: 'sunflowers'
+art: 'moneylender'
 service: 'website-design-development'
 ---
 

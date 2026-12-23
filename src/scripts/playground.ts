@@ -11,7 +11,7 @@ if (box) init(box);
 function init(box: HTMLElement) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const layer = box.querySelector<HTMLElement>('[data-play-layer]')!;
-  const imgs = Array.from(layer.querySelectorAll<HTMLImageElement>('.play__s'));
+  const imgs = Array.from(layer.querySelectorAll<HTMLElement>('.play__s'));
   if (reduce) { box.classList.add('is-static'); return; }
 
   const { Engine, Bodies, Body, Composite, Constraint } = Matter;
@@ -22,7 +22,7 @@ function init(box: HTMLElement) {
   const small = W < 640;
   const size = small ? 78 : Math.round(Math.min(130, Math.max(92, W / 11)));
 
-  type S = { el: HTMLImageElement; body: Matter.Body; r: number; dropped: boolean };
+  type S = { el: HTMLElement; body: Matter.Body; r: number; dropped: boolean };
   const items: S[] = [];
   let walls: Matter.Body[] = [];
 

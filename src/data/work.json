@@ -14,13 +14,11 @@
         "branding-identity",
         "website-design-development"
       ],
-      "emoji": "teapot",
+      "icon": "teapot",
+      "emoji": "teatable",
       "emojis": [
-        "teapot",
-        "tea",
-        "croissant",
-        "coffee",
-        "sparkles"
+        "teatable",
+        "cafe"
       ],
       "palette": [
         {
@@ -107,13 +105,11 @@
         "ecommerce-online-stores",
         "branding-identity"
       ],
-      "emoji": "amphora",
+      "icon": "amphora",
+      "emoji": "jar",
       "emojis": [
-        "amphora",
-        "potted-plant",
-        "tea",
-        "sparkles",
-        "gift"
+        "jar",
+        "sunflowers"
       ],
       "palette": [
         {
@@ -200,13 +196,11 @@
         "web-apps-saas",
         "ui-ux-app-design"
       ],
-      "emoji": "receipt",
+      "icon": "receipt",
+      "emoji": "moneylender",
       "emojis": [
-        "receipt",
-        "money-wings",
-        "bar-chart",
-        "check",
-        "sparkles"
+        "moneylender",
+        "balance"
       ],
       "palette": [
         {
@@ -292,13 +286,11 @@
       "services": [
         "ai-assistants-automation"
       ],
-      "emoji": "robot",
+      "icon": "robot",
+      "emoji": "parrot",
       "emojis": [
-        "robot",
-        "stethoscope",
-        "calendar",
-        "speech",
-        "check"
+        "parrot",
+        "doctor"
       ],
       "palette": [
         {
@@ -386,13 +378,11 @@
         "ecommerce-online-stores",
         "3d-animated-websites"
       ],
-      "emoji": "dress",
+      "icon": "dress",
+      "emoji": "weaving",
       "emojis": [
-        "dress",
-        "thread",
-        "needle",
-        "yarn",
-        "sparkles"
+        "weaving",
+        "ravivarma"
       ],
       "palette": [
         {
@@ -479,13 +469,11 @@
         "3d-animated-websites",
         "website-design-development"
       ],
-      "emoji": "sneaker",
+      "icon": "running-shoe",
+      "emoji": "shower",
       "emojis": [
-        "sneaker",
-        "rain-cloud",
-        "zap",
-        "medal",
-        "stopwatch"
+        "shower",
+        "steam"
       ],
       "palette": [
         {
@@ -572,13 +560,11 @@
         "ui-ux-app-design",
         "web-apps-saas"
       ],
-      "emoji": "books",
+      "icon": "books",
+      "emoji": "reading",
       "emojis": [
-        "books",
-        "grad-cap",
-        "brain",
-        "fire",
-        "trophy"
+        "reading",
+        "school"
       ],
       "palette": [
         {
@@ -665,13 +651,11 @@
         "branding-identity",
         "ecommerce-online-stores"
       ],
-      "emoji": "potted-plant",
+      "icon": "potted-plant",
+      "emoji": "jungle",
       "emojis": [
-        "potted-plant",
-        "herb",
-        "seedling",
-        "sun",
-        "sparkles"
+        "jungle",
+        "watering"
       ],
       "palette": [
         {
@@ -759,13 +743,11 @@
         "ecommerce-online-stores",
         "3d-animated-websites"
       ],
-      "emoji": "running-shoe",
+      "icon": "sneaker",
+      "emoji": "slippers",
       "emojis": [
-        "running-shoe",
-        "sneaker",
-        "sparkles",
-        "package",
-        "star"
+        "slippers",
+        "dance"
       ],
       "palette": [
         {

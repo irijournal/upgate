@@ -19,6 +19,9 @@ export type Project = {
   place: string;
   year: string;
   services: string[];
+  /** Small icon for the demo’s browser tab: a file in public/emoji. */
+  icon: string;
+  /** Paintings from the Collection (src/data/art.ts) that show what the brand is about. */
   emoji: string;
   emojis: string[];
   palette: { name: string; hex: string }[];

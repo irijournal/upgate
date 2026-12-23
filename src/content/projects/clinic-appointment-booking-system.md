@@ -2,7 +2,7 @@
 order: 1
 title: Clinic appointment booking & reminders
 sector: Healthcare
-sticker: stethoscope
+sticker: doctor
 demo: bookings
 timeline: 6–8 weeks
 summary: Online booking for a multi-doctor clinic, with WhatsApp reminders, a front-desk dashboard and far fewer no-shows.

@@ -2,7 +2,7 @@
 order: 4
 title: Restaurant QR ordering & kitchen display
 sector: Food & hospitality
-sticker: plate
+sticker: boating
 demo: kds
 timeline: 5–7 weeks
 summary: Guests order and pay from a QR code at the table; orders appear on the kitchen screen instantly, and the owner sees what sells.

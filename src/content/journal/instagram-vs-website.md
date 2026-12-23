@@ -4,7 +4,7 @@ seoTitle: "Instagram or Website: What a Small Business Needs"
 description: "Instagram helps people discover you, but you rent it. When a small business needs its own website, what it should do, and how to use the two together."
 date: 2026-12-03
 tags: ['strategy', 'small business']
-art: 'pearl'
+art: 'narcissus'
 service: 'website-design-development'
 ---
 

@@ -2,7 +2,7 @@
 order: 6
 title: "SaaS foundation: teams, billing & dashboard"
 sector: SaaS
-sticker: bar-chart
+sticker: balance
 demo: metrics
 timeline: 10–14 weeks
 summary: "A multi-tenant SaaS foundation: team accounts, roles, subscription and usage billing, and a dashboard customers actually open."

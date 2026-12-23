@@ -1,4 +1,6 @@
 ---
+/** A cut-out of a painting that shows what the text next to it is about. `name` is a key from src/data/art.ts. */
+import { artBy } from '../data/art';
 import { emoji } from '../lib/url';
 interface Props {
   name: string;
@@ -11,13 +13,16 @@ interface Props {
   [key: string]: unknown;
 }
 const { name, size = 72, rotate = -6, outline = true, class: cls = '', alt = '', eager = false, ...rest } = Astro.props;
+const work = artBy(name);
 ---
 
 <img
   src={emoji(name)}
   alt={alt}
-  width="256"
-  height="256"
+  role={alt ? undefined : 'presentation'}
+  title={work && `${work.title}, ${work.artist}, ${work.year}`}
+  width="320"
+  height="320"
   loading={eager ? 'eager' : 'lazy'}
   decoding="async"
   draggable="false"

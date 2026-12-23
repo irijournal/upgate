@@ -20,8 +20,8 @@ const real = ((proof.stats ?? []) as Stat[]).filter((s) => s.value?.trim() && s.
 const stats: Stat[] = real.length
   ? real
   : [
+      { value: String(systems), label: 'backend systems you can open, use and try to break' },
       { value: String(PROJECTS.length), label: 'concept brands designed and built end to end' },
-      { value: String(systems), label: 'backend systems documented, each with a live demo' },
       { value: String(SERVICES.length), label: 'kinds of work we take on, from logos to web apps' },
       { value: String(guides), label: 'free guides in the journal' },
     ];

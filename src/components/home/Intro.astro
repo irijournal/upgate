@@ -1,9 +1,10 @@
 ---
 import H from '../../data/home.json';
 import Sticker from '../Sticker.astro';
-import { ART } from '../../data/art';
+import { SERVICES } from '../../data/services';
 import { art } from '../../lib/url';
-const trail = ART.map((a) => art(a.key, 'm'));
+// the pictures under your cursor stand for our eight services
+const trail = SERVICES.map((s) => art(s.emoji, 'm'));
 ---
 
 <section class="intro section" aria-labelledby="intro-title" data-trail-zone>
@@ -14,23 +15,23 @@ const trail = ART.map((a) => art(a.key, 'm'));
     <span class="eyebrow">{H.intro.eyebrow}</span>
     <h2 id="intro-title" class="intro__text" data-words>
       <Fragment set:html={H.intro.lines[0]} />
-      <Sticker name="palette" size={0} class="inl" rotate={-8} />
+      <Sticker name="studio" size={0} class="inl" rotate={-8} />
       <Fragment set:html={H.intro.lines[1]} />
-      <Sticker name="wave" size={0} class="inl" rotate={10} />
+      <Sticker name="pearl" size={0} class="inl" rotate={10} />
       <Fragment set:html={H.intro.lines[2]} />
-      <Sticker name="star" size={0} class="inl" rotate={8} />
+      <Sticker name="librarian" size={0} class="inl" rotate={8} />
       <Fragment set:html={H.intro.lines[3]} />
-      <Sticker name="rocket" size={0} class="inl" rotate={-14} />
+      <Sticker name="starry" size={0} class="inl" rotate={-14} />
     </h2>
 
     <p class="intro__note hand" aria-hidden="true">psst, move your cursor<br />through this paragraph ↝</p>
 
     <div class="intro__art" aria-hidden="true">
       <span class="intro__arch" data-art={art('pearl', 'm')} data-art-var="--intro-art"></span>
-      <Sticker name="laptop" size={190} rotate={-8} class="intro__a1" data-parallax="22" />
-      <Sticker name="palette" size={120} rotate={14} class="intro__a2" data-parallax="40" />
-      <Sticker name="gem" size={96} rotate={-10} class="intro__a3" data-parallax="60" />
-      <Sticker name="sparkles" size={70} rotate={0} class="intro__a4" data-parallax="80" />
+      <Sticker name="mill" size={190} rotate={-8} class="intro__a1" data-parallax="22" />
+      <Sticker name="librarian" size={120} rotate={14} class="intro__a2" data-parallax="40" />
+      <Sticker name="appleseller" size={96} rotate={-10} class="intro__a3" data-parallax="60" />
+      <Sticker name="street" size={84} rotate={0} class="intro__a4" data-parallax="80" />
     </div>
   </div>
 </section>
