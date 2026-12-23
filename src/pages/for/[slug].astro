@@ -10,7 +10,6 @@ import { INDUSTRIES, type Industry } from '../../data/industries';
 import { SERVICES } from '../../data/services';
 import { PROJECTS } from '../../data/work';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
-import { og } from '../../lib/og';
 import { absolute, url } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -62,7 +61,6 @@ const GUIDES: Record<string, [string, string]> = {
   title={x.seo.title}
   description={x.seo.description}
   path={`for/${x.slug}/`}
-  image={og(`for-${x.slug}`)}
   schema={[ld, faqSchema(x.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Websites for', path: 'for/' }, { name: x.name, path: `for/${x.slug}/` }], Astro.site)]}
 >
   <section class="fi-hero">

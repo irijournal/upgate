@@ -36,7 +36,6 @@ const cw = {
   title={p.seoTitle || `${p.name}: ${p.industry} concept`}
   description={p.seoDescription || p.summary}
   path={`work/${p.slug}/`}
-  image={`work/${p.slug}/cover.webp`}
   schema={[cw, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Selected work', path: 'work/' }, { name: p.name, path: `work/${p.slug}/` }], Astro.site)]}
 >
   <article style={`--b-bg:${p.bg};--b-ink:${p.ink};--b-accent:${p.accent};--b-font:${display}`}>

@@ -1,4 +1,5 @@
 ---
+import { ogFor } from '../lib/og';
 import { SITE } from '../config/site';
 import { absolute, url } from '../lib/url';
 
@@ -14,7 +15,7 @@ interface Props {
   modified?: string;
   locale?: string;
 }
-const { title, description, path, image = 'og/default.png', noindex = false, type = 'website', schema, published, modified, locale = 'en_IN' } = Astro.props;
+const { title, description, path, image = ogFor(Astro.props.path), noindex = false, type = 'website', schema, published, modified, locale = 'en_IN' } = Astro.props;
 // Google cuts titles off at about 60 characters, so the brand is added only when it fits. (Google shows the site name anyway.)
 const withBrand = `${title} | ${SITE.legalName}`;
 const fullTitle = title.includes(SITE.legalName) || withBrand.length > 60 ? title : withBrand;

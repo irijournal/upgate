@@ -23,7 +23,7 @@ export function orgGraph(site?: URL): Json[] {
       '@id': `${home}#studio`,
       name: SITE.name,
       url: home,
-      image: absolute('og/default.png', site),
+      image: absolute('og/home.jpg', site),
       email: SITE.email,
       ...(SITE.phone ? { telephone: SITE.phone } : {}),
       description: SITE.description,

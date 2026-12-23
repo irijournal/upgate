@@ -7,7 +7,6 @@ import Icon from '../../components/Icon.astro';
 import Sticker from '../../components/Sticker.astro';
 import { TOOLS, MORE_TOOLS } from '../../data/tools';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
-import { og } from '../../lib/og';
 import { BASE, url, absolute } from '../../lib/url';
 
 export const getStaticPaths = () => TOOLS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
@@ -30,7 +29,7 @@ const app = {
 };
 ---
 
-<Base title={t.seo.title} description={t.seo.description} path={path} image={og(`tool-${t.slug}`)} schema={[app, faqSchema(t.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free tools', path: 'tools/' }, { name: t.name, path }], Astro.site)]}>
+<Base title={t.seo.title} description={t.seo.description} path={path} schema={[app, faqSchema(t.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free tools', path: 'tools/' }, { name: t.name, path }], Astro.site)]}>
   <PageHero eyebrow="Free tool · no sign-up" title={t.h1} lead={t.lead} crumbs={[{ name: 'Free tools', path: 'tools/' }, { name: t.name, path }]} stickers={[t.emoji]} />
 
   <section class="tl" data-tool={t.slug} data-base={BASE}>

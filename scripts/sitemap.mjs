@@ -57,7 +57,7 @@ export default function sitemap() {
             if (src && alt && !src.startsWith('data:')) images.add(new URL(src, loc).href);
           }
           const og = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
-          if (og && !og.endsWith('/og/default.png')) images.add(og);
+          if (og && !og.endsWith('/og/home.jpg')) images.add(og);
           entries.push({ loc, lastmod: changed(sources(pathname.replace(/\/$/, ''))), images: [...images].slice(0, 20) });
         }
         entries.sort((a, b) => a.loc.length - b.loc.length || a.loc.localeCompare(b.loc));
