@@ -99,6 +99,9 @@ if (root) {
 
     // a quote: hand over to the helper, with the service already picked if one was named
     if (top?.it.id === 'lead' && sI >= sS) return { id: 'lead', text: '', sure: true, chips: svcs.filter((r) => r.s >= sS * 0.6).map((r) => r.it.slug) };
+    // “a website for my school”: the page for that kind of business says more than the general one
+    const biz = ints.find((r) => r.it.id.startsWith('for:'))?.it;
+    if (biz && (!svc || svc.slug === 'website-design-development') && ints.every((r) => r.it.id.startsWith('for:') || GENERIC.has(r.it.id)) && (svc || !(doc && sD >= 8))) return { id: biz.id, text: said(biz, hi), chips: biz.chips || kb.start, sure: true };
     // how long, for a particular service or the project being looked at
     if (top?.it.id === 'time') {
       const s = svc || (sI >= 1 && !sD ? lastSvc : null);
@@ -108,7 +111,8 @@ if (root) {
     // a page of the site that answers this exact question beats a loose keyword
     const firm = top && sI >= 2 && !GENERIC.has(top.it.id);
     if (doc && sD >= 6 && !firm && sD >= (Math.max(sI, sS) + 1) * 2 && (doc.hit / doc.n >= 0.6 || ((!top || GENERIC.has(top.it.id)) && doc.hit >= 2 && doc.hit / qt.length >= 0.66))) return fromDoc(docs, true);
-    if (svc && (sS > sI || (sS === sI && (!top || GENERIC.has(top.it.id))))) {
+    const asked = top && sI >= 2 && COMBINE.has(top.it.id); // “how much for a clinic website”: the question is the price
+    if (svc && !asked && (sS > sI || (sS === sI && (!top || GENERIC.has(top.it.id))))) {
       const chips = [svc.qs[0], 'How long does it take?', 'Get a free quote'].filter(Boolean);
       return { id: svc.id, text: svc.en, chips, sure: true };
     }

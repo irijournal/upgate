@@ -527,7 +527,7 @@
         "score",
         "scores"
       ],
-      "en": "Try the [free website audit](audit/). Paste your link and you’ll see speed, SEO and accessibility scores in about a minute."
+      "en": "Try the [free website audit](audit/): it opens Google’s own speed test for your site and asks eight questions about lost enquiries. Here is [how to read a speed report](journal/website-speed-lighthouse-report-explained/)."
     },
     {
       "id": "plan",

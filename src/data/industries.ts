@@ -4,6 +4,8 @@ import data from './industries.json';
 export interface Industry {
   slug: string;
   name: string;
+  /** Words people type in the chat when they mean this business. */
+  keys: string[];
   /** Shown under a sample that fits this business. */
   ask: string;
   emoji: string;

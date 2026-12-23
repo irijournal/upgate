@@ -160,6 +160,7 @@ content:
         fields:
           - { name: slug, label: Address (small letters and dashes), type: string }
           - { name: name, label: Kind of business, type: string }
+          - { name: keys, label: 'Words people type in the chat for this business', type: string, list: true }
           - { name: ask, label: 'Question shown under matching samples', type: string }
           - { name: emoji, label: 'Painting (a key from the Collection that shows this subject, e.g. doctor)', type: string }
           - name: seo

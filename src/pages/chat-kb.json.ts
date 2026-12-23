@@ -23,6 +23,8 @@ export const GET: APIRoute = async () => {
       const a = FAQS.find((x) => x.q.toLowerCase().includes(f.needle))?.a;
       return a ? [{ id: f.id, label: f.label, keys: f.keys, en: `${a} [More answers](faq/)` }] : [];
     }),
+    // “do you make websites for dentists?” → the page for clinics
+    ...INDUSTRIES.map((x) => ({ id: `for:${x.slug}`, label: `For ${x.name.toLowerCase()}`, keys: x.keys, en: `Yes. ${x.lead} [See the page for ${x.name.toLowerCase()}](for/${x.slug}/)`, chips: ['Show me your work', 'How does pricing work?', 'Get a free quote'] })),
   ];
   const services = SERVICES.map((s) => ({
     id: `svc:${s.slug}`,
@@ -51,10 +53,7 @@ export const GET: APIRoute = async () => {
       l: `projects/${p.id}/`,
       w: p.data.timeline,
     })),
-    ...INDUSTRIES.flatMap((x) => [
-      { t: `Website for ${x.name.toLowerCase()}`, k: x.slug.replace(/-/g, ' '), a: `${x.lead} [See the page for ${x.name.toLowerCase()}](for/${x.slug}/)`, l: `for/${x.slug}/` },
-      ...x.faqs.map((f) => ({ t: f.q, k: x.name, a: `${f.a} [More for ${x.name.toLowerCase()}](for/${x.slug}/)`, l: `for/${x.slug}/` })),
-    ]),
+    ...INDUSTRIES.flatMap((x) => x.faqs.map((f) => ({ t: f.q, k: x.name, a: `${f.a} [More for ${x.name.toLowerCase()}](for/${x.slug}/)`, l: `for/${x.slug}/` }))),
     ...TOOLS.map((t) => ({ t: t.seo.title.split(':')[0], k: `${t.name} free tool`, a: `${t.short} It’s free: [open the tool](tools/${t.slug}/)`, l: `tools/${t.slug}/` })),
     ...posts.map((p) => ({ t: p.data.title, k: p.data.tags.join(' '), a: `We wrote about this: [${p.data.title}](journal/${p.id}/). ${p.data.description}`, l: `journal/${p.id}/` })),
   ];

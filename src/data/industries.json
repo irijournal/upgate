@@ -3,6 +3,19 @@
     {
       "slug": "clinics",
       "name": "Clinics & doctors",
+      "keys": [
+        "clinic",
+        "clinics",
+        "dentist",
+        "dentists",
+        "dental",
+        "doctor",
+        "doctors",
+        "hospital",
+        "physiotherapy",
+        "skin clinic",
+        "ayurveda"
+      ],
       "ask": "Running a clinic?",
       "emoji": "doctor",
       "seo": {
@@ -98,6 +111,17 @@
     {
       "slug": "restaurants",
       "name": "Cafés & restaurants",
+      "keys": [
+        "restaurant",
+        "restaurants",
+        "cafe",
+        "cafes",
+        "bakery",
+        "cloud kitchen",
+        "dhaba",
+        "tiffin",
+        "sweet shop"
+      ],
       "ask": "Running a café or a restaurant?",
       "emoji": "cafe",
       "seo": {
@@ -193,6 +217,16 @@
     {
       "slug": "schools",
       "name": "Schools",
+      "keys": [
+        "school",
+        "schools",
+        "cbse",
+        "icse",
+        "playschool",
+        "preschool",
+        "kindergarten",
+        "college"
+      ],
       "ask": "Running a school?",
       "emoji": "school",
       "seo": {
@@ -290,6 +324,16 @@
     {
       "slug": "coaching",
       "name": "Coaching institutes",
+      "keys": [
+        "coaching",
+        "coaching institute",
+        "tuition",
+        "tutor",
+        "neet",
+        "jee",
+        "academy",
+        "classes"
+      ],
       "ask": "Running a coaching centre?",
       "emoji": "orrery",
       "seo": {
@@ -386,6 +430,15 @@
     {
       "slug": "real-estate",
       "name": "Real estate",
+      "keys": [
+        "real estate",
+        "property",
+        "builder",
+        "builders",
+        "broker",
+        "flats",
+        "plots"
+      ],
       "ask": "Selling homes or plots?",
       "emoji": "yellowhouse",
       "seo": {
@@ -481,6 +534,17 @@
     {
       "slug": "fashion",
       "name": "Boutiques & fashion brands",
+      "keys": [
+        "boutique",
+        "boutiques",
+        "fashion",
+        "clothing",
+        "saree",
+        "sarees",
+        "kurta",
+        "jewellery",
+        "jewelry"
+      ],
       "ask": "Running a clothing or footwear brand?",
       "emoji": "millinery",
       "seo": {
@@ -578,6 +642,16 @@
     {
       "slug": "hotels",
       "name": "Hotels & homestays",
+      "keys": [
+        "hotel",
+        "hotels",
+        "homestay",
+        "homestays",
+        "resort",
+        "villa",
+        "guest house",
+        "airbnb"
+      ],
       "ask": "Running a hotel or a homestay?",
       "emoji": "bedroom",
       "seo": {
@@ -674,6 +748,15 @@
     {
       "slug": "ca-law-firms",
       "name": "CA & law firms",
+      "keys": [
+        "chartered accountant",
+        "ca firm",
+        "accountant",
+        "lawyer",
+        "lawyers",
+        "advocate",
+        "law firm"
+      ],
       "ask": "Running a CA or law firm?",
       "emoji": "ledger",
       "seo": {
@@ -768,6 +851,16 @@
     {
       "slug": "gyms-salons",
       "name": "Gyms, salons & studios",
+      "keys": [
+        "gym",
+        "gyms",
+        "salon",
+        "salons",
+        "parlour",
+        "spa",
+        "yoga",
+        "fitness studio"
+      ],
       "ask": "Running a gym, a salon or a studio?",
       "emoji": "dance",
       "seo": {
@@ -864,6 +957,17 @@
     {
       "slug": "manufacturers",
       "name": "Manufacturers & exporters",
+      "keys": [
+        "factory",
+        "manufacturer",
+        "manufacturers",
+        "exporter",
+        "exporters",
+        "wholesale",
+        "wholesaler",
+        "supplier",
+        "industrial"
+      ],
       "ask": "Making or exporting something?",
       "emoji": "forge",
       "seo": {
