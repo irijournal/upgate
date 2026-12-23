@@ -49,6 +49,6 @@ Google cuts long titles with three dots, somewhere near 60 characters. An "M" ta
 
 ## Which titles to fix first
 
-Open Search Console, Performance, and sort pages by impressions. Look for pages with many impressions and few clicks. People saw you and passed by, so those titles pay off fastest. Change ten, note the date, and compare the click rate after four weeks. Our Search Console routine shows where to click.
+Open Search Console, Performance, and sort pages by impressions. Look for pages with many impressions and few clicks. People saw you and passed by, so those titles pay off fastest. Change ten, note the date, and compare the click rate after four weeks. Our [Search Console routine](/journal/google-search-console-guide/) shows where to click.
 
 Google writes about how it builds the line itself in its [title link guide](https://developers.google.com/search/docs/appearance/title-link).

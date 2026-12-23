@@ -35,7 +35,7 @@ Not fifteen. Start with these, get them right, and add the rest when a customer 
 - **FAQ.** Write down the last ten questions you answered on WhatsApp. That is the page.
 - **Thank-you page.** After the form, tell them when you will reply. It also lets you count enquiries.
 - **404 page.** Give lost people a search box or three good links.
-- **Shipping, returns, grievance officer.** If you sell online in India these are not optional.
+- **Shipping, returns, grievance officer.** If you sell online in India these are [not optional](/journal/ecommerce-rules-india/).
 
 ## Pages you can skip
 
