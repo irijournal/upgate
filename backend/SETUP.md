@@ -1,4 +1,14 @@
-# Connect the website to upgate.in@gmail.com (≈10 minutes)
+# Connect the website to upgate.in@gmail.com
+
+## The quick way: one click (already built in)
+Until the script below is set up, a free service called FormSubmit emails every enquiry to upgate.in@gmail.com.
+It needs one click, and again if the site ever moves to a new address:
+- [ ] In the upgate.in@gmail.com inbox search `in:anywhere formsubmit` (this looks in Spam too).
+- [ ] Open any mail with an **Activate Form** button and press it. If it is in Spam, press **Not spam** first.
+
+Enquiries sent before the click are kept by FormSubmit and arrive after it. The service is slow on some days, so the form waits a minute and offers Gmail or the visitor's mail app meanwhile. For something faster that also keeps every enquiry in a sheet, use the script below.
+
+# The full way: our own script (≈10 minutes)
 
 One step at a time. Tick each box. Breaks are allowed. ☕
 

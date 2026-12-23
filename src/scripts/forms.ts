@@ -123,12 +123,14 @@ function mailto(form: HTMLFormElement, type: string, data: Data) {
 }
 
 /** The mail service did not take the message: three ways to send the same text by hand, so nobody has to type it again. */
-function byHand(status: HTMLElement, link: string) {
+function byHand(status: HTMLElement, link: string, stillTrying = false) {
   const q = new URLSearchParams(link.slice(link.indexOf('?') + 1));
   const subject = q.get('subject') || '';
   const body = q.get('body') || '';
   const text = document.createElement('span');
-  text.textContent = 'Almost there. Our mail service isn’t answering, but your message is safe and filled in. Send it yourself with one tap: ';
+  text.textContent = stillTrying
+    ? 'Our mail service is slow right now and hasn’t confirmed your message yet. We’re still trying, so keep this page open. Or send it yourself with one tap: '
+    : 'Almost there. Our mail service isn’t answering, but your message is safe and filled in. Send it yourself with one tap: ';
   const way = (label: string, href: string, blank = false) => {
     const a = document.createElement('a');
     a.className = 'link-u';
@@ -157,7 +159,10 @@ const SHOW: [string, string][] = [
   ['name', 'Name'], ['phone', 'Phone'], ['email', 'email'], ['about', 'Asking about'], ['services', 'Services'], ['message', 'Message'], ['url', 'Website'], ['budget', 'Budget'], ['goal', 'Goal'], ['timeline', 'Timing'], ['plan', 'Brief'],
   ['audit_scores', 'Audit scores'], ['page', 'Sent from page'], ['landing', 'First page they saw'], ['referrer', 'Came from'], ['utm_source', 'Campaign source'], ['utm_campaign', 'Campaign'], ['journey', 'Pages they read'], ['device', 'Device'],
 ];
-/** FormSubmit answers {"success":"true"} once the form is activated, and {"success":"false"} before that. */
+/**
+ * FormSubmit answers {"success":"true"} once the form is activated, and {"success":"false"} before that.
+ * On a bad day it takes 40 seconds, so we wait a full minute and the visitor is told what is going on meanwhile.
+ */
 async function relay(p: Data): Promise<Sent> {
   // the same kind of reference the Apps Script backend gives: UPG-261223-7K2M
   const id = `UPG-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
@@ -171,9 +176,17 @@ async function relay(p: Data): Promise<Sent> {
   body.Reference = id;
   if (wa) body['Reply on WhatsApp'] = `https://wa.me/${wa.length === 10 ? `91${wa}` : wa.replace(/^0+/, '')}`;
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 12000);
+  const timer = setTimeout(() => ctrl.abort(), 60000);
+  // a plain form post: the browser need not ask for permission first (that question alone once took 10 seconds)
+  const text = new URLSearchParams(body).toString();
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal });
+    const res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', Accept: 'application/json' },
+      body: text,
+      keepalive: text.length < 60000, // still delivered when the visitor leaves the page meanwhile (browsers allow this up to 64 KB)
+      signal: ctrl.signal,
+    });
     const json = await res.json().catch(() => null);
     return String(json?.success) === 'true' ? { ok: true, id } : { ok: false, error: 'relay-not-ready' };
   } catch {
@@ -341,7 +354,14 @@ function init(form: HTMLFormElement) {
     delete payload.hp_extra;
     if (submit) { submit.disabled = true; submit.classList.add('is-busy'); }
     if (status) status.textContent = 'Sending…';
+    const link = mailto(form, type, data);
+    let offered = false;
+    const wait = [
+      window.setTimeout(() => { if (status) status.textContent = 'Still sending. The mail service is a little slow right now, please keep this page open…'; }, 5000),
+      window.setTimeout(() => { if (status) { byHand(status, link, true); offered = true; } }, 14000),
+    ];
     const res = await send(payload);
+    wait.forEach(clearTimeout);
     if (res.ok) {
       track('generate_lead', { form_type: type });
       try { sessionStorage.removeItem(draftKey(form)); } catch { /* ignore */ }
@@ -356,11 +376,11 @@ function init(form: HTMLFormElement) {
       return;
     }
     // fallback: the message is ready to go by hand, so no lead is ever lost
-    const link = mailto(form, type, data);
     track('lead_fallback', { form_type: type, reason: res.error });
     if (status) byHand(status, link);
     if (submit) { submit.disabled = false; submit.classList.remove('is-busy'); }
-    if (window.matchMedia('(pointer: coarse)').matches || !status) window.location.href = link; // phones have a mail app; many computers don’t
+    // phones have a mail app, many computers don’t; and nothing jumps open once the choice is already on screen
+    if (!status || (!offered && window.matchMedia('(pointer: coarse)').matches)) window.location.href = link;
   });
 }
 
