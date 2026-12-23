@@ -6,7 +6,7 @@
  * • adds attribution (UTM, referrer, landing page, journey) for the CRM sheet
  * • spam: honeypot + time-to-complete are sent to the backend, which files suspects in a Spam tab (nothing is silently dropped)
  * • posts JSON to SITE.formsEndpoint (Google Apps Script), or to FormSubmit while there is none (SITE.emailRelay)
- * • if neither answers, the visitor's email app opens with everything filled in, so no lead is lost
+ * • if neither answers, the visitor can send the same text by Gmail, email app or copy, so no lead is lost
  */
 import { gsap } from 'gsap';
 import { SITE } from '../config/site';
@@ -120,6 +120,35 @@ function mailto(form: HTMLFormElement, type: string, data: Data) {
     .map(([k, v]) => `${labelOf(form, k)}: ${v}`);
   const subject = `${TYPE_LABEL[type] || 'Website enquiry'}${data.name ? ` — ${data.name}` : ''}`;
   return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n') + '\n\n(sent from upgate website)')}`;
+}
+
+/** The mail service did not take the message: three ways to send the same text by hand, so nobody has to type it again. */
+function byHand(status: HTMLElement, link: string) {
+  const q = new URLSearchParams(link.slice(link.indexOf('?') + 1));
+  const subject = q.get('subject') || '';
+  const body = q.get('body') || '';
+  const text = document.createElement('span');
+  text.textContent = 'Almost there. Our mail service isn’t answering, but your message is safe and filled in. Send it yourself with one tap: ';
+  const way = (label: string, href: string, blank = false) => {
+    const a = document.createElement('a');
+    a.className = 'link-u';
+    a.href = href;
+    a.textContent = label;
+    if (blank) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  };
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'link-u';
+  copy.textContent = 'Copy the text';
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(`${subject}\n\n${body}`);
+      copy.textContent = `Copied. Send it to ${SITE.email}`;
+    } catch { copy.textContent = `Please write to ${SITE.email}`; }
+  });
+  status.replaceChildren(text, way('Open Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=${SITE.email}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, true), ' · ', way('Open my email app', link), ' · ', copy);
+  status.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
 }
 
 type Sent = { ok: boolean; id?: string; error?: string };
@@ -326,21 +355,12 @@ function init(form: HTMLFormElement) {
       location.href = url(`thank-you/?n=${encodeURIComponent(first)}&ref=${encodeURIComponent(res.id || '')}&t=${type}`);
       return;
     }
-    // fallback: open the visitor's email app with everything pre-filled, so no lead is ever lost
+    // fallback: the message is ready to go by hand, so no lead is ever lost
     const link = mailto(form, type, data);
     track('lead_fallback', { form_type: type, reason: res.error });
-    if (status) {
-      status.innerHTML = '';
-      const p = document.createElement('span');
-      p.textContent = 'Almost there. Your email app will open with everything filled in, just press send. ';
-      const a = document.createElement('a');
-      a.href = link;
-      a.className = 'link-u';
-      a.textContent = 'Open email again';
-      status.append(p, a);
-    }
+    if (status) byHand(status, link);
     if (submit) { submit.disabled = false; submit.classList.remove('is-busy'); }
-    window.location.href = link;
+    if (window.matchMedia('(pointer: coarse)').matches || !status) window.location.href = link; // phones have a mail app; many computers don’t
   });
 }
 
