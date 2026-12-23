@@ -48,6 +48,10 @@ fetch('/api/slots?day=2027-01-04')
 
 If the API is down, the page still stands and shows the phone number. Our [clinic booking demo](/projects/clinic-appointment-booking-system/) is built like this.
 
+## The bill
+
+A static site can sit on a free or very cheap plan for years. A dynamic one needs a server, a database, backups and a person who updates them. That person is the expensive part, and the part people forget to plan for.
+
 ## But how do I edit a static site?
 
 With an editor, as you would anywhere. You change the text in a form, press save, and the site prints itself again in about a minute. The people reading it never notice.

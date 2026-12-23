@@ -40,6 +40,6 @@ The third row matters most. If a competitor owns the .com, some of your customer
 4. **Renewal price.** The first year is often cheap. Look at year two.
 5. **Whose name is on it.** The registrant must be you or your company, never the person building the site. We wrote a [list of the logins to keep](/journal/who-owns-your-website/).
 
-Then switch on auto-renew and put two email addresses on the account. Losing a domain through an expired card is more common than losing it to a hacker, and [getting it back](/journal/domain-expired/) is slow.
+Then switch on auto-renew and put two email addresses on the account. Losing a domain through an expired card is more common than losing it to a hacker, and getting it back is slow.
 
 Stuck between two names? Send both to three customers and ask them to type what they heard on a call. The one they spell right is your domain.

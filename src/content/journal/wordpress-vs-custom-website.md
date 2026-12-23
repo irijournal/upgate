@@ -39,7 +39,7 @@ Mostly *page*? Any tool will do, so choose the one you will enjoy editing. Three
 - Turn on automatic updates for minor versions.
 - Use a light theme and leave the page builder out if you can.
 - Put a login limit and two-step login on `/wp-admin`.
-- Keep a [backup you have actually restored once](/journal/website-backup-321/).
+- Keep a backup you have actually restored once.
 
 ## If you choose custom
 
