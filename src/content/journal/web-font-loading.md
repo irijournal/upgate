@@ -63,4 +63,4 @@ It is the one already on the phone. `font-family: system-ui, sans-serif` costs n
 
 ## Check
 
-Open the Network tab, choose Font, reload. More than three files or 150 KB in total? Start again at step one. Choosing the pair itself is another matter, especially with Hindi and English together.
+Open the Network tab, choose Font, reload. More than three files or 150 KB in total? Start again at step one. Choosing the pair itself is another matter, especially with [Hindi and English together](/journal/hindi-english-fonts/).

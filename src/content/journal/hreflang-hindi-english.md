@@ -58,4 +58,4 @@ Machine translation is a fair first draft. Then give it to somebody who speaks t
 
 Translate the title, the description and the alt text as well. They are the part people see on Google.
 
-Then choose a font that has both scripts at the same visual size. We wrote about pairing Hindi and English fonts. Google's [own page on hreflang](https://developers.google.com/search/docs/specialty/international/localized-versions) covers the rarer cases.
+Then choose a font that has both scripts at the same visual size. We wrote about [pairing Hindi and English fonts](/journal/hindi-english-fonts/). Google's [own page on hreflang](https://developers.google.com/search/docs/specialty/international/localized-versions) covers the rarer cases.

@@ -63,6 +63,6 @@ Namaste! Abhi dukaan band hai. Subah 10 baje jawab denge. Tab tak catalogue dekh
 
 ## Kab ye app kam padta hai?
 
-Jab din ke sau se zyada message hon, ya chaar-paanch log ek saath jawab dein, ya order apne aap software mein jaana chahiye. Tab app aur API ka farak padhiye.
+Jab din ke sau se zyada message hon, ya chaar-paanch log ek saath jawab dein, ya order apne aap software mein jaana chahiye. Tab [app aur API ka farak](/journal/whatsapp-app-vs-api/) padhiye.
 
 Website, poster aur Instagram ke liye [free WhatsApp link](/tools/whatsapp-link-generator/) bana lijiye, jisme pehla message pehle se likha ho. Grahak ko sirf bhejna hai.
