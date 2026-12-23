@@ -1,4 +1,5 @@
 ---
+import SecureOnly from '../components/SecureOnly.astro';
 import '@fontsource-variable/familjen-grotesk/wght.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
@@ -39,6 +40,7 @@ const mobileCta = !noindex && !/^(contact|thank-you|plan|audit)\//.test(path);
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    <SecureOnly />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f5f2fa" />
     <meta name="format-detection" content="telephone=no" />

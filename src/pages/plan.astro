@@ -1,4 +1,5 @@
 ---
+import { formAction } from '../lib/form';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -52,7 +53,7 @@ const demos = PROJECTS.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagl
           <legend class="pl__q"><span class="idx">05</span> Timing</legend>
           <div class="chips">{TIMINGS.map((t, i) => <label class="choice"><input type="radio" name="p_time" value={t} checked={i === 0} /><span>{t}</span></label>)}</div>
         </fieldset>
-        <form class="pl__block pl__send" id="send" data-form="plan" action={`mailto:${SITE.email}`} method="post" enctype="text/plain">
+        <form class="pl__block pl__send" id="send" data-form="plan" action={formAction} method="post">
           <h2 class="pl__q"><span class="idx">06</span> Where do we reply?</h2>
           <div class="hp" aria-hidden="true"><input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></div>
           <input type="hidden" name="plan" data-label="Brief" />

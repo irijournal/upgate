@@ -1,4 +1,5 @@
 ---
+import { formAction } from '../lib/form';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { SERVICES } from '../data/services';
@@ -21,7 +22,7 @@ import { art } from '../lib/url';
         <h1 class="h1 ct__title" data-split>Something interesting <span class="serif">on your mind?</span></h1>
         <p class="lead">Your name, a number or an email, and what you need. The first step is a free demo call, and nothing starts until you say yes.</p>
 
-        <form class="ct-form" data-form="enquiry" action={SITE.formsEndpoint || `mailto:${SITE.email}`} method="post" enctype={SITE.formsEndpoint ? undefined : 'text/plain'}>
+        <form class="ct-form" data-form="enquiry" action={formAction} method="post">
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></label></div>
           <div class="grid2">
             <div class="field"><label for="f-name">Your name</label><input id="f-name" class="input" name="name" required autocomplete="name" data-label="Name" /></div>

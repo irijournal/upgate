@@ -1,4 +1,5 @@
 ---
+import { formAction } from '../lib/form';
 /**
  * The two-box enquiry form: a name, and a phone number or an email. `about` tells us in the enquiry which page it came from.
  * look="card" is the paper card in page heroes, look="strip" is the one-line version on dark backgrounds.
@@ -17,7 +18,7 @@ const { about, look = 'card', title, ask = 'What do you need?', example = 'A web
 const id = `ql-${look}`;
 ---
 
-<form class:list={['ql', `ql--${look}`]} data-form="enquiry" action={`mailto:${SITE.email}`} method="post" enctype="text/plain" id={look === 'card' ? 'enquiry' : undefined}>
+<form class:list={['ql', `ql--${look}`]} data-form="enquiry" action={formAction} method="post" id={look === 'card' ? 'enquiry' : undefined}>
   {title && <p class="ql__title" set:html={title} />}
   <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></label></div>
   <div class="field"><label for={`${id}-n`}>Your name</label><input id={`${id}-n`} class="input" name="name" required autocomplete="name" data-label="Name" /></div>

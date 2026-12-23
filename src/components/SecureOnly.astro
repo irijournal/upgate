@@ -1,0 +1,10 @@
+---
+/**
+ * Someone who arrives on http is moved to https. GitHub’s “Enforce HTTPS” does the same on the server;
+ * this covers the days when that switch is off. Only on the real domain, so previews keep working.
+ */
+const s = Astro.site;
+const host = s?.protocol === 'https:' && !/localhost|^127\.|github\.io$/.test(s.hostname) ? s.hostname : '';
+---
+
+{host && <script is:inline set:html={`if(location.protocol==='http:'&&location.hostname==='${host}')location.replace('https:'+location.href.slice(5))`} />}

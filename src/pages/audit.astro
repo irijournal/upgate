@@ -1,4 +1,5 @@
 ---
+import { formAction } from '../lib/form';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -72,7 +73,7 @@ const goals = ['More enquiries', 'More sales', 'Faster site', 'Better Google ran
         <h2 class="h2">Robots measure. <span class="serif">People notice.</span></h2>
         <p class="lead">Want us to take a look? We’ll record a short video of your site: what works, what is costing you enquiries, and three fixes in order. Free, no obligation, within two working days.</p>
       </div>
-      <form class="au-human__form" data-form="audit" data-success="inline" data-success-text="Thank you! We’ll send your video review within two working days." action={`mailto:${SITE.email}`} method="post" enctype="text/plain">
+      <form class="au-human__form" data-form="audit" data-success="inline" data-success-text="Thank you! We’ll send your video review within two working days." action={formAction} method="post">
         <div class="hp" aria-hidden="true"><input type="text" name="hp_extra" tabindex="-1" autocomplete="off" /></div>
         <input type="hidden" name="audit_scores" data-label="Audit" />
         <div class="field"><label for="ah-url">Website</label><input id="ah-url" class="input" name="url" required inputmode="url" data-label="Website" placeholder="yourbusiness.com" /></div>
