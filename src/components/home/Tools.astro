@@ -5,6 +5,7 @@ import Sticker from '../Sticker.astro';
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
 import { url } from '../../lib/url';
+import { TOOLS } from '../../data/tools';
 ---
 
 <section class="tools section--tight" aria-label="Free tools">
@@ -28,11 +29,18 @@ import { url } from '../../lib/url';
       <p class="tool__text">Five quick questions turn into a clear brief and the demos we’d show you. Send it to us, or copy it and send it to anyone.</p>
       <Button href="plan/" variant="white" cursor="plan">Try the planner</Button>
     </div>
+    <ul class="tools__more" role="list" data-reveal>
+      {TOOLS.map((t) => <li><a href={url(`tools/${t.slug}/`)}><Sticker name={t.emoji} size={54} rotate={-4} /><span>{t.name}</span><Icon name="arrow-up-right" size={18} /></a></li>)}
+    </ul>
   </div>
 </section>
 
 <style>
   .tools__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .tools__more { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .tools__more a { display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px; border-radius: 20px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); font-weight: 600; transition: transform 0.4s var(--ease-out, ease); }
+  .tools__more a:hover { transform: translateY(-3px); }
+  .tools__more a > :global(svg) { margin-left: auto; color: var(--p); }
   .tool { position: relative; display: grid; align-content: start; gap: 16px; padding: clamp(28px, 3.4vw, 48px); border-radius: 34px; overflow: hidden; }
   .tool--audit { background: var(--p-light); color: var(--ink); }
   .tool--est { background: var(--ink); color: var(--p-xlight); }
@@ -44,6 +52,6 @@ import { url } from '../../lib/url';
   .tool__row { display: flex; gap: 10px; margin-top: 6px; }
   .tool__row .input { border-color: transparent; }
   .tool > :global(.btn) { justify-self: start; margin-top: 6px; }
-  @media (max-width: 900px) { .tools__grid { grid-template-columns: 1fr; } }
-  @media (max-width: 480px) { .tool__row { flex-direction: column; } .tool__row .btn { justify-content: space-between; } }
+  @media (max-width: 900px) { .tools__grid { grid-template-columns: 1fr; } .tools__more { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .tools__more { grid-template-columns: 1fr; } .tool__row { flex-direction: column; } .tool__row .btn { justify-content: space-between; } }
 </style>

@@ -1,0 +1,280 @@
+{
+  "items": [
+    {
+      "slug": "whatsapp-link-generator",
+      "name": "WhatsApp link & QR",
+      "emoji": "parrot",
+      "short": "A link and a QR code that open a chat with you, with the first message already typed.",
+      "seo": {
+        "title": "WhatsApp Link Generator with QR Code: Free, No Sign-up",
+        "description": "Make a wa.me link with a ready message, and a QR poster for your counter or card. Works for WhatsApp and WhatsApp Business. Free, nothing saved."
+      },
+      "h1": "WhatsApp link <span class=\"serif\">generator</span>",
+      "lead": "Type your number and the first message. You get a short link and a QR code that open a chat with you, so nobody has to save your number first.",
+      "steps": [
+        {
+          "title": "Type your number",
+          "text": "Indian numbers work without a code. For any other country, start with + and the country code."
+        },
+        {
+          "title": "Write the first message",
+          "text": "The customer sees it already typed and only presses send. “Hi, is the blue kurta still available?” tells you more than an empty chat."
+        },
+        {
+          "title": "Put it where people look",
+          "text": "Instagram bio, Google profile, visiting card, shop counter, or the invoice you send every week."
+        }
+      ],
+      "notes": [
+        {
+          "title": "The link is WhatsApp’s own",
+          "text": "It starts with wa.me, so it does not expire and nobody sits in between.",
+          "label": "",
+          "url": ""
+        },
+        {
+          "title": "Use a number somebody answers",
+          "text": "A link that brings twenty chats and no replies does more harm than no link.",
+          "label": "",
+          "url": ""
+        },
+        {
+          "title": "Make one for each place",
+          "text": "“I found you on Instagram” in one, “I saw your card” in another. Soon you know what brings people.",
+          "label": "",
+          "url": ""
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is it free?",
+          "a": "Yes. No sign-up and no limit. The link keeps working because it belongs to WhatsApp, not to us."
+        },
+        {
+          "q": "Does it work with WhatsApp Business?",
+          "a": "Yes. The same link opens a chat with a normal or a business account."
+        },
+        {
+          "q": "Do you save my number?",
+          "a": "No. The link and the QR code are made on your own phone or computer. Nothing is sent to us."
+        },
+        {
+          "q": "Can I change the message later?",
+          "a": "Make a new link with the new message. A printed QR code always opens the message it was made with, so test it before you print a hundred cards."
+        }
+      ],
+      "next": {
+        "ask": "Answering the same questions on WhatsApp all day?",
+        "label": "See how an assistant helps",
+        "href": "services/ai-assistants-automation/"
+      }
+    },
+    {
+      "slug": "upi-qr-code-generator",
+      "name": "UPI QR code",
+      "emoji": "moneylender",
+      "short": "A payment QR and a small poster for your counter, made from your UPI ID.",
+      "seo": {
+        "title": "UPI QR Code Generator: Free Printable Poster, No Sign-up",
+        "description": "Type your UPI ID and get a QR code and an A6 counter poster that UPI apps can read. Fixed amount if you like. Free, and nothing you type is saved."
+      },
+      "h1": "UPI QR code <span class=\"serif\">generator</span>",
+      "lead": "Type your UPI ID and name. You get a QR code and a small poster for your counter. Leave the amount empty and the customer types it, or fix it for a fee or a ticket.",
+      "steps": [
+        {
+          "title": "Type your UPI ID",
+          "text": "It looks like name@bank. You will find it in your UPI app, under your profile."
+        },
+        {
+          "title": "Fix the amount, or leave it empty",
+          "text": "Empty is best for a shop counter. A fixed amount suits a class fee, a donation or an event ticket."
+        },
+        {
+          "title": "Send yourself ₹1 first",
+          "text": "Scan the code from another phone and check the name that appears. Then print it."
+        }
+      ],
+      "notes": [
+        {
+          "title": "You never need a PIN to receive money",
+          "text": "A PIN only sends money out. If a “customer” asks you to scan something or enter your PIN to get paid, stop. It is a scam.",
+          "label": "",
+          "url": ""
+        },
+        {
+          "title": "Look at your sticker now and then",
+          "text": "Someone can paste another code over yours. Scan it yourself once a week and read the name.",
+          "label": "",
+          "url": ""
+        },
+        {
+          "title": "Fine for a counter, not for a website",
+          "text": "A plain UPI code cannot tell your website that the money arrived. For online orders you want a payment gateway, so each order is marked paid by itself.",
+          "label": "",
+          "url": ""
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is it safe to share my UPI ID?",
+          "a": "People can send money to it, and that is all they can do. Nobody can take money out without your PIN. If your ID contains your phone number and you want to keep that private, make another ID in your UPI app."
+        },
+        {
+          "q": "Do you see or save my UPI ID?",
+          "a": "No. The code is made inside your browser. Nothing you type here is sent to us."
+        },
+        {
+          "q": "Which apps can read it?",
+          "a": "It uses the standard UPI payment link, so apps such as Google Pay, PhonePe, Paytm and BHIM can read it. Test it with the apps your customers use."
+        },
+        {
+          "q": "Can people pay with a credit card?",
+          "a": "RuPay credit cards on UPI usually work only with a merchant account. A personal UPI ID may refuse them. Ask your bank or payment app for a merchant code if you need that."
+        }
+      ],
+      "next": {
+        "ask": "Selling online too?",
+        "label": "How we build stores that take UPI",
+        "href": "services/ecommerce-online-stores/"
+      }
+    },
+    {
+      "slug": "google-review-qr-code",
+      "name": "Google review QR",
+      "emoji": "letter",
+      "short": "A counter poster that opens your Google review form in one scan.",
+      "seo": {
+        "title": "Google Review QR Code Generator: Free Printable Poster",
+        "description": "Paste your Google review link and download a poster that opens the review form in one scan. With the rules Google sets for asking. Free, no sign-up."
+      },
+      "h1": "Google review <span class=\"serif\">QR code</span>",
+      "lead": "Make a small poster that opens your Google review form in one scan. Put it at the counter, on the bill or in the parcel.",
+      "steps": [
+        {
+          "title": "Get your review link",
+          "text": "Open your Google Business Profile, choose “Ask for reviews” and copy the link. A Place ID works too."
+        },
+        {
+          "title": "Paste it here",
+          "text": "Add your business name, pick a look and download the poster."
+        },
+        {
+          "title": "Ask at the right moment",
+          "text": "After the meal, after the fitting, when the patient says thank you. “It helps us a lot” is enough."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Ask everyone, not only the happy ones",
+          "text": "Google does not allow asking only satisfied customers, or talking people out of a bad review.",
+          "label": "Google’s rules for reviews",
+          "url": "https://support.google.com/contributionpolicy/answer/7400114"
+        },
+        {
+          "title": "No gifts in return",
+          "text": "No discount, free dessert or lucky draw for a review. Google can remove reviews that were paid for in any way.",
+          "label": "Google’s advice on asking",
+          "url": "https://support.google.com/business/answer/3474122"
+        },
+        {
+          "title": "Answer every review",
+          "text": "Two honest lines are enough. The next customer reads your answer too, above all under a bad review.",
+          "label": "",
+          "url": ""
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Where do I find my Place ID?",
+          "a": "Search for your business in Google’s Place ID Finder. The ID is a long code that often starts with ChIJ. If you have the review link from your Business Profile, you do not need it."
+        },
+        {
+          "q": "Does the customer need a Google account?",
+          "a": "Yes. Google asks them to sign in before they can write a review."
+        },
+        {
+          "q": "Do reviews help me show up in Google Maps?",
+          "a": "Google says that the number of reviews and your rating count towards local results, next to how well you match the search and how far away you are."
+        },
+        {
+          "q": "Do you save my link?",
+          "a": "No. The poster is made on your own device and nothing is sent to us."
+        }
+      ],
+      "next": {
+        "ask": "People find you on Google. Then what?",
+        "label": "See pages made for your business",
+        "href": "for/"
+      }
+    },
+    {
+      "slug": "google-title-preview",
+      "name": "Google title preview",
+      "emoji": "lighthouse",
+      "short": "See how your page title and description look in Google before you publish them.",
+      "seo": {
+        "title": "Google Title & Description Preview: Free Snippet Tool",
+        "description": "See your page title and meta description as Google shows them, on a phone and a computer, with a warning before they get cut. Free, no sign-up."
+      },
+      "h1": "Google title & description <span class=\"serif\">preview</span>",
+      "lead": "Type a title and a description and see how they look in Google, on a phone and on a computer. You get a warning before Google would cut them.",
+      "steps": [
+        {
+          "title": "Write the title like an answer",
+          "text": "Say what the page offers and for whom. “Kids’ Dentist in Indore: Same-Day Visits” beats “Home”."
+        },
+        {
+          "title": "Let the description earn the click",
+          "text": "One clear promise and one reason to believe it. Put it in the first 120 characters, because phones show less."
+        },
+        {
+          "title": "Copy the tags",
+          "text": "Paste them into your site, or into the SEO box in WordPress, Shopify or Wix."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Google can still change it",
+          "text": "It writes its own title when yours is missing, stuffed with keywords or about something else than the page.",
+          "label": "How Google picks titles",
+          "url": "https://developers.google.com/search/docs/appearance/title-link"
+        },
+        {
+          "title": "Width counts, not letters",
+          "text": "A W is wider than an i, so we measure pixels. The limits are close to what Google shows today, not a promise.",
+          "label": "",
+          "url": ""
+        },
+        {
+          "title": "One page, one title",
+          "text": "If ten pages have the same title, Google has to guess which one you meant.",
+          "label": "",
+          "url": ""
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How long should a title be?",
+          "a": "About 50 to 60 characters. Put the important words first, in case the end is cut."
+        },
+        {
+          "q": "How long should a meta description be?",
+          "a": "About 150 characters on a computer and less on a phone. Google often shows a shorter piece."
+        },
+        {
+          "q": "Does the description change my ranking?",
+          "a": "Not directly. It is your advert in the results: a better one brings more clicks from the same place on the page."
+        },
+        {
+          "q": "Why does Google show different text?",
+          "a": "It picks the part of your page that fits the search. A description that answers what people type is used more often."
+        }
+      ],
+      "next": {
+        "ask": "Want to know what else holds your site back?",
+        "label": "Run the free audit",
+        "href": "audit/"
+      }
+    }
+  ]
+}

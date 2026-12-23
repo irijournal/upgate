@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import Sticker from '../../components/Sticker.astro';
+import { TOOLS, MORE_TOOLS } from '../../data/tools';
+import { breadcrumbs } from '../../lib/schema';
+import { og } from '../../lib/og';
+import { url, absolute } from '../../lib/url';
+const all = [...TOOLS.map((t) => ({ name: t.name, short: t.short, emoji: t.emoji, href: `tools/${t.slug}/` })), ...MORE_TOOLS];
+const list = { '@type': 'ItemList', name: 'Free tools for small businesses', itemListElement: all.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: absolute(t.href, Astro.site) })) };
+---
+
+<Base title="Free Tools for Small Business: QR Codes, Links, Audit" description="Six free tools: WhatsApp link and QR, UPI QR poster, Google review QR, Google title preview, website audit and project planner. No sign-up, nothing saved." path="tools/" image={og('tools')} schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free tools', path: 'tools/' }], Astro.site)]}>
+  <PageHero eyebrow="Free tools" title={'Small jobs, <span class="serif">done free.</span>'} lead="The little things a shop, clinic or café needs every week. They run in your browser: no sign-up, and we never see what you type." crumbs={[{ name: 'Free tools', path: 'tools/' }]} stickers={['parrot', 'moneylender', 'letter']} />
+  <section class="section--tight">
+    <div class="wrap"><ul class="ti" role="list">
+      {all.map((t, i) => (
+        <li><a href={url(t.href)}><Sticker name={t.emoji} size={104} rotate={i % 2 ? 6 : -6} /><h2>{t.name}</h2><p>{t.short}</p><b>Open it →</b></a></li>
+      ))}
+    </ul></div>
+  </section>
+  <CtaBig title={'Need more than <span class="serif">a free tool?</span>'} about="Free tools" />
+</Base>
+
+<style>
+  .ti { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ti a { display: grid; gap: 12px; align-content: start; height: 100%; padding: clamp(20px, 2.4vw, 34px); border-radius: 12px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); transition: transform 0.5s var(--ease-out, ease), box-shadow 0.5s; }
+  .ti a:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--line-2), 0 40px 60px -40px rgba(28, 25, 78, 0.55); }
+  .ti h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 2.2vw, 34px); line-height: 1.1; letter-spacing: -0.02em; margin-top: 6px; }
+  .ti p { color: var(--muted-2); }
+  .ti b { color: var(--p2); font-weight: 600; margin-top: 4px; }
+  @media (max-width: 900px) { .ti { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .ti { grid-template-columns: 1fr; } .ti a { grid-template-columns: auto 1fr; column-gap: 18px; } .ti :global(.sticker) { grid-row: 1 / 4; --s: 78px !important; } }
+</style>

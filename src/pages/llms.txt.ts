@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import { SITE } from '../config/site';
 import { SERVICES } from '../data/services';
 import { PROJECTS } from '../data/work';
+import { INDUSTRIES } from '../data/industries';
+import { TOOLS } from '../data/tools';
 import { absolute } from '../lib/url';
 
 /** A plain-text map of the site for AI assistants (llmstxt.org), with links on whatever domain this build is served from. */
@@ -20,6 +22,12 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Technical projects (working sample systems: a real SQL database and job queue run in the page; not client work)',
     ...systems.map((p) => `- [${p.data.title}](${u(`projects/${p.id}/`)}): ${p.data.summary} Typical timeline: ${p.data.timeline}.`),
+    '',
+    '## Pages for one kind of business',
+    ...INDUSTRIES.map((x) => `- [${x.name}](${u(`for/${x.slug}/`)}): ${x.seo.description}`),
+    '',
+    '## Free tools (run in the browser, nothing is stored)',
+    ...TOOLS.map((t) => `- [${t.seo.title.split(':')[0]}](${u(`tools/${t.slug}/`)}): ${t.short}`),
     '',
     '## Concept work (self-initiated projects, clearly labelled, not paying clients)',
     ...PROJECTS.map((p) => `- [${p.name}](${u(`work/${p.slug}/`)}): ${p.summary}`),

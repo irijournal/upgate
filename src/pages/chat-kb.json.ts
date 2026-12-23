@@ -4,6 +4,8 @@ import { SITE } from '../config/site';
 import { SERVICES } from '../data/services';
 import { FAQS } from '../data/faqs';
 import { PROJECTS } from '../data/work';
+import { INDUSTRIES } from '../data/industries';
+import { TOOLS } from '../data/tools';
 import { INTENTS, FAQ_INTENTS, SERVICE_KEYS, SERVICE_CHIPS, START_CHIPS, PAGE_HELLO, HINGLISH } from '../data/chat-kb';
 
 /**
@@ -49,6 +51,11 @@ export const GET: APIRoute = async () => {
       l: `projects/${p.id}/`,
       w: p.data.timeline,
     })),
+    ...INDUSTRIES.flatMap((x) => [
+      { t: `Website for ${x.name.toLowerCase()}`, k: x.slug.replace(/-/g, ' '), a: `${x.lead} [See the page for ${x.name.toLowerCase()}](for/${x.slug}/)`, l: `for/${x.slug}/` },
+      ...x.faqs.map((f) => ({ t: f.q, k: x.name, a: `${f.a} [More for ${x.name.toLowerCase()}](for/${x.slug}/)`, l: `for/${x.slug}/` })),
+    ]),
+    ...TOOLS.map((t) => ({ t: t.seo.title.split(':')[0], k: `${t.name} free tool`, a: `${t.short} It’s free: [open the tool](tools/${t.slug}/)`, l: `tools/${t.slug}/` })),
     ...posts.map((p) => ({ t: p.data.title, k: p.data.tags.join(' '), a: `We wrote about this: [${p.data.title}](journal/${p.id}/). ${p.data.description}`, l: `journal/${p.id}/` })),
   ];
 

@@ -4,6 +4,7 @@ import Logo from './Logo.astro';
 import { SITE } from '../config/site';
 import { SERVICES } from '../data/services';
 import { INDUSTRIES } from '../data/industries';
+import { TOOLS } from '../data/tools';
 import { url } from '../lib/url';
 
 const year = new Date().getFullYear();
@@ -44,6 +45,7 @@ const socials = Object.entries(SITE.socials).filter(([, v]) => v);
             <li><a href={url('contact/')}>Start a project</a></li>
             <li><a href={url('plan/')}>Project planner</a></li>
             <li><a href={url('audit/')}>Website audit</a></li>
+            <li><a href={url('tools/')}>Free tools</a></li>
             {SITE.whatsapp && <li><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></li>}
             {socials.map(([k, v]) => <li><a href={v} target="_blank" rel="noopener" class="cap">{k}</a></li>)}
           </ul>
@@ -54,6 +56,10 @@ const socials = Object.entries(SITE.socials).filter(([, v]) => v);
     <div class="ftr__more">
       <p class="ftr__h">Websites for</p>
       <ul role="list">{INDUSTRIES.map((x) => <li><a href={url(`for/${x.slug}/`)}>{x.name}</a></li>)}</ul>
+    </div>
+    <div class="ftr__more">
+      <p class="ftr__h">Free tools</p>
+      <ul role="list">{TOOLS.map((x) => <li><a href={url(`tools/${x.slug}/`)}>{x.name}</a></li>)}</ul>
     </div>
 
     <div class="ftr__mega" aria-hidden="true">

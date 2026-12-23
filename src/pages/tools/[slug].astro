@@ -1,0 +1,211 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import Sticker from '../../components/Sticker.astro';
+import { TOOLS, MORE_TOOLS } from '../../data/tools';
+import { breadcrumbs, faqSchema } from '../../lib/schema';
+import { og } from '../../lib/og';
+import { BASE, url, absolute } from '../../lib/url';
+
+export const getStaticPaths = () => TOOLS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+const { t } = Astro.props;
+const path = `tools/${t.slug}/`;
+const isPreview = t.slug === 'google-title-preview';
+const says = ['Hi! I saw your website and want to know more.', 'Hello, I’d like to book an appointment.', 'Hi, please send me your catalogue.'];
+const looks = [['almond', 'Blossom'], ['starry', 'Starry Night'], ['plain', 'Plain']];
+const others = [...TOOLS.filter((x) => x.slug !== t.slug).map((x) => ({ name: x.name, short: x.short, emoji: x.emoji, href: `tools/${x.slug}/` })), ...MORE_TOOLS].slice(0, 4);
+const app = {
+  '@type': 'WebApplication',
+  name: t.seo.title.split(':')[0],
+  url: absolute(path, Astro.site),
+  description: t.seo.description,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any, in the browser',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'INR' },
+  publisher: { '@id': `${absolute('', Astro.site)}#org` },
+};
+---
+
+<Base title={t.seo.title} description={t.seo.description} path={path} image={og(`tool-${t.slug}`)} schema={[app, faqSchema(t.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free tools', path: 'tools/' }, { name: t.name, path }], Astro.site)]}>
+  <PageHero eyebrow="Free tool · no sign-up" title={t.h1} lead={t.lead} crumbs={[{ name: 'Free tools', path: 'tools/' }, { name: t.name, path }]} stickers={[t.emoji]} />
+
+  <section class="tl" data-tool={t.slug} data-base={BASE}>
+    <div class="wrap tl__grid">
+      <form class="tl__form" novalidate autocomplete="off">
+        {t.slug === 'whatsapp-link-generator' && (
+          <>
+            <div class="field"><label for="t-phone">Your WhatsApp number</label><input id="t-phone" class="input" name="phone" inputmode="tel" placeholder="98765 43210" aria-describedby="t-err" /></div>
+            <div class="field"><label for="t-msg">First message <i>(optional)</i></label><textarea id="t-msg" class="input" name="message" rows="3" maxlength="500" placeholder="What should the customer’s message say?"></textarea></div>
+            <div class="tl__says">{says.map((s) => <button type="button" data-say={s}>{s}</button>)}</div>
+            <div class="field"><label for="t-name">Business name for the poster <i>(optional)</i></label><input id="t-name" class="input" name="name" maxlength="60" /></div>
+          </>
+        )}
+        {t.slug === 'upi-qr-code-generator' && (
+          <>
+            <div class="field"><label for="t-vpa">Your UPI ID</label><input id="t-vpa" class="input" name="vpa" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@bank" aria-describedby="t-err" /></div>
+            <div class="field"><label for="t-name">Name customers will see</label><input id="t-name" class="input" name="name" maxlength="60" /></div>
+            <div class="tl__two">
+              <div class="field"><label for="t-am">Amount in ₹ <i>(optional)</i></label><input id="t-am" class="input" name="amount" inputmode="decimal" /></div>
+              <div class="field"><label for="t-note">Note <i>(optional)</i></label><input id="t-note" class="input" name="note" maxlength="60" /></div>
+            </div>
+          </>
+        )}
+        {t.slug === 'google-review-qr-code' && (
+          <>
+            <div class="field"><label for="t-place">Your Google review link, or Place ID</label><input id="t-place" class="input" name="place" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://g.page/r/…/review" aria-describedby="t-err" /></div>
+            <div class="field"><label for="t-name">Business name for the poster <i>(optional)</i></label><input id="t-name" class="input" name="name" maxlength="60" /></div>
+          </>
+        )}
+        {isPreview ? (
+          <>
+            <div class="field"><label for="t-title">Page title</label><input id="t-title" class="input" name="title" maxlength="160" /></div>
+            <p class="tl__check" data-c-title aria-live="polite"></p>
+            <div class="field"><label for="t-desc">Description</label><textarea id="t-desc" class="input" name="desc" rows="4" maxlength="400"></textarea></div>
+            <p class="tl__check" data-c-desc aria-live="polite"></p>
+            <div class="field"><label for="t-url">Page address <i>(optional)</i></label><input id="t-url" class="input" name="url" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com/kids-dentist" /></div>
+            <button class="btn btn--dark" type="button" data-do="tags"><span>Copy the tags</span><span class="btn__chip"><Icon name="check" size={18} /></span></button>
+          </>
+        ) : (
+          <>
+            <p class="tl__err" id="t-err" data-err aria-live="polite"></p>
+            <div class="tl__link">
+              <p data-out>Your link appears here</p>
+              <div class="tl__row">
+                <button class="btn btn--dark" type="button" data-do="copy" data-needs disabled><span>Copy link</span><span class="btn__chip"><Icon name="check" size={18} /></span></button>
+                {t.slug !== 'upi-qr-code-generator' && <a class="btn btn--ghost" data-open data-needs target="_blank" rel="noopener"><span>Test it</span><span class="btn__chip"><Icon name="arrow-up-right" size={18} /></span></a>}
+              </div>
+            </div>
+            <fieldset class="tl__looks">
+              <legend>Poster</legend>
+              {looks.map(([v, n], i) => <label class="choice"><input type="radio" name="look" value={v} checked={i === 0} /><span>{n}</span></label>)}
+              <label class="tl__credit"><input type="checkbox" name="credit" checked /> <span>Small “made at upgate.in” line</span></label>
+            </fieldset>
+          </>
+        )}
+        <p class="tl__safe"><Icon name="shield-check" size={18} /> Made on your device. We never see what you type.</p>
+      </form>
+
+      {isPreview ? (
+        <div class="gp" aria-label="Preview">
+          {[['p', 'On a phone'], ['d', 'On a computer']].map(([k, n]) => (
+            <figure class={`gp__c gp__c--${k}`}>
+              <figcaption class="museum-label">{n}</figcaption>
+              <div class="gp__r">
+                <div class="gp__site"><b data-g-letter>Y</b><span><i data-g-host></i><small data-g-path></small></span></div>
+                <p class="gp__t" data-g-title={k}></p>
+                <p class="gp__d" data-g-desc={k}></p>
+              </div>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div class="tl__out">
+          <canvas data-poster width="1240" height="1748" role="img" aria-label="Poster with your QR code"></canvas>
+          <div class="tl__row">
+            <button class="btn btn--dark" type="button" data-do="poster" data-needs disabled><span>Download poster</span><span class="btn__chip"><Icon name="arrow-down" size={18} /></span></button>
+            <button class="tl__mini" type="button" data-do="png" data-needs disabled>QR as PNG</button>
+            <button class="tl__mini" type="button" data-do="svg" data-needs disabled>QR as SVG</button>
+          </div>
+          <p class="tl__tip">Postcard size (A6). Print one, scan it with two phones, then print the rest.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2" data-split>Three steps, <span class="serif">two minutes</span></h2>
+      <ol class="tl__steps" role="list">{t.steps.map((s, i) => <li><span class="museum-label">0{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section--tight dark tl__know">
+    <div class="wrap">
+      <h2 class="h2">Good to <span class="serif">know</span></h2>
+      <div class="tl__notes">{t.notes.map((n) => <div><h3>{n.title}</h3><p>{n.text}</p>{n.url && <a class="link-u" href={n.url} target="_blank" rel="noopener">{n.label} ↗</a>}</div>)}</div>
+      <p class="tl__next">{t.next.ask} <a class="link-u" href={url(t.next.href)}>{t.next.label} →</a></p>
+    </div>
+  </section>
+
+  <Faq items={t.faqs} title={'Quick <span class="serif">answers</span>'} />
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h3 tl__mh">More free tools</h2>
+      <ul class="tl__more" role="list">{others.map((o, i) => <li><a href={url(o.href)}><Sticker name={o.emoji} size={62} rotate={i % 2 ? 5 : -5} /><span><b>{o.name}</b><small>{o.short}</small></span></a></li>)}</ul>
+    </div>
+  </section>
+  <CtaBig title={'Need more than <span class="serif">a free tool?</span>'} about={`Free tool: ${t.name}`} />
+</Base>
+
+<script>
+  import '../../scripts/tools';
+</script>
+
+<style>
+  .tl { padding-bottom: clamp(40px, 6vw, 90px); }
+  .tl__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(26px, 5vw, 76px); align-items: start; }
+  .tl__form { display: grid; gap: 16px; padding: clamp(20px, 3vw, 36px); background: var(--white); border-radius: 10px; box-shadow: 0 0 0 1px var(--line-2), 0 40px 60px -40px rgba(28, 25, 78, 0.45); }
+  .tl__form i { font-style: normal; font-weight: 400; color: var(--muted); }
+  .tl__form textarea { resize: vertical; line-height: 1.45; }
+  .tl__two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tl__says { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -4px; }
+  .tl__says button { font: inherit; font-size: 14px; padding: 7px 12px; border: 1px solid var(--line-2); border-radius: 99px; background: none; color: var(--muted-2); cursor: pointer; text-align: left; }
+  .tl__says button:hover { border-color: var(--p); color: var(--p2); }
+  .tl__err { color: #a93c1b; font-size: 15px; min-height: 1.4em; margin: -6px 0; }
+  .tl__link { display: grid; gap: 14px; padding: 16px; border-radius: 8px; background: var(--p-xlight); }
+  .tl__link p { margin: 0; font-family: var(--f-mono); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; color: var(--muted-2); max-height: 6em; overflow: auto; }
+  .tl__link p:global(.is-on) { color: var(--ink); }
+  .tl__row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .tl :global([aria-disabled='true']) { opacity: 0.45; pointer-events: none; }
+  .tl__looks { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tl__looks legend { font-weight: 600; font-size: 15px; margin-bottom: 8px; padding: 0; }
+  .tl__credit { display: flex; gap: 8px; align-items: center; font-size: 15px; color: var(--muted-2); width: 100%; margin-top: 4px; }
+  .tl__credit input { width: 18px; height: 18px; accent-color: var(--p); }
+  .tl__safe { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 15px; color: var(--muted-2); }
+  .tl__out { display: grid; gap: 18px; justify-items: center; position: sticky; top: calc(var(--header-h) + 16px); }
+  .tl__out canvas { width: min(380px, 100%); height: auto; border-radius: 6px; box-shadow: 0 0 0 1px var(--line-2), 0 50px 70px -40px rgba(28, 25, 78, 0.6); rotate: 1.2deg; }
+  .tl__out .tl__row { justify-content: center; }
+  .tl__mini { font: inherit; font-weight: 600; font-size: 15px; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--white); color: var(--ink); cursor: pointer; }
+  .tl__mini:hover { border-color: var(--ink); }
+  .tl__tip { margin: 0; font-size: 15px; color: var(--muted-2); text-align: center; max-width: 34ch; }
+  .tl__check { margin: -8px 0 4px; font-size: 15px; color: var(--muted-2); padding-left: 18px; position: relative; }
+  .tl__check::before { content: ''; position: absolute; left: 0; top: 0.42em; width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); }
+  .tl__check:global([data-ok='true'])::before { background: var(--sage); }
+  .tl__check:global([data-ok='false'])::before { background: var(--coral); }
+  .gp { display: grid; gap: 22px; }
+  .gp__c { margin: 0; display: grid; gap: 10px; }
+  .gp__r { padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-2), 0 30px 50px -36px rgba(28, 25, 78, 0.5); font-family: Arial, sans-serif; overflow: hidden; }
+  .gp__c--p .gp__r { max-width: 390px; }
+  .gp__site { display: flex; gap: 12px; align-items: center; }
+  .gp__site b { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #e9eefb; color: #35468a; font-size: 14px; flex: none; }
+  .gp__site span { display: grid; min-width: 0; }
+  .gp__site i { font-style: normal; font-size: 14px; color: #202124; }
+  .gp__site small { font-size: 12px; color: #4d5156; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gp__t { margin: 10px 0 4px; font-size: 20px; line-height: 1.3; color: #1a0dab; }
+  .gp__d { margin: 0; font-size: 14px; line-height: 1.58; color: #4d5156; }
+  .tl__steps { list-style: none; margin: clamp(24px, 3vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 44px); }
+  .tl__steps li { display: grid; gap: 10px; align-content: start; padding-top: 18px; border-top: 1.5px solid var(--ink); }
+  .tl__steps h3, .tl__notes h3 { font-family: var(--f-sans); font-weight: 700; font-size: 21px; letter-spacing: -0.015em; line-height: 1.25; }
+  .tl__steps p { color: var(--muted-2); }
+  .tl__notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 44px); margin-top: clamp(22px, 3vw, 40px); }
+  .tl__notes > div { display: grid; gap: 10px; align-content: start; justify-items: start; }
+  .tl__notes p { color: #cfcaea; }
+  .tl__next { margin-top: clamp(30px, 4vw, 54px); padding-top: 22px; border-top: 1px solid var(--line-dark); font-size: 19px; }
+  .tl__mh { margin-bottom: 20px; }
+  .tl__more { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tl__more a { display: grid; gap: 12px; height: 100%; padding: 18px; border-radius: 10px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); transition: transform 0.4s var(--ease-out, ease); align-content: start; }
+  .tl__more a:hover { transform: translateY(-4px); }
+  .tl__more span { display: grid; gap: 4px; }
+  .tl__more small { font-size: 15px; line-height: 1.4; color: var(--muted-2); }
+  @media (max-width: 900px) {
+    .tl__grid, .tl__steps, .tl__notes { grid-template-columns: 1fr; }
+    .tl__out { position: static; }
+    .tl__more { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) { .tl__two { grid-template-columns: 1fr; } .tl__more a { padding: 14px; } }
+</style>

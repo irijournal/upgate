@@ -42,6 +42,14 @@
         "Show me your work",
         "Get a free quote"
       ]
+    },
+    {
+      "page": "tools",
+      "hello": "Everything on this page runs in your browser, so try things freely. Stuck? Ask me.",
+      "chips": [
+        "What do you build?",
+        "Get a free quote"
+      ]
     }
   ],
   "intents": [
@@ -184,8 +192,8 @@
         "help with",
         "what can you"
       ],
-      "en": "Websites, online stores, web apps and SaaS, AI assistants, brand identities, UI/UX and 3D or animated sites. We also look after sites once they’re live. [See everything](services/)",
-      "hi": "Websites, online stores, web apps aur SaaS, AI assistants, branding, UI/UX aur 3D/animated sites. Launch ke baad bhi site sambhalte hain. [Sab dekhiye](services/)",
+      "en": "Booking systems, billing, stock and CRM tools, AI assistants, online stores, websites, apps, brands and 3D sites. We also look after them once they’re live. [See everything](services/)",
+      "hi": "Booking systems, billing, stock aur CRM tools, AI assistants, online stores, websites, apps, branding aur 3D sites. Launch ke baad bhi sambhalte hain. [Sab dekhiye](services/)",
       "chips": [
         "Show me your work",
         "How does pricing work?",
@@ -210,8 +218,8 @@
         "kaam dikhao",
         "past projects"
       ],
-      "en": "Have a look at our [concept brands](work/), each with a working demo site, and the [technical projects](projects/) you can click through.",
-      "hi": "Hamare [concept brands](work/) dekhiye, har ek ki demo site chalti hai, aur [technical projects](projects/) bhi click karke dekh sakte hain.",
+      "en": "Start with the seven [backend systems](projects/) you can use and try to break, then the nine [concept brands](work/), each with a working demo site.",
+      "hi": "Pehle hamare saat [backend systems](projects/) chala ke dekhiye, tod ke bhi! Phir nau [concept brands](work/), har ek ki demo site chalti hai.",
       "chips": [
         "Is this a real client?",
         "What do you build?",
@@ -440,7 +448,7 @@
         "billing",
         "portal"
       ],
-      "en": "Yes, the back end too: booking systems, order and stock tools, CRMs, dashboards and billing. Each of our [technical projects](projects/) has a demo you can play with."
+      "en": "Yes, that is a big part of what we do: booking systems, order and stock tools, CRMs, dashboards and billing. Open one of our seven [live systems](projects/) and try to break it. A real database runs inside the page."
     },
     {
       "id": "demo",

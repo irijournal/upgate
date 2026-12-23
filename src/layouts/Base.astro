@@ -100,7 +100,7 @@ const mobileCta = !noindex && !/^(contact|thank-you|plan|audit)\//.test(path);
       addEventListener('scroll', () => (raf ||= requestAnimationFrame(tick)), { passive: true });
       const seen = new Set<Element>();
       const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); formInView = seen.size; tick(); });
-      document.querySelectorAll('form[data-form]').forEach((f) => io.observe(f));
+      document.querySelectorAll('form[data-form], [data-tool]').forEach((f) => io.observe(f));
       tick();
     </script>
     <style is:global>
