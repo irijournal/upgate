@@ -257,6 +257,12 @@ content:
               - { name: ask, label: Question, type: string }
               - { name: label, label: Link text, type: string }
               - { name: href, label: Link, type: string }
+          - name: guide
+            label: Guide to read next
+            type: object
+            fields:
+              - { name: label, label: Link text, type: string }
+              - { name: href, label: Link, type: string }
 
   - name: services
     label: Services

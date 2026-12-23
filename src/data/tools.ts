@@ -13,6 +13,8 @@ export interface Tool {
   notes: { title: string; text: string; label: string; url: string }[];
   faqs: { q: string; a: string }[];
   next: { ask: string; label: string; href: string };
+  /** A guide to read next. */
+  guide: { label: string; href: string };
 }
 export const TOOLS: Tool[] = data.items;
 

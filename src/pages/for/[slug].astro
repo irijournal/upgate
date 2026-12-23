@@ -43,6 +43,19 @@ const ld = {
   audience: { '@type': 'BusinessAudience', name: x.name },
   areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
 };
+/** The guide that helps this kind of business most. */
+const GUIDES: Record<string, [string, string]> = {
+  clinics: ['dpdp-act-website-checklist', 'patient details and the new data law'],
+  restaurants: ['google-business-profile-kaise-banaye', 'getting on Google Maps (Hinglish)'],
+  schools: ['cbse-mandatory-public-disclosure-website', 'what goes on a CBSE disclosure page'],
+  coaching: ['dpdp-act-website-checklist', 'student data and the new data law'],
+  'real-estate': ['why-website-gets-no-enquiries', 'why a website gets no enquiries'],
+  fashion: ['shopify-vs-woocommerce-vs-custom', 'Shopify, WooCommerce or custom?'],
+  hotels: ['google-business-profile-kaise-banaye', 'getting on Google Maps (Hinglish)'],
+  'ca-law-firms': ['dpdp-act-website-checklist', 'client data and the new data law'],
+  'gyms-salons': ['google-business-profile-kaise-banaye', 'getting on Google Maps (Hinglish)'],
+  manufacturers: ['why-website-gets-no-enquiries', 'why a website gets no enquiries'],
+};
 ---
 
 <Base
@@ -125,7 +138,7 @@ const ld = {
         <h2 class="h3">{x.rule.title}</h2>
         <p>{x.rule.text}</p>
         <p class="fi-rule__src">Source: <a class="link-u" href={x.rule.url} target="_blank" rel="noopener">{x.rule.source}</a></p>
-        {x.slug === 'schools' && <p class="fi-rule__src">Our guide: <a class="link-u" href={url('journal/cbse-mandatory-public-disclosure-website/')}>what goes on a CBSE disclosure page</a></p>}
+        {GUIDES[x.slug] && <p class="fi-rule__src">Our guide: <a class="link-u" href={url(`journal/${GUIDES[x.slug][0]}/`)}>{GUIDES[x.slug][1]}</a></p>}
       </aside>
     </div>
   </section>

@@ -1,42 +1,93 @@
 ---
-title: 'What actually decides the cost of a website? An honest guide'
-description: 'The real things that make a business website, online store or web app bigger or smaller — and how to compare studios fairly, without getting lost in price lists.'
+title: 'Website cost in India: what you are really paying for'
+seoTitle: 'Website Cost in India (2027): What You Really Pay For'
+description: 'Why quotes for the same website differ so much, the yearly bills nobody mentions, and how to compare two studios fairly. With a brief you can copy.'
 date: 2026-12-10
+updated: 2026-12-23
 tags: ['planning', 'websites']
 art: 'moneylender'
 service: 'website-design-development'
+faqs:
+  - q: 'Can I get a business website for free?'
+    a: 'You can test an idea for free. Most website builders have a free plan, with their name in your address and their branding on the page. The moment you want your own domain, you pay at least for that, every year.'
+  - q: 'Why don’t you publish a price list?'
+    a: 'Because we would be guessing. A five-page site for a clinic and a five-page site with online booking are two different jobs. We show you a demo, ask questions, and then send one fixed quote in writing.'
+  - q: 'Does every website have yearly costs?'
+    a: 'Yes. The domain name renews every year. Hosting, a store platform, paid plugins and someone to look after the site may come on top. Ask for the full list before you sign.'
+  - q: 'How long does a small business website take?'
+    a: 'Usually three to six weeks from the first call. What slows it down most is waiting for text and photos.'
 ---
 
-Ask five studios about a website and you will hear five very different answers. They are all “right”, because they are describing different projects. Here is how to compare like with like — and why we start with a demo call instead of a price list.
+Ask five people what a website costs and you get five numbers that have nothing to do with each other. Nobody is lying. They are pricing five different things.
 
-## Why we don’t publish price lists
+This guide explains what moves the number, what you will keep paying every year, and how to compare two quotes when you are not a tech person. You will not find our own price here. We give one after a demo call, in writing, because anything before that is a guess.
 
-A price list makes you pick a box. A good website starts from your business: what you sell, who buys it and what isn’t working today. So we do it the other way round — a free demo call where we show you real work, listen, and then send a written proposal with scope and timeline. You can [plan your project in two minutes](../../plan/) before that call.
+## What moves the number
 
-## What actually makes a project bigger or smaller
+1. **Layouts, not pages.** Fifty product pages can share one layout. Five service pages that all look different are five designs. Ask “how many layouts?” instead of “how many pages?”.
+2. **Words and photos.** Someone has to write them and someone has to take them. If your quote is low, check whether that someone is you.
+3. **Things the site has to do.** A page that shows your timings is simple. A page that books a slot, takes the payment and stops two people from taking the same slot is software.
+4. **Things it has to talk to.** Payments, WhatsApp, Tally, a courier, a second language. Each one needs work and testing.
+5. **Logins.** “Customers can see their orders” means accounts, passwords, roles and a lot more care.
+6. **Movement and 3D.** Good motion makes people remember you. It also has to stay fast on an ordinary phone, and that takes time.
+7. **An old site to replace.** If Google already sends you visitors, the move needs a plan. We wrote a [redesign checklist](../website-redesign-checklist/) for that.
 
-1. **Design: template or custom.** A template looks like thousands of other sites. Custom design takes longer because someone is solving *your* problem.
-2. **Copywriting.** Words sell. Writing them yourself keeps the project lean; having a studio write them adds time and care.
-3. **Number of unique page layouts** — not the number of pages. Fifty blog posts share one layout; five service pages may share one too.
-4. **Integrations.** Payments, bookings, CRMs, WhatsApp, a second language — each one adds days.
-5. **Motion and 3D.** Scroll stories and 3D moments are memorable, and they need planning so the site stays fast.
-6. **Who keeps it running.** A site you can edit yourself, with training, saves you from waiting on a developer for every change.
+## What you pay every year, whoever builds it
 
-## Running costs to ask about
+These bills do not come from the studio. Ask who pays them, and in whose name the accounts are. It should be yours.
 
-- Domain renewal and hosting — usually small, but ask who owns the accounts. It should be you.
-- Paid plugins, themes or apps that renew every year.
-- Who fixes things after launch, and how fast.
+| Cost | Who you pay | What to know |
+| --- | --- | --- |
+| Domain name | A registrar | The first year is often almost free and the renewal is not. Look at the renewal price before you buy. |
+| Hosting | A hosting company | A simple site needs very little. A booking or billing system needs a server and a database. |
+| Payment gateway | Razorpay, PayU, Cashfree and others | A share of every payment, plus GST on that share. [Razorpay lists its fees here](https://razorpay.com/pricing/). |
+| Store platform | Shopify, for example | [Shopify’s Basic plan](https://www.shopify.com/in/pricing) was listed at ₹1,499 a month on yearly billing in December 2026. It adds a fee of its own when you use another payment gateway. |
+| WhatsApp from software | Meta, through a provider | Meta charges for most messages a business starts, and the provider adds its own fee. [Meta’s pricing page](https://developers.facebook.com/docs/whatsapp/pricing) has the current rules. |
+| Email on your own domain | Google, Zoho and others | Usually per person, per month. |
+| Someone to look after it | A studio or a developer | Updates, backups, small changes. Ask what happens if you stop. |
 
-## How to compare studios fairly
+Prices of other companies change. Check their page, not ours.
 
-Send every studio the same short brief: what you do, who it’s for, what the site must achieve, three sites you like and why, and your deadline. Then ask each one to **show you similar work on a call** and to put scope, timeline and ownership in writing. Compare the proposals, not just the numbers.
+## Two quotes on your table: ask both the same eight questions
 
-## Red flags
+1. Who writes the text, and who finds the photos?
+2. Will the domain, the hosting and the code be in my name? Please put it in writing.
+3. What is **not** included?
+4. How many rounds of changes do I get, and what counts as one?
+5. How fast will it open on a normal phone, and how will you show me?
+6. Can I change a price or a photo myself? Show me on a site you have made.
+7. If something breaks after launch, how long do you fix it for free?
+8. What will I pay next year, and to whom?
 
-- No written scope, only a number on WhatsApp.
-- You don’t get the logins to your own domain or hosting.
-- “Unlimited revisions” with no timeline — it usually means unlimited delays.
-- No mobile demo before launch.
+Write the answers in two columns. Very often the cheap quote and the expensive quote turn out to be different things, and the choice becomes easy.
 
-If you want a second pair of eyes on a proposal you already have, [send it to us](../../contact/) — we’re happy to tell you honestly if it looks fair.
+## When the cheap option is the right one
+
+If you are testing an idea, have no photos yet and only need a phone number and a map, do not hire a studio. Make a free [Google Business Profile](../google-business-profile-kaise-banaye/) and a one-page site with a builder. Come back when people ask questions your page does not answer.
+
+Spend more when the site has a job: bringing enquiries every week, taking payments, or saving somebody two hours a day.
+
+## Signs of trouble
+
+- **A number with no list.** If you cannot see what is included, you will find out later.
+- **The domain is in their name.** Then you are renting your own address.
+- **“First page on Google, guaranteed.”** Google itself says that [no one can guarantee a number one ranking](https://developers.google.com/search/docs/fundamentals/do-i-need-seo).
+- **“Unlimited changes.”** It sounds generous, and it usually means there is no plan.
+- **Nobody asks about your customers.** They only ask which colour you like.
+
+## A brief you can copy
+
+Send the same text to everyone you ask. The answers will finally be about the same thing.
+
+- **Business:** what we sell, and where
+- **Who buys:** and what they ask before they buy
+- **What should happen on the site:** call, book, pay, order, or visit us
+- **What we have ready:** logo, photos, text, price list
+- **What it must work with:** WhatsApp, Tally, a payment gateway, an old website
+- **Three sites we like:** and what we like about each
+- **A date that matters:** and why
+- **Who decides:** one name
+
+Our [project planner](../../plan/) turns five quick answers into this brief. You can send it to us, or copy it and send it to anyone.
+
+Already have a quote and something feels wrong? [Send it to us](../../contact/). We will tell you what looks fair and what is missing, even if you go with them.

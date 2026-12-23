@@ -67,6 +67,10 @@
         "ask": "Answering the same questions on WhatsApp all day?",
         "label": "See how an assistant helps",
         "href": "services/ai-assistants-automation/"
+      },
+      "guide": {
+        "label": "Why a website gets no enquiries",
+        "href": "journal/why-website-gets-no-enquiries/"
       }
     },
     {
@@ -136,6 +140,10 @@
         "ask": "Selling online too?",
         "label": "How we build stores that take UPI",
         "href": "services/ecommerce-online-stores/"
+      },
+      "guide": {
+        "label": "What a website really costs, year after year",
+        "href": "journal/what-decides-website-cost/"
       }
     },
     {
@@ -205,6 +213,10 @@
         "ask": "People find you on Google. Then what?",
         "label": "See pages made for your business",
         "href": "for/"
+      },
+      "guide": {
+        "label": "Google Business Profile kaise banaye (Hinglish)",
+        "href": "journal/google-business-profile-kaise-banaye/"
       }
     },
     {
@@ -274,6 +286,10 @@
         "ask": "Want to know what else holds your site back?",
         "label": "Run the free audit",
         "href": "audit/"
+      },
+      "guide": {
+        "label": "Redesign without losing Google",
+        "href": "journal/website-redesign-checklist/"
       }
     }
   ]
