@@ -30,7 +30,28 @@ async function dns() {
   if (missing.length) warn(`Add these A records to ${host}: ${missing.join(', ')}`);
   const wrong6 = aaaa.filter((/** @type {string} */ x) => !x.startsWith('2606:50c0:800'));
   if (wrong6.length) warn(`Remove these AAAA records from ${host}: ${wrong6.join(', ')}`);
+  // GitHub: "The CNAME record should always point to <user>.github.io, excluding the repository name."
+  const pages = `${(process.env.GITHUB_REPOSITORY_OWNER || 'irijournal').toLowerCase()}.github.io`;
+  if (www.length && www[0] !== pages) warn(`The www record of ${host} points to “${www[0]}”. Change its value to ${pages}, without the repository's name. A broken www can also hold back the certificate.`);
   if (caa.length && !JSON.stringify(caa).includes('letsencrypt.org')) warn(`The CAA record on ${host} does not allow letsencrypt.org, which GitHub uses for the certificate.`);
+}
+
+/** The home page's stylesheet, robots.txt, the sitemap and the IndexNow key have to load too. */
+async function files(/** @type {string} */ from, /** @type {string} */ html) {
+  const css = html.match(/<link rel="stylesheet" href="([^"]+)"/)?.[1];
+  for (const u of [css, 'robots.txt', 'sitemap.xml', 'tools/', 'journal/', `${KEY}.txt`].filter(Boolean)) {
+    const full = new URL(String(u), from).href;
+    const ok = await get(full).then((r) => r.status, () => 0);
+    if (ok === 200) console.log(`ok  ${full}`);
+    else warn(`${full} answered ${ok || 'nothing'}`);
+  }
+}
+
+/** While the certificate is missing, check the same things over plain http. */
+async function live(/** @type {string} */ plain) {
+  const r = await fetch(plain, { redirect: 'manual' }).catch(() => null);
+  if (r?.ok) await files(plain, await r.text());
+  return r?.status || 0;
 }
 
 async function main() {
@@ -47,16 +68,10 @@ async function main() {
     if (!html) await new Promise((k) => setTimeout(k, 8000));
   }
   if (!html) {
-    const plain = await fetch(site.replace('https:', 'http:'), { redirect: 'manual' }).then((r) => r.status, () => 0);
+    const plain = await live(site.replace('https:', 'http:'));
     return warn(`${site} did not open over https (http answers ${plain || 'nothing'}). GitHub has not issued the certificate yet: check the DNS lines above, then in Settings → Pages remove the custom domain, save, and add it again.`);
   }
-  const css = html.match(/<link rel="stylesheet" href="([^"]+)"/)?.[1];
-  for (const u of [css, 'robots.txt', 'sitemap.xml', `${KEY}.txt`].filter(Boolean)) {
-    const full = new URL(String(u), site).href;
-    const ok = await get(full).then((r) => r.status, () => 0);
-    if (ok === 200) console.log(`ok  ${full}`);
-    else warn(`${full} answered ${ok || 'nothing'}`);
-  }
+  await files(site, html);
   const http = await fetch(site.replace('https:', 'http:'), { redirect: 'manual' }).then((r) => r.status, () => 0);
   console.log(`http address answers ${http}${http >= 300 && http < 400 ? ' and moves visitors to https' : ''}`);
   if (http === 200) warn('The http address still opens without https. Turn on Settings → Pages → Enforce HTTPS.');
