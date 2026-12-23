@@ -21,7 +21,7 @@ Grahak ne "Pay" dabaya aur do second mein tick aa gaya. In do second mein paanch
 1. **Aapki website** gateway se kehti hai: order 1042, itne rupaye.
 2. **Gateway** UPI, card ya net banking ka page dikhata hai. Card number aapki website ke paas aata hi nahi, aur ye achhi baat hai.
 3. **Grahak ka bank** poochhta hai: sach mein aap hi hain? OTP ya UPI PIN.
-4. **Gateway** aapke server ko chupke se khabar deta hai: "1042 ka paisa aa gaya." Isi khabar ko webhook kehte hain.
+4. **Gateway** aapke server ko chupke se khabar deta hai: "1042 ka paisa aa gaya." Isi khabar ko [webhook](/journal/webhooks-explained/) kehte hain.
 5. **Settlement:** paisa turant aapke khaate mein nahi aata. Aam taur par kuch working din baad, fees kaat kar, ek saath aata hai.
 
 Isliye website par "paid" dikhna aur bank mein paisa aana, do alag cheezein hain.

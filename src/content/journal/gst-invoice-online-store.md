@@ -50,4 +50,4 @@ For a consumer it depends on where the goods are *delivered*, not on where the b
 
 Give the number at the moment of *shipping* or payment, never by hand. Save the PDF exactly as it was sent, so that a later change of your address doesn't rewrite last year's bills. And send your CA a monthly file with invoice number, State, HSN, taxable value and each tax, instead of 400 PDFs.
 
-The [stock and order system](/projects/ecommerce-inventory-order-management/) in our lab has invoices you can open and try to break.
+In our own [stock and order system](/projects/ecommerce-inventory-order-management/) the invoice is written from the order itself, so nobody types the same address twice. The page shows how it is built.

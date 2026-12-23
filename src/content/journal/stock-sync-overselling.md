@@ -62,4 +62,4 @@ For fast sellers, tell the marketplaces a little less than the truth. If four pi
 
 Don't only store "qty = 4". Store why: +10 bought, −1 order 1042, −1 broken, +1 returned. When the count is wrong, and one day it is, you can read back what happened.
 
-You can press "order" twice in our [stock and order demo](/projects/ecommerce-inventory-order-management/) and watch the second one lose. The same idea stops double bookings.
+Our [stock and order demo](/projects/ecommerce-inventory-order-management/) has a button called "Sell the last mug on three channels at once". Press it and see who gets the mug. The same idea stops [double bookings](/journal/prevent-double-booking/).

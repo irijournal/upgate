@@ -55,7 +55,7 @@ Your cart is safe.
 [Try UPI again]   [Pay another way]   [Order with COD]
 ```
 
-Never empty the cart after a failure. And never decide from the browser alone that somebody has paid: phones lose network at exactly that moment. Your server should wait for the gateway's own message, called a webhook.
+Never empty the cart after a failure. And never decide from the browser alone that somebody has paid: phones lose network at exactly that moment. Your server should wait for the gateway's own message, called a [webhook](/journal/webhooks-explained/).
 
 ## No surprises
 
