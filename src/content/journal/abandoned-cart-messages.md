@@ -59,7 +59,7 @@ Look at why they left. Check these before you write a single text:
 | At the payment | [UPI flow is old](/journal/upi-cod-checkout/), or no COD |
 | On the product page again | A doubt about size or quality |
 
-You can see the drop in Analytics if you track four events: view, add to cart, begin checkout, purchase. We list them in our GA4 guide.
+You can see the drop in Analytics if you track four events: view, add to cart, begin checkout, purchase. We list them in our [GA4 guide](/journal/ga4-events/).
 
 ## Count honestly
 

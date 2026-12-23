@@ -52,4 +52,4 @@ If the picture only decorates (a wave, a blob, a second photo of the same thing)
 
 ## A ten-minute check
 
-Open your home page, press Ctrl+U and search for `alt=`. Read each one aloud without looking at the photo. If you can picture it, it's good. Our accessibility checks cover the next steps, and W3C keeps a handy [decision tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) for difficult pictures.
+Open your home page, press Ctrl+U and search for `alt=`. Read each one aloud without looking at the photo. If you can picture it, it's good. Our [accessibility checks](/journal/accessibility-checks/) cover the next steps, and W3C keeps a handy [decision tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) for difficult pictures.

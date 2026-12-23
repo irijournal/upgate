@@ -69,6 +69,6 @@ Without code: in Chrome right-click the text, choose *Inspect*, and click the li
 
 ## Colour alone is not a message
 
-Pure red on green has a ratio of 1.15. For about one man in twelve, who sees red and green differently, "available" and "sold out" look the same. Add a word, a tick or a shape.
+Pure red on green has a ratio of 1.15. Several men in every hundred see red and green differently, and for them "available" and "sold out" look the same. Add a word, a tick or a shape.
 
-You don't have to change your brand colours. Keep the hue and make it darker for text, lighter for surfaces, then write both down in the [brand guide](/journal/one-page-brand-guide/). There are more checks like this, and most take a minute.
+You don't have to change your brand colours. Keep the hue and make it darker for text, lighter for surfaces, then write both down in the [brand guide](/journal/one-page-brand-guide/). There are [more checks like this](/journal/accessibility-checks/), and most take a minute.

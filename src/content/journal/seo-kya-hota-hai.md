@@ -46,7 +46,7 @@ Isliye agar aapki website par sirf "Welcome to our website" likha hai, to Google
 - Ek hi shabd pachaas baar likhna. Google ise spam maanta hai.
 - Paise dekar hazaar link khareedna. Fayda kam, khatra zyada.
 - Doosre ki website se text copy karna.
-- "No. 1 ranking guarantee" waale mail par bharosa karna. Aise mail pehchaanna seekhiye.
+- "No. 1 ranking guarantee" waale mail par bharosa karna. [Aise mail pehchaanna seekhiye](/journal/fake-seo-emails/).
 
 ## Ek kahani mein
 
