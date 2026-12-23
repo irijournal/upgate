@@ -6,10 +6,12 @@ import Sticker from '../../components/Sticker.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBig from '../../components/CtaBig.astro';
+import Reading from '../../components/Reading.astro';
 import WorkCard from '../../components/work/WorkCard.astro';
 import { SERVICES, type Service } from '../../data/services';
 import { PROJECTS } from '../../data/work';
 import { SITE } from '../../config/site';
+import { READ_SERVICE } from '../../data/reading';
 import { INDUSTRIES } from '../../data/industries';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
 import { url, absolute } from '../../lib/url';
@@ -169,6 +171,8 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
   }
 
   <Faq items={s.faqs} title={`${s.name}: <span class="serif">questions</span>`} id="service-faq" />
+
+  <Reading ids={READ_SERVICE[s.slug]} />
 
   <section class="section--tight">
     <div class="wrap">

@@ -1,0 +1,39 @@
+---
+/** A short, words-only list of journal posts that fit the page it stands on. */
+import { getPosts } from '../lib/posts';
+import { topicBySlug } from '../data/topics';
+import { url } from '../lib/url';
+interface Props { ids?: string[]; title?: string }
+const { ids = [], title = 'Read before you ask us' } = Astro.props;
+const all = await getPosts();
+const posts = ids.map((id) => all.find((p) => p.id === id)).filter((p) => !!p);
+---
+
+{
+  posts.length > 0 && (
+    <section class="section--tight rd">
+      <div class="wrap rd__in">
+        <h2 class="h3">{title}</h2>
+        <ul role="list">
+          {posts.map((p) => (
+            <li>
+              <a href={url(`journal/${p.id}/`)} lang={p.data.lang}>
+                <span class="museum-label">{topicBySlug(p.data.topic)?.name}</span>
+                <span class="rd__t">{p.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .rd__in { display: grid; gap: clamp(18px, 2vw, 28px); }
+  .rd ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 clamp(24px, 4vw, 64px); }
+  .rd li { border-top: 1px solid var(--line-2); }
+  .rd a { display: grid; gap: 6px; padding: 16px 0 18px; }
+  .rd__t { font-size: clamp(18px, 1.35vw, 21px); line-height: 1.35; text-wrap: balance; }
+  .rd a:hover .rd__t, .rd a:focus-visible .rd__t { color: var(--p); }
+</style>

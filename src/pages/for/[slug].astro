@@ -6,9 +6,11 @@ import Sticker from '../../components/Sticker.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBig from '../../components/CtaBig.astro';
+import Reading from '../../components/Reading.astro';
 import { INDUSTRIES, type Industry } from '../../data/industries';
 import { SERVICES } from '../../data/services';
 import { PROJECTS } from '../../data/work';
+import { READ_INDUSTRY } from '../../data/reading';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
 import { absolute, url } from '../../lib/url';
 
@@ -45,15 +47,15 @@ const ld = {
 /** The guide that helps this kind of business most. */
 const GUIDES: Record<string, [string, string]> = {
   clinics: ['dpdp-act-website-checklist', 'patient details and the new data law'],
-  restaurants: ['google-business-profile-kaise-banaye', 'getting on Google Maps (Hinglish)'],
+  restaurants: ['restaurant-menu-not-pdf', 'allergens, calories and a menu that works on a phone'],
   schools: ['cbse-mandatory-public-disclosure-website', 'what goes on a CBSE disclosure page'],
-  coaching: ['dpdp-act-website-checklist', 'student data and the new data law'],
-  'real-estate': ['why-website-gets-no-enquiries', 'why a website gets no enquiries'],
-  fashion: ['shopify-vs-woocommerce-vs-custom', 'Shopify, WooCommerce or custom?'],
-  hotels: ['google-business-profile-kaise-banaye', 'getting on Google Maps (Hinglish)'],
-  'ca-law-firms': ['dpdp-act-website-checklist', 'client data and the new data law'],
-  'gyms-salons': ['google-business-profile-kaise-banaye', 'getting on Google Maps (Hinglish)'],
-  manufacturers: ['why-website-gets-no-enquiries', 'why a website gets no enquiries'],
+  coaching: ['coaching-admission-page', 'results, fees and an honest admission page'],
+  'real-estate': ['rera-project-page', 'what a project page must show'],
+  fashion: ['ecommerce-rules-india', 'the rules for online stores, as a checklist'],
+  hotels: ['hotel-direct-bookings', 'how to win more direct bookings'],
+  'ca-law-firms': ['ca-lawyer-website-rules', 'what both codes allow on a website'],
+  'gyms-salons': ['ecommerce-rules-india', 'the tricks that now have a name in the rules'],
+  manufacturers: ['exporter-catalogue-rfq', 'a catalogue that brings quotation requests'],
 };
 ---
 
@@ -142,6 +144,8 @@ const GUIDES: Record<string, [string, string]> = {
   </section>
 
   <Faq items={x.faqs} title={`Asked by <span class="serif">${x.name.toLowerCase()}</span>`} id="fi-faq" />
+
+  <Reading ids={READ_INDUSTRY[x.slug]?.filter((id) => id !== GUIDES[x.slug]?.[0])} />
 
   <section class="section--tight fi-more">
     <div class="wrap">
