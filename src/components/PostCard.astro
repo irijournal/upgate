@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+import { topicBySlug } from '../data/topics';
+interface Props { post: CollectionEntry<'journal'>; big?: boolean; level?: 'h2' | 'h3' }
+const { post, big = false, level: H = 'h2' } = Astro.props;
+const mins = Math.max(2, Math.round((post.body || '').split(/\s+/).length / 220));
+---
+
+<a class:list={['pc', big && 'pc--big']} href={url(`journal/${post.id}/`)} lang={post.data.lang}>
+  <span class="museum-label">{topicBySlug(post.data.topic)?.name} · {mins} min</span>
+  <H class="pc__t">{post.data.title}</H>
+  <p>{post.data.description}</p>
+</a>
+
+<style>
+  .pc { position: relative; display: grid; gap: 12px; align-content: start; padding-top: 18px; border-top: 1px solid var(--line-2); }
+  .pc::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--p); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.5s var(--ease-out); }
+  .pc:hover::before, .pc:focus-visible::before { transform: scaleX(1); }
+  .pc__t { font-family: var(--f-display); font-weight: 400; font-size: clamp(24px, 2vw, 32px); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+  .pc p { color: var(--muted-2); font-size: 16px; line-height: 1.5; }
+  .pc:hover .pc__t { color: var(--p); }
+  .pc--big { grid-column: 1 / -1; padding: 22px 0 10px; }
+  .pc--big .pc__t { font-size: clamp(34px, 5vw, 82px); line-height: 1; letter-spacing: -0.03em; max-width: 18ch; }
+  .pc--big p { font-size: clamp(18px, 1.35vw, 22px); max-width: 60ch; }
+</style>

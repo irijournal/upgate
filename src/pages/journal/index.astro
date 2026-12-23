@@ -1,49 +1,111 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
 import CtaBig from '../../components/CtaBig.astro';
-import MovingPictures from '../../components/home/MovingPictures.astro';
-import PaintingRoom from '../../components/home/PaintingRoom.astro';
+import Icon from '../../components/Icon.astro';
 import { breadcrumbs } from '../../lib/schema';
-import { art, url, absolute } from '../../lib/url';
-const posts = (await getCollection('journal', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-const listLd = { '@type': 'Blog', name: 'Upgate Journal', url: absolute('journal/', Astro.site), blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: absolute(`journal/${p.id}/`, Astro.site), datePublished: p.data.date.toISOString() })) };
+import { getPosts } from '../../lib/posts';
+import { TOPICS, inTopic } from '../../data/topics';
+import { url, absolute } from '../../lib/url';
+const posts = await getPosts();
+const start = posts.filter((p) => p.data.featured).slice(0, 7);
+const rooms = TOPICS.map((t) => ({ t, list: posts.filter((p) => inTopic(t, p)) })).filter((r) => r.list.length);
+const listLd = { '@type': 'Blog', name: 'Upgate Journal', url: absolute('journal/', Astro.site), blogPost: posts.slice(0, 40).map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: absolute(`journal/${p.id}/`, Astro.site), datePublished: p.data.date.toISOString() })) };
 ---
 
-<Base title="Website, SEO & Branding Guides for Small Business" description="Plain guides for owners: what a website costs in India, how long it takes, which online store to pick and how to show up on Google." path="journal/" schema={[listLd, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }], Astro.site)]}>
-  <PageHero eyebrow="The journal" title={`Notes from <span class="serif">the studio.</span>`} lead="What we’ve learned about websites, brands and selling online, written down so you don’t have to learn it the hard way." crumbs={[{ name: 'Journal', path: 'journal/' }]} stickers={['reading', 'letter', 'openletter']} />
+<Base title="Website, SEO, WhatsApp & Online Store Guides" description={`${posts.length} short guides for business owners and builders: websites, speed, Google, online stores, software, AI and WhatsApp. Examples and code to copy.`} path="journal/" schema={[listLd, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }], Astro.site)]}>
+  <PageHero eyebrow="The journal" title={`Notes from <span class="serif">the studio.</span>`} lead={`${posts.length} short guides. Each one answers a single question and gives you something to copy: a message, a checklist or the code.`} crumbs={[{ name: 'Journal', path: 'journal/' }]}>
+    <div class="jf" role="search" data-jfind>
+      <label for="jq" class="sr-only">Search the journal</label>
+      <Icon name="magnifying-glass" size={20} />
+      <input id="jq" type="search" placeholder="What are you stuck on? e.g. GST invoice, slow website" autocomplete="off" />
+      <div class="jf__out" data-out aria-live="polite" hidden></div>
+    </div>
+    <ul class="jt-chips" role="list" aria-label="Topics">
+      {rooms.map(({ t, list }) => <li><a class="pill" href={url(`journal/topics/${t.slug}/`)}>{t.name} <small>{list.length}</small></a></li>)}
+    </ul>
+  </PageHero>
+
   <section class="section--tight">
-    <div class="wrap jl">
-      {posts.map((p, i) => (
-        <a class:list={['jl-card', i === 0 && 'jl-card--big']} href={url(`journal/${p.id}/`)} data-reveal>
-          <figure class="art-frame"><img src={art(p.data.art, 'm')} alt="" width="640" height="480" loading={i < 2 ? 'eager' : 'lazy'} /></figure>
-          <div class="jl-card__body">
-            <span class="museum-label">{fmt(p.data.date)} · {p.data.tags.join(' · ')}</span>
-            <h2 class="jl-card__t">{p.data.title}</h2>
-            <p>{p.data.description}</p>
-            <span class="link-arrow">Read →</span>
-          </div>
-        </a>
-      ))}
+    <div class="wrap">
+      <h2 class="h3 jh__h">Start here</h2>
+      <div class="jl">{start.map((p, i) => <PostCard post={p} big={i === 0} level="h3" />)}</div>
     </div>
   </section>
-  <MovingPictures />
-  <PaintingRoom />
-  <CtaBig />
+
+  <section class="section--tight">
+    <div class="wrap jr">
+      {
+        rooms.map(({ t, list }) => (
+          <article class="jr__i" lang={t.lang} data-reveal>
+            <h2 class="jr__t"><a href={url(`journal/topics/${t.slug}/`)}>{t.name}</a></h2>
+            <ul role="list">{list.slice(0, 5).map((p) => <li><a href={url(`journal/${p.id}/`)}>{p.data.title}</a></li>)}</ul>
+            <a class="link-arrow" href={url(`journal/topics/${t.slug}/`)}>{t.lang ? `Saare ${list.length} guides` : `All ${list.length} guides`} →</a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBig plain />
 </Base>
 
+<script>
+  // Search: the list is fetched when the box is first touched, then everything happens in the browser.
+  type Row = { t: string; d: string; k: string; u: string };
+  const box = document.querySelector<HTMLElement>('[data-jfind]');
+  if (box) {
+    const input = box.querySelector('input')!;
+    const out = box.querySelector<HTMLElement>('[data-out]')!;
+    const base = location.pathname;
+    let rows: Promise<Row[]> | null = null;
+    const load = () => (rows ??= fetch(`${base}search.json`).then((r) => r.json()));
+    input.addEventListener('focus', load, { once: true });
+    const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9ऀ-ॿ ]+/g, ' ');
+    const skip = new Set('a an the to of for in on is are do does i my how what why kya kaise ka ki ke hai and or with your you'.split(' '));
+    let turn = 0;
+    const run = async () => {
+      const mine = ++turn;
+      const words = norm(input.value).split(' ').filter((w) => w.length > 1 && !skip.has(w));
+      if (!words.length) { out.hidden = true; return; }
+      const list = await load();
+      if (mine !== turn) return;
+      const hits = list
+        .map((r) => { const t = ` ${norm(r.t)}`, d = norm(r.d), k = norm(r.k); let s = 0; for (const w of words) { const hit = (t.includes(` ${w}`) ? 6 : t.includes(w) ? 4 : 0) + (k.includes(w) ? 3 : 0) + (d.includes(w) ? 1 : 0); if (!hit) s -= 2; s += hit; } return { r, s }; })
+        .filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 7);
+      out.replaceChildren(...(hits.length ? hits.map(({ r }) => { const a = document.createElement('a'); a.href = `${base}${r.u}/`; const b = document.createElement('b'); b.textContent = r.t; const s = document.createElement('span'); s.textContent = r.d; a.append(b, s); return a; }) : [Object.assign(document.createElement('p'), { textContent: 'Nothing on that yet. Ask us, and it may become the next guide.' })]));
+      out.hidden = false;
+    };
+    input.addEventListener('input', run);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { input.value = ''; out.hidden = true; } if (e.key === 'Enter') out.querySelector('a')?.click(); });
+    document.addEventListener('click', (e) => { if (!box.contains(e.target as Node)) out.hidden = true; });
+  }
+</script>
+
 <style>
-  .jl { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 50px); }
-  .jl-card { display: grid; gap: 16px; align-content: start; }
-  .jl-card--big { grid-column: 1 / -1; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: clamp(24px, 4vw, 60px); }
-  .jl-card figure { margin: 0; overflow: hidden; }
-  .jl-card img { aspect-ratio: 16 / 10; transition: transform 0.8s var(--ease-out); }
-  .jl-card:hover img { transform: scale(1.04); }
-  .jl-card__body { display: grid; gap: 10px; }
-  .jl-card__t { font-family: var(--f-display); font-weight: 400; font-size: clamp(24px, 2.4vw, 38px); line-height: 1.08; letter-spacing: -0.02em; }
-  .jl-card--big .jl-card__t { font-size: clamp(30px, 3.6vw, 58px); }
-  .jl-card p { color: var(--muted-2); }
-  @media (max-width: 900px) { .jl, .jl-card--big { grid-template-columns: 1fr; } }
+  .jf { position: relative; z-index: 5; display: flex; align-items: center; gap: 12px; width: min(620px, 100%); margin-top: 6px; padding: 0 20px; background: var(--white); border-radius: 18px; box-shadow: 0 0 0 1px var(--line-2), var(--shadow); }
+  .jf:focus-within { box-shadow: 0 0 0 2px var(--p), var(--shadow); }
+  .jf :global(svg) { color: var(--p); flex: none; }
+  .jf input { flex: 1; min-width: 0; height: 60px; border: 0; background: none; font: inherit; font-size: 17px; color: var(--ink); outline: 0; }
+  .jf__out { position: absolute; left: 0; right: 0; top: calc(100% + 8px); max-height: 60vh; overflow: auto; padding: 8px; background: var(--white); border-radius: 18px; box-shadow: 0 0 0 1px var(--line-2), 0 30px 60px -20px rgba(28, 25, 78, 0.4); }
+  .jf__out :global(a) { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; }
+  .jf__out :global(a:hover), .jf__out :global(a:focus-visible) { background: var(--p-xlight); }
+  .jf__out :global(b) { font-weight: 600; }
+  .jf__out :global(span) { font-size: 14px; color: var(--muted-2); }
+  .jf__out :global(p) { padding: 14px; color: var(--muted-2); }
+  .jt-chips { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 900px; }
+  .jt-chips small { margin-left: 4px; color: var(--muted-2); font-family: var(--f-mono); font-size: 11px; }
+  .jt-chips a:hover { background: var(--ink); color: var(--paper); }
+  .jt-chips a:hover small { color: inherit; }
+  .jh__h { margin-bottom: 26px; }
+  .jl { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 54px) clamp(20px, 3vw, 40px); }
+  .jr { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(36px, 5vw, 70px) clamp(28px, 5vw, 80px); }
+  .jr__i { border-top: 1.5px solid var(--ink); padding-top: 20px; }
+  .jr__t { font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 2.6vw, 40px); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .jr__t a:hover, .jr__i li a:hover { color: var(--p); }
+  .jr__i ul { list-style: none; margin: 0 0 14px; padding: 0; }
+  .jr__i li { border-bottom: 1px solid var(--line-2); }
+  .jr__i li a { display: block; padding: 11px 0; line-height: 1.35; }
+  @media (max-width: 1100px) { .jl, .jr { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .jl, .jr { grid-template-columns: 1fr; } .jf { padding: 0 14px; } .jf input { font-size: 16px; } }
 </style>

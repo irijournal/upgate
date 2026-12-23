@@ -10,7 +10,7 @@ const KIND: Record<string, string> = { for: 'for', tools: 'tool', journal: 'jour
  * A page without its own picture, such as a post just written in Pages CMS, uses the home page's.
  */
 export const ogFor = (path: string) => {
-  const [a = '', b] = path.split('/').filter(Boolean);
-  const key = b ? `${KIND[a] || a}-${b}` : a || 'home';
+  const [a = '', b, c] = path.split('/').filter(Boolean);
+  const key = c ? `${KIND[a] || a}-${b}-${c}` : b ? `${KIND[a] || a}-${b}` : a || 'home';
   return existsSync(join(process.cwd(), 'public', 'og', `${key}.jpg`)) ? `og/${key}.jpg` : 'og/home.jpg';
 };

@@ -4,7 +4,6 @@ seoTitle: 'Website Redesign Checklist: Keep Your Google Rankings'
 description: 'What to save before you redesign, how to move old pages to new ones, a launch-day list, and when you do not need a new website at all.'
 date: 2026-12-23
 tags: ['redesign', 'checklist', 'seo']
-art: 'scrapers'
 service: 'website-design-development'
 faqs:
   - q: 'Will I lose my Google ranking after a redesign?'
@@ -15,6 +14,7 @@ faqs:
     a: 'Yes, and it is safer. Keep the domain and, where you can, keep the page addresses too. Then Google has much less to relearn.'
   - q: 'How long do old addresses have to redirect?'
     a: 'Google’s advice is as long as possible, generally at least one year. For your visitors, keep them for good. They cost nothing.'
+topic: 'planning'
 ---
 
 A redesign is like redoing the floor of a shop that is open. Everybody looks at the new wood. The person who trips is the customer who came in through the old door.

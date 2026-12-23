@@ -5,7 +5,6 @@ description: 'Why quotes for the same website differ so much, the yearly bills n
 date: 2026-12-10
 updated: 2026-12-23
 tags: ['planning', 'websites']
-art: 'moneylender'
 service: 'website-design-development'
 faqs:
   - q: 'Can I get a business website for free?'
@@ -16,6 +15,8 @@ faqs:
     a: 'Yes. The domain name renews every year. Hosting, a store platform, paid plugins and someone to look after the site may come on top. Ask for the full list before you sign.'
   - q: 'How long does a small business website take?'
     a: 'Usually three to six weeks from the first call. What slows it down most is waiting for text and photos.'
+topic: 'planning'
+featured: true
 ---
 
 Ask five people what a website costs and you get five numbers that have nothing to do with each other. Nobody is lying. They are pricing five different things.

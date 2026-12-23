@@ -16,6 +16,8 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
+  // Code in the journal: a light theme with enough contrast; the box itself is styled in journal/[slug].astro
+  markdown: { shikiConfig: { theme: 'github-light-high-contrast' } },
   integrations: [
     react(),
     sitemap(),

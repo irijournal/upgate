@@ -5,7 +5,6 @@ description: 'Google Maps par business add karne ka tareeka: naam, category, vid
 date: 2026-12-23
 tags: ['hinglish', 'local']
 lang: 'hi-Latn'
-art: 'geographer'
 service: 'care-seo-growth'
 faqs:
   - q: 'Google Business Profile ka kitna paisa lagta hai?'
@@ -16,6 +15,7 @@ faqs:
     a: 'Google kehta hai ki video dekhne mein paanch working days tak lag sakte hain. Tab tak profile mein bade badlaav mat kijiye.'
   - q: 'Map par sabse upar kaise aaye?'
     a: 'Google teen cheezein dekhta hai: search se kitna match, kitni door, aur kitna jaana-maana. Paise dekar upar aane ka koi tareeka nahi hai. Poori jaankari, asli photos aur lagataar reviews hi kaam aate hain.'
+topic: 'local'
 ---
 
 Jab koi “dentist near me” ya “tiffin service Vijay Nagar” likhta hai, to sabse pehle map aata hai, websites uske neeche. Map par aane ke liye website zaroori nahi. Google Business Profile zaroori hai. Free hai, aur banane mein aadha ghanta lagta hai.

@@ -5,7 +5,6 @@ description: 'Domain kiske naam par ho, khud banaye ya kisi se banwaye, home pag
 date: 2026-12-23
 tags: ['hinglish', 'websites']
 lang: 'hi-Latn'
-art: 'yellowhouse'
 service: 'website-design-development'
 faqs:
   - q: 'Kya free mein website ban sakti hai?'
@@ -18,6 +17,8 @@ faqs:
     a: 'Website banane ke liye nahi. Online saamaan bechne ke tax rules alag hote hain, isliye bechna shuru karne se pehle apne CA se ek baar pooch lijiye.'
   - q: 'Website ban gayi. Google par kab dikhegi?'
     a: 'Google ke hisaab se kuch din se lekar kuch hafte lag sakte hain. Search Console mein sitemap daal dijiye. Pehle apke business ke naam par dikhegi, baaki searches mein time lagta hai.'
+topic: 'planning'
+featured: true
 ---
 
 Dukaan kiraye par ho sakti hai, Instagram page bhi ek tarah se kiraye par hi hai. Rules unke, aur account band ho jaye to sab gaya. Website apna ghar hai. Isliye ise jaldi mein nahi, sahi order mein banaiye.

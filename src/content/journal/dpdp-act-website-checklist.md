@@ -4,7 +4,6 @@ seoTitle: 'DPDP Act Website Checklist for Small Businesses (2027)'
 description: 'What India’s data protection law means for your contact form, WhatsApp button and customer list. Dates, a ten-point checklist and official links.'
 date: 2026-12-23
 tags: ['privacy', 'checklist']
-art: 'watch'
 service: 'website-design-development'
 faqs:
   - q: 'Does the DPDP Act apply to a small shop with a contact form?'
@@ -15,6 +14,7 @@ faqs:
     a: 'No. A banner covers one small part. The law is about all personal data you collect: forms, orders, chats, job applications, CCTV and customer lists.'
   - q: 'Can I still message old customers on WhatsApp?'
     a: 'For data people gave you before the law starts, you will have to send them a notice as soon as reasonably possible. They can say stop at any time. Keep a list of who said yes, and to what.'
+topic: 'security'
 ---
 
 A name, a phone number, “my daughter is 9 and has braces”. Your contact form collects more than you think, and India now has a law about it: the Digital Personal Data Protection Act, 2023.

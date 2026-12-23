@@ -4,8 +4,8 @@ seoTitle: "Website vs Web App: The Difference in Plain English"
 description: "Do you need pages people read, or a system people use? The signs that you need logins and a backend, and how to plan a first version that stays small."
 date: 2026-12-20
 tags: ['web apps', 'saas', 'planning']
-art: 'mill'
 service: 'web-apps-saas'
+topic: 'software'
 ---
 
 ## The difference in one line

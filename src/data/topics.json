@@ -1,0 +1,185 @@
+{
+  "items": [
+    {
+      "slug": "planning",
+      "name": "Planning a website",
+      "h1": "Before you <span class=\"serif\">build it.</span>",
+      "seo": {
+        "title": "Planning a Website: Guides for Business Owners",
+        "description": "Domain, hosting, pages, brief and who owns what. Plain guides to settle before anyone opens a design tool."
+      },
+      "lead": "Names, hosting, pages, papers. What to settle before anybody opens a design tool, so that the site is yours and stays yours.",
+      "service": "website-design-development",
+      "try": {
+        "href": "plan/",
+        "label": "Plan your project in two minutes"
+      }
+    },
+    {
+      "slug": "speed",
+      "name": "Website speed",
+      "h1": "Fast, <span class=\"serif\">on a cheap phone.</span>",
+      "seo": {
+        "title": "Website Speed & Core Web Vitals: Guides with Fixes",
+        "description": "LCP, INP, CLS, images, fonts and caching. Each guide names one cause of a slow website and gives the lines that fix it."
+      },
+      "lead": "Most slow websites have three or four causes, and each one has a name. Find yours here, with the lines of code that fix it.",
+      "service": "care-seo-growth",
+      "try": {
+        "href": "audit/",
+        "label": "Check your own website"
+      }
+    },
+    {
+      "slug": "seo",
+      "name": "SEO & Google",
+      "h1": "Found on Google, <span class=\"serif\">step by step.</span>",
+      "seo": {
+        "title": "SEO Guides for Small Business, with Examples to Copy",
+        "description": "Titles, sitemaps, robots.txt, redirects, schema and Search Console. No tricks: the work itself, with examples to copy."
+      },
+      "lead": "How Google finds a page, works out what it is about and shows it to someone. No tricks, just the work, with examples to copy.",
+      "service": "care-seo-growth",
+      "try": {
+        "href": "tools/google-title-preview/",
+        "label": "See your title as Google shows it"
+      }
+    },
+    {
+      "slug": "local",
+      "name": "Google Maps & local",
+      "h1": "Customers who live <span class=\"serif\">ten minutes away.</span>",
+      "seo": {
+        "title": "Google Maps & Local SEO Guides for Shops in India",
+        "description": "Business Profile categories, reviews, bad reviews, QR codes and WhatsApp. For shops, clinics and cafés."
+      },
+      "lead": "For shops, clinics and cafés: your Google profile, reviews, QR codes and WhatsApp, done properly once.",
+      "service": "care-seo-growth",
+      "try": {
+        "href": "tools/google-review-qr-code/",
+        "label": "Make a review QR poster, free"
+      }
+    },
+    {
+      "slug": "online-store",
+      "name": "Online stores",
+      "h1": "Selling online, <span class=\"serif\">in rupees.</span>",
+      "seo": {
+        "title": "Online Store Guides for India: Checkout, COD, GST",
+        "description": "Product pages, UPI and COD checkout, returns, GST invoices and stock. Written for people who sell in India."
+      },
+      "lead": "From the first product photo to a parcel that does not come back. Written for people who sell in India.",
+      "service": "ecommerce-online-stores",
+      "try": {
+        "href": "tools/upi-qr-code-generator/",
+        "label": "Make a UPI QR poster, free"
+      }
+    },
+    {
+      "slug": "software",
+      "name": "Software & SaaS",
+      "h1": "What sits <span class=\"serif\">behind the button.</span>",
+      "seo": {
+        "title": "Software & SaaS Guides: Booking, Billing, Webhooks",
+        "description": "How bookings, roles, subscriptions and databases are put together, with the queries and code we use."
+      },
+      "lead": "Bookings, roles, bills and databases: how they are put together, what goes wrong, and the queries we use.",
+      "service": "web-apps-saas",
+      "try": {
+        "href": "projects/",
+        "label": "Try seven working systems"
+      }
+    },
+    {
+      "slug": "ai-whatsapp",
+      "name": "AI & WhatsApp",
+      "h1": "Bots that <span class=\"serif\">know their place.</span>",
+      "seo": {
+        "title": "AI Chatbots & WhatsApp for Business: Plain Guides",
+        "description": "What a chatbot can do for a small business, what it should never do, and what WhatsApp asks of you in return."
+      },
+      "lead": "What a bot can do for a small business, what it should never do, and what WhatsApp asks of you in return.",
+      "service": "ai-assistants-automation",
+      "try": {
+        "href": "projects/ai-support-assistant-knowledge-base/",
+        "label": "Talk to a working assistant"
+      }
+    },
+    {
+      "slug": "design",
+      "name": "Design & brand",
+      "h1": "Looking like <span class=\"serif\">yourself, everywhere.</span>",
+      "seo": {
+        "title": "Logo, Colour & Font Guides for Small Brands",
+        "description": "Logo files, contrast, Hindi and English fonts, favicons and one-page brand guides. The practical side of design."
+      },
+      "lead": "Files, colours, letters and very small pictures. The practical side of looking like yourself everywhere.",
+      "service": "branding-identity",
+      "try": {
+        "href": "work/",
+        "label": "See nine brands we made up"
+      }
+    },
+    {
+      "slug": "enquiries",
+      "name": "Enquiries & numbers",
+      "h1": "People came. <span class=\"serif\">And then?</span>",
+      "seo": {
+        "title": "Get More Enquiries: Forms, Buttons & GA4 Guides",
+        "description": "Contact forms, button words, landing pages, first replies and GA4 events. How to turn visits into enquiries."
+      },
+      "lead": "Forms, buttons, first replies, and how to count what works. For websites that get visits and no messages.",
+      "service": "website-design-development",
+      "try": {
+        "href": "audit/",
+        "label": "Find out what stops people"
+      }
+    },
+    {
+      "slug": "security",
+      "name": "Security & access",
+      "h1": "Dull, until <span class=\"serif\">the day you need it.</span>",
+      "seo": {
+        "title": "Website Security, Email & Accessibility Guides",
+        "description": "HTTPS, headers, spam, SPF and DKIM, backups, hacked sites and accessibility checks, in plain words."
+      },
+      "lead": "Locks, backups, sealed letters and an entrance without steps. Dull, until the day you need them.",
+      "service": "care-seo-growth",
+      "try": {
+        "href": "services/care-seo-growth/",
+        "label": "See what our care plan covers"
+      }
+    },
+    {
+      "slug": "by-business",
+      "name": "By kind of business",
+      "h1": "Rules only <span class=\"serif\">your trade has.</span>",
+      "seo": {
+        "title": "Website Guides by Business: Hotels, Schools, Builders",
+        "description": "RERA numbers, ICAI and Bar Council limits, menus, rooms, admissions and export catalogues, one trade at a time."
+      },
+      "lead": "RERA numbers, ICAI limits, menus, rooms, admissions, catalogues. One trade at a time.",
+      "service": "website-design-development",
+      "try": {
+        "href": "for/",
+        "label": "Find the page for your business"
+      }
+    },
+    {
+      "slug": "hinglish",
+      "name": "Hinglish mein",
+      "h1": "Seedhi baat, <span class=\"serif\">apni bhasha mein.</span>",
+      "seo": {
+        "title": "Website, SEO aur WhatsApp Guides Hinglish Mein",
+        "description": "Domain, hosting, SEO, WhatsApp Business, online store aur logo: chhote business ke liye guides, seedhi Hinglish mein."
+      },
+      "lead": "Domain, SEO, WhatsApp, logo aur online dukaan. Bina jargon ke, chhote business ke liye.",
+      "service": "website-design-development",
+      "lang": "hi-Latn",
+      "try": {
+        "href": "contact/",
+        "label": "Hinglish mein poochho"
+      }
+    }
+  ]
+}

@@ -4,8 +4,8 @@ seoTitle: "Instagram or Website: What a Small Business Needs"
 description: "Instagram helps people discover you, but you rent it. When a small business needs its own website, what it should do, and how to use the two together."
 date: 2026-12-03
 tags: ['strategy', 'small business']
-art: 'narcissus'
 service: 'website-design-development'
+topic: 'planning'
 ---
 
 Plenty of Indian businesses run beautifully on Instagram and WhatsApp alone. So is a website still worth it? Usually yes — but not for the reasons people think.

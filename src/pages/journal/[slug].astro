@@ -1,25 +1,35 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import Button from '../../components/Button.astro';
 import Faq from '../../components/Faq.astro';
-import { artBy } from '../../data/art';
+import PostCard from '../../components/PostCard.astro';
 import { serviceBySlug } from '../../data/services';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
-import { art, url, absolute } from '../../lib/url';
+import { getPosts } from '../../lib/posts';
+import { topicBySlug } from '../../data/topics';
+import { ogFor } from '../../lib/og';
+import { url, absolute } from '../../lib/url';
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('journal', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-  return posts.map((p, i) => ({ params: { slug: p.id }, props: { post: p, next: posts[(i + 1) % posts.length] } }));
+  const posts = await getPosts();
+  return posts.map((p) => {
+    // Read next: same topic first, then shared tags. Among equals, the ones that follow this post, so every post gets its turn.
+    const at = posts.indexOf(p);
+    const score = (o: (typeof posts)[number]) => (o.data.topic === p.data.topic ? 3 : 0) + (o.data.lang === p.data.lang ? 2 : 0) + o.data.tags.filter((t) => p.data.tags.includes(t)).length;
+    const more = posts.filter((o) => o !== p).map((o) => ({ o, s: score(o), d: (posts.indexOf(o) - at + posts.length) % posts.length })).sort((x, y) => y.s - x.s || x.d - y.d).slice(0, 3).map((x) => x.o);
+    return { params: { slug: p.id }, props: { post: p, more } };
+  });
 }
-const { post, next } = Astro.props;
+const { post, more } = Astro.props;
+const topic = topicBySlug(post.data.topic)!;
+const topicPath = `journal/topics/${topic.slug}/`;
 const { headings } = await render(post);
 // Root-relative links and images in a post (e.g. /media/… uploaded through the CMS) get the site's base path.
 const html = (post.rendered?.html ?? '').replace(/(src|href)="\/(?!\/)/g, (_m, attr) => `${attr}="${import.meta.env.BASE_URL}`);
 const words = (post.body || '').split(/\s+/).length;
 const mins = Math.max(2, Math.round(words / 220));
-const a = artBy(post.data.art);
 const svc = post.data.service ? serviceBySlug(post.data.service) : undefined;
 const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 const ld = {
@@ -28,28 +38,26 @@ const ld = {
   description: post.data.description,
   datePublished: post.data.date.toISOString(),
   dateModified: (post.data.updated || post.data.date).toISOString(),
-  image: absolute(`art/${post.data.art}.webp`, Astro.site),
+  image: absolute(ogFor(`journal/${post.id}/`), Astro.site),
   mainEntityOfPage: absolute(`journal/${post.id}/`, Astro.site),
   author: { '@id': `${absolute('', Astro.site)}#org` },
   publisher: { '@id': `${absolute('', Astro.site)}#org` },
   wordCount: words,
   keywords: post.data.tags.join(', '),
+  articleSection: topic.name,
+  inLanguage: post.data.lang || 'en-IN',
 };
 ---
 
-<Base title={post.data.seoTitle || post.data.title} description={post.data.description} path={`journal/${post.id}/`} type="article" published={post.data.date.toISOString()} modified={(post.data.updated || post.data.date).toISOString()} lang={post.data.lang} schema={[ld, ...(post.data.faqs.length ? [faqSchema(post.data.faqs)] : []), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }, { name: post.data.title, path: `journal/${post.id}/` }], Astro.site)]}>
+<Base title={post.data.seoTitle || post.data.title} description={post.data.description} path={`journal/${post.id}/`} type="article" published={post.data.date.toISOString()} modified={(post.data.updated || post.data.date).toISOString()} lang={post.data.lang} schema={[ld, ...(post.data.faqs.length ? [faqSchema(post.data.faqs)] : []), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }, { name: topic.name, path: topicPath }, { name: post.data.title, path: `journal/${post.id}/` }], Astro.site)]}>
   <div class="jp-progress" aria-hidden="true"><i data-jp-bar></i></div>
   <article class="jp">
     <header class="wrap jp__head">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href={url('journal/')}>← Journal</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={url('journal/')}>Journal</a> <span aria-hidden="true">/</span> <a href={url(topicPath)}>{topic.name}</a></nav>
       <span class="museum-label">{fmt(post.data.date)} · {mins} min read · {post.data.tags.join(' · ')}</span>
       <h1 class="h1 jp__title" data-split>{post.data.title}</h1>
       <p class="lead">{post.data.description}</p>
     </header>
-    <figure class="wrap jp__art">
-      <div class="art-frame"><img src={art(post.data.art)} alt={a ? `${a.title} by ${a.artist}` : ''} width="1280" height="900" loading="eager" /></div>
-      {a && <figcaption class="museum-label"><b>{a.title}</b>{a.artist}, {a.year} · public domain</figcaption>}
-    </figure>
     <div class="wrap jp__grid">
       <aside class="jp__toc" aria-label="On this page">
         <p class="museum-label">On this page</p>
@@ -61,23 +69,40 @@ const ld = {
           <p class="museum-label">Working on something?</p>
           <p class="jp__cta-t">{svc ? `See how we do ${svc.name.toLowerCase()}.` : 'Plan your project in two minutes.'}</p>
           <Button href={svc ? `services/${svc.slug}/` : 'plan/'} variant="dark">{svc ? svc.name : 'Project planner'}</Button>
+          <a class="link-arrow" href={url(topic.try.href)}>{topic.try.label} →</a>
         </div>
       </aside>
     </div>
     {post.data.faqs.length > 0 && <Faq items={post.data.faqs} title={'Short <span class="serif">answers</span>'} />}
-    <div class="wrap jp__next">
-      <span class="museum-label">Next in the journal</span>
-      <a href={url(`journal/${next.id}/`)} class="jp__next-a">{next.data.title} →</a>
-    </div>
+    <section class="wrap jp__next">
+      <h2 class="h3">{post.data.lang ? 'Ye bhi padhiye' : 'Read next'}</h2>
+      <div class="jp__more">{more.map((p) => <PostCard post={p} level="h3" />)}</div>
+      <p><a class="link-arrow" href={url(topicPath)}>{post.data.lang ? `${topic.name} ke saare guides` : `More on ${topic.name}`} →</a></p>
+    </section>
   </article>
-  <CtaBig />
+  <CtaBig plain />
 </Base>
 
 <script>
+  // A copy button on every block of code, message or checklist.
+  document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'jp-code';
+    pre.replaceWith(wrap);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.innerText.trimEnd()); b.textContent = 'Copied'; }
+      catch { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s?.removeAllRanges(); s?.addRange(r); b.textContent = 'Selected'; }
+      setTimeout(() => (b.textContent = 'Copy'), 1800);
+    });
+    wrap.append(pre, b);
+  });
   const bar = document.querySelector<HTMLElement>('[data-jp-bar]');
-  const art = document.querySelector<HTMLElement>('.jp');
-  if (bar && art) {
-    const on = () => { const r = art.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); bar.style.transform = `scaleX(${p})`; };
+  const post = document.querySelector<HTMLElement>('.jp');
+  if (bar && post) {
+    const on = () => { const r = post.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); bar.style.transform = `scaleX(${p})`; };
     addEventListener('scroll', on, { passive: true }); on();
   }
 </script>
@@ -86,11 +111,11 @@ const ld = {
   .jp-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120; pointer-events: none; }
   .jp-progress i { display: block; height: 100%; background: var(--p); transform-origin: 0 50%; transform: scaleX(0); }
   .jp__head { padding-top: calc(var(--header-h) + clamp(40px, 6vw, 90px)); display: grid; gap: 18px; justify-items: start; max-width: 1100px; }
-  .crumbs a { font-size: 14px; color: var(--muted); }
+  .crumbs { font-size: 14px; color: var(--muted-2); }
+  .crumbs a { color: var(--muted-2); }
+  .crumbs a:hover { color: var(--p); }
   .jp__title { font-size: clamp(38px, 5vw, 84px); max-width: 20ch; }
-  .jp__art { margin-top: clamp(30px, 5vw, 60px); margin-bottom: 0; display: grid; gap: 10px; }
-  .jp__art img { aspect-ratio: 21 / 9; object-position: 50% 40%; }
-  .jp__grid { display: grid; grid-template-columns: 200px minmax(0, 68ch) 1fr; gap: clamp(24px, 4vw, 60px); padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(40px, 6vw, 80px); align-items: start; }
+  .jp__grid { display: grid; grid-template-columns: 200px minmax(0, 68ch) 1fr; gap: clamp(24px, 4vw, 60px); margin-top: clamp(30px, 4vw, 56px); padding-top: clamp(30px, 4vw, 56px); padding-bottom: clamp(40px, 6vw, 80px); align-items: start; }
   .jp__toc, .jp__side { position: sticky; top: calc(var(--header-h) + 20px); }
   .jp__toc ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
   .jp__toc a { color: var(--muted-2); }
@@ -107,11 +132,18 @@ const ld = {
   .prose :global(thead th) { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted-2); border-bottom: 1.5px solid var(--ink); }
   .prose :global(tbody tr:nth-child(odd)) { background: rgba(28, 25, 78, 0.03); }
   .prose :global(strong) { color: var(--ink); }
-  .prose :global(table) { width: 100%; border-collapse: collapse; font-size: 16px; margin: 1.4em 0; }
-  .prose :global(th), .prose :global(td) { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
-  .prose :global(th) { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); border-bottom: 1.5px solid var(--ink); }
-  .jp__next { display: grid; gap: 10px; padding-bottom: clamp(60px, 8vw, 110px); }
-  .jp__next-a { font-family: var(--f-display); font-size: clamp(26px, 3vw, 46px); line-height: 1.1; }
-  .jp__next-a:hover { color: var(--p); }
+  .prose :global(code) { font-family: var(--f-mono); font-size: 0.84em; overflow-wrap: anywhere; }
+  .prose :global(:not(pre) > code) { padding: 2px 6px; border-radius: 6px; background: var(--p-xlight); color: var(--ink); }
+  .prose :global(pre) { margin: 0 0 1.4em; padding: 18px 20px; border-radius: 14px; background: var(--white) !important; box-shadow: 0 0 0 1px var(--line-2); font-size: 16px; line-height: 1.6; overflow-x: auto; tab-size: 2; }
+  .prose :global(pre code) { overflow-wrap: normal; }
+  .prose :global(pre[data-language='text']), .prose :global(pre[data-language='text'] code) { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .prose :global(.jp-code) { position: relative; }
+  .prose :global(.jp-code > button) { position: absolute; top: 8px; right: 8px; min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 500 13px/1 var(--f-sans); cursor: pointer; }
+  .prose :global(.jp-code > button:hover) { background: var(--p); }
+  .prose :global(.jp-code pre) { padding-top: 48px; }
+  .jp__next { display: grid; gap: 26px; padding-bottom: clamp(60px, 8vw, 110px); }
+  .jp__more { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 54px) clamp(20px, 3vw, 40px); }
+  @media (max-width: 1000px) { .jp__more { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .jp__more { grid-template-columns: 1fr; } }
   @media (max-width: 1100px) { .jp__grid { grid-template-columns: minmax(0, 1fr); } .jp__toc { display: none; } .jp__side { position: static; } }
 </style>

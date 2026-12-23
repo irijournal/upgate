@@ -1,0 +1,44 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import PostCard from '../../../components/PostCard.astro';
+import Button from '../../../components/Button.astro';
+import CtaBig from '../../../components/CtaBig.astro';
+import { breadcrumbs } from '../../../lib/schema';
+import { getPosts } from '../../../lib/posts';
+import { TOPICS, inTopic } from '../../../data/topics';
+import { url, absolute } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return TOPICS.map((t) => ({ params: { topic: t.slug }, props: { t, list: posts.filter((p) => inTopic(t, p)) } })).filter((x) => x.props.list.length);
+}
+const { t, list } = Astro.props;
+const path = `journal/topics/${t.slug}/`;
+const ld = { '@type': 'CollectionPage', name: t.seo.title, description: t.seo.description, url: absolute(path, Astro.site), inLanguage: t.lang || 'en-IN', mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.data.title, url: absolute(`journal/${p.id}/`, Astro.site) })) } };
+const others = TOPICS.filter((o) => o.slug !== t.slug);
+---
+
+<Base title={t.seo.title} description={t.seo.description} path={path} lang={t.lang} schema={[ld, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }, { name: t.name, path }], Astro.site)]}>
+  <PageHero eyebrow={t.lang ? `${list.length} guides` : `${list.length} short guides`} title={t.h1} lead={t.lead} crumbs={[{ name: 'Journal', path: 'journal/' }, { name: t.name, path }]}>
+    <Button href={t.try.href} variant="dark">{t.try.label}</Button>
+  </PageHero>
+  <section class="section--tight">
+    <div class="wrap tp">{list.map((p) => <PostCard post={p} />)}</div>
+  </section>
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h3">{t.lang ? 'Aur topics' : 'Other topics'}</h2>
+      <ul class="tp__more" role="list">{others.map((o) => <li><a class="pill" href={url(`journal/topics/${o.slug}/`)}>{o.name}</a></li>)}</ul>
+    </div>
+  </section>
+  <CtaBig plain />
+</Base>
+
+<style>
+  .tp { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4.5vw, 64px) clamp(20px, 3vw, 40px); }
+  .tp__more { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tp__more a:hover { background: var(--ink); color: var(--paper); }
+  @media (max-width: 1000px) { .tp { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .tp { grid-template-columns: 1fr; } }
+</style>

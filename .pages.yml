@@ -408,12 +408,17 @@ content:
         label: Tags
         type: string
         list: true
-      - name: art
-        label: Painting on the card
+      - name: topic
+        label: Topic
+        description: "Which room of the journal it belongs to."
         type: select
-        default: starry
+        default: planning
         options:
-          values: [starry, wanderer, wave, pearl, lilies, almond, hare, mondrian, sunflowers, redfuji, melencolia, babel, kandinsky, haeckel, ravivarma]
+          values: [planning, speed, seo, local, online-store, software, ai-whatsapp, design, enquiries, security, by-business]
+      - name: featured
+        label: Show under “Start here”
+        type: boolean
+        default: false
       - name: service
         label: Related service
         type: select

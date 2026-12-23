@@ -4,7 +4,6 @@ seoTitle: 'CBSE Mandatory Public Disclosure 2026: Website Checklist'
 description: 'What CBSE schools publish under Appendix IX, how to lay the page out so parents can read it, and five mistakes to avoid. With the official circular.'
 date: 2026-12-22
 tags: ['schools', 'checklist']
-art: 'school'
 service: 'website-design-development'
 faqs:
   - q: 'Does every CBSE school need its own website for this?'
@@ -13,6 +12,7 @@ faqs:
     a: 'It is hard to read on a phone and hard to keep current. Put the details on the page as text and attach only the certificates as PDFs. Follow the layout in the current circular.'
   - q: 'What happens if the page is missing or out of date?'
     a: 'The January 2026 circular says non-compliance is dealt with under the affiliation bye-laws. Read the circular for the exact wording, and ask the Board if anything is unclear.'
+topic: 'by-business'
 ---
 
 Every CBSE school has to keep a public disclosure page on its own website. The format is called Appendix IX, and CBSE revised it in January 2026. This guide is about doing it well: a page that parents can read on a phone and your office can update in ten minutes.

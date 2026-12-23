@@ -4,8 +4,8 @@ seoTitle: "How Long Does It Take to Build a Website? (2027)"
 description: "Real timelines for a business website, online store, brand, web app and AI assistant: where the weeks go, what slows a project and how to hit a date."
 date: 2026-12-18
 tags: ['planning', 'websites']
-art: 'eiffel'
 service: 'website-design-development'
+topic: 'planning'
 ---
 
 The honest answer is “it depends”, but not in a vague way. It depends on a handful of things you can see in advance. Here are the ranges we plan with, and what sits inside them.

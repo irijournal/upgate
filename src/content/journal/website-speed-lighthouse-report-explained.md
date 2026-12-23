@@ -4,7 +4,6 @@ seoTitle: 'Slow Website? Your Lighthouse Report in Plain Words'
 description: 'What the Lighthouse score means, the three numbers that matter, why it changes every time, and which fixes are worth asking your developer for.'
 date: 2026-12-23
 tags: ['speed', 'websites']
-art: 'steam'
 service: 'care-seo-growth'
 faqs:
   - q: 'What is a good Lighthouse score?'
@@ -15,6 +14,7 @@ faqs:
     a: 'Google says it looks at page experience, and also that good scores do not guarantee a good position. A useful page comes first. Speed mostly helps you keep the visitors you already have.'
   - q: 'Is a speed plugin enough?'
     a: 'Sometimes it helps a lot, mostly with caching and images. It cannot fix a heavy theme with fifteen add-ons.'
+topic: 'speed'
 ---
 
 Someone sends you a screenshot with a red circle and a 34 in it and says your website has a problem. Maybe it has. Maybe they are selling something. Here is how to read that report yourself.

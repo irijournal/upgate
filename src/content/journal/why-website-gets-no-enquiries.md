@@ -4,7 +4,6 @@ seoTitle: 'Website Not Getting Enquiries? 9 Reasons and Quick Fixes'
 description: 'No calls, no forms, no WhatsApp from your website? Find out in 20 minutes if the problem is visitors, trust or the form, and what to fix first.'
 date: 2026-12-23
 tags: ['enquiries', 'websites']
-art: 'letter'
 service: 'care-seo-growth'
 faqs:
   - q: 'How many visitors should turn into enquiries?'
@@ -15,6 +14,8 @@ faqs:
     a: 'Only after the site can turn a visitor into a call. Otherwise you pay to send people to the same dead end. Test the page with ten people you know first.'
   - q: 'Is a contact form better than WhatsApp?'
     a: 'Offer both. Some people want to write at midnight and be called back, others want an answer now. What matters is that somebody replies quickly.'
+topic: 'enquiries'
+featured: true
 ---
 
 You paid for a website, shared the link, and then nothing. Before you change the design or blame Google, find out which of three problems you have. They look the same from outside, and the fixes are completely different.

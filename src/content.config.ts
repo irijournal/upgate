@@ -15,7 +15,10 @@ const journal = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
-    art: z.string().default('starry'),
+    /** Which room of the journal it belongs to (src/data/topics.json). */
+    topic: z.enum(['planning', 'speed', 'seo', 'local', 'online-store', 'software', 'ai-whatsapp', 'design', 'enquiries', 'security', 'by-business']).default('planning'),
+    /** Shown at the top of the journal under “Start here”. */
+    featured: z.boolean().default(false),
     service: z.string().optional(),
     draft: z.boolean().default(false),
   }),

@@ -3,12 +3,12 @@ import Button from './Button.astro';
 import QuickLead from './QuickLead.astro';
 import { SITE } from '../config/site';
 import { art } from '../lib/url';
-interface Props { title?: string; sub?: string; about?: string }
-const { title = 'Ready to go <span class="serif">up?</span>', sub = 'Leave a number or an email. We’ll look at your business and show you a demo that fits it.', about = 'General enquiry' } = Astro.props;
+interface Props { title?: string; sub?: string; about?: string; /** Without the painting: the journal is words only. */ plain?: boolean }
+const { title = 'Ready to go <span class="serif">up?</span>', sub = 'Leave a number or an email. We’ll look at your business and show you a demo that fits it.', about = 'General enquiry', plain = false } = Astro.props;
 const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hi Upgate! I’d like to talk about a project.')}` : '';
 ---
 
-<section class="cta" aria-labelledby="cta-title" data-art={art('redfuji')} data-art-var="--cta-art">
+<section class="cta" aria-labelledby="cta-title" data-art={plain ? undefined : art('redfuji')} data-art-var={plain ? undefined : '--cta-art'}>
   <div class="wrap cta__wrap">
     <span class="pill pill--dark"><span class="dot"></span>{SITE.availability}</span>
     <h2 id="cta-title" class="cta__title" data-split set:html={title} />
@@ -19,7 +19,7 @@ const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}?te
       {wa && <Button href={wa} variant="ghost" icon="whatsapp-logo" external>WhatsApp</Button>}
     </div>
   </div>
-  <p class="cta__label museum-label"><b>Fine Wind, Clear Morning</b>Katsushika Hokusai, c. 1830–32 · public domain</p>
+  {!plain && <p class="cta__label museum-label"><b>Fine Wind, Clear Morning</b>Katsushika Hokusai, c. 1830–32 · public domain</p>}
 </section>
 
 <style>
