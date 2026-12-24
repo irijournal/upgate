@@ -40,7 +40,6 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Project planner](${u('plan/')}): build a brief in two minutes`,
     `- [Free website audit](${u('audit/')}): speed, SEO and accessibility check`,
     `- [How we work](${u('how-we-work/')}): the five steps, usual timelines, payment milestones and what we need from you`,
-    `- [Pricing](${u('pricing/')}): what makes a project cost more or less, what each service includes, and how to get a fixed quote`,
     `- [FAQ](${u('faq/')})`,
     '',
     '## Notes',

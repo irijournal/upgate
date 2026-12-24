@@ -147,7 +147,7 @@ const GUIDES: Record<string, [string, string]> = {
 
   <Faq items={x.faqs} title={`Asked by <span class="serif">${x.name.toLowerCase()}</span>`} id="fi-faq" />
 
-  <Fits title={`What we build for ${x.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`} links={[...fits, { name: 'How we work', href: 'how-we-work/' }, { name: 'What it costs, and why', href: 'pricing/' }]} />
+  <Fits title={`What we build for ${x.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`} links={[...fits, { name: 'How we work', href: 'how-we-work/' }]} />
 
   <Reading ids={READ_INDUSTRY[x.slug]?.filter((id) => id !== GUIDES[x.slug]?.[0])} />
 

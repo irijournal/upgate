@@ -22,7 +22,6 @@ function sources(/** @type {string} */ path) {
   if (section === 'tools') return [slug ? `src/pages/tools/${slug}.astro` : 'src/pages/tools/index.astro', 'src/data/tools.json'];
   if (section === 'faq') return ['src/data/faqs.json', 'src/pages/faq.astro'];
   if (section === 'how-we-work') return ['src/pages/how-we-work.astro', 'src/data/home.json'];
-  if (section === 'pricing') return ['src/pages/pricing.astro', 'src/data/services.json'];
   return [`src/pages/${section}.astro`];
 }
 

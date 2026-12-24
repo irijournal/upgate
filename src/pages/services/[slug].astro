@@ -181,7 +181,7 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
       <ul class="sd-others" role="list">
         {others.map((o) => <li><a href={url(`services/${o.slug}/`)} class="link-arrow">{o.name} <Icon name="arrow-up-right" size={16} /></a></li>)}
       </ul>
-      <p class="muted sd-note">Every project starts with a free demo call. See <a class="link-u" href={url('how-we-work/')}>how we work</a> and <a class="link-u" href={url('pricing/')}>what decides the price</a>. Questions? <a class="link-u" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <p class="muted sd-note">Every project starts with a free demo call. See <a class="link-u" href={url('how-we-work/')}>how we work</a>. Questions? <a class="link-u" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
     </div>
   </section>
 
