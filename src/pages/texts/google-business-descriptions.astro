@@ -1,0 +1,11 @@
+---
+import TextHub from '../../components/TextHub.astro';
+import { TEXTS } from '../../data/texts';
+const pages = TEXTS.filter((t) => t.kind === 'google');
+---
+
+<TextHub kind="google" title="Google Business Description Examples for 30 Businesses" description={`Google Business Profile texts for ${pages.length} kinds of business: descriptions, service texts and posts, with categories and a photo list. Free to copy.`}
+  h1={'Google business descriptions <span class="serif">to copy</span>'} lead="A short description, one with a story, two service texts and a post for each kind of business. With the categories to look for and the photos to take."
+  rules={{ h: 'What Google allows in the description', list: ['Up to 750 characters. People see the first 250 or so before they tap “more”, so the facts go first.', 'No links, no phone numbers in the description, and no offers or prices as advertising. Offers belong in a post.', 'Use your real business name, without extra keywords. Added keywords can get a profile suspended.', 'Write what’s true today. Change it when the hours, the team or the services change.'] }}
+  links={[{ name: 'Set up the profile, step by step', href: 'journal/google-business-profile-kaise-banaye/' }, { name: 'Choose the right category', href: 'journal/google-business-profile-category/' }, { name: 'Ten photos for the profile', href: 'journal/dukaan-ki-photo-google-ke-liye/' }]}
+  cta={'Want to be found <span class="serif">on the map?</span>'} about="Google Business Profile" stickers={['geographer', 'letter', 'openletter']} />

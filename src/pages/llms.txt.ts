@@ -5,7 +5,7 @@ import { SERVICES } from '../data/services';
 import { PROJECTS } from '../data/work';
 import { INDUSTRIES } from '../data/industries';
 import { FOCUS } from '../data/focus';
-import { TEXTS } from '../data/texts';
+import { KINDS, TEXTS } from '../data/texts';
 import { TOOLS } from '../data/tools';
 import { absolute } from '../lib/url';
 
@@ -42,7 +42,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Start a project](${u('contact/')}): a short form; we reply ${SITE.replyPromise}`,
     `- [Project planner](${u('plan/')}): build a brief in two minutes`,
     `- [Free website audit](${u('audit/')}): speed, SEO and accessibility check`,
-    `- [WhatsApp messages to copy](${u('texts/')}): ready texts for ${TEXTS.length} kinds of business, in English and Hinglish`,
+    ...KINDS.map((k) => `- [${k.link}](${u(k.hub)}): for ${TEXTS.filter((t) => t.kind === k.kind).length} kinds of business, in English and Hinglish`),
     `- [How we work](${u('how-we-work/')}): the five steps, usual timelines, payment milestones and what we need from you`,
     `- [FAQ](${u('faq/')})`,
     '',

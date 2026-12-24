@@ -1,0 +1,1220 @@
+{
+  "items": [
+    {
+      "slug": "google-business-description-for-clinics",
+      "kind": "google",
+      "for": "clinics",
+      "name": "clinics",
+      "intro": "Patients read three lines on Google before they call. Use them for who treats what, and when.",
+      "tip": "Add each doctor’s hours in the description only if they never change. Otherwise put them on your website.",
+      "cats": [
+        "Medical clinic",
+        "General practitioner",
+        "Specialised clinic"
+      ],
+      "photos": [
+        "The entrance from the road",
+        "The waiting area, empty",
+        "Each doctor, in daylight",
+        "The lift or ramp"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Family clinic in [area] with [n] doctors: general medicine, children and women’s health. Appointments and walk-ins, with separate hours for each doctor. Reports can be collected here. Ground floor, parking behind the building. We speak English, Hindi and [language]."
+        },
+        {
+          "when": "Description with a story",
+          "text": "Dr. [name] opened this clinic in [year], one street from where she grew up. Today three doctors work here, and many families come in the second generation. We take time to explain, we write clearly, and we tell you when a test isn’t needed. Mornings are for appointments, evenings also for walk-ins."
+        },
+        {
+          "when": "Service: general consultation",
+          "text": "A check by a doctor for fever, cough, stomach trouble, blood pressure or sugar. Please bring old reports and the names of your medicines."
+        },
+        {
+          "when": "Service: vaccination",
+          "text": "Vaccines for children and adults, with a written record and the date of the next dose."
+        },
+        {
+          "when": "Post: doctor on leave (Hinglish)",
+          "text": "Dr. [naam] [date] se [date] tak chhutti par hain. Is dauraan Dr. [naam] shaam 5 se 8 baje milenge. Purane patients apni file number bata dein."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-dentists",
+      "kind": "google",
+      "for": "dentists",
+      "name": "dentists",
+      "intro": "People choose a dentist on Google by three things: distance, reviews, and whether it sounds painful.",
+      "tip": "List treatments as services one by one. Google can match “root canal near me” with a service called root canal.",
+      "cats": [
+        "Dental clinic",
+        "Dentist",
+        "Orthodontist"
+      ],
+      "photos": [
+        "The chair, clean and lit",
+        "The dentist without a mask",
+        "The steriliser",
+        "The signboard from across the road"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Dental clinic in [area]: cleanings, fillings, root canals, braces and children’s dentistry. You see the X-ray and hear the options before anything is done. Evening appointments on weekdays. Emergency slots are kept free every day."
+        },
+        {
+          "when": "Description with a story",
+          "text": "Most of our patients tell us on the first visit that they’re scared. That’s fine. We start with a look and a talk, not with the drill. Dr. [name] has treated teeth in [area] since [year], and still explains every step before it happens."
+        },
+        {
+          "when": "Service: root canal",
+          "text": "Treatment for a deep infection or lasting pain. Usually two or three visits, with local anaesthesia. A cap is often advised afterwards."
+        },
+        {
+          "when": "Service: cleaning",
+          "text": "Removal of tartar and stains, about 30 minutes. Advice on brushing is part of it, without a lecture."
+        },
+        {
+          "when": "Post: braces for students (Hinglish)",
+          "text": "Braces ke liye school ke baad ke slots khul gaye hain: Tuesday aur Thursday, 4 se 7. Pehli visit mein sirf check aur baat hoti hai."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-physiotherapists",
+      "kind": "google",
+      "for": "physiotherapists",
+      "name": "physiotherapists",
+      "intro": "Someone with a stiff neck searches at the office desk. Name the pain, not the machine.",
+      "tip": "If you do home visits, set a service area in the profile. It’s a separate field, not a sentence in the text.",
+      "cats": [
+        "Physiotherapist",
+        "Physical therapy clinic",
+        "Sports medicine clinic"
+      ],
+      "photos": [
+        "The treatment room",
+        "You showing an exercise",
+        "The entrance, with steps or ramp"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Physiotherapy in [area] for back, neck, knee and shoulder pain, and after surgery. One patient per hour, with a plan you can follow at home. Home visits in [areas]. Please bring your reports if you have them."
+        },
+        {
+          "when": "Description with a story",
+          "text": "After [n] years in a hospital, [name] wanted more than ten minutes for each person. So here it’s one hour, one patient. The first session is mostly questions and movement tests. After that you know what’s wrong, how long it may take, and what you can do yourself."
+        },
+        {
+          "when": "Service: back pain",
+          "text": "Assessment, hands-on treatment and exercises for lower back pain, including pain from long sitting. Most plans start with a few sessions, then a review."
+        },
+        {
+          "when": "Service: home visit",
+          "text": "Treatment at home after surgery, a stroke or a fall. We bring what we need. You need a firm bed and a chair."
+        },
+        {
+          "when": "Post: office stretch (Hinglish)",
+          "text": "Do ghante se baithe hain? Khade hoiye, haath kamar par, dheere se peeche jhukiye, 5 baar. Dard badhe to ruk jaiye. Baaki exercises website par hain."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-diagnostic-labs",
+      "kind": "google",
+      "for": "diagnostic-labs",
+      "name": "diagnostic labs",
+      "intro": "For a lab, Google is where people check two things at 6 am: are you open, and how far?",
+      "tip": "Set opening hours by the first sample, not by the report counter.",
+      "cats": [
+        "Medical laboratory",
+        "Diagnostic centre",
+        "Blood testing service"
+      ],
+      "photos": [
+        "The collection room",
+        "The counter with the price list",
+        "The home-collection kit",
+        "Entrance and parking"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Pathology lab in [area] for blood, urine and hormone tests, health packages and doctor-referred work. Home collection from 6:30 am. Most routine reports are ready the same evening and open with a code on your phone."
+        },
+        {
+          "when": "Description with a story",
+          "text": "Started in [year] with one microscope and one technician, now a team of [n]. What hasn’t changed: a qualified pathologist checks the reports, and if a result looks odd, we call you before you worry."
+        },
+        {
+          "when": "Service: home collection",
+          "text": "A trained collector visits between 6:30 and 10 am. Book by the evening before. Fasting instructions are sent on WhatsApp."
+        },
+        {
+          "when": "Service: diabetes profile",
+          "text": "Fasting sugar, sugar after food and HbA1c. Come without breakfast, and bring food for the second sample."
+        },
+        {
+          "when": "Post: holiday hours (Hinglish)",
+          "text": "[Date] ko lab subah 7 se 11 tak khuli rahegi. Home collection us din nahi hoga. Reports online milti rahengi."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-veterinary-clinics",
+      "kind": "google",
+      "for": "veterinary-clinics",
+      "name": "vets",
+      "intro": "A pet owner in trouble looks for one word: open. Make sure Google has it right.",
+      "tip": "Keep emergency hours separate from normal hours, with “more hours” if your profile offers it.",
+      "cats": [
+        "Veterinarian",
+        "Animal hospital",
+        "Pet groomer"
+      ],
+      "photos": [
+        "The front door at night",
+        "The examination table",
+        "A calm patient, with consent of the owner",
+        "Parking"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Vet clinic in [area] for dogs, cats, birds and rabbits: vaccines, surgery, dental care and check-ups. Emergencies are seen first, so please call on the way. Separate waiting corner for cats."
+        },
+        {
+          "when": "Description with a story",
+          "text": "Dr. [name] began with cows in the villages around [city] and now looks after everything from parrots to Great Danes. Animals can’t say where it hurts, so we take time to watch them first."
+        },
+        {
+          "when": "Service: vaccination",
+          "text": "Shots for puppies, kittens and adult animals, with a card and a reminder for the next date."
+        },
+        {
+          "when": "Service: neutering",
+          "text": "Planned surgery with a blood test before and a check after. We explain the day hour by hour, so you know when to pick up your pet."
+        },
+        {
+          "when": "Post: Diwali and pets (Hinglish)",
+          "text": "Patakhon ke din kutte ko shaam se pehle ghuma laiye, khidki band rakhiye, aur ek kone mein uska bistar lagaiye. Bahut darta hai to is hafte dikha dijiye."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-restaurants",
+      "kind": "google",
+      "for": "restaurants",
+      "name": "cafés and restaurants",
+      "intro": "The menu, the hours and one honest sentence do more than “multi-cuisine family restaurant”.",
+      "tip": "Use the menu field for dishes. The description is for the feeling and the facts.",
+      "cats": [
+        "Restaurant",
+        "Cafe",
+        "South Indian restaurant (choose your kitchen)"
+      ],
+      "photos": [
+        "The table people ask for",
+        "Five dishes in daylight",
+        "The menu, readable",
+        "The front at dusk"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "South Indian breakfast all day, filter coffee and [n] kinds of dosa in [area]. Open from 7 am. Vegetarian kitchen. Tables inside and four on the pavement. Takeaway in 15 minutes. UPI and cash."
+        },
+        {
+          "when": "Description with a story",
+          "text": "The batter is made at night, by hand, from a recipe that came with [name]’s grandmother from [town]. The menu has eighteen things on it, and we’d rather not add a nineteenth. Come early on Sundays, the vada is gone by ten."
+        },
+        {
+          "when": "Service: party orders",
+          "text": "Food for 15 to 100 people, packed or served at your place. Two days’ notice, please. Jain and no-onion versions possible."
+        },
+        {
+          "when": "Service: table booking",
+          "text": "Tables for 5 or more can be booked for weekdays and Sunday evenings. We keep them for 15 minutes."
+        },
+        {
+          "when": "Post: season special (Hinglish)",
+          "text": "Aam ka mausam, aamras puri wapas. Sirf dopahar mein, 12 se 3, jab tak hafte ka aam chale."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-bakeries",
+      "kind": "google",
+      "for": "bakeries",
+      "name": "bakeries and home bakers",
+      "intro": "“Eggless cake near me” is a very exact wish. Your profile should answer it exactly.",
+      "tip": "Write “eggless”, “custom cakes” and your area in the text once each. Once is enough.",
+      "cats": [
+        "Bakery",
+        "Cake shop",
+        "Patisserie"
+      ],
+      "photos": [
+        "The counter at 9 am",
+        "A cut cake, showing the layers",
+        "A hand holding a cookie, for size",
+        "The box"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Bakery in [area] for eggless cakes, bread and cookies. Custom cakes with two days’ notice, small cakes from the counter. Everything is baked here, in small batches. Nuts are used in our kitchen."
+        },
+        {
+          "when": "Description with a story",
+          "text": "It started with one oven and a neighbour’s birthday. [Name] still bakes every cake herself, which is why there are only twelve on a Saturday. You’ll talk to the person who writes the name on it."
+        },
+        {
+          "when": "Service: custom cakes",
+          "text": "Your flavour, size and message. Send a picture you like and the date. We’ll tell you honestly what’s possible."
+        },
+        {
+          "when": "Service: hampers",
+          "text": "Cookie and cake boxes for festivals and offices, from 10 boxes. With your card inside."
+        },
+        {
+          "when": "Post: cut-off (Hinglish)",
+          "text": "Rakhi ke hampers ke order [date] tak. Uske baad sirf counter par jo bacha ho. Delivery [areas] mein."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-hotels",
+      "kind": "google",
+      "for": "hotels",
+      "name": "hotels and homestays",
+      "intro": "A guest has nine tabs open. Say what the photos can’t: how quiet, how far, how it works at midnight.",
+      "tip": "Fill in the attributes: lift, breakfast, parking, Wi-Fi. Google filters by them.",
+      "cats": [
+        "Hotel",
+        "Guest house",
+        "Homestay"
+      ],
+      "photos": [
+        "The real room, not the best angle",
+        "The bathroom",
+        "The view, as it is",
+        "The way in from the road"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "[n] rooms in [area], 10 minutes on foot from [place]. Quiet side street, breakfast included, hot water all day. Check-in until midnight if you tell us before. No lift, two floors."
+        },
+        {
+          "when": "Description with a story",
+          "text": "The house belonged to a railway engineer who planted the mango tree in the yard. His granddaughter runs it now. Guests eat breakfast under the tree, and in May the tree joins in."
+        },
+        {
+          "when": "Service: airport pickup",
+          "text": "A driver waits with your name, day or night. Please send the flight number a day before."
+        },
+        {
+          "when": "Service: long stays",
+          "text": "From two weeks: a table to work at, washing once a week, and a kitchen corner to share."
+        },
+        {
+          "when": "Post: off-season (Hinglish)",
+          "text": "Barsaat mein bheed nahi hoti, pahad hare hote hain, aur kamre khaali. July ke liye seedha hume message kijiye."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-travel-agents",
+      "kind": "google",
+      "for": "travel-agents",
+      "name": "travel agents",
+      "intro": "“Travel agent” describes forty thousand people. The places you know best describe you.",
+      "tip": "Post one real trip a month, with the month in the text. It shows that you’re alive.",
+      "cats": [
+        "Travel agency",
+        "Tour operator",
+        "Tour agency"
+      ],
+      "photos": [
+        "Your group, with their consent",
+        "The office desk",
+        "The vehicles you use",
+        "A view you took yourself"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Trips to [regions] for families and small groups, planned by people who have been there. Fixed departures and custom plans. You get every day in writing, with what is included and what isn’t, before you pay."
+        },
+        {
+          "when": "Description with a story",
+          "text": "[Name] drove tourists for eleven years before opening this office. So he knows which “2 hours” are really four, and where the tea is good. Our plans have fewer stops than others. That’s on purpose."
+        },
+        {
+          "when": "Service: custom trip",
+          "text": "Tell us dates, people and what you don’t like. You get two plans, not ten, with hotel names and drive times."
+        },
+        {
+          "when": "Service: group departures",
+          "text": "Small groups with a guide, from [city]. The number of free places is on our website."
+        },
+        {
+          "when": "Post: road update (Hinglish)",
+          "text": "[Place] ka rasta khul gaya hai. Subah thand hai, jacket rakhiye. [Month] ke group mein 4 jagah baaki hain."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-schools",
+      "kind": "google",
+      "for": "schools",
+      "name": "schools",
+      "intro": "Parents compare schools on the map before they read a single brochure.",
+      "tip": "Answer reviews from parents without naming the child, the class or the case.",
+      "cats": [
+        "School",
+        "CBSE school or your board",
+        "Senior secondary school"
+      ],
+      "photos": [
+        "Classrooms in use, faces from behind",
+        "The playground",
+        "The library",
+        "The gate and the road in front of it"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "[Board] school in [area], from nursery to class [x], medium of instruction [language]. Library, labs and a large playground. School buses to [areas]. Office hours for parents: 9 am to 1 pm on working days."
+        },
+        {
+          "when": "Description with a story",
+          "text": "Founded in [year] by two teachers who wanted smaller classes. There are [n] children in a section today. Homework is short, reading is long, and every child is on stage at least once a year."
+        },
+        {
+          "when": "Service: admission visit",
+          "text": "See the school on a normal working day. Visits on [days], 10 to 12, with a teacher. No test on that day."
+        },
+        {
+          "when": "Service: school transport",
+          "text": "Buses on [n] routes with an attendant. Ask the office whether your street is covered."
+        },
+        {
+          "when": "Post: admissions open (Hinglish)",
+          "text": "Nursery se class 5 tak admission shuru. School dekhne ke liye subah 10 se 12 aaiye. Form website par bhi hai."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-coaching",
+      "kind": "google",
+      "for": "coaching",
+      "name": "coaching institutes",
+      "intro": "Students search for a subject, a class and an area. Give Google all three.",
+      "tip": "Leave ranks out of the description. Describe the batch: size, teachers, timing.",
+      "cats": [
+        "Coaching centre",
+        "Tutoring service",
+        "Training centre"
+      ],
+      "photos": [
+        "The classroom, full",
+        "The teacher at the board",
+        "The timetable",
+        "The staircase, so people find it"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Maths and science for classes 9 to 12 in [area]. Batches of up to [n], weekdays in the evening and weekends in the morning. Weekly tests with written comments. One free class before you decide."
+        },
+        {
+          "when": "Description with a story",
+          "text": "Mr. [name] taught in a school for fourteen years and always ran out of time for the back row. Here there’s no back row. If a chapter needs another week, it gets another week."
+        },
+        {
+          "when": "Service: doubt session",
+          "text": "Two hours every Saturday, no new lesson, only questions. Open to every batch."
+        },
+        {
+          "when": "Service: class 10 maths",
+          "text": "Three classes a week, one test, and past papers from [month]. English and [language]."
+        },
+        {
+          "when": "Post: new batch (Hinglish)",
+          "text": "Class 11 physics ka naya batch [date] se, shaam 5 baje. Pehli class free hai, notebook le aaiye."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-preschools",
+      "kind": "google",
+      "for": "preschools",
+      "name": "preschools and daycares",
+      "intro": "Parents of a two-year-old zoom into every photo. Fill the profile with real rooms.",
+      "tip": "Add your holiday dates as special hours. A parent at a closed gate is a bad start.",
+      "cats": [
+        "Preschool",
+        "Day care centre",
+        "Kindergarten"
+      ],
+      "photos": [
+        "Rooms at child height",
+        "The garden",
+        "Lunch",
+        "The gate and who watches it"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Play school and daycare in [area] for children from [age]. Morning programme until 12:30, daycare until 6:30 pm. [n] children for each adult. Fresh lunch, nap room, small garden. Visits on weekday mornings."
+        },
+        {
+          "when": "Description with a story",
+          "text": "We’re a house, not a building: a kitchen that smells of khichdi, a cat on the wall, and shoes in a row. Many of our teachers have been here for more than five years, so children don’t have to say goodbye to someone every term."
+        },
+        {
+          "when": "Service: daycare",
+          "text": "Full or half day, also on school holidays. Lunch, nap, play and a short note about the day."
+        },
+        {
+          "when": "Service: settling in",
+          "text": "The first week belongs to you and your child. You stay, then leave for ten minutes, then for an hour."
+        },
+        {
+          "when": "Post: open morning (Hinglish)",
+          "text": "Is Saturday 10 se 12 gate khula hai. Bachche ke saath aaiye, mitti mein khelne wale kapde pehna kar."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-music-academies",
+      "kind": "google",
+      "for": "music-academies",
+      "name": "music and art teachers",
+      "intro": "Name the instruments. “Music class” is vague, “tabla for beginners” is a search.",
+      "tip": "Upload a short video of an ordinary lesson. It beats a concert clip.",
+      "cats": [
+        "Music school",
+        "Art school",
+        "Music instructor"
+      ],
+      "photos": [
+        "Instruments on the wall",
+        "A lesson, seen from the door",
+        "The timetable",
+        "Last year’s concert"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Lessons in tabla, guitar, keyboard and singing in [area], for children from [age] and for adults. Alone or in groups of up to four. The first lesson is a trial. Instruments are here, you don’t have to bring one."
+        },
+        {
+          "when": "Description with a story",
+          "text": "[Name] played in a film orchestra for twenty years and says the best audience is a seven-year-old with a drum. Lessons are strict about rhythm and relaxed about everything else."
+        },
+        {
+          "when": "Service: tabla for beginners",
+          "text": "Hand position, simple taals, and a piece you can play after some weeks. A practice pad at home is enough at first."
+        },
+        {
+          "when": "Service: adult lessons",
+          "text": "Weekday evenings, one to one. No exams unless you want them."
+        },
+        {
+          "when": "Post: concert (Hinglish)",
+          "text": "[Date] ko shaam 6 baje bachchon ka chhota concert. Entry free, kursiyan 60. Jaldi aaiye."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-driving-schools",
+      "kind": "google",
+      "for": "driving-schools",
+      "name": "driving schools",
+      "intro": "New drivers look for patience, not for horsepower. Your profile can say it.",
+      "tip": "Add “women instructors” to the text if you have them. Many people search exactly that.",
+      "cats": [
+        "Driving school",
+        "Driver training school"
+      ],
+      "photos": [
+        "The car, with dual controls visible",
+        "The instructors",
+        "The meeting point"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Driving lessons in [area] in manual and automatic cars with dual controls. Pickup from home in [areas]. Women and men instructors. Courses for beginners, and practice for licence holders who don’t feel safe yet."
+        },
+        {
+          "when": "Description with a story",
+          "text": "Our oldest student so far was 67 and wanted to drive to her sister. It took her 22 lessons and she did it. Everyone learns at a different speed. We don’t shout, and we don’t touch the phone during a lesson."
+        },
+        {
+          "when": "Service: beginner course",
+          "text": "[n] lessons of 45 minutes: controls, traffic, parking, slope, highway. A progress card shows what comes next."
+        },
+        {
+          "when": "Service: practice for licence holders",
+          "text": "For people with a licence and no confidence. In our car or yours, on the roads you really use."
+        },
+        {
+          "when": "Post: slots (Hinglish)",
+          "text": "Subah 6 se 8 ke teen slot khaali hain. Sadak bhi khaali hoti hai. Message kijiye."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-real-estate",
+      "kind": "google",
+      "for": "real-estate",
+      "name": "real estate agents",
+      "intro": "Buyers check your profile to see if you’re real. Show the office and the faces.",
+      "tip": "Choose agent or developer as the main category, not both. They answer different searches.",
+      "cats": [
+        "Real estate agent",
+        "Real estate developer",
+        "Property management company"
+      ],
+      "photos": [
+        "The office front",
+        "The team",
+        "Finished projects, with the year"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Homes and shops for sale and rent in [areas]. We show each property ourselves, with the full cost on one page: price, registration, society charges. RERA registration [number]. Visits seven days a week."
+        },
+        {
+          "when": "Description with a story",
+          "text": "Two brothers, one map of [area], and a rule: we don’t show a flat we haven’t stood in at 6 pm. That’s when you hear the road."
+        },
+        {
+          "when": "Service: buying a flat",
+          "text": "We listen first, then show three to five homes. Papers are looked at by a lawyer you choose."
+        },
+        {
+          "when": "Service: rent out your home",
+          "text": "Photos, visits, police verification and agreement. You decide who moves in."
+        },
+        {
+          "when": "Post: new listing (Hinglish)",
+          "text": "2BHK, [area], 780 sq ft carpet, 4th floor, lift aur parking. Photos aur poora hisaab website par. Sunday ko visit."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-interior-designers",
+      "kind": "google",
+      "for": "interior-designers",
+      "name": "interior designers",
+      "intro": "Your photos do the selling here. The text tells people whether you take jobs like theirs.",
+      "tip": "Put the smallest job you accept in the text. It saves you twenty calls.",
+      "cats": [
+        "Interior designer",
+        "Interior architect office",
+        "Kitchen remodeler"
+      ],
+      "photos": [
+        "Finished rooms in daylight",
+        "One before and one after",
+        "Your material table"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Interior design for homes and small offices in [city]. From one room to a full flat, with drawings, materials and site supervision. You see the layout and the cost for each room before work begins."
+        },
+        {
+          "when": "Description with a story",
+          "text": "[Name] measures how you live before measuring the wall: who cooks, who reads, where the school bags land. Rooms come after that. We take six homes a year, and visit each one every week."
+        },
+        {
+          "when": "Service: kitchen",
+          "text": "Layout, storage plan, finishes and fitting. We ask you to cook something while we watch. Really."
+        },
+        {
+          "when": "Service: design only",
+          "text": "Drawings, material list and shopping links, if you have your own carpenter."
+        },
+        {
+          "when": "Post: finished flat (Hinglish)",
+          "text": "[Area] ka 2BHK taiyaar. 62 sq ft ki rasoi mein teen log saath khade ho sakte hain. Plan aur photos website par."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-architects",
+      "kind": "google",
+      "for": "architects",
+      "name": "architects",
+      "intro": "Clients read this at the plot, on a phone, in the sun. Keep it short and factual.",
+      "tip": "Stay factual here too. Work, place and process, no superlatives.",
+      "cats": [
+        "Architect",
+        "Architecture firm",
+        "Architectural designer"
+      ],
+      "photos": [
+        "Finished buildings, with year and place",
+        "The studio table",
+        "A model"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Architecture practice in [city] for homes, schools and small public buildings. From the first sketch to the last site visit. We also advise before you buy a plot. Meetings by appointment."
+        },
+        {
+          "when": "Description with a story",
+          "text": "The office is one long table with six people around it. Every project stays with the person who drew the first line. We like brick, shade and rooms with two doors."
+        },
+        {
+          "when": "Service: house design",
+          "text": "Plans, approvals, working drawings and site visits. Most clients build once in their lives, so we explain each stage."
+        },
+        {
+          "when": "Service: plot advice",
+          "text": "Sun, slope, road, rules. A visit and a two-page note before you sign."
+        },
+        {
+          "when": "Post: open house (Hinglish)",
+          "text": "[Area] ka ghar poora hua. Maalik ne ek shaam sabke liye kholi hai: [date], 4 se 6. Aana ho to message kijiye."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-furniture-stores",
+      "kind": "google",
+      "for": "furniture-stores",
+      "name": "furniture shops and makers",
+      "intro": "People want to sit on it. Tell them what is standing in the shop today.",
+      "tip": "Use the products section with sizes. “78 inches” gets found, “spacious” doesn’t.",
+      "cats": [
+        "Furniture store",
+        "Furniture maker",
+        "Mattress store"
+      ],
+      "photos": [
+        "The showroom from the door",
+        "Three bestsellers with a person next to them",
+        "The workshop"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Sofas, beds and tables in solid wood and ply, made in our own workshop in [area]. Standard sizes in the showroom, other sizes made to order. Delivery with assembly in [city]."
+        },
+        {
+          "when": "Description with a story",
+          "text": "Three generations of carpenters, and the oldest still checks the joints with his thumb. If you bring the measurement of your wall, we draw the piece while you drink tea."
+        },
+        {
+          "when": "Service: made to order",
+          "text": "Your size, wood and polish. You get a drawing with measurements to sign before we cut."
+        },
+        {
+          "when": "Service: repair and polish",
+          "text": "Loose legs, scratched tops, old polish. Send a photo first. We tell you if it’s worth it."
+        },
+        {
+          "when": "Post: showroom piece (Hinglish)",
+          "text": "Display ka 6 seater dining table, sheesham, ek chhota nishaan. Isliye kam daam. Dekhne aaiye, ek hi hai."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-home-services",
+      "kind": "google",
+      "for": "home-services",
+      "name": "home repair teams",
+      "intro": "Nobody reads poetry with water on the floor. Area, hours, phone.",
+      "tip": "Hide your home address and set a service area, if customers never come to you.",
+      "cats": [
+        "Plumber",
+        "Electrician",
+        "Air conditioning repair service"
+      ],
+      "photos": [
+        "The van or bike with your name",
+        "The technician in uniform",
+        "Tools, laid out"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Plumbing and electrical repairs in [areas], usually on the same day. You hear the price before we start. 30 days’ guarantee on our work. 8 am to 8 pm, also on Sunday."
+        },
+        {
+          "when": "Description with a story",
+          "text": "[Name] learned the trade from his uncle and has one rule from him: put a cloth down before you open anything. We’re four people now. All four carry the cloth."
+        },
+        {
+          "when": "Service: AC service",
+          "text": "Cleaning of filters, coil and drain, gas check, test run. About an hour for each unit."
+        },
+        {
+          "when": "Service: leak search",
+          "text": "We look before we break tiles. You get the price for the repair once we know where it is."
+        },
+        {
+          "when": "Post: before summer (Hinglish)",
+          "text": "April mein AC service kara lijiye. May mein sabko ek saath chahiye hoti hai, aur tab intezaar lamba hota hai."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-packers-movers",
+      "kind": "google",
+      "for": "packers-movers",
+      "name": "packers and movers",
+      "intro": "People check you twice, because of the bad stories. Give them things they can check.",
+      "tip": "Answer every review here, short and by name. In your trade, people read the bad ones first.",
+      "cats": [
+        "Moving company",
+        "Moving and storage service",
+        "Mover"
+      ],
+      "photos": [
+        "Your own trucks, number plate visible",
+        "The crew",
+        "Packed boxes",
+        "The office"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "House and office moves within [city] and across India. Fixed price after a video survey. Own trucks and trained crew. GST [number]. Office open for visits, 10 am to 7 pm, at the address shown here."
+        },
+        {
+          "when": "Description with a story",
+          "text": "We began in [year] with one tempo and a pile of blankets. The blankets are still the most important thing we own. You get one person’s number for the whole move, and that person answers."
+        },
+        {
+          "when": "Service: house moving",
+          "text": "Packing, loading, transport, unpacking, and the bed built again before the night."
+        },
+        {
+          "when": "Service: storage",
+          "text": "Clean, dry rooms for a week or a year. You get a list with photos."
+        },
+        {
+          "when": "Post: month end (Hinglish)",
+          "text": "Mahine ki aakhri tareekh sabse bheed wali hoti hai. Agar 12 se 20 ke beech shift kar sakte hain to slot aur samay dono aaraam se milenge."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-photographers",
+      "kind": "google",
+      "for": "photographers",
+      "name": "photographers",
+      "intro": "Your best twelve photos and one clear sentence. That’s the profile.",
+      "tip": "Name files and albums by kind: wedding, newborn, food. Keep phone snapshots out.",
+      "cats": [
+        "Photographer",
+        "Wedding photographer",
+        "Photography studio"
+      ],
+      "photos": [
+        "Twelve pictures from twelve different days",
+        "You at work",
+        "The studio, if people come there"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Wedding and portrait photography from [city]. Quiet, in natural light, without long posing. A preview within a week, all photos within [n] weeks. Travels across India. Please ask with your date."
+        },
+        {
+          "when": "Description with a story",
+          "text": "[Name] once missed his own cousin’s cake because he was photographing her grandmother laughing. That picture hangs in three houses now. He still looks for the grandmother first."
+        },
+        {
+          "when": "Service: wedding day",
+          "text": "From getting ready to the last dance. One or two photographers, edited photos in an online album."
+        },
+        {
+          "when": "Service: portraits",
+          "text": "One hour, outdoors or in the studio. For profiles, families and people who hate being photographed."
+        },
+        {
+          "when": "Post: free dates (Hinglish)",
+          "text": "February mein do date khaali hain: 11 aur 24. Shaadi ho ya pre-wedding, message kijiye, pehle poori ek shaadi ka album dikhaunga."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-wedding-planners",
+      "kind": "google",
+      "for": "wedding-planners",
+      "name": "wedding planners",
+      "intro": "A family wants proof that you’ve carried a big day before. Size, place, year.",
+      "tip": "Reviews from vendors’ friends help nobody. Ask the bride’s parents. They write the best ones.",
+      "cats": [
+        "Wedding planner",
+        "Event planner",
+        "Event management company"
+      ],
+      "photos": [
+        "Real events, with consent",
+        "A table before the guests came",
+        "The team at 5 am"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Weddings and family events in [city] and at destinations across [region]. For 50 to 800 guests. We plan the whole event or only run the day. Fixed fee, shown before you sign, and vendor bills in your name."
+        },
+        {
+          "when": "Description with a story",
+          "text": "It rained at our first wedding, all of it, sideways. We moved 300 people in forty minutes, and the bride danced barefoot. Since then there’s always a plan B, and it’s always written down."
+        },
+        {
+          "when": "Service: day coordination",
+          "text": "You’ve planned it all yourself. We take the phone from your hand on the morning and run the schedule."
+        },
+        {
+          "when": "Service: full planning",
+          "text": "Venue, food, décor, travel and guests, with one shared budget sheet that is always up to date."
+        },
+        {
+          "when": "Post: season (Hinglish)",
+          "text": "November ki teen tareekhein bachi hain. Usse pehle ek salah: hall book karne se pehle parking zaroor dekhiye."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-fashion",
+      "kind": "google",
+      "for": "fashion",
+      "name": "boutiques",
+      "intro": "A shop’s profile answers one question first: is it for someone like me?",
+      "tip": "Add products with price and size range. People filter in their head while they scroll.",
+      "cats": [
+        "Boutique",
+        "Women’s clothing store",
+        "Clothing store"
+      ],
+      "photos": [
+        "The window",
+        "Clothes on real people",
+        "The fitting room",
+        "Fabric up close"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Boutique in [area] for handloom kurtas, sarees and blouses, sizes S to 4XL. Stitching and changes in our own workshop, usually within a week. Orders by WhatsApp and post too."
+        },
+        {
+          "when": "Description with a story",
+          "text": "[Name] got tired of blouses that fit nobody, so she hired the tailor her mother trusted. He sits at the back, behind the curtain, and he’s usually right."
+        },
+        {
+          "when": "Service: blouse stitching",
+          "text": "Bring one that fits. We copy it, or improve it if you let us. Ready in 4 to 7 days."
+        },
+        {
+          "when": "Service: alterations",
+          "text": "Length, waist, sleeves. Small things are often done while you wait."
+        },
+        {
+          "when": "Post: new fabric (Hinglish)",
+          "text": "Chanderi ke 14 naye rang aaye hain. Din ki roshni mein dekhne aaiye, tube light mein sab ek jaise lagte hain."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-jewellers",
+      "kind": "google",
+      "for": "jewellers",
+      "name": "jewellers",
+      "intro": "Trust, purity, and whether they’ll have to bargain. Speak about all three.",
+      "tip": "Keep opening hours perfect on Dhanteras. It’s the day everyone checks.",
+      "cats": [
+        "Jewellery store",
+        "Jeweller",
+        "Jewellery repair service"
+      ],
+      "photos": [
+        "The counter",
+        "Close-ups with a ruler",
+        "The weighing scale",
+        "The family that runs it"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Gold, diamond and silver jewellery in [area]. Hallmarked gold, weight and making charge written separately on each bill. Repairs and resizing in our own workshop. Exchange on the day’s rate."
+        },
+        {
+          "when": "Description with a story",
+          "text": "The scale on our counter faces you, not us. My grandfather turned it around in 1974, and it has stayed that way."
+        },
+        {
+          "when": "Service: repairs",
+          "text": "Broken clasps, loose stones, resizing. We weigh it in front of you before and after."
+        },
+        {
+          "when": "Service: custom rings",
+          "text": "Bring a drawing or an old ring. You see a model before the gold is melted."
+        },
+        {
+          "when": "Post: old gold (Hinglish)",
+          "text": "Purana sona badalna hai? Saamne pighlakar, saamne taulkar. Bill purana ho to le aaiye, na ho to bhi chalega."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-gyms-salons",
+      "kind": "google",
+      "for": "gyms-salons",
+      "name": "gyms and salons",
+      "intro": "Two trades, one worry: “will I feel out of place?” Answer it in the first line.",
+      "tip": "Gym or salon: pick one as the main category and make a second profile only if the entrance and phone differ.",
+      "cats": [
+        "Gym",
+        "Beauty salon",
+        "Hair salon"
+      ],
+      "photos": [
+        "The room at a normal hour",
+        "The trainers or stylists",
+        "The changing room, empty"
+      ],
+      "items": [
+        {
+          "when": "Short description (gym)",
+          "text": "A small gym in [area] where beginners are the majority. Trainers on the floor at all times, women-only hours from 11 to 4, no contract longer than three months. Open 6 am to 10 pm."
+        },
+        {
+          "when": "Short description (salon)",
+          "text": "Hair and skin salon in [area]. Cut, colour, facials and bridal work. We say the price before we start, and we’ll talk you out of a colour that won’t suit you. By appointment, walk-ins when a chair is free."
+        },
+        {
+          "when": "Service: first month",
+          "text": "Three sessions with a trainer, a simple plan, and a check after four weeks. No machines you don’t understand."
+        },
+        {
+          "when": "Service: hair colour",
+          "text": "Talk, strand test, colour, cut. Please plan two to three hours. Photos of what you like are helpful."
+        },
+        {
+          "when": "Post: quiet hours (Hinglish)",
+          "text": "Dopahar 12 se 4 sabse shaant samay hai. Gym mein machine khaali, salon mein intezaar nahi."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-ca-law-firms",
+      "kind": "google",
+      "for": "ca-law-firms",
+      "name": "CA and law firms",
+      "intro": "Here the rules of your profession count more than any marketing advice.",
+      "tip": "Check the current ICAI or Bar Council rules before you fill in anything beyond name, address and hours. Don’t ask for reviews that praise you.",
+      "cats": [
+        "Chartered accountant",
+        "Law firm",
+        "Tax consultant"
+      ],
+      "photos": [
+        "The entrance",
+        "The nameplate",
+        "The meeting room"
+      ],
+      "items": [
+        {
+          "when": "Description (CA firm)",
+          "text": "Chartered accountants, [area], [city]. Firm registration number [number]. Areas of work: income tax, GST, audit, company law. Office hours: Monday to Saturday, 10 am to 6 pm. Meetings by appointment."
+        },
+        {
+          "when": "Description (advocate)",
+          "text": "Advocate, enrolment number [number], Bar Council of [state]. Areas of practice: civil, family and property matters. Chamber: [address]. By appointment."
+        },
+        {
+          "when": "Service: income tax return",
+          "text": "Preparation and filing for individuals and firms. Please bring Form 16, bank statements and last year’s return."
+        },
+        {
+          "when": "Service: document reading",
+          "text": "A meeting to go through an agreement or a notice. Please send a copy a day before."
+        },
+        {
+          "when": "Post: due date (Hinglish)",
+          "text": "[Form] ki aakhri tareekh [date] hai. Zaroori kaagaz: [list]. Ye sirf jaankari hai, aapke case ki salah nahi."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-recruitment-agencies",
+      "kind": "google",
+      "for": "recruitment-agencies",
+      "name": "recruiters",
+      "intro": "Two readers again. Say what you do for both in the first two sentences.",
+      "tip": "State clearly that candidates never pay. Then use the same sentence on every job post.",
+      "cats": [
+        "Employment agency",
+        "Recruiter",
+        "Temp agency"
+      ],
+      "photos": [
+        "The office front",
+        "The team",
+        "An interview room"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "We find people for [industries] in [region], and jobs for people who’d rather not send a hundred CVs. Candidates never pay us. Companies pay when someone starts. Office visits by appointment."
+        },
+        {
+          "when": "Description with a story",
+          "text": "[Name] hired for a factory for twelve years and read about 30,000 CVs. She says you learn more from one honest phone call. So we call everyone we shortlist."
+        },
+        {
+          "when": "Service: permanent hiring",
+          "text": "A written role, three to five people worth meeting, and notes on why. Replacement terms in the contract."
+        },
+        {
+          "when": "Service: CV talk",
+          "text": "20 minutes for candidates, free. We tell you what a company sees in the first ten seconds."
+        },
+        {
+          "when": "Post: open role (Hinglish)",
+          "text": "[City] mein accountant chahiye, 2 se 4 saal ka anubhav, ₹[range]. Candidate se koi fees nahi. CV WhatsApp par bhejiye."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-manufacturers",
+      "kind": "google",
+      "for": "manufacturers",
+      "name": "manufacturers and exporters",
+      "intro": "Buyers abroad check on the map whether the factory exists. Let them see it.",
+      "tip": "Write materials, sizes and standards. These are the words a purchase manager types.",
+      "cats": [
+        "Manufacturer",
+        "Exporter",
+        "Metal fabricator (choose your trade)"
+      ],
+      "photos": [
+        "The gate with your name",
+        "Machines with their size",
+        "The inspection table",
+        "Packed goods"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Manufacturer of [product] in [materials], from [size] to [size], in [city] since [year]. [Standard] certified. Orders from [n] pieces, exports to [regions]. Quotations within [n] working days from a drawing."
+        },
+        {
+          "when": "Description with a story",
+          "text": "We make one thing: flanges. For thirty years people have told us to add pipes. We’d rather know everything about flanges."
+        },
+        {
+          "when": "Service: made to drawing",
+          "text": "Send a PDF or STEP file with grade and quantity. You get price, time and any question about tolerances."
+        },
+        {
+          "when": "Service: testing",
+          "text": "Dimension report and material certificate with every batch. Third-party inspection is welcome."
+        },
+        {
+          "when": "Post: new machine (Hinglish)",
+          "text": "Nayi CNC lathe lag gayi hai, ab 600 mm tak ka kaam andar hi hota hai. Drawing bhejiye, do din mein rate."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-car-workshops",
+      "kind": "google",
+      "for": "car-workshops",
+      "name": "garages",
+      "intro": "“Near me” and “open now” bring the car. The photo of a clean workshop brings the trust.",
+      "tip": "List the makes you really know. “All cars” sounds like none.",
+      "cats": [
+        "Car repair and maintenance service",
+        "Auto repair shop",
+        "Car detailing service"
+      ],
+      "photos": [
+        "The bay, from the gate",
+        "The mechanic’s hands at work",
+        "The price board"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "Garage in [area] for [makes]. Service, brakes, suspension, AC and electrical work. You get photos and a price before we replace anything. Pickup within [n] km. Old parts are returned to you."
+        },
+        {
+          "when": "Description with a story",
+          "text": "[Name] can hear a wheel bearing from across the road. It’s a gift and a problem at weddings. He’ll tell you what has to be done now, and what can wait until winter."
+        },
+        {
+          "when": "Service: periodic service",
+          "text": "Oil, filters, brakes, fluids, tyres and a test drive. With a list of what we checked."
+        },
+        {
+          "when": "Service: check before you buy",
+          "text": "Bring the used car you want. 45 minutes, a written list, and an honest “leave it” if needed."
+        },
+        {
+          "when": "Post: monsoon (Hinglish)",
+          "text": "Barish se pehle teen cheezein: wiper, tyre, brake. 20 minute ka check, is hafte bina appointment."
+        }
+      ]
+    },
+    {
+      "slug": "google-business-description-for-ngos",
+      "kind": "google",
+      "for": "ngos",
+      "name": "NGOs",
+      "intro": "People search for a cause near them. Say the cause, the place, and what they can do.",
+      "tip": "Keep one profile for the place people can visit. Projects belong on the website.",
+      "cats": [
+        "Non-profit organisation",
+        "Charity",
+        "Volunteer organisation"
+      ],
+      "photos": [
+        "The centre’s door",
+        "Work in progress, with consent",
+        "The team",
+        "The donation counter"
+      ],
+      "items": [
+        {
+          "when": "Short description",
+          "text": "We run a [school/shelter/kitchen] for [people] in [area], since [year]. Registered as [type], number [number]. Visitors are welcome on [days]. You can help with time, with things on our current list, or with a donation. Receipts are sent by email."
+        },
+        {
+          "when": "Description with a story",
+          "text": "Eleven children and a tarpaulin, that was the first classroom. Today there are three rooms and a roof. The tarpaulin is still here. We keep it for the days when we think we have too little."
+        },
+        {
+          "when": "Service: volunteering",
+          "text": "Teaching, cooking, sorting, driving. Two hours a week are enough. We start with a visit."
+        },
+        {
+          "when": "Service: donate things",
+          "text": "Please look at the current list before you bring something. This week’s needs are on our website."
+        },
+        {
+          "when": "Post: what we need (Hinglish)",
+          "text": "Is hafte chahiye: 40 notebooks, 2 pankhe, aur ek insaan jo Saturday ko gaadi chala sake. Kapde abhi kaafi hain, dhanyavaad."
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Fits from '../../components/Fits.astro';
 import CtaBig from '../../components/CtaBig.astro';
-import { TEXTS, titleCase, type TextPage } from '../../data/texts';
+import { KINDS, TEXTS, kindOf, plain, titleCase, type TextPage } from '../../data/texts';
 import { INDUSTRIES, industriesNear } from '../../data/industries';
 import { breadcrumbs } from '../../lib/schema';
 import { url } from '../../lib/url';
@@ -14,22 +14,51 @@ export function getStaticPaths() {
 interface Props { x: TextPage }
 const { x } = Astro.props;
 const path = `texts/${x.slug}/`;
+const k = kindOf(x.kind);
+const Name = titleCase(x.name);
 const business = INDUSTRIES.find((i) => i.slug === x.for);
-const near = industriesNear(x.for).map((i) => TEXTS.find((t) => t.for === i.slug)).filter((t) => !!t).slice(0, 6);
-const topics = x.items.map((i) => i.when.replace(/ \(Hinglish\)/, '').toLowerCase());
-const start = `WhatsApp messages for ${x.name}`;
-let description = '';
-for (const n of [4, 3, 2, 1]) {
-  description = `${start}: ${topics.slice(0, n).join(', ')} and more. Copy, change the names, send.`;
-  if (description.length <= 155) break;
-}
-const crumbs = [{ name: 'Ready texts', path: 'texts/' }, { name: titleCase(x.name), path }];
+const near = industriesNear(x.for).map((i) => TEXTS.find((t) => t.for === i.slug && t.kind === x.kind)).filter((t) => !!t).slice(0, 6);
+const others = KINDS.filter((o) => o.kind !== x.kind).flatMap((o) => TEXTS.filter((t) => t.kind === o.kind && t.for === x.for).map((t) => ({ name: o.link, href: `texts/${t.slug}/` })));
+const topics = x.items.map((i) => plain(i.when));
+
+/** The longest version that fits into a search result. */
+const fit = (make: (n: number) => string) => [4, 3, 2, 1, 0].map(make).find((s) => s.length <= 155)!;
+const page = {
+  whatsapp: {
+    title: `WhatsApp Messages for ${Name}: 6 to Copy`,
+    h1: `WhatsApp messages <span class="serif">for ${x.name}</span>`,
+    description: fit((n) => `${k.of(x.name)}: ${topics.slice(0, n).map((t) => t.toLowerCase()).join(', ')} and more. Copy, change the names, send.`),
+    before: 'Before you send',
+    cta: { title: 'Tired of <span class="serif">typing it again?</span>', sub: 'Reminders and answers can go out by themselves, and a person takes over when it matters. Leave a number or an email, and we’ll show you a demo.', about: `WhatsApp automation for ${x.name}` },
+    links: [{ name: 'WhatsApp link & QR code', href: 'tools/whatsapp-link-generator/' }, { name: 'Send them automatically', href: 'services/ai-assistants-automation/' }],
+  },
+  google: {
+    title: `Google Business Description for ${Name}`,
+    h1: `Google business description <span class="serif">for ${x.name}</span>`,
+    description: fit((n) => `Google Business Profile texts for ${x.name}: descriptions, service texts and a post to copy${n > 1 ? ', plus categories and photos' : ''}${n > 3 ? '. In English and Hinglish' : ''}.`),
+    before: 'Before you publish',
+    cta: { title: 'Found on the map. <span class="serif">And then?</span>', sub: 'People tap from your profile to your website. Leave a number or an email, and we’ll tell you what they see there today.', about: `Google profile and website for ${x.name}` },
+    links: [{ name: 'Set up the profile', href: 'journal/google-business-profile-kaise-banaye/' }, { name: 'Ten photos to take', href: 'journal/dukaan-ki-photo-google-ke-liye/' }],
+  },
+  reviews: {
+    title: `Review Replies for ${Name}: 5 Examples`,
+    h1: `Replies to reviews <span class="serif">for ${x.name}</span>`,
+    description: fit((n) => `Google review replies for ${x.name}${n ? `: ${topics.slice(0, Math.min(n, 2)).join(', ')}` : ''}${n ? ' and more' : ''}. Copy, change the details, answer calmly.`),
+    before: 'Before you answer',
+    cta: { title: 'Good reviews, <span class="serif">but no calls?</span>', sub: 'Then the next step after the review is the problem. Leave a number or an email, and we’ll look at your website with you.', about: `Reviews and enquiries for ${x.name}` },
+    links: [{ name: 'How to answer a bad review', href: 'journal/reply-to-bad-google-review/' }, { name: 'Google review QR code', href: 'tools/google-review-qr-code/' }],
+  },
+}[x.kind];
+
+const crumbs = [{ name: 'Ready texts', path: 'texts/' }, { name: k.name, path: k.hub }, { name: Name, path }];
 /** Escapes the text and marks the [parts] people have to fill in. */
 const show = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[[^\]]+\]/g, '<mark>$&</mark>');
+/** How much of Google’s limit a profile text uses. */
+const count = (m: { when: string; text: string }) => x.kind !== 'google' || m.when.startsWith('Post') ? '' : `${m.text.length} of ${m.when.startsWith('Service') ? 300 : 750} characters`;
 ---
 
-<Base title={`WhatsApp Messages for ${titleCase(x.name)}: 6 to Copy`} description={description} path={path} image="og/texts.jpg" schema={[breadcrumbs([{ name: 'Home', path: '' }, ...crumbs], Astro.site)]}>
-  <PageHero eyebrow="Ready texts" title={`WhatsApp messages <span class="serif">for ${x.name}</span>`} lead={x.intro} crumbs={crumbs} stickers={business ? [business.emoji] : []} />
+<Base title={page.title} description={page.description} path={path} image={k.image} schema={[breadcrumbs([{ name: 'Home', path: '' }, ...crumbs], Astro.site)]}>
+  <PageHero eyebrow={k.name} title={page.h1} lead={x.intro} crumbs={crumbs} stickers={business ? [business.emoji] : []} />
 
   <section class="section--tight">
     <div class="wrap tx">
@@ -41,8 +70,9 @@ const show = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').repla
               <h2>{m.when}</h2>
               <p class="tx__b" lang={hinglish ? 'hi-Latn' : undefined} data-text set:html={show(m.text)} />
               <p class="tx__a">
-                <button type="button" data-copy>Copy</button>
-                <a href={`https://wa.me/?text=${encodeURIComponent(m.text)}`} target="_blank" rel="noopener nofollow">Open in WhatsApp<span class="sr-only">: {m.when}</span></a>
+                <button type="button" data-copy>Copy<span class="sr-only">: {m.when}</span></button>
+                {x.kind === 'whatsapp' && <a href={`https://wa.me/?text=${encodeURIComponent(m.text)}`} target="_blank" rel="noopener nofollow">Open in WhatsApp<span class="sr-only">: {m.when}</span></a>}
+                {count(m) && <small>{count(m)}</small>}
               </p>
             </li>
           );
@@ -50,20 +80,23 @@ const show = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').repla
       </ol>
       <aside class="tx__s">
         <div class="tx__tip"><h2 class="h3">One tip</h2><p>{x.tip}</p>{x.note && <p><b>{x.note}</b></p>}</div>
-        <h2 class="h3">Before you send</h2>
+        {x.cats && <Fragment><h2 class="h3">Categories to look for</h2><ul>{x.cats.map((c) => <li>{c}</li>)}</ul><p class="tx__n">Names can differ a little in your app. The first one you choose counts most.</p></Fragment>}
+        {x.photos && <Fragment><h2 class="h3">Photos to take</h2><ul>{x.photos.map((c) => <li>{c}</li>)}</ul></Fragment>}
+        <h2 class="h3">{page.before}</h2>
         <ul>
           <li>Fill in everything in <mark>[brackets]</mark>.</li>
-          <li>Write to people who contacted you or said yes. Stop when they ask.</li>
-          <li>Sending by software? Then the text needs approval first. <a class="link-u" href={url('journal/whatsapp-template-approval/')}>How templates get approved</a></li>
+          {x.kind === 'whatsapp' && <Fragment><li>Write to people who contacted you or said yes. Stop when they ask.</li><li>Sending by software? Then the text needs approval first. <a class="link-u" href={url('journal/whatsapp-template-approval/')}>How templates get approved</a></li></Fragment>}
+          {x.kind === 'google' && <Fragment><li><b>These are examples.</b> Swap the story and the facts for your own, and keep only what’s true.</li><li>No links, offers or prices in the description. Google’s rules don’t allow them.</li></Fragment>}
+          {x.kind === 'reviews' && <Fragment><li><b>These are examples.</b> Offer a refund or a free visit only if you’ll really do it.</li><li>Leave out names, bills and anything private.</li></Fragment>}
         </ul>
         <p class="sr-only" aria-live="polite" data-said></p>
       </aside>
     </div>
   </section>
 
-  <Fits title="Goes well with this" links={[...(business ? [{ name: `Websites for ${business.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`, href: `for/${business.slug}/` }] : []), { name: 'WhatsApp link & QR code', href: 'tools/whatsapp-link-generator/' }, { name: 'Google review QR code', href: 'tools/google-review-qr-code/' }, { name: 'Send them automatically', href: 'services/ai-assistants-automation/' }]} />
-  <Fits title="Messages for others" links={[...near.map((t) => ({ name: titleCase(t.name), href: `texts/${t.slug}/` })), { name: 'All ready texts', href: 'texts/' }]} />
-  <CtaBig about={`WhatsApp automation for ${x.name}`} title={'Tired of <span class="serif">typing it again?</span>'} sub="Reminders and answers can go out by themselves, and a person takes over when it matters. Leave a number or an email, and we’ll show you a demo." />
+  <Fits title="Goes well with this" links={[...others, ...(business ? [{ name: `Websites for ${business.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`, href: `for/${business.slug}/` }] : []), ...page.links]} />
+  <Fits title={`${k.name} for others`} links={[...near.map((t) => ({ name: titleCase(t.name), href: `texts/${t.slug}/` })), { name: 'See all', href: k.hub }]} />
+  <CtaBig about={page.cta.about} title={page.cta.title} sub={page.cta.sub} />
 </Base>
 
 <script>
@@ -72,9 +105,10 @@ const show = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').repla
     const p = b.closest('li')!.querySelector<HTMLElement>('[data-text]')!;
     let done = 'Copied';
     try { await navigator.clipboard.writeText(p.textContent!.trim()); } catch { getSelection()?.selectAllChildren(p); done = 'Selected, now copy'; }
-    b.textContent = done;
+    const word = b.firstChild!;
+    word.textContent = done;
     if (said) said.textContent = done;
-    setTimeout(() => (b.textContent = 'Copy'), 1800);
+    setTimeout(() => (word.textContent = 'Copy'), 1800);
   }));
 </script>
 
@@ -91,6 +125,7 @@ const show = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').repla
   .tx__a a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
   .tx__s { position: sticky; top: 110px; display: grid; gap: 14px; }
   .tx__tip { display: grid; gap: 10px; padding: clamp(22px, 2.4vw, 32px); background: var(--cream); border-radius: 6px; box-shadow: 0 0 0 1px rgba(201, 139, 28, 0.25); margin-bottom: 14px; }
+  .tx__a small, .tx__n { color: var(--muted-2); font-size: 16px; }
   .tx__s ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted-2); }
   @media (max-width: 960px) { .tx { grid-template-columns: 1fr; } .tx__s { position: static; } }
 </style>

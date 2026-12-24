@@ -1,0 +1,904 @@
+{
+  "items": [
+    {
+      "slug": "review-replies-for-clinics",
+      "kind": "reviews",
+      "for": "clinics",
+      "name": "clinics",
+      "intro": "A clinic can’t defend itself with facts, because the facts belong to the patient. These replies stay polite and say nothing private.",
+      "tip": "Never confirm that the reviewer is your patient, not even to thank them. Write in general and move the talk to the phone.",
+      "items": [
+        {
+          "when": "“Waited two hours with an appointment”",
+          "text": "Two hours is too long, and I understand the anger. When an emergency comes in, the list slips, but we should tell people in the waiting room. Please call [name] at [number], so we can look at what went wrong that day."
+        },
+        {
+          "when": "“The doctor was rude”",
+          "text": "I’m sorry the visit felt that way. Everyone who comes here should be heard. I can’t discuss a visit in public, but I’d like to listen. [Name], clinic manager, [number], after 2 pm."
+        },
+        {
+          "when": "“Wrong diagnosis”",
+          "text": "This is serious, and it doesn’t belong in a public reply. Please call me directly: Dr. [name], [number]. If you’re unwell now, please don’t wait for us and see a doctor today."
+        },
+        {
+          "when": "“Best doctor in the area” (5 stars)",
+          "text": "Thank you for the kind words. I’ll read them to the whole team, including the reception, who do the hardest part of the day."
+        },
+        {
+          "when": "“Phone koi nahi uthata” (Hinglish)",
+          "text": "Aap sahi keh rahe hain, subah 10 se 12 line busy rehti hai. Ab WhatsApp par bhi appointment milta hai: [number]. Phir bhi dikkat ho to reception par [naam] se baat kijiye."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-dentists",
+      "kind": "reviews",
+      "for": "dentists",
+      "name": "dentists",
+      "intro": "Pain, price and waiting: that’s what dental reviews are about. Answer without opening anybody’s file.",
+      "tip": "Don’t argue about whether a tooth “needed” treatment. Offer a second look instead.",
+      "items": [
+        {
+          "when": "“It hurt a lot”",
+          "text": "I’m sorry, nobody should leave here thinking about pain. If something still hurts, please call today on [number]. We keep time free for exactly this."
+        },
+        {
+          "when": "“They told me I need three root canals, another dentist said one”",
+          "text": "A second opinion is always a good idea, and dentists do sometimes disagree. Bring both X-rays, and I’ll go through them with you, free of charge. Then you decide."
+        },
+        {
+          "when": "“More expensive than they said”",
+          "text": "The price should be clear before we start, in writing. If it wasn’t, that’s our mistake. Please send your bill number to [email], and I’ll check it myself."
+        },
+        {
+          "when": "“My son wasn’t scared at all” (5 stars)",
+          "text": "Thank you! The dinosaur on the ceiling will be pleased. He does half the work."
+        },
+        {
+          "when": "“Filling do mahine mein nikal gayi” (Hinglish)",
+          "text": "Itni jaldi nahi nikalni chahiye. Aaiye, dekhte hain kyun hua. Dobara dekhne ka koi charge nahi. [Number] par bata dijiye kab aa sakte hain."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-physiotherapists",
+      "kind": "reviews",
+      "for": "physiotherapists",
+      "name": "physiotherapists",
+      "intro": "Recovery takes weeks, reviews take a minute. Explain gently how it works.",
+      "tip": "A reply about slow progress is read by everybody with the same doubt. Write it for them too.",
+      "items": [
+        {
+          "when": "“No change after three sessions”",
+          "text": "That’s disappointing, I understand. Some problems ease quickly, others need weeks, and sometimes the plan has to change. Please call me, and we’ll look at it again before you book anything more. [Name], [number]"
+        },
+        {
+          "when": "“The pain got worse”",
+          "text": "Please stop the exercises and call me today: [number]. A little soreness can happen, more pain shouldn’t be ignored."
+        },
+        {
+          "when": "“Only gave me exercises, no machine”",
+          "text": "I see why that felt like little. For many problems, moving is the treatment and the machine is the extra. I should have explained it better. Happy to do so on the phone."
+        },
+        {
+          "when": "“I can climb stairs again” (5 stars)",
+          "text": "This made my week. You did the work, twice a day, I only counted. Enjoy the stairs."
+        },
+        {
+          "when": "“Home visit late tha” (Hinglish)",
+          "text": "Maafi chahta hoon. Traffic bahana nahi hai, call karna chahiye tha. Ab har visit se pehle nikalte waqt message jata hai."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-diagnostic-labs",
+      "kind": "reviews",
+      "for": "diagnostic-labs",
+      "name": "diagnostic labs",
+      "intro": "People write to a lab when a report is late or looks strange. Both need a quick, calm answer.",
+      "tip": "If a result is doubted, offer a repeat of the test. It costs little, and it says a lot.",
+      "items": [
+        {
+          "when": "“Report came a day late”",
+          "text": "You were waiting for something important, and we were late. I’m sorry. Please send the bill number to [number]. I’ll tell you the reason, not only an apology."
+        },
+        {
+          "when": "“The result was wrong, another lab said something else”",
+          "text": "Values can differ between labs because of method, time of day or food, but it has to be checked. Please bring both reports. We’ll repeat the test without charge and our pathologist will explain it."
+        },
+        {
+          "when": "“The needle hurt, three attempts”",
+          "text": "Three attempts are not our standard. I’m sorry about your arm. Next time please ask for [name], who does the difficult veins and children."
+        },
+        {
+          "when": "“Collected at 6:30 sharp” (5 stars)",
+          "text": "Thank you! I’ll pass it on to the collector, who gets up at 4:30 for it."
+        },
+        {
+          "when": "“Staff ne theek se baat nahi ki” (Hinglish)",
+          "text": "Ye padhkar bura laga. Counter par bheed ho ya nahi, baat izzat se honi chahiye. Kis din aur kis samay ki baat hai, [number] par bata dijiye."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-veterinary-clinics",
+      "kind": "reviews",
+      "for": "veterinary-clinics",
+      "name": "vets",
+      "intro": "Some reviews are written in grief. Answer those last, slowly, and never with a template alone.",
+      "tip": "If an animal died, don’t defend the treatment in public. One warm sentence and a phone number.",
+      "items": [
+        {
+          "when": "“My dog died after the surgery”",
+          "text": "I’m so sorry. I know that no answer here can help. If you want to go through what happened, I’ll take the time, today or in a month. Dr. [name], [number]."
+        },
+        {
+          "when": "“Too expensive for a vaccine”",
+          "text": "I understand, it adds up. The price includes the check before the shot, which is how we often find other things early. The full price list is at the desk and on our website."
+        },
+        {
+          "when": "“Other dogs were barking, my cat was terrified”",
+          "text": "Poor thing. We now keep a quiet corner for cats, and you can wait in the car until we call you. Just tell us on the phone."
+        },
+        {
+          "when": "“They came out at midnight” (5 stars)",
+          "text": "Thank you. Tell Bruno that he still owes us a sock."
+        },
+        {
+          "when": "“Emergency mein phone nahi laga” (Hinglish)",
+          "text": "Isse zyada bura nahi ho sakta, aur hum sharminda hain. Raat ka number badal gaya tha, Google par purana tha. Ab sahi hai: [number]."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-restaurants",
+      "kind": "reviews",
+      "for": "restaurants",
+      "name": "cafés and restaurants",
+      "intro": "A bad evening, one star, two hundred readers. Answer the readers.",
+      "tip": "Reply to food complaints with what you changed. “We’ll take care in future” is what everybody writes.",
+      "items": [
+        {
+          "when": "“Food came after an hour, cold”",
+          "text": "You waited an hour and got it cold. I’d be angry too. Our second cook was out on Saturday, and we took too many tables. That was my decision and my mistake. I’d like to cook for you once properly: [name], [number]."
+        },
+        {
+          "when": "“Found a hair in the food”",
+          "text": "I’m sorry, that’s awful. Caps are a rule in our kitchen, and I talked to everyone this morning. Your bill will be refunded, please send me the date: [number]."
+        },
+        {
+          "when": "“Overpriced”",
+          "text": "Thanks for being honest. We use [ingredient] from [place], and that shows in the price. If it didn’t taste like it, then we’ve got work to do. What did you have?"
+        },
+        {
+          "when": "“Best dosa outside Chennai” (5 stars)",
+          "text": "My grandmother would say “outside” is unnecessary. Thank you!"
+        },
+        {
+          "when": "“Waiter ne dhyan nahi diya” (Hinglish)",
+          "text": "Aap sahi hain. Us shaam ek hi ladka baarah table dekh raha tha. Ab Friday-Saturday ko do hain. Ek baar aur mauka dijiye."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-bakeries",
+      "kind": "reviews",
+      "for": "bakeries",
+      "name": "bakeries and home bakers",
+      "intro": "It was a birthday. That’s why a wrong name on a cake hurts more than a wrong bill.",
+      "tip": "Offer the refund in the reply, the details by phone. People respect it when they see it.",
+      "items": [
+        {
+          "when": "“They wrote the name wrong”",
+          "text": "On a birthday, that’s not a small thing. I’m sorry, to the birthday child most of all. I’ve sent the money back. From now on, we show you a photo before you leave."
+        },
+        {
+          "when": "“The cake was dry”",
+          "text": "Thank you for telling me. It was baked a day too early, because we’d taken too many orders. We’ve lowered the number for Saturdays. May I send you a small one that’s fresh?"
+        },
+        {
+          "when": "“Not like the picture”",
+          "text": "I looked at both photos, and you’re right. Buttercream can’t do everything a picture shows, and we should say so before we take the order. Please call me, [number]."
+        },
+        {
+          "when": "“My mother asked for the recipe” (5 stars)",
+          "text": "The highest prize there is. The recipe stays here, but she’s welcome to come and watch."
+        },
+        {
+          "when": "“Delivery mein cake toot gaya” (Hinglish)",
+          "text": "Bahut bura laga padhkar. Paise wapas aa rahe hain. Ab har cake ke neeche mota board lagta hai, aur driver ko alag se bataya jata hai."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-hotels",
+      "kind": "reviews",
+      "for": "hotels",
+      "name": "hotels and homestays",
+      "intro": "A guest reads your answers to find out what happens when something goes wrong.",
+      "tip": "Don’t start each reply with “Dear guest, thank you for your valuable feedback”. People see twenty in a row.",
+      "items": [
+        {
+          "when": "“The room was not clean”",
+          "text": "You paid for a clean room and didn’t get one. I’m sorry. I’ve checked with the team: the room was given out before the second check. That step can’t be skipped any more. Please write to me at [email] about your bill."
+        },
+        {
+          "when": "“Noise from the street all night”",
+          "text": "The front rooms do hear the street, and we should have told you. It’s on our website now. The two rooms at the back are quiet. If you come again, I’ll keep one for you."
+        },
+        {
+          "when": "“No hot water in the morning”",
+          "text": "The boiler gave up at 7, the plumber came at 9. For a cold shower in December, sorry isn’t enough, so we’ve taken one night off your bill."
+        },
+        {
+          "when": "“Felt like visiting family” (5 stars)",
+          "text": "Then you’ll have to help with the dishes next time. Come back soon, the mango tree is asking."
+        },
+        {
+          "when": "“Photo aur kamre mein farak hai” (Hinglish)",
+          "text": "Photo 2021 ki thi, aapki baat sahi hai. Is hafte nayi photo laga di hain, bina filter ke. Aapko jo pareshani hui uske liye maafi. [Naam], [number]."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-travel-agents",
+      "kind": "reviews",
+      "for": "travel-agents",
+      "name": "travel agents",
+      "intro": "Weather, traffic and hotels aren’t yours to control. How you react is.",
+      "tip": "Say what you did on the day. It shows the next traveller what they can expect.",
+      "items": [
+        {
+          "when": "“The hotel was nothing like promised”",
+          "text": "You’re right, it wasn’t good enough. We’ve taken this hotel out of our plans and asked them for part of your money. I’ll call you this week with the result. [Name]"
+        },
+        {
+          "when": "“Too much driving, no time anywhere”",
+          "text": "That plan was too full. We should have talked you out of the fourth city. Would you tell me which stop you’d leave out? I’ll use it for the next family."
+        },
+        {
+          "when": "“Refund still not received”",
+          "text": "That shouldn’t need a public review. The airline has confirmed your refund for [date]. I’m sending you the proof today, and you’ll have my direct number: [number]."
+        },
+        {
+          "when": "“Driver uncle was the best part” (5 stars)",
+          "text": "We’ve told Ramesh. He pretends not to care, but he has read it three times."
+        },
+        {
+          "when": "“Baarish mein trip kharab ho gaya” (Hinglish)",
+          "text": "Mausam humare haath mein nahi, par Plan B hamare haath mein tha, aur wo der se bana. Agli baar aapko pehle din se dono plan milenge."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-schools",
+      "kind": "reviews",
+      "for": "schools",
+      "name": "schools",
+      "intro": "Parents, former students and sometimes angry neighbours write here. Children read it as well.",
+      "tip": "Never name a child, a class or a teacher in a reply, even when the review does.",
+      "items": [
+        {
+          "when": "“Teachers don’t care”",
+          "text": "That worries me, and I’d like to understand it. Please come and see me, without an appointment on Tuesdays from 9 to 11. Nothing you tell me will be held against your child. [Name], principal"
+        },
+        {
+          "when": "“Fees go up every year”",
+          "text": "They do, and you should know why. The figures for this year are on our website under Fees. For questions, the office helps from 9 to 1. If it gets difficult, please talk to us early."
+        },
+        {
+          "when": "“School traffic blocks our street”",
+          "text": "Our neighbours have been patient with us. From Monday, two staff members will be at the gate, and cars will leave through the back lane. If it doesn’t get better, call me: [number]."
+        },
+        {
+          "when": "“Passed out in 2009, still remember the library” (5 stars)",
+          "text": "The library remembers you too, and a book from 2008 is still missing. Come and visit."
+        },
+        {
+          "when": "“Office mein koi jawab nahi deta” (Hinglish)",
+          "text": "Aapko jawab milna chahiye tha. Ab har sawaal ka ek number milta hai aur do din mein jawab. Apna sawaal yahan bhejiye: [email]."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-coaching",
+      "kind": "reviews",
+      "for": "coaching",
+      "name": "coaching institutes",
+      "intro": "A student with a bad mark writes in the evening. Answer the next morning.",
+      "tip": "Don’t quote marks or attendance to prove a point. It’s private, and it looks small.",
+      "items": [
+        {
+          "when": "“Batch too big, no attention”",
+          "text": "You’re right that the evening batch had grown too much. We’ve split it since the 1st. If you’re still with us, please try the 5 pm group. If you’ve left, I hope the new place fits better."
+        },
+        {
+          "when": "“No refund when I left”",
+          "text": "The refund rule should be clear before anyone pays. Please call me with your receipt number, and we’ll go through it together. [Name], [number]"
+        },
+        {
+          "when": "“Teacher changed in the middle of the term”",
+          "text": "That’s hard, just when you’ve got used to someone. He moved to another city, and we told you too late. Mr. [name] is giving extra hours on Saturdays until everyone has caught up."
+        },
+        {
+          "when": "“Finally understood trigonometry” (5 stars)",
+          "text": "Now explain it to someone else. That’s how it stays. Congratulations!"
+        },
+        {
+          "when": "“Sirf notes dete hain, padhate nahi” (Hinglish)",
+          "text": "Ye padhna achha nahi laga, par zaroori tha. Kaunsa subject aur kaunsa batch? [Number] par bata dijiye, main khud us class mein baithunga."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-preschools",
+      "kind": "reviews",
+      "for": "preschools",
+      "name": "preschools and daycares",
+      "intro": "Nothing is read more closely by young parents. Warm, short, and with a name.",
+      "tip": "Offer a visit instead of an explanation. A room with playing children answers most doubts.",
+      "items": [
+        {
+          "when": "“My child came home with a bruise and nobody told me”",
+          "text": "You should have heard it from us, at pickup at the latest. I’m sorry. Every bump is now written down and signed by a parent. Please call me, I’d like to tell you what we know. [Name], [number]"
+        },
+        {
+          "when": "“Too much playing, no writing”",
+          "text": "I understand the worry. At three, hands get ready for writing by kneading, threading and pouring. Come by on a morning, and we’ll show you what is behind the play."
+        },
+        {
+          "when": "“Fees for holidays too”",
+          "text": "The monthly fee is the year divided by twelve, and we don’t say that clearly enough. It’s on the first page of the form now."
+        },
+        {
+          "when": "“She doesn’t want to go home” (5 stars)",
+          "text": "We’ve noticed. Yesterday she tried to put the cat in her bag. Thank you for your trust."
+        },
+        {
+          "when": "“Admission ke time kuch aur kaha tha” (Hinglish)",
+          "text": "Batayiye kya kaha tha aur kya hua. Agar humse galti hui hai to theek karenge. Kisi bhi din 1 baje ke baad aaiye, chai ke saath baat karte hain."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-music-academies",
+      "kind": "reviews",
+      "for": "music-academies",
+      "name": "music and art teachers",
+      "intro": "Someone who stops a hobby feels a bit guilty. Reviews show it. Be generous.",
+      "tip": "Mention what the student can still do with what they learned.",
+      "items": [
+        {
+          "when": "“Learned one song in three months”",
+          "text": "That’s less than it should be, and less fun. It may be the wrong pace or the wrong teacher. Would you try one lesson with [name], free of charge? Then you can still give us one star."
+        },
+        {
+          "when": "“Lessons cancelled again and again”",
+          "text": "Three cancellations in one month, you’re right to be annoyed. The missed lessons will be made up or paid back, whatever you prefer. Please write to me: [number]."
+        },
+        {
+          "when": "“Too strict for a small child”",
+          "text": "Thank you for saying so. For children under seven, there’s now a group with more games and less counting."
+        },
+        {
+          "when": "“Played at my sister’s wedding!” (5 stars)",
+          "text": "And not one wrong note, we heard. Well, one. Nobody else noticed."
+        },
+        {
+          "when": "“Parking nahi hai” (Hinglish)",
+          "text": "Sahi baat hai, gali patli hai. Shaam ko saamne ke school ka maidan khula rehta hai, 2 minute paidal. Map website par daal diya hai."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-driving-schools",
+      "kind": "reviews",
+      "for": "driving-schools",
+      "name": "driving schools",
+      "intro": "Learners remember every loud word. So do their reviews.",
+      "tip": "Say what the learner can do now: a different instructor, one extra lesson, a clear plan.",
+      "items": [
+        {
+          "when": "“The instructor shouted at me”",
+          "text": "That must not happen here. I’ve spoken to him, and I’d like to apologise. If you want to go on, you’ll get another instructor and two lessons at no cost. [Name], [number]"
+        },
+        {
+          "when": "“Paid for 20 lessons, got 15”",
+          "text": "Then five are missing, and we owe them to you. Please send me your card. If the dates don’t suit you any more, you get the money back."
+        },
+        {
+          "when": "“Failed the test because of them”",
+          "text": "I’m sorry, I know how that feels. Let’s look at what the examiner wrote. Most people pass the second time after practising just that one thing."
+        },
+        {
+          "when": "“Drove to Lonavala alone!” (5 stars)",
+          "text": "We’re grinning here. Did you do the slope start?"
+        },
+        {
+          "when": "“Subah time par nahi aate” (Hinglish)",
+          "text": "Subah ki neend chhodkar aap khade the aur hum nahi. Maaf kijiye. Ab ghar se nikalte hi message aata hai, aur 10 minute se zyada der ho to lesson free."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-real-estate",
+      "kind": "reviews",
+      "for": "real-estate",
+      "name": "real estate agents",
+      "intro": "An angry review about money or papers scares off the next ten buyers. Answer with facts anyone can check.",
+      "tip": "Mention documents, not feelings: the agreement, the RERA number, the date.",
+      "items": [
+        {
+          "when": "“Fake listings”",
+          "text": "The flat was let on the 3rd, and the ad stayed until the 9th. That’s not fake, but it wasted your time, and I’m sorry. We now take ads down on the same day. If you’re still looking, tell me what you need."
+        },
+        {
+          "when": "“Hidden charges at the end”",
+          "text": "Every cost should be on the page you get before you sign. Please send me your agreement, and I’ll go through it with you line by line. [Name], [number]"
+        },
+        {
+          "when": "“Possession delayed by a year”",
+          "text": "The delay is real. The reason and the new date are in our update on the RERA website, project number [number]. For your own case, please call [name], who can say more than a public reply can."
+        },
+        {
+          "when": "“Told us NOT to buy” (5 stars)",
+          "text": "It was a pretty flat with a wet wall. The right one comes. Thank you for telling others."
+        },
+        {
+          "when": "“Broker phone nahi uthata deal ke baad” (Hinglish)",
+          "text": "Deal ke baad hi asli kaam hota hai: society, light bill, registration. Jo atka hai, bataiye. Main aaj 6 baje khud call karta hoon."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-interior-designers",
+      "kind": "reviews",
+      "for": "interior-designers",
+      "name": "interior designers",
+      "intro": "Between a drawing and a home lie dust and eleven tradesmen. Reviews are about the dust.",
+      "tip": "Send a photo of the corrected detail to the client first. Then reply in public.",
+      "items": [
+        {
+          "when": "“Took four months longer”",
+          "text": "Four months is a long time to live out of boxes. Part of it was the marble, part of it was us: we started your kitchen before the drawings were final. We don’t do that any more. I’m sorry."
+        },
+        {
+          "when": "“Budget went far beyond the plan”",
+          "text": "The additions were agreed one by one, but nobody showed you the total. That’s our job. Every client now gets the running total each Friday."
+        },
+        {
+          "when": "“Drawer fronts already coming off”",
+          "text": "They shouldn’t, and it’s covered. The carpenter can come on Thursday or Saturday. Please pick one: [number]."
+        },
+        {
+          "when": "“My father sits in the window every evening” (5 stars)",
+          "text": "That’s what the window was drawn for. Please greet him from us."
+        },
+        {
+          "when": "“Sirf apni pasand thopte hain” (Hinglish)",
+          "text": "Ye baat chubhi, isliye sochne wali hai. Ghar aapka hai, hamara nahi. Agar koi cheez abhi bhi khatakti hai to bataiye, badalte hain."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-architects",
+      "kind": "reviews",
+      "for": "architects",
+      "name": "architects",
+      "intro": "Buildings outlive reviews, but clients read them first.",
+      "tip": "Stay factual and calm. A long defence makes a small problem look big.",
+      "items": [
+        {
+          "when": "“Never on site”",
+          "text": "Site visits were agreed twice a month, and in May there was only one. You’re right to say so. The visit reports are now shared with every client, so nobody has to wonder."
+        },
+        {
+          "when": "“The plan was rejected twice”",
+          "text": "That cost you months. The first time was a missing paper on our side, the second a changed rule. We should have explained the difference to you. Please call me, [name], [number]."
+        },
+        {
+          "when": "“Beautiful, but the bedroom is hot”",
+          "text": "Thank you for both halves of the sentence. A shade outside the west window will help more than an AC. I’ll drop by and draw it, no fee."
+        },
+        {
+          "when": "“They listened to my grandmother” (5 stars)",
+          "text": "She was the only one who knew where the wind comes from. The veranda is hers."
+        },
+        {
+          "when": "“Drawing samajh nahi aayi” (Hinglish)",
+          "text": "Galti hamari hai, drawing samjhana bhi kaam ka hissa hai. Ab har plan ke saath ek chhota model dikhate hain. Aaiye, dobara baithte hain."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-furniture-stores",
+      "kind": "reviews",
+      "for": "furniture-stores",
+      "name": "furniture shops and makers",
+      "intro": "Late, too big, scratched. Three complaints, three clear answers.",
+      "tip": "Give a date in the reply. “Soon” makes people write a second review.",
+      "items": [
+        {
+          "when": "“Delivered three weeks late”",
+          "text": "Three weeks on the floor, that’s our fault. The wood came late, and we told you too late. Your delivery charge has been refunded. The side table is a small apology."
+        },
+        {
+          "when": "“Scratched on arrival”",
+          "text": "It left our workshop without that scratch, so it happened on the way, and it’s still our job. Our polisher can come on Tuesday or Friday. Which one?"
+        },
+        {
+          "when": "“Didn’t fit through the door”",
+          "text": "We asked for the wall, but not for the door. Now both are on the form. We’ll take the frame apart and build it up again in your room, at no cost."
+        },
+        {
+          "when": "“Grandfather’s chair looks new” (5 stars)",
+          "text": "We left one old scratch, on the left arm. It looked like it belonged there."
+        },
+        {
+          "when": "“Showroom mein kuch aur rang tha” (Hinglish)",
+          "text": "Showroom ki peeli light mein rang badal jata hai, hume batana chahiye tha. Polish ek shade halki ho sakti hai. Photo din mein lekar bhejiye."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-home-services",
+      "kind": "reviews",
+      "for": "home-services",
+      "name": "home repair teams",
+      "intro": "Someone let you into their home. A bad review means that trust was hurt.",
+      "tip": "Answer the same day. Emergency trades are picked by speed, and the date of your reply is visible.",
+      "items": [
+        {
+          "when": "“Didn’t come, didn’t call”",
+          "text": "You waited at home for nothing. I’m sorry. The earlier job took longer, and nobody called you. If it’s still broken, I’ll come myself today, and the visit is free. [Name], [number]"
+        },
+        {
+          "when": "“Same leak again after a week”",
+          "text": "Then the job isn’t finished. It’s inside the 30 days, so you pay nothing. Is tomorrow at 9 all right?"
+        },
+        {
+          "when": "“Charged 1,800 for ten minutes”",
+          "text": "I understand how that looks. The part was 1,250, the visit and labour 550, and it’s written on the bill. But the price should be said before we start. If it wasn’t, call me."
+        },
+        {
+          "when": "“Put a cloth on the floor first” (5 stars)",
+          "text": "My uncle’s rule. He’s 74 and will be very proud of this review."
+        },
+        {
+          "when": "“Kachra chhodkar chale gaye” (Hinglish)",
+          "text": "Ye bilkul nahi hona chahiye. Safai kaam ka hissa hai. Kal subah koi aakar saaf kar dega, aur main us technician se baat kar chuka hoon."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-packers-movers",
+      "kind": "reviews",
+      "for": "packers-movers",
+      "name": "packers and movers",
+      "intro": "Your trade has a bad name. Every calm, exact answer sets you apart.",
+      "tip": "Mention the document: list, quote, receipt. It shows readers that you work with paper.",
+      "items": [
+        {
+          "when": "“Asked for more money before unloading”",
+          "text": "That’s the one thing we don’t allow. Please send me the quote and the name of the driver today: [number]. If you paid more than the quote, you’ll get it back this week."
+        },
+        {
+          "when": "“TV arrived broken”",
+          "text": "I’m sorry. Box 17 on your list, I’ve seen the photo. The claim has been filed, and you’ll have an answer by [date]. If the insurer drags its feet, we pay first and argue later."
+        },
+        {
+          "when": "“Truck came five hours late”",
+          "text": "Five hours in an empty flat with two children. No excuse. We’ve returned a part of the price and now send the driver’s live location on the morning."
+        },
+        {
+          "when": "“Even labelled the spices” (5 stars)",
+          "text": "Three kinds of chilli powder! We had to. Enjoy the new kitchen."
+        },
+        {
+          "when": "“Fake company hai kya?” (Hinglish)",
+          "text": "Shak karna sahi hai, is kaam mein dhokhe hote hain. Office ka pata upar map par hai, GST number [number]. Aakar truck bhi dekh sakte hain."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-photographers",
+      "kind": "reviews",
+      "for": "photographers",
+      "name": "photographers",
+      "intro": "A wedding can’t be repeated. That’s why these replies need care.",
+      "tip": "If a picture is really lost, call first. A public reply is the second step, never the first.",
+      "items": [
+        {
+          "when": "“Photos came after four months”",
+          "text": "We promised six weeks. Four months is unfair when the whole family keeps asking. I took on too many weddings that season. I take fewer now. Your album is on us."
+        },
+        {
+          "when": "“Missed the most important moment”",
+          "text": "I’ve read this several times. I’m sorry. I’ve gone through all the raw files again and found two pictures from the side. I’d like to show them to you. May I call?"
+        },
+        {
+          "when": "“Too much editing, we don’t look like ourselves”",
+          "text": "Then it was too much. You’ll get the same photos with a light edit by Friday. Tell me about anything else you’d change."
+        },
+        {
+          "when": "“Grandmother has the picture on her wall” (5 stars)",
+          "text": "Then it has reached its best place. Thank you for telling me."
+        },
+        {
+          "when": "“Behaviour theek nahi tha” (Hinglish)",
+          "text": "Shaadi mein sab thake hote hain, par wo bahana nahi hai. Mere assistant se galti hui, aur maine us se baat ki. Aapse bhi maafi maangna chahta hoon: [number]."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-wedding-planners",
+      "kind": "reviews",
+      "for": "wedding-planners",
+      "name": "wedding planners",
+      "intro": "Reviews come from couples, parents and guests, and everyone was at a different wedding.",
+      "tip": "Thank the couple by first name only if they used it themselves.",
+      "items": [
+        {
+          "when": "“Paid for flowers we never got”",
+          "text": "I’ve checked the photos and the vendor’s bill: the entrance was missing. You’ll get that part back this week. We should have counted before the guests came, not after."
+        },
+        {
+          "when": "“The planner disappeared at the most stressful time”",
+          "text": "At 7 pm you needed one person, and she was at the back gate with the generator. That’s no comfort. We now have two people on site from 200 guests."
+        },
+        {
+          "when": "“Everything too late, lunch at 4”",
+          "text": "A late lunch is what guests remember, I know. The baraat needed two hours, and we had planned one. We plan two now."
+        },
+        {
+          "when": "“It rained and nobody noticed” (5 stars)",
+          "text": "We noticed. Thank you for dancing anyway."
+        },
+        {
+          "when": "“Budget se bahut upar chala gaya” (Hinglish)",
+          "text": "Har cheez aapse poochkar judi, par total kisi ne nahi dikhaya. Ye hamari galti thi. Ab har Sunday ko poora hisaab bheja jata hai."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-fashion",
+      "kind": "reviews",
+      "for": "fashion",
+      "name": "boutiques",
+      "intro": "Size, colour and returns. You’ll use these three every week.",
+      "tip": "Add the fix to your size table or photo first, then reply. The next customer benefits.",
+      "items": [
+        {
+          "when": "“Size runs very small”",
+          "text": "Thank you, you’re the third person to say this about the green kurta. We’ve measured it again and corrected the table. Send yours back, and we’ll pay the courier."
+        },
+        {
+          "when": "“Colour is different from the photo”",
+          "text": "Indigo is hard to photograph, and ours came out too blue. There’s a daylight picture now. If you don’t love it, returning it costs you nothing."
+        },
+        {
+          "when": "“No refund, only a credit note”",
+          "text": "Our rule is a credit note for changed minds, and money back if something’s wrong with the piece. Which one is it with yours? Write to me: [number]."
+        },
+        {
+          "when": "“Stitched over a weekend for the wedding” (5 stars)",
+          "text": "Masterji says he’d do it again, but please not in December."
+        },
+        {
+          "when": "“Pehli dhulai mein rang nikla” (Hinglish)",
+          "text": "Handloom ka rang pehli baar thoda nikalta hai, par itna nahi. Photo bhejiye. Kapda kharab nikla to paise wapas, saath mein dhone ka sahi tareeka bhi likhkar denge."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-jewellers",
+      "kind": "reviews",
+      "for": "jewellers",
+      "name": "jewellers",
+      "intro": "Weight, purity, price. If someone doubts one of these, answer openly and quickly.",
+      "tip": "Invite them to weigh or test the piece in front of you. Few accept, everyone reads it.",
+      "items": [
+        {
+          "when": "“Weight on the bill was wrong”",
+          "text": "That needs to be settled at once. Please come by with the piece and the bill, any day. We’ll weigh it in front of you, and if you like, at another jeweller’s next door."
+        },
+        {
+          "when": "“Making charge far too high”",
+          "text": "Making is hand work, and it differs a lot from piece to piece. It’s written separately on the bill so that you can compare. Bring the design, and I’ll show you how to get it for less."
+        },
+        {
+          "when": "“The stone fell out in a month”",
+          "text": "It shouldn’t. A new stone and a stronger claw are on us. Please don’t wear it until then."
+        },
+        {
+          "when": "“Turned the scale so I could see” (5 stars)",
+          "text": "Since 1974. Thank you for noticing."
+        },
+        {
+          "when": "“Purana sona kam bhaav mein liya” (Hinglish)",
+          "text": "Purane gahne mein taanka aur mail hota hai, isliye wazan pighlakar dekha jata hai. Aapke saamne nahi hua to galat hua. Bill le aaiye, dobara hisaab dekhte hain."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-gyms-salons",
+      "kind": "reviews",
+      "for": "gyms-salons",
+      "name": "gyms and salons",
+      "intro": "Two kinds of complaint: the contract at the gym, and the colour at the salon.",
+      "tip": "For hair or skin, offer to fix it within days. After two weeks, nobody comes back.",
+      "items": [
+        {
+          "when": "Gym: “Can’t cancel the membership”",
+          "text": "You can. One message is enough, with 30 days’ notice, and it’s written on page one now. Please send your name to [number]. I’ll confirm it today."
+        },
+        {
+          "when": "Gym: “Trainer only on his phone”",
+          "text": "If you need help and see a phone, that’s bad. We’ve agreed that phones stay in the locker. Come once more and check."
+        },
+        {
+          "when": "Salon: “Asked for a trim, lost ten centimetres”",
+          "text": "I’m sorry, hair takes its time. We now show the length with the comb before the first cut. Shaping it until you like it is free. Please ask for [name]."
+        },
+        {
+          "when": "“First gym where nobody stared” (5 stars)",
+          "text": "Everyone’s busy counting to twelve. Thank you, and see you on Thursday."
+        },
+        {
+          "when": "“Colour karwaya, baal kharab ho gaye” (Hinglish)",
+          "text": "Pehle aapke baal theek karne hain, baaki baat baad mein. Is hafte aaiye, treatment ka koi charge nahi. Kaunsa din theek hai? [number]"
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-ca-law-firms",
+      "kind": "reviews",
+      "for": "ca-law-firms",
+      "name": "CA and law firms",
+      "intro": "A professional may not talk about a client in public, even to defend the firm. So replies stay very short.",
+      "tip": "Keep to two sentences, and don’t confirm that the person is a client. Check your council’s current rules on online reviews.",
+      "items": [
+        {
+          "when": "“They missed my deadline”",
+          "text": "We can’t discuss any matter in public. Please call the office at [number] and ask for [name], who’ll look into it today."
+        },
+        {
+          "when": "“Charged for a phone call”",
+          "text": "Fees and what they cover are given in writing before work begins. If something is unclear, please call [number]."
+        },
+        {
+          "when": "“Lost my case because of the lawyer”",
+          "text": "Professional rules don’t allow us to comment on any case or on whether someone is a client. The office is available at [number]."
+        },
+        {
+          "when": "“Very good service” (5 stars)",
+          "text": "Thank you for taking the time to write."
+        },
+        {
+          "when": "Someone you don’t know at all (Hinglish)",
+          "text": "Is naam se hume koi record nahi mil raha. Ho sakta hai review kisi aur office ke liye ho. Kripya [number] par sampark karein."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-recruitment-agencies",
+      "kind": "reviews",
+      "for": "recruitment-agencies",
+      "name": "recruiters",
+      "intro": "Candidates write when they’re ignored, companies when someone quits. Answer both the same way.",
+      "tip": "If the review mentions a payment, react within the hour. Someone may be using your name.",
+      "items": [
+        {
+          "when": "“Never got feedback”",
+          "text": "You took a day off for the interview and heard nothing. That’s not right. Please send me your name and the role, and you’ll have an honest answer by tomorrow. [Name], [email]"
+        },
+        {
+          "when": "“They asked me for money”",
+          "text": "We never charge candidates. Someone may be using our name. Please send me the number that contacted you. Don’t pay anything, and report it to the cyber crime helpline."
+        },
+        {
+          "when": "“Job was different from the description”",
+          "text": "That’s the worst kind of first day. What was different? I’ll take it up with the company, and we won’t send others there until it’s cleared up."
+        },
+        {
+          "when": "“They told me my CV was bad, and why” (5 stars)",
+          "text": "And look where you work now. Congratulations!"
+        },
+        {
+          "when": "“Sirf CV jama karte hain” (Hinglish)",
+          "text": "Aisa lagna galat nahi hai, jab jawab na aaye. Ab har CV ka jawab 7 din mein jata hai, na ho tab bhi. Aapka kab bheja tha? [email]"
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-manufacturers",
+      "kind": "reviews",
+      "for": "manufacturers",
+      "name": "manufacturers and exporters",
+      "intro": "A purchase manager reads three reviews and your three answers. Then they decide whether to send the drawing.",
+      "tip": "Mention a process, such as inspection, batch number or report. It reads as control.",
+      "items": [
+        {
+          "when": "“Batch out of tolerance”",
+          "text": "Please send me the batch number and your measured values. We’ll check our kept samples within two days. If it’s ours, we replace the batch and pay the freight. [Name], quality"
+        },
+        {
+          "when": "“Took a week to quote”",
+          "text": "A week is too long. Your drawing waited for a price on material, and nobody told you. We now confirm each enquiry the same day with a date for the quotation."
+        },
+        {
+          "when": "“Minimum order too high”",
+          "text": "Setting up the machine takes four hours, so small numbers get expensive. For samples and trials, we now do runs from 20 pieces, twice a month."
+        },
+        {
+          "when": "“Third order, no rejection” (5 stars)",
+          "text": "Thank you. I’ve printed it and hung it next to the inspection table."
+        },
+        {
+          "when": "“Transport mein maal damage” (Hinglish)",
+          "text": "Photo aur LR number bhejiye. Jo piece kharab hue, unki jagah naye is hafte niklenge. Packing mein ab beech mein bhi patti lagti hai."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-car-workshops",
+      "kind": "reviews",
+      "for": "car-workshops",
+      "name": "garages",
+      "intro": "Everyone fears being fooled at a garage. Your answer can take that fear away from the next one.",
+      "tip": "Offer the old part, the photo or the reading. Proof beats politeness here.",
+      "items": [
+        {
+          "when": "“Changed parts that were fine”",
+          "text": "You should be able to check that yourself. We keep old parts for 30 days, and yours are here with your number on them. Come by, take them to any mechanic, and then we’ll talk."
+        },
+        {
+          "when": "“New noise after the service”",
+          "text": "Please bring it in today, without an appointment. If it comes from our work, you pay nothing. If it doesn’t, I’ll show you where it comes from."
+        },
+        {
+          "when": "“Bill double the estimate”",
+          "text": "No work above the estimate should happen without your yes. Please send me the bill number. If nobody asked you, the difference is ours."
+        },
+        {
+          "when": "“Said the car needs nothing” (5 stars)",
+          "text": "It didn’t! See you in 5,000 km."
+        },
+        {
+          "when": "“Gaadi do din late mili” (Hinglish)",
+          "text": "Part time par nahi aaya, aur humne aapko shaam ko bataya, subah nahi. Ye galat tha. Agli service mein pickup aur drop hamari taraf se."
+        }
+      ]
+    },
+    {
+      "slug": "review-replies-for-ngos",
+      "kind": "reviews",
+      "for": "ngos",
+      "name": "NGOs",
+      "intro": "Donors ask hard questions in public. Those are the best chance to show your books.",
+      "tip": "Link to the report in the reply. An NGO that answers with a document needs no adjectives.",
+      "items": [
+        {
+          "when": "“Where does the money go?”",
+          "text": "The right question. Last year’s accounts are here: [link], page 4 shows it in one table. If anything is unclear, come by, we’ll make tea and open the folder."
+        },
+        {
+          "when": "“They kept calling for donations”",
+          "text": "That should have stopped after your first no. Your number has been deleted today. I’m sorry."
+        },
+        {
+          "when": "“My clothes were refused”",
+          "text": "Your offer was kind, and it was turned down badly. We have more clothes than shelves, but always need notebooks. The list is on our website and changes every week."
+        },
+        {
+          "when": "“Volunteered on one Saturday, stayed a year” (5 stars)",
+          "text": "The children have asked when it’s Saturday again. Every day, they ask."
+        },
+        {
+          "when": "“Photo khichwane ke liye kaam karte hain” (Hinglish)",
+          "text": "Ye sawaal chubhta hai, par poochna sahi hai. Ab hum bachchon ke chehre nahi dikhate. Kisi bhi Tuesday aaiye, us din koi camera nahi hota."
+        }
+      ]
+    }
+  ]
+}

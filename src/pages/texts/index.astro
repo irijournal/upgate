@@ -3,37 +3,51 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Fits from '../../components/Fits.astro';
 import CtaBig from '../../components/CtaBig.astro';
-import { TEXTS, titleCase } from '../../data/texts';
+import { KINDS, TEXTS, titleCase } from '../../data/texts';
 import { INDUSTRY_GROUPS } from '../../data/industries';
 import { breadcrumbs } from '../../lib/schema';
 import { absolute, url } from '../../lib/url';
-const groups = INDUSTRY_GROUPS.map((g) => ({ name: g.name, pages: g.items.map((i) => TEXTS.find((t) => t.for === i.slug)).filter((t) => !!t) })).filter((g) => g.pages.length);
-const list = { '@type': 'ItemList', name: 'WhatsApp messages by kind of business', itemListElement: TEXTS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: `WhatsApp messages for ${t.name}`, url: absolute(`texts/${t.slug}/`, Astro.site) })) };
 const total = TEXTS.reduce((n, t) => n + t.items.length, 0);
+const businesses = new Set(TEXTS.map((t) => t.for)).size;
+const groups = INDUSTRY_GROUPS.map((g) => ({ name: g.name, rows: g.items.map((i) => TEXTS.filter((t) => t.for === i.slug)).filter((r) => r.length) })).filter((g) => g.rows.length);
+const about = { whatsapp: 'Bookings, reminders, delays, thank-yous. Six for each business.', google: 'Descriptions, service texts and posts, with categories and photos.', reviews: 'Answers to one star and to five, the way each trade gets them.' };
+const list = { '@type': 'ItemList', name: 'Ready texts for small businesses', itemListElement: KINDS.map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: k.name, url: absolute(k.hub, Astro.site) })) };
 ---
 
-<Base title="WhatsApp Business Messages to Copy, by Business" description={`${total} WhatsApp messages for ${TEXTS.length} kinds of business: bookings, reminders, prices, delays and thank-yous, in English and Hinglish. Free to copy.`} path="texts/" schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Ready texts', path: 'texts/' }], Astro.site)]}>
-  <PageHero eyebrow="Ready texts" title={'WhatsApp business messages <span class="serif">to copy</span>'} lead={`${total} messages, written for the moments that repeat every day. Pick your business, copy one, change the names. Free, no sign-up.`} crumbs={[{ name: 'Ready texts', path: 'texts/' }]} stickers={['letter', 'parrot', 'openletter']} />
+<Base title="Ready Business Texts: WhatsApp, Google and Reviews" description={`${total} texts for ${businesses} kinds of business: WhatsApp messages, Google profile descriptions and review replies, in English and Hinglish. Free to copy.`} path="texts/" image="og/texts.jpg" schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Ready texts', path: 'texts/' }], Astro.site)]}>
+  <PageHero eyebrow="Ready texts" title={'Business texts <span class="serif">to copy</span>'} lead={`${total} short texts for WhatsApp, your Google profile and your reviews. Find your business, copy, change the names. Free, no sign-up.`} crumbs={[{ name: 'Ready texts', path: 'texts/' }]} stickers={['letter', 'parrot', 'openletter']} />
+  <section class="section--tight">
+    <div class="wrap"><ul class="tk" role="list">{KINDS.map((k) => <li><a href={url(k.hub)}><h2>{k.name}</h2><p>{about[k.kind]}</p><b>See all →</b></a></li>)}</ul></div>
+  </section>
   <section class="section--tight">
     <div class="wrap ti">
+      <h2 class="h2">Find your business</h2>
       {groups.map((g) => (
-        <div class="ti__g">
-          <h2 class="h3">{g.name}</h2>
-          <ul role="list">{g.pages.map((t) => <li><a href={url(`texts/${t.slug}/`)}><b>{titleCase(t.name)}</b><span>{t.items.slice(0, 3).map((i) => i.when.replace(' (Hinglish)', '')).join(' · ')}</span></a></li>)}</ul>
+        <div>
+          <h3 class="h3">{g.name}</h3>
+          <ul role="list">{g.rows.map((r) => <li><b>{titleCase(r[0].name)}</b><span>{KINDS.map((k) => ({ k, t: r.find((t) => t.kind === k.kind) })).filter((x) => x.t).map(({ k, t }) => <a href={url(`texts/${t!.slug}/`)}>{{ whatsapp: 'WhatsApp', google: 'Google profile', reviews: 'Reviews' }[k.kind]}<span class="sr-only"> texts for {t!.name}</span></a>)}</span></li>)}</ul>
         </div>
       ))}
     </div>
   </section>
-  <Fits title="More for the counter" links={[{ name: 'WhatsApp link & QR code', href: 'tools/whatsapp-link-generator/' }, { name: 'All free tools', href: 'tools/' }, { name: 'App or API: which one?', href: 'journal/whatsapp-app-vs-api/' }, { name: 'Messages for Google reviews', href: 'journal/ask-for-google-reviews/' }]} />
+  <Fits title="More for the counter" links={[{ name: 'All free tools', href: 'tools/' }, { name: 'WhatsApp link & QR code', href: 'tools/whatsapp-link-generator/' }, { name: 'Google review QR code', href: 'tools/google-review-qr-code/' }, { name: 'Websites by kind of business', href: 'for/' }]} />
   <CtaBig title={'Rather have them <span class="serif">send themselves?</span>'} about="WhatsApp automation" />
 </Base>
 
 <style>
-  .ti { display: grid; gap: clamp(34px, 4vw, 60px); }
-  .ti__g ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); column-gap: 32px; border-top: 1.5px solid var(--ink); }
-  .ti__g li { border-bottom: 1px solid var(--line-2); }
-  .ti__g a { display: grid; gap: 4px; padding: 17px 0; height: 100%; align-content: start; }
-  .ti__g b { font-size: 19px; }
-  .ti__g span { color: var(--muted-2); font-size: 16px; }
-  .ti__g a:hover b { color: var(--p); }
+  .tk { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tk a { display: grid; gap: 10px; align-content: start; height: 100%; padding: clamp(20px, 2.4vw, 34px); border-radius: 12px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); }
+  .tk a:hover h2 { color: var(--p); }
+  .tk h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 2.2vw, 34px); line-height: 1.1; letter-spacing: -0.02em; }
+  .tk p { color: var(--muted-2); }
+  .tk b { color: var(--p2); font-weight: 600; }
+  .ti { display: grid; gap: clamp(30px, 3.6vw, 52px); }
+  .ti ul { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
+  .ti li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 30px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line-2); }
+  .ti li > b { font-size: 19px; }
+  .ti li > span { display: flex; flex-wrap: wrap; gap: 0 26px; }
+  .ti li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+  .ti li a:hover { color: var(--p); }
+  @media (max-width: 900px) { .tk { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .ti li { grid-template-columns: 1fr; padding: 14px 0 6px; } .ti li > span { gap: 0 20px; } }
 </style>

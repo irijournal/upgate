@@ -62,4 +62,4 @@ Ya [visiting card ka QR](/tools/visiting-card-qr-code-generator/) counter par ra
 
 Jab sau-do sau se zyada log hon, naam se message bhejna ho, ya reminder apne aap jaane hon, tab WhatsApp API ka samay hai. Usmein permission aur approved template dono chahiye. [App aur API ka farak](/journal/whatsapp-app-vs-api/) padh kar tay kijiye.
 
-Aaj ke liye ek kaam: apne 20 sabse achhe customers ki broadcast list banaiye, aur unhe ek kaam ki baat bhejiye. Offer nahi, baat. Kya likhein? [Ready messages yahan hain](/texts/).
+Aaj ke liye ek kaam: apne 20 sabse achhe customers ki broadcast list banaiye, aur unhe ek kaam ki baat bhejiye. Offer nahi, baat. Kya likhein? [Ready messages yahan hain](/texts/whatsapp-messages/).

@@ -1,0 +1,12 @@
+---
+import TextHub from '../../components/TextHub.astro';
+import { TEXTS } from '../../data/texts';
+const pages = TEXTS.filter((t) => t.kind === 'whatsapp');
+const n = pages.reduce((s, t) => s + t.items.length, 0);
+---
+
+<TextHub kind="whatsapp" title="WhatsApp Business Messages to Copy, by Business" description={`${n} WhatsApp messages for ${pages.length} kinds of business: bookings, reminders, prices, delays and thank-yous, in English and Hinglish. Free to copy.`}
+  h1={'WhatsApp business messages <span class="serif">to copy</span>'} lead={`${n} messages, written for the moments that repeat every day. Pick your business, copy one, change the names. Free, no sign-up.`}
+  rules={{ h: 'Three rules for every message', list: ['Say who you are and what it’s about in the first line. That’s all people see on the lock screen.', 'One message, one question. Two questions get half an answer.', 'Write only to people who contacted you or said yes, and stop when they ask.'] }}
+  links={[{ name: 'WhatsApp link & QR code', href: 'tools/whatsapp-link-generator/' }, { name: 'App or API: which one?', href: 'journal/whatsapp-app-vs-api/' }, { name: 'Group, broadcast or channel?', href: 'journal/whatsapp-group-broadcast-channel/' }]}
+  cta={'Rather have them <span class="serif">send themselves?</span>'} about="WhatsApp automation" stickers={['letter', 'parrot', 'openletter']} />

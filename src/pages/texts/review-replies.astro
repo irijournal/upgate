@@ -1,0 +1,12 @@
+---
+import TextHub from '../../components/TextHub.astro';
+import { TEXTS } from '../../data/texts';
+const pages = TEXTS.filter((t) => t.kind === 'reviews');
+const n = pages.reduce((s, t) => s + t.items.length, 0);
+---
+
+<TextHub kind="reviews" title="Review Reply Examples for 30 Kinds of Business" description={`${n} replies to Google reviews for ${pages.length} kinds of business: late, too expensive, rude, and five stars. In English and Hinglish, free to copy.`}
+  h1={'Replies to Google reviews <span class="serif">to copy</span>'} lead={`${n} answers to the complaints and compliments that each trade really gets. Short, human, and written for the person who reads them next.`}
+  rules={{ h: 'Before you reply', list: ['Wait an hour if you’re angry. Then write as if your next customer is reading, because they are.', 'Say what went wrong, what you do now, and whom to call. Three sentences are enough.', 'Keep names, bills, health and anything private out of it, even if the review mentions them.', 'Promise only what you’ll really do. A refund that never comes makes a second review.'] }}
+  links={[{ name: 'How to answer a bad review', href: 'journal/reply-to-bad-google-review/' }, { name: 'Ask for reviews the right way', href: 'journal/ask-for-google-reviews/' }, { name: 'Google review QR code', href: 'tools/google-review-qr-code/' }]}
+  cta={'Good reviews, <span class="serif">but no calls?</span>'} about="Reviews and enquiries" stickers={['openletter', 'letter', 'parrot']} />

@@ -82,3 +82,5 @@ Bura review aaye to do line mein shaanti se jawaab dijiye: kya hua, aap kya kare
 ## Aage kya
 
 Profile se log aapko dhoondh lenge. Phir wo website kholte hain, yeh dekhne ke liye ki sahi jagah hai ya nahi. Uske liye padhiye [business ki website kaise banaye](../business-ki-website-kaise-banaye/), ya dekhiye humne [clinics, cafés, schools aur dukaanon](../../for/) ke liye kya socha hai.
+
+Profile mein kya likhein, ye atka hai? [30 tarah ke business ke liye taiyaar texts](/texts/google-business-descriptions/) copy kar lijiye.

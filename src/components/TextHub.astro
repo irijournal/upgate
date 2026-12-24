@@ -1,0 +1,53 @@
+---
+/** Overview of one collection of ready texts, grouped by kind of business. */
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Fits from './Fits.astro';
+import CtaBig from './CtaBig.astro';
+import { KINDS, TEXTS, kindOf, plain, titleCase, type TextKind } from '../data/texts';
+import { INDUSTRY_GROUPS } from '../data/industries';
+import { breadcrumbs } from '../lib/schema';
+import { absolute, url } from '../lib/url';
+
+interface Props {
+  kind: TextKind; title: string; description: string; h1: string; lead: string;
+  rules: { h: string; list: string[] }; links: { name: string; href: string }[]; cta: string; about: string; stickers: string[];
+}
+const { kind, title, description, h1, lead, rules, links, cta, about, stickers } = Astro.props;
+const k = kindOf(kind);
+const pages = TEXTS.filter((t) => t.kind === kind);
+const groups = INDUSTRY_GROUPS.map((g) => ({ name: g.name, pages: g.items.map((i) => pages.find((t) => t.for === i.slug)).filter((t) => !!t) })).filter((g) => g.pages.length);
+const list = { '@type': 'ItemList', name: `${k.name} by kind of business`, itemListElement: pages.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: k.of(t.name), url: absolute(`texts/${t.slug}/`, Astro.site) })) };
+const crumbs = [{ name: 'Ready texts', path: 'texts/' }, { name: k.name, path: k.hub }];
+const sample = (t: (typeof pages)[number]) => t.items.slice(0, kind === 'google' ? 5 : 3).map((i) => plain(i.when)).filter((w) => kind !== 'google' || !w.startsWith('Description') && !w.startsWith('Short')).join(' · ');
+---
+
+<Base title={title} description={description} path={k.hub} image={k.image} schema={[list, breadcrumbs([{ name: 'Home', path: '' }, ...crumbs], Astro.site)]}>
+  <PageHero eyebrow="Ready texts" title={h1} lead={lead} crumbs={crumbs} stickers={stickers} />
+  <section class="section--tight">
+    <div class="wrap ti">
+      {groups.map((g) => (
+        <div class="ti__g">
+          <h2 class="h3">{g.name}</h2>
+          <ul role="list">{g.pages.map((t) => <li><a href={url(`texts/${t.slug}/`)}><b>{titleCase(t.name)}</b><span>{sample(t)}</span></a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="section--tight">
+    <div class="wrap ti__r"><h2 class="h3">{rules.h}</h2><ul>{rules.list.map((r) => <li>{r}</li>)}</ul></div>
+  </section>
+  <Fits title="Goes well with this" links={[...KINDS.filter((x) => x.kind !== kind).map((x) => ({ name: x.link, href: x.hub })), ...links]} />
+  <CtaBig title={cta} about={about} />
+</Base>
+
+<style>
+  .ti { display: grid; gap: clamp(34px, 4vw, 60px); }
+  .ti__g ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); column-gap: 32px; border-top: 1.5px solid var(--ink); }
+  .ti__g li { border-bottom: 1px solid var(--line-2); }
+  .ti__g a { display: grid; gap: 4px; padding: 17px 0; height: 100%; align-content: start; }
+  .ti__g b { font-size: 19px; }
+  .ti__g span { color: var(--muted-2); font-size: 16px; overflow-wrap: anywhere; }
+  .ti__g a:hover b { color: var(--p); }
+  .ti__r ul { margin: 16px 0 0; padding-left: 20px; display: grid; gap: 10px; max-width: 70ch; font-size: 18px; }
+</style>

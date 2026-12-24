@@ -64,3 +64,5 @@ On the review tap the three dots, then **Report review**, and choose the reason.
 One bad review among six looks terrible. Among sixty it looks honest. So [ask for reviews](/journal/ask-for-google-reviews/) all year round, not only after a fire.
 
 And read the bad ones again in January, all together. If three people mention the phone that nobody answers, the reviews aren't the problem.
+
+Looking for words for your trade? Here are [replies for 30 kinds of business](/texts/review-replies/).
