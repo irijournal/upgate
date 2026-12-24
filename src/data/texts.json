@@ -1,0 +1,998 @@
+{
+  "items": [
+    {
+      "slug": "whatsapp-messages-for-clinics",
+      "for": "clinics",
+      "name": "clinics",
+      "intro": "A clinic sends the same few messages all day. Write them once, keep them short, and never put a diagnosis in a chat.",
+      "tip": "Leave out the reason for the visit. A phone lies on the table, and other people read the screen.",
+      "items": [
+        {
+          "when": "Appointment confirmed",
+          "text": "Hello [name], your visit with Dr. [name] is on [day], [time]. Please bring old reports and your medicines. Map: [link]"
+        },
+        {
+          "when": "The day before",
+          "text": "Reminder: tomorrow, [time], Dr. [name]. Reply 1 to confirm, 2 to change the time."
+        },
+        {
+          "when": "The doctor is running late",
+          "text": "The doctor is about 40 minutes behind today. Please come at [new time] instead of [old time]. Sorry for the wait, and thank you."
+        },
+        {
+          "when": "After a missed visit",
+          "text": "We missed you today. If you still need the visit, these times are free: [time], [time]. If not, no reply needed."
+        },
+        {
+          "when": "Reports are here (Hinglish)",
+          "text": "Namaste [naam] ji, aapki reports aa gayi hain. Doctor se milne ka samay yahan chuniye: [link]. Report yahan khulegi, OTP ke saath: [link]"
+        },
+        {
+          "when": "Clinic closed",
+          "text": "The clinic is closed on [date]. In an emergency please go to [hospital], [number]. We are back on [day] at [time]."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-dentists",
+      "for": "dentists",
+      "name": "dentists",
+      "intro": "People worry before a dental visit and forget the advice after it. These six messages cover both.",
+      "tip": "Send aftercare within the hour. That is when the numbness goes and the questions start.",
+      "items": [
+        {
+          "when": "Before the first visit",
+          "text": "Hello [name], see you on [day] at [time]. The first visit is a check and an X-ray. Nothing is done without asking you."
+        },
+        {
+          "when": "After an extraction",
+          "text": "Bite on the cotton for 45 minutes. No straw, no smoking, no hot tea today. Cold, soft food is fine. Still bleeding after [x] hours? Call [number]."
+        },
+        {
+          "when": "Between root canal visits",
+          "text": "Your tooth has a temporary filling. Please chew on the other side until [date]. If it breaks or hurts at night, write to me here."
+        },
+        {
+          "when": "Braces check due (Hinglish)",
+          "text": "Namaste, [naam] ke braces ki tightening ka samay aa gaya hai. School ke baad ke slots: [time], [time]. Kaunsa theek hai?"
+        },
+        {
+          "when": "Six months later",
+          "text": "It’s been six months since your cleaning. A check takes 20 minutes. Want a slot next week? Reply YES, or STOP if you’d rather not get reminders."
+        },
+        {
+          "when": "Someone writes about pain at night",
+          "text": "I’m sorry, that sounds painful. Is there swelling or fever? If yes, please go to [hospital] tonight. If not, come at [time] tomorrow, I’ve kept a slot."
+        }
+      ],
+      "note": "The care advice is an example. Send what your dentist really tells this patient."
+    },
+    {
+      "slug": "whatsapp-messages-for-physiotherapists",
+      "for": "physiotherapists",
+      "name": "physiotherapists",
+      "intro": "Progress in physio happens between the sessions. A short message keeps people going.",
+      "tip": "Ask for a number from 0 to 10. It’s easy to answer, and you can see the trend.",
+      "items": [
+        {
+          "when": "Exercises after the session",
+          "text": "Today’s three exercises: [link]. Twice a day, stop if the pain goes above 4 out of 10. See you on [day]."
+        },
+        {
+          "when": "Checking in",
+          "text": "Hello [name], how is the knee today, from 0 to 10? A number is enough."
+        },
+        {
+          "when": "Home visit on the way",
+          "text": "I’m on my way and will reach you around [time]. Please keep a chair without arms and a small towel ready."
+        },
+        {
+          "when": "Package nearly finished",
+          "text": "You’ve done 8 of 10 sessions. Let’s use the ninth to see what you can now do alone. You may not need more."
+        },
+        {
+          "when": "Exercise chhoot gayi (Hinglish)",
+          "text": "Koi baat nahi agar do din exercise nahi hui. Aaj sirf pehli wali kijiye, 5 minute. Kal se phir normal."
+        },
+        {
+          "when": "For the doctor who referred",
+          "text": "Dr. [name], thank you for sending [initials]. Six sessions done, bending improved from [x] to [y] degrees. Full note: [link]"
+        }
+      ],
+      "note": "Numbers of exercises and pain limits are examples. Use your own for each patient."
+    },
+    {
+      "slug": "whatsapp-messages-for-diagnostic-labs",
+      "for": "diagnostic-labs",
+      "name": "diagnostic labs",
+      "intro": "“Do I have to fast?” and “is it ready?” make up most calls to a lab. Answer both before they ask.",
+      "tip": "Never send a report as an open file in a chat. Send a link that asks for a code.",
+      "items": [
+        {
+          "when": "Fasting test booked",
+          "text": "Your sample pickup is on [day], 7 to 8 am. Please don’t eat for [x] hours before. Water is fine. Take medicines as your doctor told you."
+        },
+        {
+          "when": "The collector is coming",
+          "text": "[Name] will reach you by [time] to take the sample. ID number [x], photo: [link]. Please keep the prescription ready."
+        },
+        {
+          "when": "Sample received",
+          "text": "We have your sample. The report will be ready on [day] by [time]. You’ll get a message, no need to call."
+        },
+        {
+          "when": "Report ready",
+          "text": "Your report is ready: [link]. It opens with the code we sent by SMS. Please discuss it with your doctor before changing anything."
+        },
+        {
+          "when": "Sample again (Hinglish)",
+          "text": "Namaste, aapka sample test ke liye theek nahi nikla, isliye dobara lena hoga. Iska koi charge nahi. Kal subah 7 ya 8 baje?"
+        },
+        {
+          "when": "For clinics nearby",
+          "text": "Hello Dr. [name], your patients’ reports are now in one place: [link]. Urgent results still come by phone, as always."
+        }
+      ],
+      "note": "Fasting hours differ by test. Fill in what your lab asks for."
+    },
+    {
+      "slug": "whatsapp-messages-for-veterinary-clinics",
+      "for": "veterinary-clinics",
+      "name": "vets",
+      "intro": "Pet owners write in a panic or not at all. Clear, warm lines help in both cases.",
+      "tip": "Use the animal’s name. It takes a second, and everyone notices.",
+      "items": [
+        {
+          "when": "Vaccine due",
+          "text": "Bruno’s rabies shot is due on [date]. Slots this week: [time], [time]. Please bring his card."
+        },
+        {
+          "when": "Before surgery",
+          "text": "Simba’s surgery is tomorrow at [time]. No food after 10 pm, water until 6 am. Bring his blanket, it helps him wake up calmly."
+        },
+        {
+          "when": "After surgery",
+          "text": "Simba is awake and doing fine. You can pick him up from [time]. Keep the cone on, even if he looks at you like that."
+        },
+        {
+          "when": "Something was eaten (Hinglish)",
+          "text": "Ghabraiye mat. Kya khaya, kitna, aur kab? Packet ki photo bhejiye. Khud se ulti mat karwaiye. Hum yahan hain: [map]"
+        },
+        {
+          "when": "A grooming slot",
+          "text": "Coco’s bath and nail trim: [day], [time], about 90 minutes. We’ll write when she’s ready."
+        },
+        {
+          "when": "After a goodbye",
+          "text": "We’re so sorry about Rocky. He was a lovely, stubborn fellow. There is nothing you need to do now. Call us whenever you like."
+        }
+      ],
+      "note": "Fasting and care times are examples. Your vet decides for each animal."
+    },
+    {
+      "slug": "whatsapp-messages-for-restaurants",
+      "for": "restaurants",
+      "name": "cafés and restaurants",
+      "intro": "Tables, orders, and the one review you’d like to have. Six messages for a busy counter.",
+      "tip": "Write to regulars once a month at most. People block a restaurant faster than a relative.",
+      "items": [
+        {
+          "when": "Table confirmed",
+          "text": "Table for 4, [day], [time], in the name of [name]. We keep it for 15 minutes. Running late? Just write here."
+        },
+        {
+          "when": "Everything is full",
+          "text": "We’re full at 8, sorry. 7:15 or 9:30 is free, and the terrace has no bookings. Which one?"
+        },
+        {
+          "when": "Order received",
+          "text": "Got it: 2 masala dosa, 1 filter coffee. Ready in 20 minutes. You’ll get a message when it’s packed."
+        },
+        {
+          "when": "Something was missing",
+          "text": "You’re right, the chutney wasn’t in the bag. I’m sorry. Shall I send it now, or take it off the bill?"
+        },
+        {
+          "when": "Big order (Hinglish)",
+          "text": "30 logon ka khana ho jayega. Date, samay aur veg/non-veg bata dijiye. Menu aur rate ek ghante mein bhejta hoon."
+        },
+        {
+          "when": "Thank-you after a visit",
+          "text": "Thanks for coming tonight. If you liked it, a line on Google helps a small place a lot: [link]. If not, tell me here. I read everything."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-bakeries",
+      "for": "bakeries",
+      "name": "bakeries and home bakers",
+      "intro": "A cake order has eight details, and the ninth is the spelling. Put them all in one message.",
+      "tip": "Repeat the name on the cake in capital letters and ask for a YES. It saves the birthday.",
+      "items": [
+        {
+          "when": "Order questions",
+          "text": "Lovely! Please tell me: 1. date and time 2. how many people 3. eggless or egg 4. flavour 5. message on the cake 6. pickup or delivery"
+        },
+        {
+          "when": "Before you bake",
+          "text": "Please check: 1 kg, chocolate, EGGLESS, Saturday 5 pm. On the cake: HAPPY BIRTHDAY AARAV. All correct? Reply YES and I’ll start."
+        },
+        {
+          "when": "Advance",
+          "text": "Total ₹[x]. An advance of ₹[y] confirms the date: [UPI link]. The rest at pickup."
+        },
+        {
+          "when": "Day is full (Hinglish)",
+          "text": "Saturday ke saare order full hain, sorry. Friday shaam ko bana sakti hoon, fridge mein cake agle din bhi achha rehta hai. Chalega?"
+        },
+        {
+          "when": "Ready for pickup",
+          "text": "Your cake is ready. Keep it flat, on the floor of the car, not on the seat. Out of the fridge 30 minutes before cutting."
+        },
+        {
+          "when": "The day after",
+          "text": "How was the cake? If you took a photo, I’d love to see it. May I share it on my page, without faces?"
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-hotels",
+      "for": "hotels",
+      "name": "hotels and homestays",
+      "intro": "A good message before arrival saves ten calls from a lost taxi.",
+      "tip": "Send the route as a sentence as well as a link. Drivers ask for landmarks, not pins.",
+      "items": [
+        {
+          "when": "Booking confirmed",
+          "text": "Your room is booked: [date] to [date], 2 adults, breakfast included. Check-in from 1 pm. What time will you arrive?"
+        },
+        {
+          "when": "The day before",
+          "text": "See you tomorrow. Map: [link]. Tell the driver: past the old water tank, blue gate on the left. Night arrivals: call [number]."
+        },
+        {
+          "when": "Early check-in",
+          "text": "The room will be ready by [time]. You can leave your bags and have breakfast on the roof until then."
+        },
+        {
+          "when": "During the stay",
+          "text": "Good morning! Everything all right with the room? For towels, tea or a taxi, just write here."
+        },
+        {
+          "when": "Direct booking (Hinglish)",
+          "text": "Namaste [naam] ji, agli baar seedha yahin message kijiye. Room aap khud chun sakte hain, aur beech mein koi commission nahi."
+        },
+        {
+          "when": "After checkout",
+          "text": "Thank you for staying with us. You left a grey charger, shall we send it? And if you have two minutes, a review helps: [link]"
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-travel-agents",
+      "for": "travel-agents",
+      "name": "travel agents",
+      "intro": "A traveller reads messages at an airport with 9% battery. Put the important thing first.",
+      "tip": "Send one message for each day of the trip, the evening before. Nobody opens a 14-page PDF on a bus.",
+      "items": [
+        {
+          "when": "First questions",
+          "text": "Happy to plan this. Where from, which dates, how many people (any children or parents?), and a rough budget. Then I’ll send two options, not ten."
+        },
+        {
+          "when": "Quote sent",
+          "text": "Here’s your plan: [link]. Included: hotels, breakfast, car. Not included: lunch, entry tickets, flights. Valid until [date]."
+        },
+        {
+          "when": "A quiet nudge",
+          "text": "Did you get to look at the Kerala plan? The houseboat has 2 cabins left for your dates. No hurry, I just didn’t want you to miss it."
+        },
+        {
+          "when": "Evening before travel",
+          "text": "Tomorrow: driver Ramesh, 98xxx, white Innova, 6:30 am at the lobby. 4 hours drive, breakfast on the way. Carry a jacket."
+        },
+        {
+          "when": "Plan badla (Hinglish)",
+          "text": "Kal baarish ki wajah se rasta band hai. Isliye kal local ghoomna, aur lake parson. Hotel wahi rahega, koi extra charge nahi."
+        },
+        {
+          "when": "Back home",
+          "text": "Welcome back! What was the best part, and what should we change? Two lines are plenty."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-schools",
+      "for": "schools",
+      "name": "schools",
+      "intro": "Parents get forty messages a day from class groups. Yours should be the one they trust.",
+      "tip": "One topic per message, with the date in the first line. “Dear Parents, as you are aware” can go.",
+      "items": [
+        {
+          "when": "Holiday",
+          "text": "School is closed on [date] because of [reason]. Classes start again on [day], usual time."
+        },
+        {
+          "when": "Fees due",
+          "text": "The fee for [term] is due by [date]. Pay here: [link]. Paid already? Then please ignore this. Questions: [number], 9 am to 1 pm."
+        },
+        {
+          "when": "Child absent today",
+          "text": "[Name], class 5B, was marked absent this morning. If you know about it, no reply is needed. If not, please call [number] now."
+        },
+        {
+          "when": "Parent meeting",
+          "text": "Parent-teacher meeting on Saturday. Pick a 10-minute slot: [link]. Then nobody waits in the corridor."
+        },
+        {
+          "when": "Admission (Hinglish)",
+          "text": "Admission ke liye dhanyavaad. Agla kadam: school dekhne aaiye, [din] ko 10 se 12. Birth certificate aur pichhla report card le aaiye."
+        },
+        {
+          "when": "Bus late",
+          "text": "Bus 7 is about 25 minutes late because of traffic at [place]. All children are on board and fine."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-coaching",
+      "for": "coaching",
+      "name": "coaching institutes",
+      "intro": "Between the first call and the demo class, most students go quiet. These lines bring them back without pressure.",
+      "tip": "Don’t promise ranks or results in a message. A screenshot lives longer than a batch.",
+      "items": [
+        {
+          "when": "After the first enquiry",
+          "text": "Hi [name], the class 12 physics batch meets Mon, Wed, Fri, 5 to 6:30. Sit in on one class for free. Is Wednesday okay?"
+        },
+        {
+          "when": "Reminder for the demo class",
+          "text": "Demo class today, 5 pm, room 3, Mr. [name]. Topic: current electricity. Bring a notebook, that’s all."
+        },
+        {
+          "when": "After the demo",
+          "text": "How was it? Honest answer please. If the speed was too fast, we also have a Saturday batch that goes slower."
+        },
+        {
+          "when": "Test result to parents",
+          "text": "[Name] scored 31/50 today. Strong in optics, needs work in numericals. Extra practice on Saturday, 4 pm."
+        },
+        {
+          "when": "Fees (Hinglish)",
+          "text": "Namaste, [naam] ki is mahine ki fees [date] tak hai. Link: [link]. Do hisson mein dena ho to bata dijiye."
+        },
+        {
+          "when": "Exam week",
+          "text": "No classes this week, only doubts. Send a photo of the question here between 6 and 9 pm. Sleep before midnight, seriously."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-preschools",
+      "for": "preschools",
+      "name": "preschools and daycares",
+      "intro": "New parents read every message three times. Say what happened, and that all is well, in that order.",
+      "tip": "Never write a child’s full name together with a photo in a group.",
+      "items": [
+        {
+          "when": "After the first drop-off",
+          "text": "[First name] cried for four minutes, then found the red truck. All fine now. We’ll send another line at noon."
+        },
+        {
+          "when": "Daily note",
+          "text": "Today: ate all the khichdi, slept from 1 to 2:15, painted a purple cow. Please send a spare pair of trousers."
+        },
+        {
+          "when": "A small bump",
+          "text": "[First name] bumped their knee on the slide at 11. We washed and cooled it, and they’re playing again. Tell us if anything looks different tonight."
+        },
+        {
+          "when": "Fever",
+          "text": "[First name] has a temperature of [x]. Please pick them up as soon as you can. They’re resting with Ms. [name]."
+        },
+        {
+          "when": "Someone else picks up (Hinglish)",
+          "text": "Aaj pickup ke liye koi aur aa raha hai? Unka naam aur photo bhej dijiye. Bina iske hum bachche ko nahi bhejte."
+        },
+        {
+          "when": "Visit booked",
+          "text": "See you on [day] at 10. Come with your child, wear something that may get paint on it, and ask everything you want."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-music-academies",
+      "for": "music-academies",
+      "name": "music and art teachers",
+      "intro": "A lesson once a week needs a small push in between.",
+      "tip": "Send recordings, not only text. Twelve seconds of the right rhythm explains more than a paragraph.",
+      "items": [
+        {
+          "when": "Trial lesson",
+          "text": "The trial is on [day] at [time], 30 minutes. No instrument needed. We’ll find out if the guitar and [name] like each other."
+        },
+        {
+          "when": "Homework",
+          "text": "This week: the first four bars, slowly, 10 minutes a day. Here’s how it should sound: [recording]."
+        },
+        {
+          "when": "Missed class (Hinglish)",
+          "text": "Aaj ki class miss ho gayi. Is mahine ek makeup class mil sakti hai: Saturday 11 ya Sunday 5. Kaunsi?"
+        },
+        {
+          "when": "Monthly fee",
+          "text": "New month, new raga. The fee for [month]: [link]. Thank you!"
+        },
+        {
+          "when": "Concert",
+          "text": "Our little concert is on [date], 6 pm. [Name] plays third. Please be there by 5:30, and bring the grandparents."
+        },
+        {
+          "when": "When practice has stopped",
+          "text": "No practice for two weeks happens to everybody. Come anyway. We’ll play something easy and start again from there."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-driving-schools",
+      "for": "driving-schools",
+      "name": "driving schools",
+      "intro": "A learner is nervous the night before. A driver’s name and a meeting point take half of that away.",
+      "tip": "Don’t message while the lesson is running. The next learner can wait ten minutes.",
+      "items": [
+        {
+          "when": "Lesson tomorrow",
+          "text": "Lesson 3 is tomorrow, 7 am. Pooja picks you up at the main gate in a white Swift. Flat shoes, and your learner’s licence please."
+        },
+        {
+          "when": "After the lesson",
+          "text": "Good today: clutch, left turns. Next time: reverse and slope. You’re doing better than you think."
+        },
+        {
+          "when": "Change of plan",
+          "text": "The car is at the workshop, so tomorrow moves to [time]. Does that work, or shall we take Sunday?"
+        },
+        {
+          "when": "Learner’s licence step",
+          "text": "For the licence, book your slot on the official site and keep your ID and address proof ready. I’ll check the form with you before you submit."
+        },
+        {
+          "when": "Bahut din ho gaye (Hinglish)",
+          "text": "4 lesson baaki hain aur do hafte ho gaye. Dar lagna normal hai. Subah 6:30 khaali sadak par chalein?"
+        },
+        {
+          "when": "For licence holders",
+          "text": "You have a licence and avoid the highway? We do practice drives in your own car. Two hours, wherever it feels hard."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-real-estate",
+      "for": "real-estate",
+      "name": "real estate agents",
+      "intro": "A lead goes cold in an afternoon. First answer the question, then ask yours.",
+      "tip": "Send a price range and the exact location early. People leave when they have to beg for both.",
+      "items": [
+        {
+          "when": "First reply",
+          "text": "Hello, the 2BHK in Baner is still free. ₹[x], 780 sq ft carpet, 4th floor, lift. Photos and map: [link]. Would Saturday or Sunday suit you for a visit?"
+        },
+        {
+          "when": "Visit confirmed",
+          "text": "Site visit: Saturday, 11 am, gate 2. I’ll be there in person, [name], [number]. Allow 40 minutes."
+        },
+        {
+          "when": "After the visit",
+          "text": "Thanks for coming. What did you like, and what bothered you? If it’s the road noise, I have a quieter one two streets away."
+        },
+        {
+          "when": "Price question",
+          "text": "The price includes parking. Stamp duty, registration and society deposit come on top. Here’s the full sum on one page: [link]"
+        },
+        {
+          "when": "Follow-up (Hinglish)",
+          "text": "Namaste ji, flat abhi khaali hai. Faisla ho gaya ho to bata dijiye, haan ya na, dono theek hai. Phir main baar baar message nahi karunga."
+        },
+        {
+          "when": "It’s gone",
+          "text": "The flat you saw was sold yesterday. Something similar comes free in March. Shall I write to you then, or not at all?"
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-interior-designers",
+      "for": "interior-designers",
+      "name": "interior designers",
+      "intro": "Clients send a hundred saved pictures and no measurements. Guide them gently.",
+      "tip": "Send decisions, not options. “A or B by Thursday” gets an answer.",
+      "items": [
+        {
+          "when": "After the first enquiry",
+          "text": "Thank you! Please send: a photo of the floor plan, the city, possession date, and three pictures you love. Then we’ll talk for 20 minutes."
+        },
+        {
+          "when": "Before the site visit",
+          "text": "I’m coming on [day] at [time] to measure. It takes two hours. Please keep the keys for the balcony and the electric box ready."
+        },
+        {
+          "when": "A decision is needed",
+          "text": "Wardrobe finish: A (matt, warm grey) or B (oak). Photos: [link]. If you decide by Thursday, the carpenter keeps his date."
+        },
+        {
+          "when": "Weekly update",
+          "text": "Week 5: kitchen carcass done, tiles in the bathroom start on Monday. Three photos attached. Nothing needed from you."
+        },
+        {
+          "when": "Budget badh raha hai (Hinglish)",
+          "text": "Island ke saath kharcha lagbhag [x] badhega. Do raaste hain: island chhota karein, ya bedroom ka panelling baad mein. Kal baat karein?"
+        },
+        {
+          "when": "One month after handover",
+          "text": "How is it, living there? Any drawer that sticks? We come once for small fixes, that’s part of the job."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-architects",
+      "for": "architects",
+      "name": "architects",
+      "intro": "Building a house takes a year, and silence is what worries clients most.",
+      "tip": "Confirm every decision from a phone call in writing, on the same day.",
+      "items": [
+        {
+          "when": "First meeting",
+          "text": "Before we meet: plot size, a photo from the road, and a list of who will live there. Dreams are welcome too, in any order."
+        },
+        {
+          "when": "After a call",
+          "text": "To confirm what we agreed: staircase moves to the north side, kitchen stays open. I’ll change the drawing by [date]. Correct?"
+        },
+        {
+          "when": "Drawings ready",
+          "text": "The new plan is here: [link]. Please walk through it in your mind from the gate to the bed. Then tell me where you got stuck."
+        },
+        {
+          "when": "Waiting for approval",
+          "text": "The file is with the authority since [date]. There’s nothing for you to do. I check every Monday and write to you if anything moves."
+        },
+        {
+          "when": "Site visit report",
+          "text": "Site today: columns fine, one beam needs correction before Friday’s concrete. The contractor has it in writing. Photos: [link]"
+        },
+        {
+          "when": "Client ko sample chahiye (Hinglish)",
+          "text": "Pathar ke teen sample site par rakhe hain. Subah ki dhoop mein dekhiye, phone par rang alag lagta hai. Sunday tak bata dijiye."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-furniture-stores",
+      "for": "furniture-stores",
+      "name": "furniture shops and makers",
+      "intro": "Before the sofa comes the staircase. Ask early.",
+      "tip": "Get the measurement of the door and the lift in writing before you cut the wood.",
+      "items": [
+        {
+          "when": "Before the order",
+          "text": "Please send me the width of your door, the lift, and the wall where it will stand. A photo with a tape in it is perfect."
+        },
+        {
+          "when": "Order confirmed",
+          "text": "Confirmed: 3-seater, 82 inches, sheesham, fabric no. 14. Ready around [date]. Until [date] you can still change the fabric."
+        },
+        {
+          "when": "Halfway",
+          "text": "Your bed is glued and waiting for polish. Photo attached. This is the last moment to choose a darker shade."
+        },
+        {
+          "when": "Delivery day",
+          "text": "We deliver tomorrow between 11 and 2. Two people, 40 minutes to assemble. Please clear the way from the door to the room."
+        },
+        {
+          "when": "Der ho rahi hai (Hinglish)",
+          "text": "Seedhi baat: lakdi late aayi, isliye delivery [date] ko hogi, 6 din baad. Maaf kijiye. Side table hum apni taraf se jaldi bhej dete hain?"
+        },
+        {
+          "when": "Care",
+          "text": "Welcome home, table! Wipe with a dry cloth, no spray. A white ring from a cup? Write to me, there’s a trick."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-home-services",
+      "for": "home-services",
+      "name": "home repair teams",
+      "intro": "The customer wants three facts: who, when, how much. Everything else can wait.",
+      "tip": "Send the technician’s photo before the visit. For many families that decides who opens the door.",
+      "items": [
+        {
+          "when": "First reply",
+          "text": "We can come today between 4 and 6. The visit is ₹[x], and it’s part of the bill if we do the job. Please send a photo of the problem."
+        },
+        {
+          "when": "Technician on the way",
+          "text": "Irfan is on his way and will be with you in 25 minutes. Photo: [link]. He’ll show his ID at the door."
+        },
+        {
+          "when": "Price before work",
+          "text": "It’s the capacitor. Part ₹[x], labour ₹[y], total ₹[z]. Shall we do it now? Nothing starts without your yes."
+        },
+        {
+          "when": "Repair ho gaya (Hinglish)",
+          "text": "Kaam ho gaya. Bill yahan hai: [link]. 30 din mein wahi dikkat aaye to dobara aayenge, bina visit charge ke."
+        },
+        {
+          "when": "Not today",
+          "text": "I can’t reach you today, honestly. Tomorrow 9 am is the first slot. Until then please close the valve under the sink, turn it to the right."
+        },
+        {
+          "when": "Yearly service",
+          "text": "Your AC was serviced last April. Summer slots fill up fast. Want one in the first week? Reply YES or STOP."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-packers-movers",
+      "for": "packers-movers",
+      "name": "packers and movers",
+      "intro": "Moving day is stressful enough. Tell people what happens next before they wonder.",
+      "tip": "Put the final amount in writing before the truck is loaded, and never after.",
+      "items": [
+        {
+          "when": "First reply",
+          "text": "Hello, I can help. From where to where, which floors, lift or stairs, and the date? A video walk through the house takes 10 minutes and gives you a fixed price."
+        },
+        {
+          "when": "Quote",
+          "text": "Fixed price for the list we made: ₹[x], packing and unpacking included. It changes only if you add things. Valid until [date]."
+        },
+        {
+          "when": "Three days before",
+          "text": "Please empty the fridge the night before, keep papers and jewellery with you, and tell the society about the truck on [date]."
+        },
+        {
+          "when": "Loaded",
+          "text": "Everything is loaded: 41 boxes, 12 pieces. Truck MH12 xx 4521, driver Sanjay, [number]. Arrival [date], between 9 and 1."
+        },
+        {
+          "when": "Kuch toot gaya (Hinglish)",
+          "text": "Mujhe afsos hai. Photo aur box number bhejiye. 3 din mein bata denge ki repair hoga ya paisa milega. Aapse baat main khud karunga, [naam]."
+        },
+        {
+          "when": "A week later",
+          "text": "Settled in? If you find an empty box you don’t need, we collect them for free on [day]."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-photographers",
+      "for": "photographers",
+      "name": "photographers",
+      "intro": "The date first, the feelings second. Then the photos.",
+      "tip": "Tell couples when the preview comes, then send it one day earlier.",
+      "items": [
+        {
+          "when": "Is the date free?",
+          "text": "Congratulations! 14 February is free. Where is it, and roughly how many hours? I’ll send you one complete wedding to look at, not only the best shots."
+        },
+        {
+          "when": "Date taken",
+          "text": "I’m already booked that day, I’m sorry. Two people whose work I’d trust with my own wedding: [name], [name]."
+        },
+        {
+          "when": "Before the shoot",
+          "text": "Tomorrow, 4:30 pm at the lake gate. Bring comfortable shoes and something to eat. The first ten minutes feel silly for everyone."
+        },
+        {
+          "when": "Preview",
+          "text": "Here are your first twelve pictures: [link]. The full album follows by [date]. Call your mother before you post them."
+        },
+        {
+          "when": "Album selection (Hinglish)",
+          "text": "Album ke liye 80 photo chunni hain. Dil dabate jaiye, main ginta rahunga: [link]. Jaldi nahi hai, par [date] tak ho jaye to achha."
+        },
+        {
+          "when": "Permission",
+          "text": "May I show three of these on my website? You choose which. If you’d rather not, that’s completely fine."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-wedding-planners",
+      "for": "wedding-planners",
+      "name": "wedding planners",
+      "intro": "Three families, forty vendors, one phone. Keep every message about one thing.",
+      "tip": "Make a separate chat for decisions and one for everything else. You’ll thank yourself in November.",
+      "items": [
+        {
+          "when": "First reply",
+          "text": "How lovely! Date, city, number of guests, and which functions? Then I’ll tell you honestly if we’re the right people for it."
+        },
+        {
+          "when": "Decision",
+          "text": "Please choose by Friday: lunch on the lawn or in the hall. Lawn is prettier, hall is safe from rain. My advice: hall, with the ceremony outside."
+        },
+        {
+          "when": "To a vendor",
+          "text": "Confirming: 60 metres of marigold, 14 Feb, 6 am, gate 3. Contact on site: Neha, [number]. Please reply CONFIRMED."
+        },
+        {
+          "when": "To guests",
+          "text": "Welcome! Your room: 214. Mehndi at 4 pm by the pool, dress in yellow if you like. Shuttle from the lobby every 20 minutes."
+        },
+        {
+          "when": "Kuch badla hai (Hinglish)",
+          "text": "Baarish ki wajah se pheron ki jagah badli hai: ab hall mein, samay wahi 7 baje. Decor ho raha hai. Aapko kuch nahi karna hai."
+        },
+        {
+          "when": "The day after",
+          "text": "It’s done, and it was beautiful. Sleep. I’ll take care of the vendors and the lost earring. Photos in three weeks."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-fashion",
+      "for": "fashion",
+      "name": "boutiques",
+      "intro": "Size, colour, “can you make it in blue”. Six messages for a shop that lives in the chat.",
+      "tip": "Send a photo in daylight, held by a hand. It answers fabric, colour and size at once.",
+      "items": [
+        {
+          "when": "Is it available?",
+          "text": "Yes, the indigo kurta is here in M and L. Chest 40 and 42 inches. Shall I keep one for you until tomorrow evening?"
+        },
+        {
+          "when": "Which size?",
+          "text": "Please measure a kurta you love, flat on the table: chest, shoulder, length. Send me the numbers, I’ll tell you the size."
+        },
+        {
+          "when": "Made to order",
+          "text": "We can make it in blue. 10 days, ₹[x] more, and it can’t be returned because it’s cut for you. Okay?"
+        },
+        {
+          "when": "Shipped",
+          "text": "Your parcel is on its way: [link]. The colour looks deeper in person. If you don’t love it, write to me within 7 days."
+        },
+        {
+          "when": "Order pakka karna (Hinglish)",
+          "text": "Order note kar liya: 1 kurta, L, neela. ₹[x], is link par: [link]. Address aur pin code bhej dijiye. COD bhi hai."
+        },
+        {
+          "when": "New pieces",
+          "text": "Twelve new handloom pieces came in today: [link]. You asked me to tell you first, so here I am. Reply STOP and I won’t write again."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-jewellers",
+      "for": "jewellers",
+      "name": "jewellers",
+      "intro": "Nobody spends that much without questions. Answer them with numbers.",
+      "tip": "Never confirm a price without saying which day’s gold rate it uses.",
+      "items": [
+        {
+          "when": "Price question",
+          "text": "This ring: 4.2 g, 18 carat, one diamond of 0.10 ct. Today it comes to ₹[x]: gold ₹[a], making ₹[b], stone ₹[c], GST ₹[d]."
+        },
+        {
+          "when": "Rate changes",
+          "text": "The price follows the gold rate of the day you pay. If you book today with ₹[x], today’s rate is kept for 7 days."
+        },
+        {
+          "when": "Kept for your visit",
+          "text": "Your five pieces are on a tray with your name, Saturday 4 pm. Ask for Farida. Tea is ready."
+        },
+        {
+          "when": "Repair ready (Hinglish)",
+          "text": "Aapki chain theek ho gayi hai. Kaanta naya lagaya, wazan 0.1 g badha. Purana kaanta packet mein hai. Bill le aaiyega."
+        },
+        {
+          "when": "Video visit",
+          "text": "I’ll show you the necklace on video today at 6. In daylight, next to a ruler, and on a neck. Any question is fine."
+        },
+        {
+          "when": "Yearly cleaning",
+          "text": "Your ring is a year old. Cleaning and a check of the claws are free, 15 minutes. Loose stones never announce themselves."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-gyms-salons",
+      "for": "gyms-salons",
+      "name": "gyms and salons",
+      "intro": "Two businesses with the same enemy: “I’ll come next week”.",
+      "tip": "Write to people by what they did last, not to everybody at once. “Your colour is six weeks old” works better than “20% off”.",
+      "items": [
+        {
+          "when": "Booked",
+          "text": "See you on Friday, 5 pm, with Rina, 60 minutes. Can’t make it? Tap here to move it: [link]"
+        },
+        {
+          "when": "First gym day",
+          "text": "Tomorrow at 7 you’ll meet Kabir. No tests, no weighing in front of others. Shoes, water, that’s it."
+        },
+        {
+          "when": "Not seen for two weeks",
+          "text": "We haven’t seen you since the 3rd. Everything okay? Come for 20 minutes, that counts too."
+        },
+        {
+          "when": "Time for a touch-up",
+          "text": "Your colour is six weeks old. Roots showing? Tuesday and Wednesday are quiet: [link]"
+        },
+        {
+          "when": "Membership khatam (Hinglish)",
+          "text": "Membership [date] ko khatam ho rahi hai. Aage badhana ho to: [link]. Break lena hai to wo bhi theek hai, data hum 6 mahine rakhte hain."
+        },
+        {
+          "when": "No-show",
+          "text": "We kept the chair for you today. It happens. Next time please tell us a few hours before, then someone from the waiting list is happy."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-ca-law-firms",
+      "for": "ca-law-firms",
+      "name": "CA and law firms",
+      "intro": "Clients need dates and papers from you, not good-morning pictures.",
+      "tip": "Stay with information. Don’t send offers or praise your firm: the rules of both professions are strict about soliciting.",
+      "items": [
+        {
+          "when": "Documents needed",
+          "text": "For your return we need: Form 16, bank statement for the year, rent receipts, investment proofs. Upload here: [link]. By [date], please."
+        },
+        {
+          "when": "Due date",
+          "text": "Reminder for existing clients: [form] is due on [date]. If your papers are with us, there’s nothing to do."
+        },
+        {
+          "when": "Meeting",
+          "text": "Meeting on [day], [time], at our office. Please bring the original notice, not a photo. Parking behind the building."
+        },
+        {
+          "when": "Work finished",
+          "text": "Your return was filed today. Acknowledgement: [link]. Please keep it. Refunds go to the account ending in [xxxx]."
+        },
+        {
+          "when": "Notice aaya hai (Hinglish)",
+          "text": "Notice mil gaya, dhanyavaad. Ghabraiye mat, jawab dene ki tareekh [date] hai. Tab tak kisi link par click mat kijiye, aur kuch bharna ho to pehle poochiye."
+        },
+        {
+          "when": "Not in a chat",
+          "text": "This needs a proper answer, and a chat isn’t the place for it. Can we speak today at 5? Please don’t send documents with ID numbers here, use the link."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-recruitment-agencies",
+      "for": "recruitment-agencies",
+      "name": "recruiters",
+      "intro": "Candidates remember who answered, even when it was a no.",
+      "tip": "Name the company only when both sides agreed. And never ask a candidate for money.",
+      "items": [
+        {
+          "when": "Role that might fit",
+          "text": "Hello [name], a role in Pune: accounts executive, 2 to 4 years, ₹[range], on site. Interesting? Reply YES, NO or LATER."
+        },
+        {
+          "when": "Application received",
+          "text": "We have your CV for [role]. You’ll hear from us by [date], also if it’s a no."
+        },
+        {
+          "when": "Interview",
+          "text": "Interview: [day], 11 am, [address]. You’ll meet Ms. [name] and one engineer. 45 minutes. Bring one project you can explain."
+        },
+        {
+          "when": "It’s a no",
+          "text": "The company chose someone with more [x] experience. Your interview was good, they said so. May I keep your CV for similar roles?"
+        },
+        {
+          "when": "Joining se pehle (Hinglish)",
+          "text": "Offer letter aa gaya? Purani company mein resign tabhi kijiye jab letter haath mein ho. Kuch samajh na aaye to call kijiye."
+        },
+        {
+          "when": "To the employer",
+          "text": "Three people for [role], notes attached. My favourite is number 2. She’s free from the 1st, and she has another offer until Friday."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-manufacturers",
+      "for": "manufacturers",
+      "name": "manufacturers and exporters",
+      "intro": "A buyer with six open enquiries answers the clearest one.",
+      "tip": "Repeat size, grade, quantity and place of delivery in every quotation message. It’s where most expensive mistakes are found.",
+      "items": [
+        {
+          "when": "Enquiry received",
+          "text": "Thank you. To quote exactly we need: drawing or size, grade, quantity, and where it goes. We answer within [x] working days."
+        },
+        {
+          "when": "Quotation sent",
+          "text": "Quotation Q-114 is in your mail: 500 pcs, SS304, as per drawing rev. B, ex works Rajkot. Valid until [date]. Did it arrive?"
+        },
+        {
+          "when": "Sample",
+          "text": "Two samples were sent today: [tracking]. Please test and tell us the measured values. We adjust before the batch starts."
+        },
+        {
+          "when": "Production update",
+          "text": "Order 2281: machining finished, inspection on Thursday, dispatch on the 18th as planned. Photos: [link]"
+        },
+        {
+          "when": "Maal nikal gaya (Hinglish)",
+          "text": "Aapka maal aaj nikal gaya: 14 box, LR number [x], transport [naam]. Bill aur test certificate mail par hai."
+        },
+        {
+          "when": "A delay",
+          "text": "Bad news early: the plating line is down, dispatch moves from the 18th to the 22nd. We can send half on the 18th. Which do you prefer?"
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-car-workshops",
+      "for": "car-workshops",
+      "name": "garages",
+      "intro": "People fear the bill, not the repair. Show, then ask.",
+      "tip": "Send the photo first and the price second. In that order, it reads as proof. The other way round, it reads as an excuse.",
+      "items": [
+        {
+          "when": "Service booked",
+          "text": "Service: [day], 9 am, [car, number]. Please leave the papers and the spare key. Anything you’ve noticed? A noise, a smell?"
+        },
+        {
+          "when": "Found something",
+          "text": "Your front brake pads are at 2 mm, photo attached. New ones: ₹[x] with labour. Do it now, or in the next [x] km? Your decision."
+        },
+        {
+          "when": "Ready",
+          "text": "Your car is ready. ₹[x], bill: [link]. The old parts are in the boot, so you can see them. Open until 8."
+        },
+        {
+          "when": "Part late",
+          "text": "The part comes tomorrow at noon, not today. Need a cab home, or shall we drop you?"
+        },
+        {
+          "when": "Service ka samay (Hinglish)",
+          "text": "Aakhri service ko 11 mahine ho gaye. Oil aur filter ka samay hai. Is hafte Wednesday khaali hai, subah pickup bhi kar lenge."
+        },
+        {
+          "when": "Before a long trip",
+          "text": "Going on a long drive? Tyres, coolant, wipers, brakes: a 20-minute check. Come by before Friday."
+        }
+      ]
+    },
+    {
+      "slug": "whatsapp-messages-for-ngos",
+      "for": "ngos",
+      "name": "NGOs",
+      "intro": "Thank first. Report second. Ask again much later.",
+      "tip": "For every message that asks for something, send three that don’t.",
+      "items": [
+        {
+          "when": "Thank-you for a donation",
+          "text": "Thank you, [name]. Your ₹[x] arrived today. The receipt is in your mail. In March we’ll write to you about what happened with it."
+        },
+        {
+          "when": "What it did",
+          "text": "In March we promised to report. The well in [village] gives water since Tuesday. Here is Kamla, first in line: [link]"
+        },
+        {
+          "when": "Volunteers",
+          "text": "Saturday, 8 to 11: sorting books at the centre. We need six people, four are in. Want to be the fifth?"
+        },
+        {
+          "when": "Urgent need",
+          "text": "Flood relief: today we need dry rations and tarpaulins, not clothes. Drop-off: [address], until 8 pm. We’ll write when we have enough."
+        },
+        {
+          "when": "Volunteer reminder (Hinglish)",
+          "text": "Kal subah 8 baje milte hain, centre ke gate par. Paani ki bottle aur topi le aaiye. Nahi aa pa rahe to aaj raat tak bata dijiye."
+        },
+        {
+          "when": "Once a year",
+          "text": "It’s been a year since you joined us. Would you like to continue? Yes, less, or a break: every answer is fine."
+        }
+      ]
+    }
+  ]
+}

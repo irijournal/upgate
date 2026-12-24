@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Fits from '../../components/Fits.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import { TEXTS, titleCase, type TextPage } from '../../data/texts';
+import { INDUSTRIES, industriesNear } from '../../data/industries';
+import { breadcrumbs } from '../../lib/schema';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return TEXTS.map((x) => ({ params: { slug: x.slug }, props: { x } }));
+}
+interface Props { x: TextPage }
+const { x } = Astro.props;
+const path = `texts/${x.slug}/`;
+const business = INDUSTRIES.find((i) => i.slug === x.for);
+const near = industriesNear(x.for).map((i) => TEXTS.find((t) => t.for === i.slug)).filter((t) => !!t).slice(0, 6);
+const topics = x.items.map((i) => i.when.replace(/ \(Hinglish\)/, '').toLowerCase());
+const start = `WhatsApp messages for ${x.name}`;
+let description = '';
+for (const n of [4, 3, 2, 1]) {
+  description = `${start}: ${topics.slice(0, n).join(', ')} and more. Copy, change the names, send.`;
+  if (description.length <= 155) break;
+}
+const crumbs = [{ name: 'Ready texts', path: 'texts/' }, { name: titleCase(x.name), path }];
+/** Escapes the text and marks the [parts] people have to fill in. */
+const show = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[[^\]]+\]/g, '<mark>$&</mark>');
+---
+
+<Base title={`WhatsApp Messages for ${titleCase(x.name)}: 6 to Copy`} description={description} path={path} image="og/texts.jpg" schema={[breadcrumbs([{ name: 'Home', path: '' }, ...crumbs], Astro.site)]}>
+  <PageHero eyebrow="Ready texts" title={`WhatsApp messages <span class="serif">for ${x.name}</span>`} lead={x.intro} crumbs={crumbs} stickers={business ? [business.emoji] : []} />
+
+  <section class="section--tight">
+    <div class="wrap tx">
+      <ol class="tx__l" role="list">
+        {x.items.map((m, i) => {
+          const hinglish = m.when.endsWith('(Hinglish)');
+          return (
+            <li id={`m${i + 1}`}>
+              <h2>{m.when}</h2>
+              <p class="tx__b" lang={hinglish ? 'hi-Latn' : undefined} data-text set:html={show(m.text)} />
+              <p class="tx__a">
+                <button type="button" data-copy>Copy</button>
+                <a href={`https://wa.me/?text=${encodeURIComponent(m.text)}`} target="_blank" rel="noopener nofollow">Open in WhatsApp<span class="sr-only">: {m.when}</span></a>
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+      <aside class="tx__s">
+        <div class="tx__tip"><h2 class="h3">One tip</h2><p>{x.tip}</p>{x.note && <p><b>{x.note}</b></p>}</div>
+        <h2 class="h3">Before you send</h2>
+        <ul>
+          <li>Fill in everything in <mark>[brackets]</mark>.</li>
+          <li>Write to people who contacted you or said yes. Stop when they ask.</li>
+          <li>Sending by software? Then the text needs approval first. <a class="link-u" href={url('journal/whatsapp-template-approval/')}>How templates get approved</a></li>
+        </ul>
+        <p class="sr-only" aria-live="polite" data-said></p>
+      </aside>
+    </div>
+  </section>
+
+  <Fits title="Goes well with this" links={[...(business ? [{ name: `Websites for ${business.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`, href: `for/${business.slug}/` }] : []), { name: 'WhatsApp link & QR code', href: 'tools/whatsapp-link-generator/' }, { name: 'Google review QR code', href: 'tools/google-review-qr-code/' }, { name: 'Send them automatically', href: 'services/ai-assistants-automation/' }]} />
+  <Fits title="Messages for others" links={[...near.map((t) => ({ name: titleCase(t.name), href: `texts/${t.slug}/` })), { name: 'All ready texts', href: 'texts/' }]} />
+  <CtaBig about={`WhatsApp automation for ${x.name}`} title={'Tired of <span class="serif">typing it again?</span>'} sub="Reminders and answers can go out by themselves, and a person takes over when it matters. Leave a number or an email, and we’ll show you a demo." />
+</Base>
+
+<script>
+  const said = document.querySelector<HTMLElement>('[data-said]');
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const p = b.closest('li')!.querySelector<HTMLElement>('[data-text]')!;
+    let done = 'Copied';
+    try { await navigator.clipboard.writeText(p.textContent!.trim()); } catch { getSelection()?.selectAllChildren(p); done = 'Selected, now copy'; }
+    b.textContent = done;
+    if (said) said.textContent = done;
+    setTimeout(() => (b.textContent = 'Copy'), 1800);
+  }));
+</script>
+
+<style>
+  .tx { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.7fr); gap: clamp(30px, 5vw, 90px); align-items: start; }
+  .tx__l { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(30px, 3.4vw, 46px); }
+  .tx__l li { scroll-margin-top: 110px; }
+  .tx__l h2 { font-family: var(--f-sans); font-weight: 700; font-size: 21px; line-height: 1.25; }
+  .tx__b { margin-top: 12px; padding: 18px 22px; background: #fff; border-radius: 4px 18px 18px 18px; box-shadow: 0 0 0 1px var(--line-2); font-size: 18px; line-height: 1.5; max-width: 62ch; overflow-wrap: anywhere; }
+  .tx :global(mark) { background: var(--cream); color: inherit; border-radius: 3px; padding: 0 2px; box-shadow: 0 0 0 1px rgba(201, 139, 28, 0.35); }
+  .tx__a { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 12px; }
+  .tx__a button { min-height: 44px; padding: 0 22px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 600; cursor: pointer; }
+  .tx__a button:hover { background: var(--p2); }
+  .tx__a a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .tx__s { position: sticky; top: 110px; display: grid; gap: 14px; }
+  .tx__tip { display: grid; gap: 10px; padding: clamp(22px, 2.4vw, 32px); background: var(--cream); border-radius: 6px; box-shadow: 0 0 0 1px rgba(201, 139, 28, 0.25); margin-bottom: 14px; }
+  .tx__s ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted-2); }
+  @media (max-width: 960px) { .tx { grid-template-columns: 1fr; } .tx__s { position: static; } }
+</style>

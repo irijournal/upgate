@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Fits from '../../components/Fits.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import { TEXTS, titleCase } from '../../data/texts';
+import { INDUSTRY_GROUPS } from '../../data/industries';
+import { breadcrumbs } from '../../lib/schema';
+import { absolute, url } from '../../lib/url';
+const groups = INDUSTRY_GROUPS.map((g) => ({ name: g.name, pages: g.items.map((i) => TEXTS.find((t) => t.for === i.slug)).filter((t) => !!t) })).filter((g) => g.pages.length);
+const list = { '@type': 'ItemList', name: 'WhatsApp messages by kind of business', itemListElement: TEXTS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: `WhatsApp messages for ${t.name}`, url: absolute(`texts/${t.slug}/`, Astro.site) })) };
+const total = TEXTS.reduce((n, t) => n + t.items.length, 0);
+---
+
+<Base title="WhatsApp Business Messages to Copy, by Business" description={`${total} WhatsApp messages for ${TEXTS.length} kinds of business: bookings, reminders, prices, delays and thank-yous, in English and Hinglish. Free to copy.`} path="texts/" schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Ready texts', path: 'texts/' }], Astro.site)]}>
+  <PageHero eyebrow="Ready texts" title={'WhatsApp business messages <span class="serif">to copy</span>'} lead={`${total} messages, written for the moments that repeat every day. Pick your business, copy one, change the names. Free, no sign-up.`} crumbs={[{ name: 'Ready texts', path: 'texts/' }]} stickers={['letter', 'parrot', 'openletter']} />
+  <section class="section--tight">
+    <div class="wrap ti">
+      {groups.map((g) => (
+        <div class="ti__g">
+          <h2 class="h3">{g.name}</h2>
+          <ul role="list">{g.pages.map((t) => <li><a href={url(`texts/${t.slug}/`)}><b>{titleCase(t.name)}</b><span>{t.items.slice(0, 3).map((i) => i.when.replace(' (Hinglish)', '')).join(' · ')}</span></a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+  <Fits title="More for the counter" links={[{ name: 'WhatsApp link & QR code', href: 'tools/whatsapp-link-generator/' }, { name: 'All free tools', href: 'tools/' }, { name: 'App or API: which one?', href: 'journal/whatsapp-app-vs-api/' }, { name: 'Messages for Google reviews', href: 'journal/ask-for-google-reviews/' }]} />
+  <CtaBig title={'Rather have them <span class="serif">send themselves?</span>'} about="WhatsApp automation" />
+</Base>
+
+<style>
+  .ti { display: grid; gap: clamp(34px, 4vw, 60px); }
+  .ti__g ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); column-gap: 32px; border-top: 1.5px solid var(--ink); }
+  .ti__g li { border-bottom: 1px solid var(--line-2); }
+  .ti__g a { display: grid; gap: 4px; padding: 17px 0; height: 100%; align-content: start; }
+  .ti__g b { font-size: 19px; }
+  .ti__g span { color: var(--muted-2); font-size: 16px; }
+  .ti__g a:hover b { color: var(--p); }
+</style>

@@ -65,7 +65,7 @@ const socials = Object.entries(SITE.socials).filter(([, v]) => v);
     </div>
     <div class="ftr__more">
       <p class="ftr__h">Free tools</p>
-      <ul role="list">{TOOLS.map((x) => <li><a href={url(`tools/${x.slug}/`)}>{x.name}</a></li>)}</ul>
+      <ul role="list">{TOOLS.map((x) => <li><a href={url(`tools/${x.slug}/`)}>{x.name}</a></li>)}<li><a href={url('texts/')}>WhatsApp messages to copy</a></li></ul>
     </div>
 
     <div class="ftr__mega" aria-hidden="true">
