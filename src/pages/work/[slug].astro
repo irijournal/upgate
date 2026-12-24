@@ -5,6 +5,8 @@ import Button from '../../components/Button.astro';
 import Sticker from '../../components/Sticker.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import MatchStrip from '../../components/MatchStrip.astro';
+import Reading from '../../components/Reading.astro';
+import { READ_SERVICE } from '../../data/reading';
 import { PROJECTS, type Project } from '../../data/work';
 import { SERVICES } from '../../data/services';
 import { breadcrumbs } from '../../lib/schema';
@@ -18,6 +20,8 @@ interface Props { project: Project; next: Project }
 const { project: p, next } = Astro.props;
 const svc = p.services.map((s) => SERVICES.find((x) => x.slug === s)).filter(Boolean) as (typeof SERVICES)[number][];
 const display = fontStack(p.fonts.display);
+// The first guide of each service this concept used, then the second of each, and so on.
+const guides = [...new Set([0, 1, 2, 3].flatMap((i) => p.services.map((s) => READ_SERVICE[s]?.[i])))].filter((x) => !!x).slice(0, 4) as string[];
 const cw = {
   '@type': 'CreativeWork',
   name: `${p.name} — concept by Upgate`,
@@ -53,7 +57,7 @@ const cw = {
           <span data-parallax="16"><Sticker name={p.emoji} size={250} rotate={-10} eager /></span>
           <span class="cs-hero__mini" data-parallax="40"><Sticker name={p.emojis[1] ?? p.emoji} size={96} rotate={12} eager /></span>
         </div>
-        <h1 class="cs-title">{p.name}</h1>
+        <h1 class="cs-title">{p.name}{p.seoTitle && <span class="cs-title__what">{p.seoTitle.split(':')[0]}</span>}</h1>
         <p class="cs-tagline">{p.tagline}</p>
         <p class="lead cs-summary">{p.summary}</p>
         <div class="cs-ctas">
@@ -148,6 +152,7 @@ const cw = {
     </section>
 
     <MatchStrip slug={p.slug} />
+    <Reading ids={guides} title="Guides for a project like this" />
 
     <section class="cs-next">
       <a class="wrap cs-next__link" href={url(`work/${next.slug}/`)} data-cursor="next">
@@ -175,6 +180,7 @@ const cw = {
   .cs-hero__top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .cs-hero__ind { font-weight: 600; color: var(--muted-2); }
   .cs-title { font-family: var(--b-font); font-size: clamp(56px, 9vw, 150px); line-height: 0.9; letter-spacing: -0.02em; font-weight: 600; color: var(--ink); }
+  .cs-title__what { display: block; margin-top: 0.9em; font-family: var(--f-sans); font-size: clamp(18px, 1.5vw, 24px); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
   .cs-tagline { font-family: var(--f-serif); font-style: italic; font-size: clamp(26px, 2.6vw, 40px); color: var(--p2); line-height: 1.1; }
   .cs-summary { max-width: 60ch; }
   .cs-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }

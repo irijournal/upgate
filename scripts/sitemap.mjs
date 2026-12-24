@@ -21,6 +21,7 @@ function sources(/** @type {string} */ path) {
   if (section in byData) return [`src/data/${byData[/** @type {keyof typeof byData} */ (section)]}.json`];
   if (section === 'tools') return [slug ? `src/pages/tools/${slug}.astro` : 'src/pages/tools/index.astro', 'src/data/tools.json'];
   if (section === 'faq') return ['src/data/faqs.json', 'src/pages/faq.astro'];
+  if (section === 'how-we-work') return ['src/pages/how-we-work.astro', 'src/data/home.json'];
   return [`src/pages/${section}.astro`];
 }
 

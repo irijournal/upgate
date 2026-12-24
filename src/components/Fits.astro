@@ -1,0 +1,23 @@
+---
+/** A row of links to pages that fit the one it stands on. */
+import { url } from '../lib/url';
+interface Props { title: string; links: { name: string; href: string }[] }
+const { title, links } = Astro.props;
+---
+
+{
+  links.length > 0 && (
+    <section class="section--tight">
+      <div class="wrap fits">
+        <h2 class="h3">{title}</h2>
+        <ul role="list">{links.map((l) => <li><a class="pill" href={url(l.href)}>{l.name}</a></li>)}</ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .fits { display: grid; gap: 18px; }
+  .fits ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .fits a:hover { background: var(--ink); color: var(--paper); }
+</style>

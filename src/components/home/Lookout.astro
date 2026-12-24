@@ -60,7 +60,7 @@ const cards: Card[] = P.cards ?? [...services, ...concepts, ...(room >= extras.l
     <p class="lead" set:html={P.lead ?? 'Everything Upgate makes, floating over the fog: services, concept brands and free tools. <b>Drag to look around. Tap a card to step closer.</b> Tap the man to say hi (just don&rsquo;t poke his head).'} />
   </div>
 
-  <div class="look__stage" data-look-stage tabindex="0" aria-label="The lookout. Drag or use the arrow keys to pan; press Enter to open the card in the middle.">
+  <div class="look__stage" data-look-stage tabindex="0" role="group" aria-label="The lookout. Drag or use the arrow keys to pan; press Enter to open the card in the middle.">
     <canvas class="look__gl" aria-hidden="true"></canvas>
     <p class="look__say" data-look-say aria-live="polite" hidden>{P.say ?? 'Upgate explore kiya?'}</p>
     <span class="look__pan" aria-hidden="true"><i>‹</i><i>›</i> Pan</span>

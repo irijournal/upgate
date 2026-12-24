@@ -39,6 +39,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Start a project](${u('contact/')}): a short form; we reply ${SITE.replyPromise}`,
     `- [Project planner](${u('plan/')}): build a brief in two minutes`,
     `- [Free website audit](${u('audit/')}): speed, SEO and accessibility check`,
+    `- [How we work](${u('how-we-work/')}): the five steps, usual timelines, payment milestones and what we need from you`,
     `- [FAQ](${u('faq/')})`,
     '',
     '## Notes',

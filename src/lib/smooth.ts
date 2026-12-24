@@ -11,10 +11,24 @@ export const breathe = (): Promise<void> => {
   return s?.yield ? s.yield() : new Promise((r) => setTimeout(r, 0));
 };
 
-/** Data saver is on, or the phone has very little memory: show the pictures and skip the 3D. */
+let slow: boolean | undefined;
+/** No usable graphics chip: the browser would paint every 3D frame on the processor and freeze the page while it does. */
+const noGpu = (): boolean => {
+  if (slow === undefined) {
+    const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+    // Some browsers hand out a processor-drawn WebGL without saying so. Its name gives it away.
+    const info = gl?.getExtension('WEBGL_debug_renderer_info');
+    const name = gl ? String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) : '';
+    slow = !gl || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+  return slow;
+};
+
+/** Data saver is on, the phone has very little memory, or there is no graphics chip: show the pictures and skip the 3D. */
 export const lite = (): boolean => {
   const n = navigator as Net;
-  return !!n.connection?.saveData || (!!n.deviceMemory && n.deviceMemory <= 2);
+  return !!n.connection?.saveData || (!!n.deviceMemory && n.deviceMemory <= 2) || noGpu();
 };
 
 /** Runs once: when the page has finished loading and is idle, or at the first touch, key or scroll. */

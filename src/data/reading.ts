@@ -25,3 +25,28 @@ export const READ_INDUSTRY: Record<string, string[]> = {
   'gyms-salons': ['appointment-reminders-no-shows', 'google-business-profile-category', 'whatsapp-business-app-kaise-use-kare', 'instagram-vs-website'],
   manufacturers: ['exporter-catalogue-rfq', 'spf-dkim-dmarc', 'excel-to-software', 'found-in-ai-answers', 'keyword-research-free'],
 };
+
+/** Guides under each sample system in src/content/projects. */
+export const READ_PROJECT: Record<string, string[]> = {
+  'clinic-appointment-booking-system': ['prevent-double-booking', 'appointment-reminders-no-shows', 'whatsapp-template-approval', 'dpdp-act-website-checklist'],
+  'ecommerce-inventory-order-management': ['stock-sync-overselling', 'gst-invoice-online-store', 'reduce-rto-returns', 'webhooks-explained'],
+  'real-estate-lead-crm': ['crm-kya-hota-hai', 'reply-to-enquiries-fast', 'roles-and-permissions', 'rera-project-page'],
+  'restaurant-qr-ordering-kitchen-display': ['restaurant-menu-not-pdf', 'qr-code-size-placement', 'upi-cod-checkout', 'webhooks-explained'],
+  'school-fees-attendance-portal': ['cbse-mandatory-public-disclosure-website', 'roles-and-permissions', 'payment-gateway-kaise-kaam-karta-hai', 'excel-to-software'],
+  'saas-dashboard-subscription-billing': ['multi-tenant-database', 'subscription-billing-states', 'roles-and-permissions', 'mvp-scope'],
+  'ai-support-assistant-knowledge-base': ['rag-explained', 'stop-chatbot-making-things-up', 'prompt-injection-explained', 'what-ai-chatbots-can-do'],
+};
+
+/** The services each kind of business usually needs, for the pages under /for/. */
+export const SERVICES_FOR: Record<string, string[]> = {
+  clinics: ['website-design-development', 'web-apps-saas', 'ai-assistants-automation', 'care-seo-growth'],
+  restaurants: ['website-design-development', 'branding-identity', 'web-apps-saas', 'care-seo-growth'],
+  schools: ['website-design-development', 'web-apps-saas', 'care-seo-growth'],
+  coaching: ['website-design-development', 'ai-assistants-automation', 'ui-ux-app-design', 'care-seo-growth'],
+  'real-estate': ['website-design-development', 'web-apps-saas', 'ai-assistants-automation', '3d-animated-websites'],
+  fashion: ['ecommerce-online-stores', 'branding-identity', '3d-animated-websites', 'care-seo-growth'],
+  hotels: ['website-design-development', 'web-apps-saas', 'branding-identity', 'care-seo-growth'],
+  'ca-law-firms': ['website-design-development', 'web-apps-saas', 'care-seo-growth'],
+  'gyms-salons': ['website-design-development', 'web-apps-saas', 'ai-assistants-automation', 'branding-identity'],
+  manufacturers: ['website-design-development', 'web-apps-saas', 'branding-identity', 'care-seo-growth'],
+};

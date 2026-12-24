@@ -7,10 +7,11 @@ import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import Reading from '../../components/Reading.astro';
+import Fits from '../../components/Fits.astro';
 import { INDUSTRIES, type Industry } from '../../data/industries';
 import { SERVICES } from '../../data/services';
 import { PROJECTS } from '../../data/work';
-import { READ_INDUSTRY } from '../../data/reading';
+import { READ_INDUSTRY, SERVICES_FOR } from '../../data/reading';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
 import { absolute, url } from '../../lib/url';
 
@@ -32,6 +33,7 @@ const demos = x.links
     return null;
   })
   .filter((d) => !!d);
+const fits = (SERVICES_FOR[x.slug] ?? []).map((slug) => SERVICES.find((s) => s.slug === slug)).filter((s) => !!s).map((s) => ({ name: s.name, href: `services/${s.slug}/` }));
 const others = INDUSTRIES.filter((o) => o.slug !== x.slug);
 const ld = {
   '@type': 'Service',
@@ -144,6 +146,8 @@ const GUIDES: Record<string, [string, string]> = {
   </section>
 
   <Faq items={x.faqs} title={`Asked by <span class="serif">${x.name.toLowerCase()}</span>`} id="fi-faq" />
+
+  <Fits title={`What we build for ${x.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`} links={[...fits, { name: 'How we work', href: 'how-we-work/' }]} />
 
   <Reading ids={READ_INDUSTRY[x.slug]?.filter((id) => id !== GUIDES[x.slug]?.[0])} />
 

@@ -88,7 +88,7 @@ const src = (p: string) => (/^https?:/.test(p) ? p : url(p.replace(/^\//, '')));
   .proof__marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .proof__track { display: flex; width: max-content; margin: 0; padding: 6px 0; list-style: none; animation: proof-scroll 52s linear infinite; }
   .proof__marquee:hover .proof__track { animation-play-state: paused; }
-  .proof__track li { display: inline-flex; align-items: center; gap: 10px; margin-right: 40px; font-weight: 600; font-size: 15px; color: var(--ink); opacity: 0.6; white-space: nowrap; transition: opacity 0.3s, color 0.3s; }
+  .proof__track li { display: inline-flex; align-items: center; gap: 10px; margin-right: 40px; font-weight: 600; font-size: 15px; color: var(--ink); opacity: 0.68; white-space: nowrap; transition: opacity 0.3s, color 0.3s; }
   .proof__track svg { fill: currentColor; flex: none; }
   .proof__track li:hover { opacity: 1; color: var(--c); }
   @keyframes proof-scroll { to { transform: translateX(-50%); } }

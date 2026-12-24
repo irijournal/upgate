@@ -144,8 +144,8 @@ import { BASE, url } from '../../lib/url';
   /* reduced motion / static: no fly-through, inside statement shown below */
   .hero.is-static .hero__track { height: auto; }
   .hero.is-static .hero__sticky { position: relative; }
-  .hero.is-static .hero__inside { position: relative; opacity: 1; background: var(--paper-2); padding: 90px var(--pad); }
+  .hero.is-static .hero__inside { position: relative; opacity: 1; background: var(--ink); padding: clamp(70px, 10vw, 130px) var(--pad); pointer-events: auto; }
   :global(html:not(.js)) .hero__track { height: auto; }
-  :global(html:not(.js)) .hero__inside { position: relative; opacity: 1; background: var(--paper-2); padding: 90px var(--pad); }
+  :global(html:not(.js)) .hero__inside { display: none; }
   :global(html:not(.js)) .hero__sticky { position: relative; height: auto; min-height: 100vh; }
 </style>

@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import MatchStrip from '../../components/MatchStrip.astro';
+import Reading from '../../components/Reading.astro';
+import { READ_PROJECT } from '../../data/reading';
 import Sticker from '../../components/Sticker.astro';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
 import { absolute, url } from '../../lib/url';
@@ -151,6 +153,8 @@ const work = {
   <MatchStrip slug={p.id} />
 
   <Faq items={d.faqs} title={`${d.title}: <span class="serif">questions</span>`} id="project-faq" />
+
+  <Reading ids={READ_PROJECT[p.id]} title="How a system like this is put together" />
 
   <section class="section--tight">
     <div class="wrap pd-next">

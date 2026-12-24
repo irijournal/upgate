@@ -152,6 +152,14 @@ function around(arch: PathPt[], rail: PathPt[], d: number, step: number) {
   return out;
 }
 
+/** No scroll-through: the gate stays a picture, and the words from its far side follow below it instead of lying on top. */
+function still(root: HTMLElement, noGl = true) {
+  root.classList.add('is-static');
+  if (noGl) root.classList.add('no-webgl');
+  const inside = root.querySelector('.hero__sticky > .hero__inside');
+  if (inside) root.querySelector('.hero__sticky')!.after(inside);
+}
+
 async function init(root: HTMLElement) {
   const canvas = root.querySelector<HTMLCanvasElement>('canvas.hero__canvas')!;
   const sticky = root.querySelector<HTMLElement>('.hero__sticky')!;
@@ -159,14 +167,13 @@ async function init(root: HTMLElement) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isSmall = window.matchMedia('(max-width: 760px)').matches;
 
-  if (lite()) { root.classList.add('no-webgl', 'is-static'); return; } // the poster stays
+  if (lite()) return still(root); // the poster stays
 
   let renderer: THREE.WebGLRenderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, stencil: true, powerPreference: 'high-performance' });
   } catch {
-    root.classList.add('no-webgl');
-    return;
+    return still(root);
   }
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -814,7 +821,7 @@ async function init(root: HTMLElement) {
   await renderer.compileAsync(scene, camera).catch(() => {});
   await breathe();
   if (reduce) {
-    root.classList.add('is-static');
+    still(root, false);
     THREE.DefaultLoadingManager.onLoad = frameFn;
     frameFn();
   } else {
@@ -826,4 +833,4 @@ async function init(root: HTMLElement) {
 
 // run last, so every module-level constant above is initialised
 const heroRoot = document.querySelector<HTMLElement>('[data-hero-gate]');
-if (heroRoot) init(heroRoot).catch((err) => { console.warn('[hero] 3D unavailable', err); heroRoot.classList.add('no-webgl', 'is-static'); });
+if (heroRoot) init(heroRoot).catch((err) => { console.warn('[hero] 3D unavailable', err); still(heroRoot); });

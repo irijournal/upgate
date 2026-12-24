@@ -3,6 +3,7 @@ import Team from '../components/Team.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBig from '../components/CtaBig.astro';
+import Fits from '../components/Fits.astro';
 import { SITE } from '../config/site';
 import { breadcrumbs } from '../lib/schema';
 import { art } from '../lib/url';
@@ -24,7 +25,7 @@ const notFor = ['You need the cheapest possible template by Friday.', 'You want 
   path="about/"
   schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Studio', path: 'about/' }], Astro.site)]}
 >
-  <PageHero eyebrow="Independent creative technology studio" title={`Digital things, <span class="serif">differently.</span>`} lead="Upgate Creative sits where art, the internet and technology meet. We design and build software, websites, stores, brands and AI tools for businesses that would rather be remembered than blend in." crumbs={[{ name: 'Studio', path: 'about/' }]} stickers={['studio', 'scrapers', 'hare']} />
+  <PageHero eyebrow="Independent creative technology studio" title={`Upgate Creative: <span class="serif">digital things, differently.</span>`} lead="Upgate Creative sits where art, the internet and technology meet. We design and build software, websites, stores, brands and AI tools for businesses that would rather be remembered than blend in." crumbs={[{ name: 'Studio', path: 'about/' }]} stickers={['studio', 'scrapers', 'hare']} />
 
   <section class="section--tight">
     <div class="wrap ab-story">
@@ -84,6 +85,7 @@ const notFor = ['You need the cheapest possible template by Friday.', 'You want 
     </div>
   </section>
 
+  <Fits title="Keep looking around" links={[{ name: 'How we work, week by week', href: 'how-we-work/' }, { name: 'Concept brands with live demos', href: 'work/' }, { name: 'Working software you can try', href: 'projects/' }, { name: 'All services', href: 'services/' }]} />
   <CtaBig />
 </Base>
 

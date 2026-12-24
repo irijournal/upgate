@@ -3,7 +3,7 @@
     {
       "slug": "planning",
       "name": "Planning a website",
-      "h1": "Before you <span class=\"serif\">build it.</span>",
+      "h1": "Planning a website, <span class=\"serif\">before you build it.</span>",
       "seo": {
         "title": "Planning a Website: Guides for Business Owners",
         "description": "Domain, hosting, pages, brief and who owns what. Plain guides to settle before anyone opens a design tool."
@@ -18,7 +18,7 @@
     {
       "slug": "speed",
       "name": "Website speed",
-      "h1": "Fast, <span class=\"serif\">on a cheap phone.</span>",
+      "h1": "Website speed, <span class=\"serif\">on a cheap phone.</span>",
       "seo": {
         "title": "Website Speed & Core Web Vitals: Guides with Fixes",
         "description": "LCP, INP, CLS, images, fonts and caching. Each guide names one cause of a slow website and gives the lines that fix it."
@@ -33,7 +33,7 @@
     {
       "slug": "seo",
       "name": "SEO & Google",
-      "h1": "Found on Google, <span class=\"serif\">step by step.</span>",
+      "h1": "SEO for small business, <span class=\"serif\">step by step.</span>",
       "seo": {
         "title": "SEO Guides for Small Business, with Examples to Copy",
         "description": "Titles, sitemaps, robots.txt, redirects, schema and Search Console. No tricks: the work itself, with examples to copy."
@@ -48,7 +48,7 @@
     {
       "slug": "local",
       "name": "Google Maps & local",
-      "h1": "Customers who live <span class=\"serif\">ten minutes away.</span>",
+      "h1": "Google Maps & local SEO <span class=\"serif\">for customers nearby.</span>",
       "seo": {
         "title": "Google Maps & Local SEO Guides for Shops in India",
         "description": "Business Profile categories, reviews, bad reviews, QR codes and WhatsApp. For shops, clinics and cafés."
@@ -63,7 +63,7 @@
     {
       "slug": "online-store",
       "name": "Online stores",
-      "h1": "Selling online, <span class=\"serif\">in rupees.</span>",
+      "h1": "Online store guides, <span class=\"serif\">in rupees.</span>",
       "seo": {
         "title": "Online Store Guides for India: Checkout, COD, GST",
         "description": "Product pages, UPI and COD checkout, returns, GST invoices and stock. Written for people who sell in India."
@@ -78,7 +78,7 @@
     {
       "slug": "software",
       "name": "Software & SaaS",
-      "h1": "What sits <span class=\"serif\">behind the button.</span>",
+      "h1": "Business software: <span class=\"serif\">what sits behind the button.</span>",
       "seo": {
         "title": "Software & SaaS Guides: Booking, Billing, Webhooks",
         "description": "How bookings, roles, subscriptions and databases are put together, with the queries and code we use."
@@ -93,7 +93,7 @@
     {
       "slug": "ai-whatsapp",
       "name": "AI & WhatsApp",
-      "h1": "Bots that <span class=\"serif\">know their place.</span>",
+      "h1": "AI chatbots & WhatsApp bots <span class=\"serif\">that know their place.</span>",
       "seo": {
         "title": "AI Chatbots & WhatsApp for Business: Plain Guides",
         "description": "What a chatbot can do for a small business, what it should never do, and what WhatsApp asks of you in return."
@@ -108,7 +108,7 @@
     {
       "slug": "design",
       "name": "Design & brand",
-      "h1": "Looking like <span class=\"serif\">yourself, everywhere.</span>",
+      "h1": "Logo, colour & fonts: <span class=\"serif\">looking like yourself.</span>",
       "seo": {
         "title": "Logo, Colour & Font Guides for Small Brands",
         "description": "Logo files, contrast, Hindi and English fonts, favicons and one-page brand guides. The practical side of design."
@@ -123,7 +123,7 @@
     {
       "slug": "enquiries",
       "name": "Enquiries & numbers",
-      "h1": "People came. <span class=\"serif\">And then?</span>",
+      "h1": "More enquiries <span class=\"serif\">from the visitors you have.</span>",
       "seo": {
         "title": "Get More Enquiries: Forms, Buttons & GA4 Guides",
         "description": "Contact forms, button words, landing pages, first replies and GA4 events. How to turn visits into enquiries."
@@ -138,7 +138,7 @@
     {
       "slug": "security",
       "name": "Security & access",
-      "h1": "Dull, until <span class=\"serif\">the day you need it.</span>",
+      "h1": "Website security, <span class=\"serif\">dull until you need it.</span>",
       "seo": {
         "title": "Website Security, Email & Accessibility Guides",
         "description": "HTTPS, headers, spam, SPF and DKIM, backups, hacked sites and accessibility checks, in plain words."
@@ -153,7 +153,7 @@
     {
       "slug": "by-business",
       "name": "By kind of business",
-      "h1": "Rules only <span class=\"serif\">your trade has.</span>",
+      "h1": "Website rules <span class=\"serif\">only your trade has.</span>",
       "seo": {
         "title": "Website Guides by Business: Hotels, Schools, Builders",
         "description": "RERA numbers, ICAI and Bar Council limits, menus, rooms, admissions and export catalogues, one trade at a time."
@@ -168,7 +168,7 @@
     {
       "slug": "hinglish",
       "name": "Hinglish mein",
-      "h1": "Seedhi baat, <span class=\"serif\">apni bhasha mein.</span>",
+      "h1": "Website aur SEO guides, <span class=\"serif\">apni bhasha mein.</span>",
       "seo": {
         "title": "Website, SEO aur WhatsApp Guides Hinglish Mein",
         "description": "Domain, hosting, SEO, WhatsApp Business, online store aur logo: chhote business ke liye guides, seedhi Hinglish mein."
