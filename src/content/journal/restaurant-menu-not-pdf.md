@@ -71,6 +71,6 @@ The [FSSAI's questions and answers](https://fssai.gov.in/upload/uploadfiles/file
 
 ## From the table
 
-The same page can be the QR menu. Point the code to `yoursite.in/menu`, so that you never have to [print it again](/journal/qr-code-size-placement/). Whoever wants to go further lets guests order there, and the kitchen sees it at once. You can send an order through our [QR ordering demo](/projects/restaurant-qr-ordering-kitchen-display/) and watch it arrive.
+The same page can be the QR menu. Point the code to `yoursite.in/menu`, so that you never have to [print it again](/journal/qr-code-size-placement/). Whoever wants to go further lets guests order there, and the kitchen sees it at once. You can send an order through our [QR ordering demo](/projects/restaurant-qr-ordering-kitchen-display/) and watch it arrive. A second code next to it can [connect guests to your Wi-Fi](/tools/wifi-qr-code-generator/), so the menu opens even where the network is weak.
 
 Keep the PDF if you like, for people who want to print. Just don't make it the door. More for the trade on our page about [websites for restaurants](/for/restaurants/).

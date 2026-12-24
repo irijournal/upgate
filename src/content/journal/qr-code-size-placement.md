@@ -54,4 +54,4 @@ A QR code needs an empty border, four small squares wide on each side. Designers
 
 Print one. Try it with an old Android and an iPhone, in evening light, from the distance in the table. Then print five hundred.
 
-You can make yours here without signing up: [review QR](/tools/google-review-qr-code/), [UPI QR poster](/tools/upi-qr-code-generator/) or [WhatsApp link](/tools/whatsapp-link-generator/). They are plain codes, so they don't expire.
+You can make yours here without signing up: [review QR](/tools/google-review-qr-code/), [UPI QR poster](/tools/upi-qr-code-generator/), [WhatsApp link](/tools/whatsapp-link-generator/), [Wi-Fi QR](/tools/wifi-qr-code-generator/) or [visiting card QR](/tools/visiting-card-qr-code-generator/). They are plain codes, so they don't expire.

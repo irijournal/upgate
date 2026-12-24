@@ -10,7 +10,20 @@ const EXAMPLE: Record<string, { heading: string; sub: string }> = {
   'whatsapp-link-generator': { heading: 'Chat with us', sub: 'Scan to open WhatsApp' },
   'upi-qr-code-generator': { heading: 'Scan to pay', sub: 'name@bank · any UPI app' },
   'google-review-qr-code': { heading: 'How did we do?', sub: 'Scan to leave a Google review' },
+  'wifi-qr-code-generator': { heading: 'Free Wi-Fi', sub: 'Scan to connect' },
+  'visiting-card-qr-code-generator': { heading: 'Save my number', sub: 'Scan to add me to your contacts' },
 };
+
+/** A typed phone number as digits with its country code ('' when it cannot be one). Ten digits mean India. */
+function phone(raw: string) {
+  let d = raw.replace(/\D/g, '');
+  const plus = /^\s*(\+|00)/.test(raw);
+  if (raw.trim().startsWith('00')) d = d.slice(2);
+  if (!plus && d.length === 11 && d.startsWith('0')) d = d.slice(1);
+  if (!plus && d.length === 10) d = /^[6-9]/.test(d) ? '91' + d : '';
+  return d.length < 8 || d.length > 15 || d.startsWith('0') ? '' : d;
+}
+const BAD_PHONE = 'That number looks incomplete. Ten digits for India, or + and the country code for other countries.';
 
 const root = document.querySelector<HTMLElement>('[data-tool]');
 if (root) start(root);
@@ -21,6 +34,7 @@ function start(root: HTMLElement) {
   const form = root.querySelector('form')!;
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s);
   const val = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | RadioNodeList | null)?.value ?? '').trim();
+  const ticked = (n: string) => !!(form.elements.namedItem(n) as HTMLInputElement | null)?.checked;
   const err = $('[data-err]');
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('input', () => track('tool_start', { tool: kind }), { once: true });
@@ -40,12 +54,8 @@ function start(root: HTMLElement) {
     'whatsapp-link-generator': () => {
       const raw = val('phone');
       if (!raw) return null;
-      let d = raw.replace(/\D/g, '');
-      const plus = /^\s*(\+|00)/.test(raw);
-      if (raw.trim().startsWith('00')) d = d.slice(2);
-      if (!plus && d.length === 11 && d.startsWith('0')) d = d.slice(1);
-      if (!plus && d.length === 10) d = /^[6-9]/.test(d) ? '91' + d : '';
-      if (d.length < 8 || d.length > 15 || d.startsWith('0')) return { error: 'That number looks incomplete. Ten digits for India, or + and the country code for other countries.' };
+      const d = phone(raw);
+      if (!d) return { error: BAD_PHONE };
       const text = val('message');
       return { link: `https://wa.me/${d}${text ? `?text=${encodeURIComponent(text)}` : ''}`, heading: 'Chat with us', name: val('name'), sub: 'Scan to open WhatsApp', file: 'whatsapp-qr' };
     },
@@ -73,6 +83,38 @@ function start(root: HTMLElement) {
       } else if (/^[A-Za-z0-9_-]{20,}$/.test(raw)) link = `https://search.google.com/local/writereview?placeid=${raw}`;
       if (!link) return { error: 'Paste the link from “Ask for reviews” in your Google Business Profile, or a Place ID.' };
       return { link, heading: 'How did we do?', name: val('name'), sub: 'Scan to leave a Google review', file: 'google-review-qr' };
+    },
+    'wifi-qr-code-generator': () => {
+      const ssid = val('ssid');
+      if (!ssid) return null;
+      if (new TextEncoder().encode(ssid).length > 32) return { error: 'A Wi-Fi name can be 32 characters at most, fewer in Hindi or with emoji.' };
+      const open = ticked('open');
+      const pass = val('pass');
+      if (!open && !pass) return { error: 'Add the password, or tick “no password”.' };
+      if (!open && pass.length < 8) return { error: 'Wi-Fi passwords have at least 8 characters. Check it once more.' };
+      // The format phones read. “WPA” covers WPA2 and WPA3 too; \ ; , : and " need a backslash in front.
+      const esc = (s: string) => s.replace(/([\\;,:"])/g, '\\$1');
+      const link = `WIFI:T:${open ? 'nopass' : 'WPA'};S:${esc(ssid)};${open ? '' : `P:${esc(pass)};`}${ticked('hidden') ? 'H:true;' : ''};`;
+      return { link, heading: 'Free Wi-Fi', name: val('name'), sub: !open && ticked('show') ? `${ssid} · ${pass}` : `Scan to join ${ssid}`, file: 'wifi-qr' };
+    },
+    'visiting-card-qr-code-generator': () => {
+      const [first, last, tel] = [val('first'), val('last'), val('phone')];
+      if (!first && !tel) return null;
+      if (!first) return { error: 'Add your first name.' };
+      if (!tel) return { error: 'Add your phone number.' };
+      const d = phone(tel);
+      if (!d) return { error: BAD_PHONE };
+      const email = val('email');
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { error: 'The email address looks incomplete.' };
+      const web = val('web');
+      const full = [first, last].filter(Boolean).join(' ');
+      const esc = (s: string) => s.replace(/([\\;,])/g, '\\$1');
+      const link = [
+        'BEGIN:VCARD', 'VERSION:3.0', `N:${esc(last)};${esc(first)};;;`, `FN:${esc(full)}`,
+        val('org') && `ORG:${esc(val('org'))}`, val('role') && `TITLE:${esc(val('role'))}`, `TEL;TYPE=CELL:+${d}`,
+        email && `EMAIL:${email}`, web && `URL:${/^https?:\/\//i.test(web) ? web : `https://${web}`}`, 'END:VCARD',
+      ].filter(Boolean).join('\r\n');
+      return { link, heading: 'Save my number', name: full, sub: val('org') || 'Scan to add me to your contacts', file: 'visiting-card-qr' };
     },
   };
 
@@ -130,7 +172,7 @@ function start(root: HTMLElement) {
     if (example) words('your code appears here', y0 + size / 2 + 20, (p) => `400 ${p}px Mansalva, cursive`, 64, size);
     g.fillStyle = '#1c194e';
     words(show.sub, m + 372 + box + 92, (p) => `600 ${p}px "Familjen Grotesk Variable", system-ui, sans-serif`, 52, max);
-    if ((form.elements.namedItem('credit') as HTMLInputElement | null)?.checked) {
+    if (ticked('credit')) {
       g.fillStyle = '#6b6787';
       words('made free at upgate.in/tools', H - m - 54, (p) => `400 ${p}px "Familjen Grotesk Variable", system-ui, sans-serif`, 32, max);
     }
@@ -142,7 +184,7 @@ function start(root: HTMLElement) {
   const update = (loud = false) => {
     now = make[kind]();
     const ok = !!now && 'link' in now;
-    out.textContent = ok ? (now as { link: string }).link : 'Your link appears here';
+    out.textContent = ok ? out.dataset.done || (now as { link: string }).link : out.dataset.idle!;
     out.classList.toggle('is-on', ok);
     acts.forEach((a) => { a.toggleAttribute('disabled', !ok); a.setAttribute('aria-disabled', String(!ok)); });
     const open = $<HTMLAnchorElement>('[data-open]');

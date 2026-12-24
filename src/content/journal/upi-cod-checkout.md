@@ -60,3 +60,5 @@ Never empty the cart after a failure. And never decide from the browser alone th
 ## No surprises
 
 Show shipping and fees on the product or cart page. A charge that appears on the last screen is called drip pricing, and it is on the government's list of [dark patterns](/journal/ecommerce-rules-india/). It is also the most common reason people give for leaving.
+
+How the money travels from the customer to your bank, in Hinglish: [payment gateway kaise kaam karta hai](/journal/payment-gateway-kaise-kaam-karta-hai/).

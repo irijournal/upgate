@@ -5,6 +5,7 @@ import CtaBig from '../../components/CtaBig.astro';
 import Button from '../../components/Button.astro';
 import Faq from '../../components/Faq.astro';
 import PostCard from '../../components/PostCard.astro';
+import Share from '../../components/Share.astro';
 import { serviceBySlug } from '../../data/services';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
 import { getPosts } from '../../lib/posts';
@@ -63,7 +64,10 @@ const ld = {
         <p class="museum-label">On this page</p>
         <ol role="list">{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
       </aside>
-      <div class="prose" set:html={html} />
+      <div class="jp__body">
+        <div class="prose" set:html={html} />
+        <Share kind="guide" path={`journal/${post.id}/`} text={post.data.title} ask={post.data.lang ? 'Kisi ke kaam aayega? Bhej dijiye.' : 'Know someone who needs this? Send it.'} copyLabel={post.data.lang ? 'Link copy karein' : undefined} copied={post.data.lang ? 'Copy ho gaya' : undefined} />
+      </div>
       <aside class="jp__side">
         <div class="jp__cta">
           <p class="museum-label">Working on something?</p>
@@ -122,6 +126,8 @@ const ld = {
   .jp__toc a:hover { color: var(--p); }
   .jp__cta { display: grid; gap: 12px; justify-items: start; padding: 20px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); }
   .jp__cta-t { font-family: var(--f-display); font-size: 22px; line-height: 1.15; }
+  .jp__body { display: grid; gap: 28px; min-width: 0; }
+  .jp__body > .prose { min-width: 0; }
   .prose { font-size: 19px; line-height: 1.7; color: #2c2d29; }
   .prose :global(h2) { font-family: var(--f-display); font-weight: 400; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin: 1.8em 0 0.5em; scroll-margin-top: 100px; color: var(--ink); }
   .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 1.1em; }

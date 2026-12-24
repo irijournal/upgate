@@ -1,0 +1,47 @@
+---
+/**
+ * "Send this to someone": WhatsApp, LinkedIn and copy, on guides and free tools.
+ * Plain links, so nothing loads from WhatsApp or LinkedIn until somebody clicks. The utm tags show up in the
+ * lead's attribution (src/scripts/attribution.ts), so a shared page that brings an enquiry can be recognised.
+ */
+import Icon from './Icon.astro';
+import { absolute } from '../lib/url';
+interface Props { path: string; text: string; ask: string; copyLabel?: string; copied?: string; kind: 'guide' | 'tool'; class?: string }
+const { path, text, ask, copyLabel = 'Copy link', copied = 'Copied', kind, class: cls = '' } = Astro.props;
+const link = absolute(path, Astro.site);
+const from = (source: string) => `${link}?utm_source=${source}&utm_medium=share&utm_campaign=${kind}`;
+---
+
+<div class:list={['shr', cls]} data-share={kind}>
+  <p class="shr__ask">{ask}</p>
+  <div class="shr__row">
+    <a class="shr__b shr__b--main" data-share-to="whatsapp" href={`https://wa.me/?text=${encodeURIComponent(`${text}\n${from('whatsapp')}`)}`} target="_blank" rel="noopener nofollow"><Icon name="whatsapp-logo" size={20} />WhatsApp</a>
+    <a class="shr__b" data-share-to="linkedin" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(from('linkedin'))}`} target="_blank" rel="noopener nofollow"><Icon name="linkedin-logo" size={20} />LinkedIn</a>
+    <button class="shr__b" type="button" data-share-to="copy" data-link={link} data-copied={copied}><Icon name="link-simple" size={20} /><span aria-live="polite">{copyLabel}</span></button>
+  </div>
+</div>
+
+<script>
+  import { track } from '../scripts/attribution';
+  document.querySelectorAll<HTMLElement>('[data-share]').forEach((box) => box.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-share-to]');
+    if (!b) return;
+    track('share', { method: b.dataset.shareTo, content_type: box.dataset.share, item_id: location.pathname });
+    if (b.dataset.shareTo !== 'copy') return;
+    const label = b.querySelector('span')!;
+    const was = label.textContent;
+    if (was === b.dataset.copied) return;
+    try { await navigator.clipboard.writeText(b.dataset.link!); label.textContent = b.dataset.copied!; } catch { label.textContent = b.dataset.link!; return; }
+    setTimeout(() => (label.textContent = was), 1800);
+  }));
+</script>
+
+<style>
+  .shr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 18px 20px; border-radius: 14px; background: var(--p-xlight); }
+  .shr__ask { margin: 0; font-weight: 600; font-size: 18px; line-height: 1.35; color: var(--ink); }
+  .shr__row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .shr__b { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); color: var(--ink); font: 600 16px/1.2 var(--f-sans); text-decoration: none; cursor: pointer; overflow-wrap: anywhere; }
+  .shr__b:hover { box-shadow: 0 0 0 1.5px var(--ink); }
+  .shr__b--main { background: var(--ink); color: var(--paper); }
+  .shr__b--main:hover { background: var(--p2); }
+</style>

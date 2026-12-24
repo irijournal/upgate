@@ -49,3 +49,5 @@ Three points, write it this month. One point, forget it.
 Then one phrase gets one page. Put the phrase in the [title](/journal/title-tag-examples/), answer it in the first two lines, and use the related phrases as subheadings where they fit. Don't repeat it eleven times. Google understood you the first time, and so did the reader.
 
 Repeat the hour every three months. Language changes, and so do the questions on your phone.
+
+Hinglish mein padhna hai? [SEO kya hota hai](/journal/seo-kya-hota-hai/) se shuru kijiye.

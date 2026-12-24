@@ -10,7 +10,7 @@ const all = [...TOOLS.map((t) => ({ name: t.name, short: t.short, emoji: t.emoji
 const list = { '@type': 'ItemList', name: 'Free tools for small businesses', itemListElement: all.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: absolute(t.href, Astro.site) })) };
 ---
 
-<Base title="Free Tools for Small Business: QR Codes, Links, Audit" description="Six free tools: WhatsApp link and QR, UPI QR poster, Google review QR, Google title preview, website audit and project planner. No sign-up, nothing saved." path="tools/" schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free tools', path: 'tools/' }], Astro.site)]}>
+<Base title="Free Tools for Small Business: QR Codes, Links, Audit" description="Eight free tools: QR codes for WhatsApp, UPI, Wi-Fi, Google reviews and visiting cards, a Google title preview, website audit and planner. No sign-up." path="tools/" schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free tools', path: 'tools/' }], Astro.site)]}>
   <PageHero eyebrow="Free tools" title={'Small jobs, <span class="serif">done free.</span>'} lead="The little things a shop, clinic or café needs every week. They run in your browser: no sign-up, and we never see what you type." crumbs={[{ name: 'Free tools', path: 'tools/' }]} stickers={['parrot', 'moneylender', 'letter']} />
   <section class="section--tight">
     <div class="wrap"><ul class="ti" role="list">

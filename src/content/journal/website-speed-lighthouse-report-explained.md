@@ -81,3 +81,5 @@ Send them this, word for word:
 - Emails that start with “we found critical errors on your website”.
 
 Our [free audit](../../audit/) opens Google’s test for your site and adds eight questions a speed test cannot answer, such as whether people know how to contact you. If the site is fast and still quiet, read [why nobody calls](../why-website-gets-no-enquiries/).
+
+Yahi baat Hinglish mein: [website slow kyu hai](/journal/website-slow-kyu-hai/).

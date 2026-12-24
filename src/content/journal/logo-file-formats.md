@@ -67,3 +67,5 @@ An SVG can take the colour of the text around it, so one file works on light and
 Screens mix light (RGB), printers mix ink (CMYK). Bright orange and electric blue always lose something on paper. Ask for the CMYK values, and for a printed sample before you order five thousand bags.
 
 Next to the logo you need just a few more rules. They fit on [one page](/journal/one-page-brand-guide/). And the tiny icon in the browser tab is [a job of its own](/journal/favicon-sizes/).
+
+No logo yet? Here is how to get one made, in Hinglish: [logo kaise banwaye](/journal/logo-kaise-banwaye/).

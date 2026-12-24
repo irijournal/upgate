@@ -30,3 +30,5 @@ If you sell mostly to existing customers, have no capacity for more work, or are
 Use Instagram for discovery and the website for decisions. Put your website link in your bio, send people from posts to one focused page (a menu, a booking page, a collection), and let the site capture the enquiry. Even a lean three-page site can do this well.
 
 Not sure what you need? Run the [free website audit](../../audit/) or [ask us](../../contact/) — honest advice, no pressure.
+
+Decided on a website? The steps in Hinglish: [business ki website kaise banaye](/journal/business-ki-website-kaise-banaye/).

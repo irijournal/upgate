@@ -5,6 +5,7 @@ import CtaBig from '../../components/CtaBig.astro';
 import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import Sticker from '../../components/Sticker.astro';
+import Share from '../../components/Share.astro';
 import { TOOLS, MORE_TOOLS } from '../../data/tools';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
 import { BASE, url, absolute } from '../../lib/url';
@@ -13,6 +14,8 @@ export const getStaticPaths = () => TOOLS.map((t) => ({ params: { slug: t.slug }
 const { t } = Astro.props;
 const path = `tools/${t.slug}/`;
 const isPreview = t.slug === 'google-title-preview';
+// These two codes carry the details themselves, so there is no link to copy or open.
+const noLink = ['wifi-qr-code-generator', 'visiting-card-qr-code-generator'].includes(t.slug);
 const says = ['Hi! I saw your website and want to know more.', 'Hello, I’d like to book an appointment.', 'Hi, please send me your catalogue.'];
 const looks = [['almond', 'Blossom'], ['starry', 'Starry Night'], ['plain', 'Plain']];
 const others = [...TOOLS.filter((x) => x.slug !== t.slug).map((x) => ({ name: x.name, short: x.short, emoji: x.emoji, href: `tools/${x.slug}/` })), ...MORE_TOOLS].slice(0, 4);
@@ -59,6 +62,31 @@ const app = {
             <div class="field"><label for="t-name">Business name for the poster <i>(optional)</i></label><input id="t-name" class="input" name="name" maxlength="60" /></div>
           </>
         )}
+        {t.slug === 'wifi-qr-code-generator' && (
+          <>
+            <div class="field"><label for="t-ssid">Wi-Fi name</label><input id="t-ssid" class="input" name="ssid" maxlength="32" autocapitalize="none" spellcheck="false" placeholder="Exactly as phones show it" aria-describedby="t-err" /></div>
+            <div class="field"><label for="t-pass">Password</label><input id="t-pass" class="input" name="pass" maxlength="63" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="t-err" /></div>
+            <label class="tl__credit"><input type="checkbox" name="open" /> <span>This Wi-Fi has no password</span></label>
+            <label class="tl__credit"><input type="checkbox" name="hidden" /> <span>The network is hidden</span></label>
+            <label class="tl__credit"><input type="checkbox" name="show" /> <span>Print the password under the code too</span></label>
+            <div class="field"><label for="t-name">Business name for the poster <i>(optional)</i></label><input id="t-name" class="input" name="name" maxlength="60" /></div>
+          </>
+        )}
+        {t.slug === 'visiting-card-qr-code-generator' && (
+          <>
+            <div class="tl__two">
+              <div class="field"><label for="t-first">First name</label><input id="t-first" class="input" name="first" maxlength="40" aria-describedby="t-err" /></div>
+              <div class="field"><label for="t-last">Last name <i>(optional)</i></label><input id="t-last" class="input" name="last" maxlength="40" /></div>
+            </div>
+            <div class="field"><label for="t-phone">Phone</label><input id="t-phone" class="input" name="phone" inputmode="tel" placeholder="98765 43210" aria-describedby="t-err" /></div>
+            <div class="tl__two">
+              <div class="field"><label for="t-org">Business <i>(optional)</i></label><input id="t-org" class="input" name="org" maxlength="60" /></div>
+              <div class="field"><label for="t-role">Your role <i>(optional)</i></label><input id="t-role" class="input" name="role" maxlength="40" /></div>
+            </div>
+            <div class="field"><label for="t-email">Email <i>(optional)</i></label><input id="t-email" class="input" name="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="80" /></div>
+            <div class="field"><label for="t-web">Website <i>(optional)</i></label><input id="t-web" class="input" name="web" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="yourbusiness.in" /></div>
+          </>
+        )}
         {isPreview ? (
           <>
             <div class="field"><label for="t-title">Page title</label><input id="t-title" class="input" name="title" maxlength="160" /></div>
@@ -72,11 +100,13 @@ const app = {
           <>
             <p class="tl__err" id="t-err" data-err aria-live="polite"></p>
             <div class="tl__link">
-              <p data-out>Your link appears here</p>
-              <div class="tl__row">
+              {noLink
+                ? <p data-out data-idle="Fill in the details and your code appears on the poster" data-done="Your code is ready. Scan it from the screen to test it.">Fill in the details and your code appears on the poster</p>
+                : <p data-out data-idle="Your link appears here">Your link appears here</p>}
+              {!noLink && <div class="tl__row">
                 <button class="btn btn--dark" type="button" data-do="copy" data-needs disabled><span>Copy link</span><span class="btn__chip"><Icon name="check" size={18} /></span></button>
                 {t.slug !== 'upi-qr-code-generator' && <a class="btn btn--ghost" data-open data-needs target="_blank" rel="noopener"><span>Test it</span><span class="btn__chip"><Icon name="arrow-up-right" size={18} /></span></a>}
-              </div>
+              </div>}
             </div>
             <fieldset class="tl__looks">
               <legend>Poster</legend>
@@ -113,6 +143,7 @@ const app = {
         </div>
       )}
     </div>
+    <div class="wrap tl__share"><Share kind="tool" path={path} text={`${t.seo.title.split(':')[0]}. Free, no sign-up:`} ask="Know a shop, clinic or café that needs one?" /></div>
   </section>
 
   <section class="section">
@@ -149,6 +180,7 @@ const app = {
 <style>
   .tl { padding-bottom: clamp(40px, 6vw, 90px); }
   .tl__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(26px, 5vw, 76px); align-items: start; }
+  .tl__share { margin-top: clamp(24px, 3vw, 44px); }
   .tl__form { display: grid; gap: 16px; padding: clamp(20px, 3vw, 36px); background: var(--white); border-radius: 10px; box-shadow: 0 0 0 1px var(--line-2), 0 40px 60px -40px rgba(28, 25, 78, 0.45); }
   .tl__form i { font-style: normal; font-weight: 400; color: var(--muted); }
   .tl__form textarea { resize: vertical; line-height: 1.45; }

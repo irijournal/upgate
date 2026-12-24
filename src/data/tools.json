@@ -220,6 +220,152 @@
       }
     },
     {
+      "slug": "wifi-qr-code-generator",
+      "name": "Wi-Fi QR code",
+      "emoji": "cafe",
+      "short": "Guests scan and they are online. Nobody has to ask for the password again.",
+      "seo": {
+        "title": "WiFi QR Code Generator: Free Printable Poster, No Sign-up",
+        "description": "Type your Wi-Fi name and password and download a QR poster. Guests scan it and connect. For cafés, clinics, hotels and homes. Free, nothing saved."
+      },
+      "h1": "WiFi QR code <span class=\"serif\">generator</span>",
+      "lead": "Type the name and password of your Wi-Fi. You get a QR code and a small poster for the table or reception. Guests scan it and join, without spelling the password out loud.",
+      "steps": [
+        {
+          "title": "Type the name exactly",
+          "text": "Capital letters and spaces count. Copy it from the Wi-Fi list on your own phone."
+        },
+        {
+          "title": "Add the password",
+          "text": "Or tick “no password” for an open network. If your network is hidden, tick that as well."
+        },
+        {
+          "title": "Scan it before you print",
+          "text": "Use a phone that has never joined this Wi-Fi. If it connects, print the poster."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Give guests their own network",
+          "text": "Many routers can make a separate guest Wi-Fi. Use that one here, so visitors stay away from your billing computer and cameras.",
+          "label": "",
+          "url": ""
+        },
+        {
+          "title": "The code contains the password",
+          "text": "Anyone who scans it can read the password. Keep the poster inside the shop, and don’t post a photo of it online.",
+          "label": "",
+          "url": ""
+        },
+        {
+          "title": "New password, new poster",
+          "text": "The details sit inside the code itself. When you change the password, make a fresh code and take the old one down.",
+          "label": "",
+          "url": ""
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you see or save my Wi-Fi password?",
+          "a": "No. The code is made inside your browser. Nothing you type here is sent to us."
+        },
+        {
+          "q": "Does it work on iPhone and Android?",
+          "a": "Yes, the camera on iPhones and on most Android phones of recent years can read it. For an older phone, tick “print the password” so guests can type it."
+        },
+        {
+          "q": "Does the code expire?",
+          "a": "No. It works for as long as the Wi-Fi name and password stay the same."
+        },
+        {
+          "q": "My router uses WPA2 or WPA3. Which one do I pick?",
+          "a": "You don’t have to pick. The code uses the setting that phones accept for WPA, WPA2 and WPA3 home and shop networks. Office networks that ask for a username as well are not supported."
+        }
+      ],
+      "next": {
+        "ask": "Running a café or restaurant?",
+        "label": "What a website does for restaurants",
+        "href": "for/restaurants/"
+      },
+      "guide": {
+        "label": "QR codes: how big, how high, and where not to put them",
+        "href": "journal/qr-code-size-placement/"
+      }
+    },
+    {
+      "slug": "visiting-card-qr-code-generator",
+      "name": "Visiting card QR code",
+      "emoji": "openletter",
+      "short": "One scan saves your name, number and business in the other person’s phone.",
+      "seo": {
+        "title": "Visiting Card QR Code Generator: Free vCard, No Sign-up",
+        "description": "Make a QR code that saves your name, number, email and website to a phone’s contacts. Download it for your visiting card. Free, never expires."
+      },
+      "h1": "Visiting card <span class=\"serif\">QR code</span>",
+      "lead": "Type your details once. Whoever scans the code gets a filled-in contact and only presses save. Download it as PNG or SVG for your card, or as a small poster for an exhibition table.",
+      "steps": [
+        {
+          "title": "Fill in your details",
+          "text": "First name and phone are enough. Business, role, email and website are optional."
+        },
+        {
+          "title": "Scan it from the screen",
+          "text": "Check the spelling and call the saved number once. A wrong digit on 500 cards is an expensive mistake."
+        },
+        {
+          "title": "Send the SVG to your printer",
+          "text": "SVG stays sharp at any size. PNG is fine for WhatsApp or a presentation."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Fewer details scan better",
+          "text": "Every extra line makes the squares smaller. On a small card, keep the name, number, business and website.",
+          "label": "",
+          "url": ""
+        },
+        {
+          "title": "Leave white space around it",
+          "text": "A QR code needs an empty margin on all four sides. Don’t let the printer place text or a border against it.",
+          "label": "",
+          "url": ""
+        },
+        {
+          "title": "It works without internet",
+          "text": "The contact is inside the code, so it can be saved in a basement exhibition hall with no network.",
+          "label": "",
+          "url": ""
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does the QR code expire?",
+          "a": "No. There is no account or link behind it that could stop working. Your details are in the code itself."
+        },
+        {
+          "q": "Can I change my number later?",
+          "a": "Not in a printed code. If your details change often, point a code to a contact page on your website instead, because you can edit a page at any time."
+        },
+        {
+          "q": "Do you see or save my details?",
+          "a": "No. The code is made inside your browser. Nothing you type here is sent to us."
+        },
+        {
+          "q": "What is a vCard?",
+          "a": "It is the standard format phones use for a contact. That is why the phone offers to save it, with no app to install."
+        }
+      ],
+      "next": {
+        "ask": "Need the card itself?",
+        "label": "How we design logos and brands",
+        "href": "services/branding-identity/"
+      },
+      "guide": {
+        "label": "QR codes: how big, how high, and where not to put them",
+        "href": "journal/qr-code-size-placement/"
+      }
+    },
+    {
       "slug": "google-title-preview",
       "name": "Google title preview",
       "emoji": "lighthouse",

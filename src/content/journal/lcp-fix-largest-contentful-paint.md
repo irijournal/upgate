@@ -59,3 +59,5 @@ If the HTML itself takes 1.5 seconds to arrive, no picture will be on time. Chec
 A portfolio site we built had a painted gate as its first view, drawn by a script. On a simulated slow phone it took 3.7 seconds. We put a photo of that same gate in the HTML and let the script take over afterwards. First view: 1.9 seconds, same look.
 
 Change one thing, measure, then change the next. The [audit](/audit/) shows where to begin.
+
+For the owner who doesn’t write code, the same topic in Hinglish: [website slow kyu hai](/journal/website-slow-kyu-hai/).

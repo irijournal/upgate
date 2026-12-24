@@ -57,3 +57,5 @@ Keep a note with the date, one number and one action. "4 Jan: tiffin page 900 im
 A big drop on the last two days is only data that hasn't arrived yet. And average position is an average: one new query at position 60 makes the whole number look worse while nothing bad has happened. Look at clicks first.
 
 Too busy for Mondays? This routine is part of [what we do for clients](/services/care-seo-growth/), and you get the one line.
+
+New to all this, and more comfortable in Hinglish? Start with [SEO kya hota hai](/journal/seo-kya-hota-hai/).
