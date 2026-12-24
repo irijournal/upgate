@@ -2,10 +2,15 @@
 import { formAction } from '../lib/form';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import Fits from '../components/Fits.astro';
 import { SERVICES } from '../data/services';
+import { FAQS } from '../data/faqs';
 import { SITE } from '../config/site';
 import { breadcrumbs } from '../lib/schema';
-import { art } from '../lib/url';
+import { art, absolute } from '../lib/url';
+
+const faqs = FAQS.filter((f) => /after I send|how long|actually work with|payments work/i.test(f.q));
 
 ---
 
@@ -13,7 +18,7 @@ import { art } from '../lib/url';
   title="Start a Project: Book a Free Website Demo Call | Upgate"
   description="Tell us what you need in one minute: a website, store, app or AI assistant. We reply within one working day with next steps and a free demo call."
   path="contact/"
-  schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Start a project', path: 'contact/' }], Astro.site)]}
+  schema={[{ '@type': 'ContactPage', name: 'Start a project', url: absolute('contact/', Astro.site), about: { '@id': `${absolute('', Astro.site)}#studio` } }, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Start a project', path: 'contact/' }], Astro.site)]}
 >
   <section class="ct">
     <div class="wrap ct__wrap">
@@ -58,7 +63,7 @@ import { art } from '../lib/url';
       <aside class="ct__aside" aria-label="What happens next">
         <figure class="ct__art art-frame">
           <img src={art('letter', 'm')} alt="A Lady Writing a Letter by Johannes Vermeer, c. 1665" width="561" height="640" loading="eager" />
-          <figcaption class="museum-label"><b>Girl with a Pearl Earring</b>Johannes Vermeer, c. 1665 · listening closely</figcaption>
+          <figcaption class="museum-label"><b>A Lady Writing a Letter</b>Johannes Vermeer, c. 1665 · one line is enough</figcaption>
         </figure>
         <ol class="next" role="list">
           <li><b>We read it</b> and look at your current site, if you have one.</li>
@@ -70,6 +75,9 @@ import { art } from '../lib/url';
       </aside>
     </div>
   </section>
+
+  <Faq items={faqs} title={'Before you <span class="serif">write</span>'} />
+  <Fits title="Not ready to write yet?" links={[{ name: 'What it costs, and why', href: 'pricing/' }, { name: 'How we work, week by week', href: 'how-we-work/' }, { name: 'Plan your project in two minutes', href: 'plan/' }, { name: 'Free website audit', href: 'audit/' }, { name: 'Concept brands with live demos', href: 'work/' }, { name: 'Who we are', href: 'about/' }]} />
 </Base>
 
 <script>

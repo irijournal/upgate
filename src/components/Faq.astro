@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { url } from '../lib/url';
 interface Props { items: { q: string; a: string }[]; title?: string; eyebrow?: string; id?: string }
 const { items, title = 'Questions, answered', eyebrow = 'FAQ', id = 'faq' } = Astro.props;
 ---
@@ -9,7 +10,7 @@ const { items, title = 'Questions, answered', eyebrow = 'FAQ', id = 'faq' } = As
     <div class="faq__intro">
       <span class="eyebrow">{eyebrow}</span>
       <h2 id={`${id}-title`} class="h2" data-split set:html={title} />
-      <p class="muted faq__more">Still curious? <a class="link-u" href="mailto:upgate.in@gmail.com">Ask us anything</a>.</p>
+      <p class="muted faq__more">Still curious? <a class="link-u" href="mailto:upgate.in@gmail.com">Ask us anything</a>{!Astro.url.pathname.endsWith('/faq/') && <>, or read <a class="link-u" href={url('faq/')}>all our answers</a></>}.</p>
     </div>
     <div class="faq__list">
       {

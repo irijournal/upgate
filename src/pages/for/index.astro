@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Sticker from '../../components/Sticker.astro';
 import CtaBig from '../../components/CtaBig.astro';
+import Fits from '../../components/Fits.astro';
 import { INDUSTRIES } from '../../data/industries';
 import { breadcrumbs } from '../../lib/schema';
 import { absolute, url } from '../../lib/url';
@@ -24,17 +25,38 @@ const list = { '@type': 'ItemList', itemListElement: INDUSTRIES.map((x, i) => ({
             <a href={url(`for/${x.slug}/`)}>
               <Sticker name={x.emoji} size={92} rotate={-6} />
               <h2>{x.name}</h2>
-              <p>{x.checks[0].q} {x.checks[1].q}</p>
+              <p>{x.checks[0].q.replace(/(?<![.?!])$/, '.')} {x.checks[1].q}</p>
             </a>
           </li>
         ))}
       </ul>
     </div>
   </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h2" data-split>What stays <span class="serif">the same</span></h2>
+      <p class="lead fx-lead">The questions change with the trade. A few things do not, and they are part of every website we build.</p>
+      <ul class="fx-same" role="list">
+        <li><h3>Made for the phone first</h3><p>Your customer is standing outside, on mobile data. The page opens fast, and the number can be tapped.</p></li>
+        <li><h3>Found on Google</h3><p>Titles, page structure, schema, a sitemap and Search Console are set up before launch, not sold later.</p></li>
+        <li><h3>Enquiries that arrive</h3><p>Forms are wired to your email and a lead sheet, and we test them before we hand over.</p></li>
+        <li><h3>Yours to keep</h3><p>Domain, hosting, logins and code are in your name. A training video shows your team how to edit.</p></li>
+      </ul>
+    </div>
+  </section>
+  <Fits title="Then look at" links={[{ name: 'Website design', href: 'services/website-design-development/' }, { name: 'Booking, billing & CRM software', href: 'services/web-apps-saas/' }, { name: 'Online stores', href: 'services/ecommerce-online-stores/' }, { name: 'Concept brands with live demos', href: 'work/' }, { name: 'How we work, week by week', href: 'how-we-work/' }, { name: 'What it costs, and why', href: 'pricing/' }]} />
   <CtaBig title={'Not on <span class="serif">the list?</span>'} sub="Tell us what you do. We have probably thought about it over chai." />
 </Base>
 
 <style>
+  .fx-lead { margin-top: 14px; max-width: 56ch; }
+  .fx-same { list-style: none; margin: clamp(22px, 3vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 44px); }
+  .fx-same li { padding-top: 16px; border-top: 1.5px solid var(--ink); }
+  .fx-same h3 { font-family: var(--f-sans); font-weight: 700; font-size: 20px; line-height: 1.25; }
+  .fx-same p { margin-top: 8px; color: var(--muted-2); }
+  @media (max-width: 1000px) { .fx-same { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .fx-same { grid-template-columns: 1fr; } }
   .fx { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); border-top: 1.5px solid var(--ink); }
   .fx a { height: 100%; display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; align-items: center; padding: 22px 18px 22px 0; border-bottom: 1px solid var(--line-2); }
   .fx a :global(.sticker) { grid-row: 1 / 3; transition: rotate 0.5s var(--ease-out), scale 0.5s var(--ease-out); }

@@ -6,7 +6,8 @@ import CtaBig from '../components/CtaBig.astro';
 import Fits from '../components/Fits.astro';
 import { SITE } from '../config/site';
 import { breadcrumbs } from '../lib/schema';
-import { art } from '../lib/url';
+import { art, absolute } from '../lib/url';
+import { artBy } from '../data/art';
 
 const beliefs = [
   { k: 'pearl', t: 'Point of view over templates', d: 'Every project gets its own art direction. If it could belong to anyone, it isn’t finished.' },
@@ -23,7 +24,7 @@ const notFor = ['You need the cheapest possible template by Friday.', 'You want 
   title="About Upgate Creative: Design & Technology Studio, India"
   description="The design and technology studio of Upgate, working remotely from India for clients everywhere. How we work, what we promise, and why we hang art here."
   path="about/"
-  schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Studio', path: 'about/' }], Astro.site)]}
+  schema={[{ '@type': 'AboutPage', name: 'About Upgate Creative', url: absolute('about/', Astro.site), about: { '@id': `${absolute('', Astro.site)}#studio` } }, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Studio', path: 'about/' }], Astro.site)]}
 >
   <PageHero eyebrow="Independent creative technology studio" title={`Upgate Creative: <span class="serif">digital things, differently.</span>`} lead="Upgate Creative sits where art, the internet and technology meet. We design and build software, websites, stores, brands and AI tools for businesses that would rather be remembered than blend in." crumbs={[{ name: 'Studio', path: 'about/' }]} stickers={['studio', 'scrapers', 'hare']} />
 
@@ -49,7 +50,7 @@ const notFor = ['You need the cheapest possible template by Friday.', 'You want 
       <ol class="ab-grid" role="list">
         {beliefs.map((b, i) => (
           <li class="ab-card" data-reveal>
-            <img src={art(b.k, 'm')} alt="" width="640" height="480" loading="lazy" />
+            <img src={art(b.k, 'm')} alt={`${artBy(b.k)?.title}, painting by ${artBy(b.k)?.artist}`} width="640" height="480" loading="lazy" />
             <span class="idx">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="h3">{b.t}</h3>
             <p>{b.d}</p>
@@ -85,7 +86,7 @@ const notFor = ['You need the cheapest possible template by Friday.', 'You want 
     </div>
   </section>
 
-  <Fits title="Keep looking around" links={[{ name: 'How we work, week by week', href: 'how-we-work/' }, { name: 'Concept brands with live demos', href: 'work/' }, { name: 'Working software you can try', href: 'projects/' }, { name: 'All services', href: 'services/' }]} />
+  <Fits title="Keep looking around" links={[{ name: 'How we work, week by week', href: 'how-we-work/' }, { name: 'Concept brands with live demos', href: 'work/' }, { name: 'Working software you can try', href: 'projects/' }, { name: 'All services', href: 'services/' }, { name: 'What it costs, and why', href: 'pricing/' }, { name: 'Start a project', href: 'contact/' }]} />
   <CtaBig />
 </Base>
 

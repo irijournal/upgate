@@ -35,6 +35,7 @@ const serviceLd = {
   areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
 };
 const REL: Record<string, string[]> = {
+  'website-design-development': ['clinic-appointment-booking-system', 'restaurant-qr-ordering-kitchen-display'],
   'web-apps-saas': ['saas-dashboard-subscription-billing', 'clinic-appointment-booking-system', 'real-estate-lead-crm', 'school-fees-attendance-portal'],
   'ecommerce-online-stores': ['ecommerce-inventory-order-management', 'restaurant-qr-ordering-kitchen-display'],
   'ai-assistants-automation': ['ai-support-assistant-knowledge-base', 'real-estate-lead-crm'],
@@ -180,7 +181,7 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
       <ul class="sd-others" role="list">
         {others.map((o) => <li><a href={url(`services/${o.slug}/`)} class="link-arrow">{o.name} <Icon name="arrow-up-right" size={16} /></a></li>)}
       </ul>
-      <p class="muted sd-note">Every project starts with a free demo call. Questions? <a class="link-u" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <p class="muted sd-note">Every project starts with a free demo call. See <a class="link-u" href={url('how-we-work/')}>how we work</a> and <a class="link-u" href={url('pricing/')}>what decides the price</a>. Questions? <a class="link-u" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
     </div>
   </section>
 

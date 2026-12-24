@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import Fits from '../../components/Fits.astro';
 import WorkCard from '../../components/work/WorkCard.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import { PROJECTS } from '../../data/work';
@@ -42,6 +43,7 @@ const list = {
     </div>
   </section>
 
+  <Fits title="Look further" links={[{ name: 'Working software you can try', href: 'projects/' }, { name: 'Website design', href: 'services/website-design-development/' }, { name: 'Online stores', href: 'services/ecommerce-online-stores/' }, { name: 'Brand identity', href: 'services/branding-identity/' }, { name: 'Websites by industry', href: 'for/' }, { name: 'How we work, week by week', href: 'how-we-work/' }, { name: 'What it costs, and why', href: 'pricing/' }]} />
   <CtaBig title='Your brand, <span class="serif">for real?</span>' sub="These were for fun. Yours would be for keeps — tell us what you’re building." />
 </Base>
 

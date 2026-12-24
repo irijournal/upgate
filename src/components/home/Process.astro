@@ -1,6 +1,6 @@
 ---
 import H from '../../data/home.json';
-import { emoji } from '../../lib/url';
+import { emoji, url } from '../../lib/url';
 
 const steps = H.process.steps;
 ---
@@ -10,6 +10,7 @@ const steps = H.process.steps;
     <div class="proc__head">
       <span class="eyebrow">{H.process.eyebrow}</span>
       <h2 id="proc-title" class="h2" data-split set:html={H.process.heading} />
+      <p class="proc__links"><a class="link-u" href={url('how-we-work/')}>Every step, with timelines and payments</a> <a class="link-u" href={url('pricing/')}>What decides the price</a></p>
     </div>
 
     <div class="proc__tabs" role="tablist" aria-label="Process steps">
@@ -53,6 +54,7 @@ const steps = H.process.steps;
 </section>
 
 <style>
+  .proc__links { display: flex; flex-wrap: wrap; gap: 10px 26px; font-weight: 600; }
   .proc__head { display: grid; gap: 18px; margin-bottom: clamp(36px, 4vw, 56px); }
   .proc__tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 26px; }
   .ptab {

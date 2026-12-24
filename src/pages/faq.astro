@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
 import CtaBig from '../components/CtaBig.astro';
+import Fits from '../components/Fits.astro';
 import { FAQS } from '../data/faqs';
 import { SERVICES } from '../data/services';
 import { breadcrumbs, faqSchema } from '../lib/schema';
@@ -14,5 +15,6 @@ const all = [...FAQS, ...serviceFaqs];
   <PageHero eyebrow="Frequently asked" title={`Website design FAQ: <span class="serif">what people ask us</span>`} lead="Demos, timelines, ownership and how we work. Can’t find yours? Email us." crumbs={[{ name: 'FAQ', path: 'faq/' }]} stickers={['fortune', 'openletter', 'letter']} />
   <Faq items={FAQS} title={`Working <span class="serif">with us</span>`} eyebrow="The studio" id="faq-studio" />
   <Faq items={serviceFaqs} title={`About the <span class="serif">services</span>`} eyebrow="Services" id="faq-services" />
+  <Fits title="The longer answers" links={[{ name: 'How we work, week by week', href: 'how-we-work/' }, { name: 'What it costs, and why', href: 'pricing/' }, { name: 'Concept brands with live demos', href: 'work/' }, { name: 'Working software you can try', href: 'projects/' }, { name: 'Free website audit', href: 'audit/' }]} />
   <CtaBig />
 </Base>
