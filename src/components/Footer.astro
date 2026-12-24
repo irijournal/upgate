@@ -3,7 +3,8 @@ import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { SITE } from '../config/site';
 import { SERVICES } from '../data/services';
-import { INDUSTRIES } from '../data/industries';
+import { MAIN_INDUSTRIES } from '../data/industries';
+import { FOCUS } from '../data/focus';
 import { TOOLS } from '../data/tools';
 import { url } from '../lib/url';
 
@@ -55,8 +56,12 @@ const socials = Object.entries(SITE.socials).filter(([, v]) => v);
     </div>
 
     <div class="ftr__more">
+      <p class="ftr__h">We also build</p>
+      <ul role="list">{FOCUS.map((x) => <li><a href={url(`services/${x.slug}/`)}>{x.name}</a></li>)}</ul>
+    </div>
+    <div class="ftr__more">
       <p class="ftr__h">Websites for</p>
-      <ul role="list">{INDUSTRIES.map((x) => <li><a href={url(`for/${x.slug}/`)}>{x.name}</a></li>)}</ul>
+      <ul role="list">{MAIN_INDUSTRIES.map((x) => <li><a href={url(`for/${x.slug}/`)}>{x.name}</a></li>)}<li><a href={url('for/')}>All kinds of business</a></li></ul>
     </div>
     <div class="ftr__more">
       <p class="ftr__h">Free tools</p>

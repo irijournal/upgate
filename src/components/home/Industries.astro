@@ -2,7 +2,7 @@
 /** A shelf of stickers on the home page, one for each kind of business we have a page for. */
 import H from '../../data/home.json';
 import Sticker from '../Sticker.astro';
-import { INDUSTRIES } from '../../data/industries';
+import { INDUSTRIES, MAIN_INDUSTRIES } from '../../data/industries';
 import { url } from '../../lib/url';
 ---
 
@@ -10,14 +10,16 @@ import { url } from '../../lib/url';
   <div class="wrap">
     <h2 id="ind-title" class="h2 ind__h" data-split set:html={H.industries.heading} />
     <ul class="ind__shelf" role="list">
-      {INDUSTRIES.map((x, i) => (
+      {MAIN_INDUSTRIES.map((x, i) => (
         <li><a href={url(`for/${x.slug}/`)}><Sticker name={x.emoji} size={104} rotate={i % 2 ? 7 : -7} /><span>{x.name}</span></a></li>
       ))}
     </ul>
+    <p class="ind__all"><a class="link-u" href={url('for/')}>See all {INDUSTRIES.length} kinds of business</a></p>
   </div>
 </section>
 
 <style>
+  .ind__all { margin-top: 26px; font-weight: 600; }
   .ind__h { margin-bottom: clamp(26px, 3.4vw, 50px); }
   .ind__shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(26px, 3vw, 44px) 18px; }
   .ind__shelf a { display: grid; justify-items: center; gap: 12px; text-align: center; font-weight: 600; font-size: 17px; line-height: 1.2; }

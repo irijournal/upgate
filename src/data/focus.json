@@ -1,0 +1,212 @@
+{
+  "items": [
+    {
+      "slug": "website-redesign",
+      "name": "Website redesign",
+      "art": ["scrapers", "steam", "street"],
+      "title": "Website Redesign Services for Small Business in India",
+      "description": "A faster, clearer website, without losing the pages Google already sends people to. Old addresses redirected and a live link every week. Free audit first.",
+      "h1": "Website redesign that keeps <span class='serif'>what already works</span>",
+      "lead": "Your old site has pages that bring people in, and pages that send them away. We find out which is which before we draw anything, so the new one starts with what the old one earned.",
+      "button": { "label": "Check my site free", "href": "audit/" },
+      "signs": ["It is hard to read or tap on a phone.", "You call someone every time a price changes.", "The business has moved on and the site still sells the old one.", "People visit, and nobody writes.", "It needs to do something it can’t: bookings, payments, logins."],
+      "skip": "You are only bored of it. Your customers don’t see it every day. New photos and a better first line may be enough, and we will say so.",
+      "table": {
+        "title": "What happens to <span class='serif'>your old pages</span>",
+        "head": ["The old page", "What we do", "Why"],
+        "rows": [
+          ["Brings visitors from Google", "Keep it, at the same address where possible", "Google already trusts it"],
+          ["Good words, old look", "Keep the words, change the design", "The text is what people came for"],
+          ["Two pages about one thing", "Merge them and redirect the weaker one", "One strong page beats two thin ones"],
+          ["A form nobody fills in", "Shorten it and test it on a phone", "Every extra field loses people"],
+          ["Nobody opens it", "Remove it and send its address to the closest page", "No visitor lands on an error"]
+        ]
+      },
+      "build": [
+        { "title": "A list of every old address", "text": "Taken from your sitemap and Search Console, with the visits each page gets today." },
+        { "title": "The old-to-new table", "text": "Each old address gets a permanent redirect to its closest new page. Not all of them to the home page." },
+        { "title": "Words first, then design", "text": "We agree the first line, the pages and the button before we choose a colour." },
+        { "title": "Fast on an ordinary phone", "text": "Light pages, right-sized pictures, and a speed test before and after." },
+        { "title": "An editor your team can use", "text": "Text, photos, prices and posts, with a short training video." },
+        { "title": "A calm launch day", "text": "Forms tested, analytics counting, the new sitemap sent to Google, and 30 days of free fixes." }
+      ],
+      "demos": ["work/hisaab", "work/hara"],
+      "time": "Most redesigns take three to six weeks, like a new website. Moving a lot of old pages adds time, and you will see that in the proposal before you say yes.",
+      "others": ["Domain and hosting, in your own name", "Paid plugins or fonts, if you choose any", "A photographer, if you need new pictures"],
+      "faqs": [
+        { "q": "Will we lose our Google ranking?", "a": "A small dip for a few weeks is common while Google visits the new pages. The big losses come from old addresses that lead nowhere and useful text that was deleted. We plan for both. Nobody can honestly promise a position." },
+        { "q": "Can you redesign a site someone else built?", "a": "Yes. We need access to the domain, the hosting and the site itself. If you are not sure who holds them, we help you find out first." },
+        { "q": "Do we have to go offline?", "a": "No. The new site is built on its own link. The old one stays up until the morning we switch." },
+        { "q": "Can we do it in parts?", "a": "Yes. Often the home page and the three busiest pages go first, and the rest follows." }
+      ],
+      "links": [["Website design", "services/website-design-development/"], ["Landing pages", "services/landing-page-design/"], ["Care & growth plans", "services/care-seo-growth/"], ["Websites by industry", "for/"], ["How we work", "how-we-work/"]],
+      "read": ["website-redesign-checklist", "301-vs-302-redirect", "who-owns-your-website", "why-website-gets-no-enquiries"]
+    },
+    {
+      "slug": "landing-page-design",
+      "name": "Landing pages",
+      "art": ["sunflowers", "wave", "pearl"],
+      "title": "Landing Page Design for Google & Meta Ads",
+      "description": "One page, one promise, one button. Landing pages written and built for your ads, quick on mobile data, with every enquiry counted. Free demo call first.",
+      "h1": "Landing page design for ads <span class='serif'>you already pay for</span>",
+      "lead": "You pay for the click either way. A landing page repeats the promise of the ad, answers the three doubts people have, and asks for one thing.",
+      "button": { "label": "Talk about my page", "href": "contact/" },
+      "signs": ["Your ads lead to the home page.", "People click and leave within seconds.", "You sell several things and each ad promises a different one.", "You can’t tell which ad brought which enquiry.", "You want to test one offer before you build a whole site."],
+      "skip": "Nobody has asked for the offer yet. Then talk to ten customers first. A page cannot fix an offer that people don’t want.",
+      "table": {
+        "title": "Home page or <span class='serif'>landing page?</span>",
+        "head": ["", "Home page", "Landing page"],
+        "rows": [
+          ["Made for", "Everybody", "People who clicked one ad"],
+          ["First line", "What the business does", "The same promise as the ad"],
+          ["Menu", "All of it", "Small, or none"],
+          ["Buttons", "Several", "One, repeated"],
+          ["You measure", "Many things", "Enquiries for each hundred visits"]
+        ]
+      },
+      "build": [
+        { "title": "The words", "text": "Headline, facts, doubts and button. We write them with whoever answers your phone, because they know the questions." },
+        { "title": "One layout, many ads", "text": "Change the headline and the photo for the next campaign. The page underneath stays." },
+        { "title": "A short form or WhatsApp", "text": "Two or three fields, or a chat with the first message already typed." },
+        { "title": "Counting that you can read", "text": "Calls, chats and forms are recorded with the ad they came from." },
+        { "title": "Light enough for mobile data", "text": "No sliders and no heavy video at the top. People see the promise before they lose patience." },
+        { "title": "A thank-you page", "text": "It says what happens next and when. It is also how the ad platform learns what worked." }
+      ],
+      "demos": ["work/monsoon-run-club", "work/saathi"],
+      "time": "One page is a smaller job than a website. How long it takes depends mostly on photos and on who approves the words. You get a date in the proposal.",
+      "others": ["The ad budget, paid straight to Google or Meta", "Whoever runs the ads. We don’t manage campaigns", "The domain, in your own name"],
+      "faqs": [
+        { "q": "Do you run the ads too?", "a": "No. We build the page and the counting, and work with the person who runs your ads. If you do it yourself, we show you which links to use." },
+        { "q": "Can the page live on our existing website?", "a": "Usually yes, under your own address. If your current system makes that hard, we can put it on a subdomain." },
+        { "q": "How many landing pages do we need?", "a": "Start with one, for the offer that earns you most. Make a second when a second ad promises something different." },
+        { "q": "Can you promise a conversion rate?", "a": "No. It depends on the offer, the price and who sees the ad. We agree on a number to watch and change one thing at a time." }
+      ],
+      "links": [["Website design", "services/website-design-development/"], ["Website redesign", "services/website-redesign/"], ["AI assistants & automation", "services/ai-assistants-automation/"], ["Free website audit", "audit/"], ["How we work", "how-we-work/"]],
+      "read": ["landing-page-structure", "contact-form-fields", "utm-links", "track-whatsapp-clicks-ga4"]
+    },
+    {
+      "slug": "custom-crm-software",
+      "name": "Custom CRM software",
+      "art": ["yellowhouse", "librarian", "letter"],
+      "title": "Custom CRM Software Development for Small Business",
+      "description": "Every lead in one list, with a name next to it and a next step. A CRM built around how your team sells, with WhatsApp follow-ups. Try the live demo board.",
+      "h1": "Custom CRM software for teams who <span class='serif'>sell on WhatsApp</span>",
+      "lead": "Leads come from calls, forms, ads and friends. They end up in five phones. A CRM puts them in one list, gives each one an owner, and tells that person what to do today.",
+      "button": { "label": "Try the demo board", "href": "projects/real-estate-lead-crm/" },
+      "signs": ["Two people called the same customer, or nobody did.", "When a salesperson leaves, the leads leave too.", "You ask “what happened with that one?” every evening.", "You can’t say which ad brought the last five customers.", "The sheet has a column called “status” with thirty different words in it."],
+      "skip": "You are one or two people with a few leads a week. A shared sheet or a ready-made CRM will do. Come back when it starts to hurt.",
+      "table": {
+        "title": "Ready-made or <span class='serif'>your own?</span>",
+        "head": ["", "A ready-made CRM", "Your own CRM"],
+        "rows": [
+          ["Starts", "The same day", "After a few weeks of building"],
+          ["You pay", "Every month, usually for each user", "Once to build, then hosting and care"],
+          ["Your steps", "You adapt to its steps", "It follows yours"],
+          ["Unusual rules", "Often a workaround", "Built in"],
+          ["Good when", "You sell the way most teams do", "The way you sell is what makes you different"]
+        ]
+      },
+      "build": [
+        { "title": "Leads come in by themselves", "text": "From website forms, Meta lead ads and enquiry emails. The same phone number is never saved twice." },
+        { "title": "Every lead has an owner", "text": "Shared out in turn, by area or by language. If nobody calls in time, it moves to the next person." },
+        { "title": "A next step, always", "text": "No lead can sit in a stage without a date and an action." },
+        { "title": "WhatsApp follow-ups", "text": "Confirmations and reminders from approved templates, to people who agreed to get them." },
+        { "title": "Who may see what", "text": "Sales sees its own leads, managers see the team, the owner sees everything." },
+        { "title": "Answers on one screen", "text": "Where leads come from, how fast you call and what turns into money." }
+      ],
+      "demos": ["projects/real-estate-lead-crm", "projects/ai-support-assistant-knowledge-base"],
+      "time": "Our sample CRM for real estate is planned at six to eight weeks. Larger systems take up to sixteen. We start with one team and one pipeline, and add the rest later.",
+      "others": ["Hosting, in your own account", "WhatsApp message charges from Meta or your provider", "SMS, if you use it"],
+      "faqs": [
+        { "q": "Should we use Zoho or HubSpot instead?", "a": "Often, yes. If your steps are like everyone’s, a ready-made tool is quicker. We build one when your team keeps working around the tool instead of in it." },
+        { "q": "Can you move our Excel leads into it?", "a": "Yes. We remove duplicates by phone number and agree with you which old leads are worth keeping. Cleaning years of old data beyond the agreed import is quoted separately." },
+        { "q": "Will the team really use it?", "a": "Only if it saves them typing. So we build the phone screen first, sit with two of your salespeople, and leave out every field nobody needs." },
+        { "q": "Who owns the data and the code?", "a": "You do. The code and accounts are handed over, and there is an export button from the first day." }
+      ],
+      "links": [["Web apps & SaaS", "services/web-apps-saas/"], ["Booking systems", "services/online-booking-system/"], ["Billing & stock software", "services/billing-inventory-software/"], ["Websites for real estate", "for/real-estate/"], ["How we work", "how-we-work/"]],
+      "read": ["crm-kya-hota-hai", "reply-to-enquiries-fast", "excel-to-software", "roles-and-permissions"]
+    },
+    {
+      "slug": "online-booking-system",
+      "name": "Online booking systems",
+      "art": ["doctor", "dance", "orrery"],
+      "title": "Online Booking System Development for Business",
+      "description": "Customers pick a free slot, you get fewer calls and no double bookings. Built for clinics, salons, classes and studios, with reminders. Try the live demo.",
+      "h1": "Online booking systems that never <span class='serif'>book twice</span>",
+      "lead": "A diary, a phone and a WhatsApp group can all say different things about Tuesday at five. One calendar can’t.",
+      "button": { "label": "Try the booking demo", "href": "projects/clinic-appointment-booking-system/" },
+      "signs": ["The phone rings for appointments while you are with a customer.", "Two people turned up for the same time.", "People forget, and the chair stays empty.", "You offer several services with different lengths.", "Staff take leave and the bookings don’t know about it."],
+      "skip": "You have one calendar, one service and a handful of bookings a week. A free scheduling tool is enough for that.",
+      "table": {
+        "title": "Which kind <span class='serif'>do you need?</span>",
+        "head": ["You book", "The hard part", "What it has to know"],
+        "rows": [
+          ["People: doctor, stylist, trainer", "Leave, breaks, different lengths", "Each person’s own hours"],
+          ["Seats: class, batch, workshop", "Full batches and a waiting list", "How many places are left"],
+          ["Places: room, court, studio", "Cleaning time between two bookings", "What is in use, and until when"],
+          ["Visits: repair, survey, delivery", "Travel time and area", "Who is near, and when they are free"]
+        ]
+      },
+      "build": [
+        { "title": "Only free slots are shown", "text": "Hours, breaks, leave and rooms are checked before anyone sees a time." },
+        { "title": "The slot waits while they pay", "text": "It is held for a few minutes, then released. Two people can’t take the same one." },
+        { "title": "Reminders people answer", "text": "A message the day before, with buttons to confirm, move or cancel." },
+        { "title": "A screen for the front desk", "text": "Phone bookings and walk-ins go into the same calendar, not into a paper diary." },
+        { "title": "Payment, if you want it", "text": "Full amount, a deposit or pay at the counter, with your own cancellation rules." },
+        { "title": "Numbers that help", "text": "Busiest hours, empty hours, no-shows, and who is booked out next week." }
+      ],
+      "demos": ["projects/clinic-appointment-booking-system", "projects/restaurant-qr-ordering-kitchen-display"],
+      "time": "Our sample clinic system is planned at six to eight weeks. A simple calendar for one person takes less. Payment gateways and WhatsApp need approval from the provider, so we apply in the first week.",
+      "others": ["Hosting, in your own account", "Payment gateway fees", "WhatsApp or SMS charges for reminders"],
+      "faqs": [
+        { "q": "Can it work with our existing website?", "a": "Usually yes. The booking page can sit under your own address and take your colours, and a button on the old site leads to it." },
+        { "q": "Can it show up in Google Calendar?", "a": "Yes. Bookings can be copied to each person’s Google Calendar, so they see the day where they already look." },
+        { "q": "What if a customer does not have WhatsApp?", "a": "They get an SMS or an email. The front desk also sees who has not confirmed and can call." },
+        { "q": "Can customers move their own booking?", "a": "Yes, up to the hour you decide. The old slot opens again at once for someone else." }
+      ],
+      "links": [["Websites for clinics", "for/clinics/"], ["Websites for gyms, salons & studios", "for/gyms-salons/"], ["Web apps & SaaS", "services/web-apps-saas/"], ["AI assistants & automation", "services/ai-assistants-automation/"], ["How we work", "how-we-work/"]],
+      "read": ["prevent-double-booking", "appointment-reminders-no-shows", "whatsapp-template-approval", "payment-gateway-kaise-kaam-karta-hai"]
+    },
+    {
+      "slug": "billing-inventory-software",
+      "name": "Billing & stock software",
+      "art": ["cotton", "balance", "ledger"],
+      "title": "Custom Billing & Inventory Software for Small Business",
+      "description": "One stock count for the shop, the website and the godown, with GST invoices from the same screen. Built around your work. Try the live demo first.",
+      "h1": "Billing and inventory software that <span class='serif'>agrees with the shelf</span>",
+      "lead": "The sheet says nine. The shelf says six. Somebody sold two online and one was damaged. Good stock software knows about all three, and who wrote it down.",
+      "button": { "label": "Try the stock demo", "href": "projects/ecommerce-inventory-order-management/" },
+      "signs": ["You sell in a shop and online, and the counts disagree.", "You sold something you didn’t have.", "Invoices are typed again from a WhatsApp message.", "Only one person knows how the sheet works.", "Counting the whole stock takes a Sunday."],
+      "skip": "You sell from one counter and your billing app does the job. Keep it. And keep your accounting software too: we don’t rebuild accounts, we feed them.",
+      "table": {
+        "title": "Excel, a billing app or <span class='serif'>your own?</span>",
+        "head": ["", "Fits when", "Starts to hurt when"],
+        "rows": [
+          ["Excel", "One person, a short list", "Two people edit it on the same day"],
+          ["A billing app", "One shop, usual invoices", "You need steps it doesn’t have"],
+          ["Your own system", "Several channels, places or special rules", "Nobody has written down how you work"],
+          ["Accounting software", "Books, tax returns, your accountant", "You use it to run the godown"]
+        ]
+      },
+      "build": [
+        { "title": "Stock as a diary, not a number", "text": "Every piece in or out is a line with a reason and a name. You can always see how nine became six." },
+        { "title": "One count for all channels", "text": "Shop, website and marketplace take from the same stock." },
+        { "title": "GST invoices", "text": "HSN codes, tax split and running numbers for each financial year. Your accountant checks the format with us first." },
+        { "title": "Barcode and phone", "text": "Scan to sell, to receive and to count. A shelf at a time, not a whole Sunday." },
+        { "title": "Low-stock alerts", "text": "A purchase list is ready before the shelf is empty." },
+        { "title": "Export for your accountant", "text": "Sales, purchases and returns in the format they ask for." }
+      ],
+      "demos": ["projects/ecommerce-inventory-order-management", "work/hisaab"],
+      "time": "Our sample store and stock system is planned at eight to ten weeks. A first version for one process, such as stock only, is shorter. We run it next to your sheet for two weeks before you switch.",
+      "others": ["Hosting, in your own account", "Barcode printer and scanner", "Fees of the marketplace, courier or payment gateway"],
+      "faqs": [
+        { "q": "Does it replace Tally?", "a": "No, and it shouldn’t. Tally or your accountant’s software keeps the books. Ours runs the counter and the godown, and hands over clean numbers." },
+        { "q": "Will it work when the internet is slow?", "a": "We keep the billing screen light. If your counter often loses the connection, tell us on the first call, because working offline changes how it has to be built." },
+        { "q": "Can we start with the stock we have in Excel?", "a": "Yes. We import it, then you count one shelf at a time and correct it in the system. After that the software is right and the sheet is history." },
+        { "q": "Who can change a price or a count?", "a": "Only the people you choose. Every change keeps the name, the time and the old value." }
+      ],
+      "links": [["Web apps & SaaS", "services/web-apps-saas/"], ["Online stores", "services/ecommerce-online-stores/"], ["Custom CRM", "services/custom-crm-software/"], ["Websites for manufacturers", "for/manufacturers/"], ["How we work", "how-we-work/"]],
+      "read": ["excel-to-software", "stock-sync-overselling", "gst-invoice-online-store", "website-or-web-app"]
+    }
+  ]
+}

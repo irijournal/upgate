@@ -197,6 +197,7 @@ content:
               - { name: url, label: Link to the source, type: string }
           - { name: links, label: 'Samples to show (work/…, projects/… or services/…)', type: string, list: true }
           - { name: service, label: Related service, type: string }
+          - { name: more, label: 'Leave out of the footer and the home page', type: boolean }
           - name: faqs
             label: Questions
             type: object

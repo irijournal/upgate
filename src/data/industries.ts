@@ -16,13 +16,36 @@ export interface Industry {
   checks: { q: string; a: string }[];
   features: { title: string; text: string }[];
   pages: string[];
-  rule: { title: string; text: string; source: string; url: string };
+  rule: { title: string; text: string; source?: string; url?: string };
   /** Paths of demos to show: work/…, projects/… or services/… */
   links: string[];
   service: string;
   faqs: { q: string; a: string }[];
+  /** Has a page, but isn't listed in the footer, on the home page or on service pages. */
+  more?: boolean;
 }
 export const INDUSTRIES: Industry[] = data.items;
+export const MAIN_INDUSTRIES = INDUSTRIES.filter((x) => !x.more);
+
+/** How /for/ sorts them. A page that is in no group is listed under the last one. */
+const SORTED: [string, string[]][] = [
+  ['Health', ['clinics', 'dentists', 'physiotherapists', 'diagnostic-labs', 'veterinary-clinics']],
+  ['Food, stays & travel', ['restaurants', 'bakeries', 'hotels', 'travel-agents']],
+  ['Teaching', ['schools', 'coaching', 'preschools', 'music-academies', 'driving-schools']],
+  ['Homes & property', ['real-estate', 'interior-designers', 'architects', 'furniture-stores', 'home-services', 'packers-movers']],
+  ['Style, fitness & events', ['fashion', 'jewellers', 'gyms-salons', 'photographers', 'wedding-planners']],
+  ['Firms, factories & causes', ['ca-law-firms', 'recruitment-agencies', 'manufacturers', 'car-workshops', 'ngos']],
+];
+const placed = new Set(SORTED.flatMap(([, slugs]) => slugs));
+export const INDUSTRY_GROUPS = SORTED.map(([name, slugs], i) => ({
+  name,
+  items: [...slugs.map((s) => INDUSTRIES.find((x) => x.slug === s)).filter((x) => !!x), ...(i === SORTED.length - 1 ? INDUSTRIES.filter((x) => !placed.has(x.slug)) : [])],
+}));
+/** The other pages of the same group first, then the main ones, up to eight. */
+export const industriesNear = (slug: string) => {
+  const group = INDUSTRY_GROUPS.find((g) => g.items.some((x) => x.slug === slug))?.items ?? [];
+  return [...new Set([...group, ...MAIN_INDUSTRIES])].filter((x) => x.slug !== slug).slice(0, 8);
+};
 
 /** Where the visitor of a concept brand or a live system goes next: the page for that business, or the service behind it. */
 const FITS: Record<string, string> = {

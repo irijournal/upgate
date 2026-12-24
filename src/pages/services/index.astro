@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Fits from '../../components/Fits.astro';
+import { FOCUS } from '../../data/focus';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
@@ -59,6 +60,7 @@ const itemList = {
     <p class="wrap sv-note muted">No price lists — every project is different. We start with a free demo call, then send a written proposal.</p>
   </section>
 
+  <Fits title="Looking for one particular thing?" links={FOCUS.map((x) => ({ name: x.name, href: `services/${x.slug}/` }))} />
   <Faq items={faqs} title='Time, process <span class="serif">&amp; trust</span>' />
   <Fits title="Before you decide" links={[{ name: 'Concept brands with live demos', href: 'work/' }, { name: 'Working software you can try', href: 'projects/' }, { name: 'Websites by industry', href: 'for/' }, { name: 'How we work, week by week', href: 'how-we-work/' }]} />
   <CtaBig />

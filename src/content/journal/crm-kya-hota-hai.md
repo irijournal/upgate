@@ -61,3 +61,5 @@ Dono mein ek baat poochhiye: "Main apna poora data kal Excel mein nikaal sakta h
 Hamare [real estate CRM demo](/projects/real-estate-lead-crm/) mein do button dabaiye: "One buyer enquires in three places" aur "Nobody calls for five minutes". Dekhiye system kya karta hai. Kuch install nahi karna.
 
 Aur yaad rahe: CRM se zyada asar pehle jawab ka hota hai. [Enquiry ka jawab jaldi kaise dein](/journal/reply-to-enquiries-fast/), ye pehle theek kar lijiye.
+
+Apne tareeke ka CRM chahiye? Dekhiye [hum custom CRM kaise banate hain](/services/custom-crm-software/).

@@ -70,3 +70,5 @@ If the ad says "evening batch in Kothrud", the headline says it too. Marketers c
 Then change one thing at a time. If you replace headline, photo and offer in the same week, you'll never know who the hero was.
 
 Coaching institutes also have to watch what they claim in ads. The [rules are here](/journal/coaching-admission-page/).
+
+No time to write it yourself? See [our landing pages](/services/landing-page-design/).

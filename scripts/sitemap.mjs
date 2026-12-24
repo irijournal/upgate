@@ -5,11 +5,13 @@
  * sitemap-index.xml points at it, for anyone who saved the old address.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const xml = (/** @type {string} */ s) => s.replace(/&(?!amp;|lt;|gt;|quot;|#)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const FOCUS = JSON.parse(readFileSync('src/data/focus.json', 'utf8')).items.map((/** @type {{ slug: string }} */ x) => x.slug);
 
 /** The files that hold a page's words. Shared layout files are left out on purpose: a new footer is not new content. */
 function sources(/** @type {string} */ path) {
@@ -18,6 +20,7 @@ function sources(/** @type {string} */ path) {
   if (!section) return ['src/pages/index.astro', 'src/data/home.json', 'src/data/faqs.json', 'src/components/home'];
   if (slug && ['journal', 'projects'].includes(section)) return [`src/content/${section}/${slug}.md`];
   if (!slug && ['journal', 'projects'].includes(section)) return [`src/content/${section}`, `src/pages/${section}/index.astro`];
+  if (section === 'services' && slug && FOCUS.includes(slug)) return ['src/data/focus.json'];
   if (section in byData) return [`src/data/${byData[/** @type {keyof typeof byData} */ (section)]}.json`];
   if (section === 'tools') return [slug ? `src/pages/tools/${slug}.astro` : 'src/pages/tools/index.astro', 'src/data/tools.json'];
   if (section === 'faq') return ['src/data/faqs.json', 'src/pages/faq.astro'];

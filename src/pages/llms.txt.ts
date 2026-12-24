@@ -4,6 +4,7 @@ import { SITE } from '../config/site';
 import { SERVICES } from '../data/services';
 import { PROJECTS } from '../data/work';
 import { INDUSTRIES } from '../data/industries';
+import { FOCUS } from '../data/focus';
 import { TOOLS } from '../data/tools';
 import { absolute } from '../lib/url';
 
@@ -19,6 +20,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Services',
     ...SERVICES.map((s) => `- [${s.name}](${u(`services/${s.slug}/`)}): ${s.short} Typical timeline: ${s.timeline}.`),
+    ...FOCUS.map((x) => `- [${x.name}](${u(`services/${x.slug}/`)}): ${x.description}`),
     '',
     '## Technical projects (working sample systems: a real SQL database and job queue run in the page; not client work)',
     ...systems.map((p) => `- [${p.data.title}](${u(`projects/${p.id}/`)}): ${p.data.summary} Typical timeline: ${p.data.timeline}.`),

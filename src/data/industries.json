@@ -6,13 +6,9 @@
       "keys": [
         "clinic",
         "clinics",
-        "dentist",
-        "dentists",
-        "dental",
         "doctor",
         "doctors",
         "hospital",
-        "physiotherapy",
         "skin clinic",
         "ayurveda"
       ],
@@ -116,7 +112,6 @@
         "restaurants",
         "cafe",
         "cafes",
-        "bakery",
         "cloud kitchen",
         "dhaba",
         "tiffin",
@@ -222,9 +217,6 @@
         "schools",
         "cbse",
         "icse",
-        "playschool",
-        "preschool",
-        "kindergarten",
         "college"
       ],
       "ask": "Running a school?",
@@ -541,9 +533,7 @@
         "clothing",
         "saree",
         "sarees",
-        "kurta",
-        "jewellery",
-        "jewelry"
+        "kurta"
       ],
       "ask": "Running a clothing or footwear brand?",
       "emoji": "millinery",
@@ -1059,6 +1049,1958 @@
           "a": "We interview your engineer for an hour, draft it, and they correct it. It ends up accurate and readable."
         }
       ]
+    },
+    {
+      "slug": "dentists",
+      "name": "Dentists",
+      "keys": [
+        "dentist",
+        "dentists",
+        "dental",
+        "dental clinic",
+        "orthodontist"
+      ],
+      "ask": "Running a dental clinic?",
+      "emoji": "pearl",
+      "seo": {
+        "title": "Dentist Website Design with Online Appointments",
+        "description": "Dental clinic websites with a page for each treatment, plain answers about pain and visits, and free slots online. Try the live sample. Free demo call."
+      },
+      "h1": "Dentist websites for people who are <span class=\"serif\">a little afraid</span>",
+      "lead": "Most people put off the dentist for months. The website that calms them down gets the visit.",
+      "example": "A website for my dental clinic with treatment pages",
+      "checks": [
+        {
+          "q": "Will it hurt?",
+          "a": "Say what you do about pain, in one honest paragraph per treatment."
+        },
+        {
+          "q": "How many visits?",
+          "a": "A root canal in two or three visits is a plan. “Depends” is a reason to wait."
+        },
+        {
+          "q": "Do you treat children?",
+          "a": "A short note on first visits for kids, and which day is quieter."
+        },
+        {
+          "q": "Is there an emergency slot?",
+          "a": "What to do with a broken tooth at 9 pm, and when somebody picks up."
+        }
+      ],
+      "features": [
+        {
+          "title": "A page for each treatment",
+          "text": "Root canal, braces, aligners, implants, cleaning. Steps, number of visits, and care afterwards."
+        },
+        {
+          "title": "Slots by length",
+          "text": "A cleaning and an implant need different times. The calendar knows both."
+        },
+        {
+          "title": "Aftercare that people keep",
+          "text": "What to eat, what to avoid, when to call. Sent as a link after the visit."
+        },
+        {
+          "title": "Six-month recall",
+          "text": "A polite reminder for the next check-up, to patients who agreed to it."
+        },
+        {
+          "title": "Meet the dentist first",
+          "text": "Name, registration number, training, and a photo without a mask."
+        },
+        {
+          "title": "Room and sterilisation",
+          "text": "Real photos of the chair and how instruments are cleaned. People look for this."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Treatments, one page each",
+        "First visit",
+        "Children",
+        "The dentists",
+        "Book a visit",
+        "Contact and map"
+      ],
+      "rule": {
+        "title": "Before and after photos",
+        "text": "They are tempting, and they are somebody’s face. Use them only with written consent, and read the current code of your dental council first, since it has its own rules about advertising. A clear drawing of the steps often explains more."
+      },
+      "links": [
+        "projects/clinic-appointment-booking-system",
+        "work/saathi"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "We share a building with a general clinic. One website or two?",
+          "a": "Two, if the names and phone numbers are different. If patients ask at one desk for both, one website with separate treatment pages is easier to look after."
+        },
+        {
+          "q": "Can patients send an X-ray through the site?",
+          "a": "They can, but health files need care. We would use a protected upload with a clear consent line, not an ordinary contact form."
+        },
+        {
+          "q": "Can we show aligners and implants without looking like an ad?",
+          "a": "Yes. Explain who it suits, who it doesn’t, and how long it takes. That reads as advice."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "physiotherapists",
+      "name": "Physiotherapists",
+      "keys": [
+        "physiotherapist",
+        "physiotherapy",
+        "physio",
+        "rehab"
+      ],
+      "ask": "Running a physio practice?",
+      "emoji": "slippers",
+      "seo": {
+        "title": "Physiotherapist Website Design: Home Visits & Bookings",
+        "description": "Websites for physiotherapists: pages for back, knee and shoulder pain, home-visit areas, session packages and online booking. Try a live sample first."
+      },
+      "h1": "Physiotherapy websites that get people <span class=\"serif\">moving again</span>",
+      "lead": "People search for the pain, not for the profession. “Knee hurts on stairs” is where your website should start.",
+      "example": "A website for my physiotherapy practice with home visits",
+      "checks": [
+        {
+          "q": "Do you treat what I have?",
+          "a": "Pages named after the problem: back, neck, knee, shoulder, after surgery."
+        },
+        {
+          "q": "Will you come home?",
+          "a": "The areas you cover and the hours you travel."
+        },
+        {
+          "q": "How many sessions?",
+          "a": "A usual range, and how you decide when to stop."
+        },
+        {
+          "q": "Do I need a doctor’s letter?",
+          "a": "Say it plainly, and list which reports to bring."
+        }
+      ],
+      "features": [
+        {
+          "title": "Pages by pain, not by machine",
+          "text": "Few people search for “IFT”. Many search for “lower back pain while sitting”."
+        },
+        {
+          "title": "Home visits by area",
+          "text": "The visitor types a pin code and sees whether you come, and on which days."
+        },
+        {
+          "title": "Session packages",
+          "text": "Ten sessions, seven used, three left. Both of you can see it."
+        },
+        {
+          "title": "Exercises to take home",
+          "text": "Short clips or drawings, sent as a private link after the session."
+        },
+        {
+          "title": "Notes between visits",
+          "text": "What was done and what hurt, ready before the patient walks in."
+        },
+        {
+          "title": "Referral page for doctors",
+          "text": "How to refer, what you report back, and whom to call."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Problems we treat",
+        "Home visits",
+        "Sessions and packages",
+        "About the therapist",
+        "Book",
+        "Contact"
+      ],
+      "rule": {
+        "title": "Exercise videos for everybody?",
+        "text": "General stretches are fine to publish. Exercises for one patient are not. Keep those behind a private link, and put a line on public videos that says when to stop and see someone."
+      },
+      "links": [
+        "projects/clinic-appointment-booking-system",
+        "work/monsoon-run-club"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "I work alone. Is a website too much?",
+          "a": "Three or four pages are enough: problems you treat, where you work, who you are, and how to book. It can grow when you hire."
+        },
+        {
+          "q": "Can it plan my travel between home visits?",
+          "a": "The calendar can keep a gap between two visits and group them by area. Full route planning is a bigger job, and most people don’t need it at first."
+        },
+        {
+          "q": "Can sports clubs and offices book me too?",
+          "a": "Yes, with their own short page. They ask different things: group size, place, invoice."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "diagnostic-labs",
+      "name": "Diagnostic labs",
+      "keys": [
+        "diagnostic",
+        "pathology",
+        "lab",
+        "labs",
+        "blood test",
+        "path lab"
+      ],
+      "ask": "Running a diagnostic lab?",
+      "emoji": "haeckel",
+      "seo": {
+        "title": "Diagnostic Lab Website Design: Tests, Pickup & Reports",
+        "description": "Websites for pathology and diagnostic labs: searchable tests, fasting rules, home sample pickup and safe report downloads. Free demo call first."
+      },
+      "h1": "Diagnostic lab websites that answer <span class=\"serif\">before the needle</span>",
+      "lead": "Every morning the phone rings with the same three questions: price, fasting, and “is my report ready?”",
+      "example": "A website for my pathology lab with home sample collection",
+      "checks": [
+        {
+          "q": "Do you do this test?",
+          "a": "A search box that knows short names: TSH, HbA1c, CBC, vitamin D."
+        },
+        {
+          "q": "Do I have to fast?",
+          "a": "Hours without food, and whether water and medicines are allowed."
+        },
+        {
+          "q": "Can you collect from home?",
+          "a": "Areas, time slots, and who comes."
+        },
+        {
+          "q": "When and where is my report?",
+          "a": "A time for each test, and a safe way to open it."
+        }
+      ],
+      "features": [
+        {
+          "title": "A test list people can search",
+          "text": "Common names, sample type, fasting, time and price, on one page for each test."
+        },
+        {
+          "title": "Home collection slots",
+          "text": "By area and hour, with a list for the person who drives."
+        },
+        {
+          "title": "Reports with a code",
+          "text": "A link plus a one-time code, so a forwarded message doesn’t open somebody’s report."
+        },
+        {
+          "title": "Packages that make sense",
+          "text": "What is in it, who should take it, and what is left out."
+        },
+        {
+          "title": "A corner for doctors",
+          "text": "Referred patients, reports in one place, and a direct number."
+        },
+        {
+          "title": "Status by message",
+          "text": "Sample received, in process, ready. Three messages replace twenty calls."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Tests A to Z",
+        "Health packages",
+        "Home collection",
+        "Get your report",
+        "For doctors",
+        "Contact"
+      ],
+      "rule": {
+        "title": "Reports are not ordinary files",
+        "text": "Never put a report on a public link, even a long one. Links get forwarded. Ask for a code or a login, remove old files after a set time, and note who opened what."
+      },
+      "links": [
+        "projects/clinic-appointment-booking-system",
+        "projects/ai-support-assistant-knowledge-base"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "We already have lab software. Can the site read from it?",
+          "a": "Often, if your software has an API or can export files. We check that first, because it decides how much can happen by itself."
+        },
+        {
+          "q": "Should prices be on the site?",
+          "a": "For tests, yes. People compare, and a missing price means a phone call or another lab."
+        },
+        {
+          "q": "Can one website cover several collection centres?",
+          "a": "Yes. Each centre gets its own page with hours, map and phone, and the test list is shared."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "veterinary-clinics",
+      "name": "Vets & pet clinics",
+      "keys": [
+        "vet",
+        "vets",
+        "veterinary",
+        "pet clinic",
+        "pet",
+        "animal hospital"
+      ],
+      "ask": "Looking after animals?",
+      "emoji": "hare",
+      "seo": {
+        "title": "Veterinary Clinic Website Design & Pet Bookings",
+        "description": "Websites for vets and pet clinics: emergency info at the top, vaccination reminders, species you treat and online booking. Try a live sample, free demo."
+      },
+      "h1": "Vet websites for worried people <span class=\"serif\">at midnight</span>",
+      "lead": "The dog ate something. Nobody reads your history now. They need a phone number, a map, and whether you are open.",
+      "example": "A website for my pet clinic with vaccination reminders",
+      "checks": [
+        {
+          "q": "Are you open right now?",
+          "a": "Today’s hours and the emergency number, before anything else."
+        },
+        {
+          "q": "Do you treat my animal?",
+          "a": "Dogs and cats, yes. Birds, rabbits, cows? List them."
+        },
+        {
+          "q": "Which vaccines, and when?",
+          "a": "A simple calendar for puppies and kittens."
+        },
+        {
+          "q": "Can I wait outside?",
+          "a": "Where to park, and how to keep a nervous cat away from dogs."
+        }
+      ],
+      "features": [
+        {
+          "title": "Emergency strip",
+          "text": "Open or closed, phone, map. On top of every page, on every phone."
+        },
+        {
+          "title": "A card for each pet",
+          "text": "Name, age, weight, vaccines. The owner sees it, and so do you."
+        },
+        {
+          "title": "Vaccine reminders",
+          "text": "Sent a week before, with a button for a slot."
+        },
+        {
+          "title": "First-aid pages",
+          "text": "Chocolate, heatstroke, snake bite. What to do on the way to you."
+        },
+        {
+          "title": "Grooming and boarding",
+          "text": "A separate calendar, so a haircut never blocks a surgery slot."
+        },
+        {
+          "title": "A kind goodbye",
+          "text": "A quiet page about end-of-life care. Hard to write, and much needed."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Emergency",
+        "Animals we treat",
+        "Vaccination calendar",
+        "Services",
+        "Book",
+        "Contact"
+      ],
+      "rule": {
+        "title": "Advice in an emergency",
+        "text": "First-aid pages should say what to do in the next ten minutes and then send people to you. No medicine doses online. A dose for a labrador can kill a cat."
+      },
+      "links": [
+        "projects/clinic-appointment-booking-system",
+        "work/saathi"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Can the website show when the vet is out on farm visits?",
+          "a": "Yes. You switch it on your phone, and the page says when you are back and whom to call meanwhile."
+        },
+        {
+          "q": "Do pet owners really book online?",
+          "a": "For check-ups, vaccines and grooming it suits them well. Emergencies will always call, so the phone number stays bigger than the button."
+        },
+        {
+          "q": "Can we sell food and medicines too?",
+          "a": "Food and accessories, yes, as a small store. For medicines, check first which licence and prescription rules apply to you."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "interior-designers",
+      "name": "Interior designers",
+      "keys": [
+        "interior",
+        "interiors",
+        "interior designer",
+        "interior design",
+        "modular kitchen"
+      ],
+      "ask": "Designing homes?",
+      "emoji": "mondrian",
+      "seo": {
+        "title": "Interior Designer Website Design That Shows Your Work",
+        "description": "Portfolio websites for interior designers: projects by room and size, a clear process, and enquiries that arrive with a floor plan. See live samples first."
+      },
+      "h1": "Interior designer websites where the <span class=\"serif\">work does the talking</span>",
+      "lead": "Clients save forty pictures before they call one person. Your site has to show them it was you who made the room, and how.",
+      "example": "A portfolio website for my interior design studio",
+      "checks": [
+        {
+          "q": "Have you done a home like mine?",
+          "a": "Filter by 2BHK, villa, office, and by room."
+        },
+        {
+          "q": "Is this a photo or a render?",
+          "a": "Label both. People feel cheated when they find out later."
+        },
+        {
+          "q": "How does it go?",
+          "a": "Visit, layout, materials, site work, handover. With weeks."
+        },
+        {
+          "q": "What do you need from me?",
+          "a": "A floor plan, a rough budget and three pictures you like."
+        }
+      ],
+      "features": [
+        {
+          "title": "Projects told as stories",
+          "text": "The plan, the problem, the choice, the finished room. Five photos beat fifty."
+        },
+        {
+          "title": "Rooms as a second way in",
+          "text": "Kitchen, wardrobe, pooja room, balcony. That is how people search."
+        },
+        {
+          "title": "Enquiry with a floor plan",
+          "text": "They upload a photo of the plan, and you call back knowing the flat."
+        },
+        {
+          "title": "Large photos, light pages",
+          "text": "Pictures load as people scroll, in the size their screen needs."
+        },
+        {
+          "title": "Materials you like",
+          "text": "A page on finishes and why you choose them. It attracts the right clients."
+        },
+        {
+          "title": "Site updates for clients",
+          "text": "A private page with weekly photos, so nobody has to ask on WhatsApp."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Projects",
+        "Rooms",
+        "How we work",
+        "About the studio",
+        "Materials",
+        "Start a project"
+      ],
+      "rule": {
+        "title": "Whose photos are these?",
+        "text": "The home belongs to the client and the picture to the photographer. Get both permissions in writing before a project goes online, and leave out names and addresses."
+      },
+      "links": [
+        "work/hara",
+        "work/mitti-and-co"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "I only have Instagram photos. Is that enough?",
+          "a": "To begin with, yes, if you have the originals. We pick eight strong ones and plan a proper shoot for your next handover."
+        },
+        {
+          "q": "Should I put a price per square foot?",
+          "a": "Only if you really work that way. Otherwise show two or three finished homes with size and what was included, so people can judge for themselves."
+        },
+        {
+          "q": "Can the site keep away people who only want free ideas?",
+          "a": "A little. Ask for the city, the size and the possession date in the form. Those who are serious fill it in."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "architects",
+      "name": "Architects",
+      "keys": [
+        "architect",
+        "architects",
+        "architecture"
+      ],
+      "ask": "Running an architecture practice?",
+      "emoji": "babel",
+      "seo": {
+        "title": "Architect Website Design: Portfolio & Practice",
+        "description": "Quiet, quick portfolio websites for architects: drawings next to photos, project facts, and a page clients can understand. See live samples, free demo."
+      },
+      "h1": "Architect websites with <span class=\"serif\">room to breathe</span>",
+      "lead": "Your drawings are careful. Your website should be too: few words, large images, and no loading circle.",
+      "example": "A portfolio website for my architecture practice",
+      "checks": [
+        {
+          "q": "What have they built, not only drawn?",
+          "a": "Mark each project: built, under construction, or proposal."
+        },
+        {
+          "q": "Do they do homes, or only offices?",
+          "a": "Sort by type and size, in words a client uses."
+        },
+        {
+          "q": "How do they work with contractors?",
+          "a": "Who supervises, how often you visit, what the client signs."
+        },
+        {
+          "q": "Can I call before I buy the plot?",
+          "a": "If you advise on plots, say so. It is the best moment to meet a client."
+        }
+      ],
+      "features": [
+        {
+          "title": "Drawings that open sharp",
+          "text": "Plans and sections as crisp files people can zoom into on a phone."
+        },
+        {
+          "title": "Facts beside each project",
+          "text": "Place, area, year, stage, team, photographer."
+        },
+        {
+          "title": "Two readers, two paths",
+          "text": "Clients want homes. Juries and students want detail. Each finds a way in."
+        },
+        {
+          "title": "A client’s guide",
+          "text": "Stages, approvals and drawings, explained for someone who does this once in a lifetime."
+        },
+        {
+          "title": "Press and awards",
+          "text": "A plain list with links. No logo wall."
+        },
+        {
+          "title": "Easy to add a project",
+          "text": "Photos, drawings and facts in one form. No designer needed."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Projects",
+        "Practice",
+        "How a project runs",
+        "Writing",
+        "People",
+        "Contact"
+      ],
+      "rule": {
+        "title": "A code of conduct applies",
+        "text": "Architects in India work under rules of professional conduct. Read what the current text says about advertising before you publish. We keep the site factual: work, people, process, contact."
+      },
+      "links": [
+        "work/hisaab",
+        "work/hara"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Our images are huge. Will the site be slow?",
+          "a": "No. Each picture is saved in several sizes, and a phone gets the small one. The large one opens when someone zooms."
+        },
+        {
+          "q": "Can we keep some projects private?",
+          "a": "Yes. A project can be hidden, or shared by a link with a password."
+        },
+        {
+          "q": "Do we need English and a local language?",
+          "a": "For private homes, the local language helps a lot. We can start with the client’s guide and leave the portfolio in English."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "home-services",
+      "name": "Home repair & services",
+      "keys": [
+        "plumber",
+        "electrician",
+        "ac repair",
+        "carpenter",
+        "pest control",
+        "cleaning service",
+        "home services"
+      ],
+      "ask": "Fixing things in people’s homes?",
+      "emoji": "scrapers",
+      "seo": {
+        "title": "Website Design for Plumbers, Electricians & Repair",
+        "description": "Websites for repair and home services: area check, call button, clear visit charge and job tracking. Quick on any phone. Free demo call before you decide."
+      },
+      "h1": "Home service websites for a tap that is <span class=\"serif\">leaking now</span>",
+      "lead": "Water is running across the kitchen. The person who shows a phone number, an area and a time wins.",
+      "example": "A website for my AC repair business",
+      "checks": [
+        {
+          "q": "Do you come to my area?",
+          "a": "A list of areas, or a pin code box. No guessing."
+        },
+        {
+          "q": "When can you be here?",
+          "a": "Today, tomorrow, or a two-hour slot."
+        },
+        {
+          "q": "What does the visit cost?",
+          "a": "The visit charge, and whether it is part of the bill if you do the job."
+        },
+        {
+          "q": "Who is coming into my home?",
+          "a": "The technician’s name and photo, sent before they ring the bell."
+        }
+      ],
+      "features": [
+        {
+          "title": "A call button that stays",
+          "text": "At the bottom of the phone screen, on every page."
+        },
+        {
+          "title": "Send a photo",
+          "text": "A picture of the leak tells your team which part to carry."
+        },
+        {
+          "title": "A page for each job",
+          "text": "Geyser, inverter, blocked drain. Signs, what you do, how long."
+        },
+        {
+          "title": "Jobs on a phone",
+          "text": "Each technician sees the day’s list, the map and the customer’s number."
+        },
+        {
+          "title": "Bill on the spot",
+          "text": "Parts, labour, paid by UPI, sent on WhatsApp."
+        },
+        {
+          "title": "Yearly service reminders",
+          "text": "AC before summer, geyser before winter. To customers who said yes."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Services, one page each",
+        "Areas",
+        "Charges",
+        "Book a visit",
+        "Reviews",
+        "Contact"
+      ],
+      "rule": {
+        "title": "One page for each area?",
+        "text": "Only where you have something to say: a team there, jobs done, local timings. Twenty copies of one page with a different area name look like spam to Google, and to people."
+      },
+      "links": [
+        "projects/clinic-appointment-booking-system",
+        "projects/real-estate-lead-crm"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "We get work from apps. Why a website?",
+          "a": "Keep the apps. The website is for the second visit, when the customer wants you directly and types your name into Google."
+        },
+        {
+          "q": "Can customers see where the technician is?",
+          "a": "A message with name, photo and expected time is enough for most teams. A live map is possible, but it costs more than it helps at first."
+        },
+        {
+          "q": "Our technicians don’t like software. Now what?",
+          "a": "Then the job screen has three buttons: on the way, done, problem. We test it with one of them before we build the rest."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "packers-movers",
+      "name": "Packers & movers",
+      "keys": [
+        "packers",
+        "movers",
+        "packers and movers",
+        "relocation",
+        "shifting",
+        "transport"
+      ],
+      "ask": "Moving homes and offices?",
+      "emoji": "breezing",
+      "seo": {
+        "title": "Packers & Movers Website Design with Quote Forms",
+        "description": "Websites for packers and movers: a room-by-room list, fixed written quotes, insurance explained and tracking on moving day. Free demo call first."
+      },
+      "h1": "Packers and movers websites people <span class=\"serif\">trust with everything</span>",
+      "lead": "They are handing you the whole house. They have also read the bad stories. Clear papers win this business.",
+      "example": "A website for my packers and movers company",
+      "checks": [
+        {
+          "q": "Will the price change on moving day?",
+          "a": "What the quote covers, and the three things that can change it."
+        },
+        {
+          "q": "What if something breaks?",
+          "a": "How a claim works, in steps, with a number to call."
+        },
+        {
+          "q": "Are you a real company?",
+          "a": "Address, GST number, photos of your own trucks and crew."
+        },
+        {
+          "q": "When will my things arrive?",
+          "a": "A date range for the route, and who updates me."
+        }
+      ],
+      "features": [
+        {
+          "title": "A list, room by room",
+          "text": "Tap: double bed, fridge, 12 boxes. You get a volume, not “2BHK full”."
+        },
+        {
+          "title": "Survey on a video call",
+          "text": "A slot for a ten-minute walk through the house. Fewer surprises for both."
+        },
+        {
+          "title": "A quote that can be read",
+          "text": "Packing, loading, transport, unpacking, tax. Each on its own line."
+        },
+        {
+          "title": "Moving day updates",
+          "text": "Loaded, on the road, arriving. Sent to the family automatically."
+        },
+        {
+          "title": "Photos before packing",
+          "text": "Scratches noted together, so nobody argues later."
+        },
+        {
+          "title": "Office moves",
+          "text": "Their own page. They ask about weekends, IT and lift permissions."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Home shifting",
+        "Office shifting",
+        "What it covers",
+        "Get a quote",
+        "Claims",
+        "Contact"
+      ],
+      "rule": {
+        "title": "Say who you are, clearly",
+        "text": "Fake movers use names close to real ones. Put your registered name, address and one phone number on every page, and tell people you never ask for money from another number."
+      },
+      "links": [
+        "projects/real-estate-lead-crm",
+        "projects/ecommerce-inventory-order-management"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Can the site give an instant price?",
+          "a": "A range, yes, if you give us your real rates by volume and distance. The fixed price should still follow a survey, otherwise you argue at the door."
+        },
+        {
+          "q": "We buy leads from portals. Does this replace them?",
+          "a": "Not on the first day. Enquiries from your own site belong to you alone, though, while a portal may sell the same lead to several movers."
+        },
+        {
+          "q": "Can customers sign online?",
+          "a": "Yes. They read the list and the quote on the phone and confirm with a code. Both sides keep a copy."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "photographers",
+      "name": "Photographers",
+      "keys": [
+        "photographer",
+        "photographers",
+        "photography",
+        "videographer",
+        "wedding photographer"
+      ],
+      "ask": "Taking pictures for a living?",
+      "emoji": "studio",
+      "seo": {
+        "title": "Photographer Website Design: Portfolio & Bookings",
+        "description": "Fast portfolio websites for photographers: full galleries, dates you are free, and private albums for clients. See live samples, free demo."
+      },
+      "h1": "Photographer websites that load <span class=\"serif\">before they scroll away</span>",
+      "lead": "You took the picture carefully. Then the website shrinks it, crops the head and makes people wait.",
+      "example": "A portfolio website for my wedding photography",
+      "checks": [
+        {
+          "q": "Are you free on our date?",
+          "a": "A date box at the top. It is the first question at every wedding."
+        },
+        {
+          "q": "Can we see one full wedding?",
+          "a": "A whole day, not only the twenty best frames."
+        },
+        {
+          "q": "When do we get the photos?",
+          "a": "Weeks for the preview, weeks for the album."
+        },
+        {
+          "q": "Who will come?",
+          "a": "You, or a team? People book a person."
+        }
+      ],
+      "features": [
+        {
+          "title": "Galleries with rhythm",
+          "text": "Large, small, pause. Not a grid of a hundred squares."
+        },
+        {
+          "title": "Sharp and still light",
+          "text": "Modern formats, the right size for each screen, your colours kept."
+        },
+        {
+          "title": "Is the date free?",
+          "text": "They pick a date and see yes, no, or ask. Your calendar stays private."
+        },
+        {
+          "title": "Private client albums",
+          "text": "A link and a password. They mark favourites, you get the list."
+        },
+        {
+          "title": "Packages in plain words",
+          "text": "Hours, people, photos, album. What is extra stands next to it."
+        },
+        {
+          "title": "Stories Google can read",
+          "text": "Place, season, light, a few sentences. Pictures alone can’t be searched."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Portfolio by kind",
+        "Full stories",
+        "Packages",
+        "Is my date free?",
+        "About",
+        "Client albums"
+      ],
+      "rule": {
+        "title": "The couple decides",
+        "text": "Ask in writing which pictures you may show, also years later. Give people an easy way to have one removed. For children, ask the parents, and leave names out."
+      },
+      "links": [
+        "work/kora-threads",
+        "work/hara"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Will people steal my photos from the site?",
+          "a": "Some will try. We show screen-size copies, not originals, and can add a small mark. A copied small file is annoying, but it can’t be printed large."
+        },
+        {
+          "q": "Can clients pay the booking amount online?",
+          "a": "Yes, by UPI or card. The date is marked as taken only when the payment arrives."
+        },
+        {
+          "q": "I shoot weddings and products. One site?",
+          "a": "One site with two clear doors. A bride and a brand manager should never see each other’s page first."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "wedding-planners",
+      "name": "Wedding & event planners",
+      "keys": [
+        "wedding planner",
+        "event planner",
+        "event management",
+        "events",
+        "decorator"
+      ],
+      "ask": "Planning other people’s big day?",
+      "emoji": "almond",
+      "seo": {
+        "title": "Wedding Planner Website Design for Real Enquiries",
+        "description": "Websites for wedding and event planners: real events by size and style, a clear list of what you handle, and enquiries with date and guests. Free demo."
+      },
+      "h1": "Wedding planner websites for families with <span class=\"serif\">forty opinions</span>",
+      "lead": "The daughter found you on Instagram. The father wants to know who is responsible when the generator stops.",
+      "example": "A website for my wedding planning company",
+      "checks": [
+        {
+          "q": "Have you handled this many guests?",
+          "a": "Show events by size: 80, 300, 1,000."
+        },
+        {
+          "q": "What exactly do you take over?",
+          "a": "Venue, food, décor, travel, guests, or only the day itself."
+        },
+        {
+          "q": "How do you charge?",
+          "a": "A fixed fee or a share. Say which, even without the number."
+        },
+        {
+          "q": "Who is there on the day?",
+          "a": "Names and roles, not “our team”."
+        }
+      ],
+      "features": [
+        {
+          "title": "Events as case stories",
+          "text": "City, season, guests, idea, and one thing that went wrong and was solved."
+        },
+        {
+          "title": "An enquiry that helps you",
+          "text": "Date, city, guests and functions. Four answers, and you know if it fits."
+        },
+        {
+          "title": "One page for the family",
+          "text": "Schedule, map, dress, contacts. Guests open it instead of calling the bride."
+        },
+        {
+          "title": "RSVP with rooms and trains",
+          "text": "Who comes, when they land, where they sleep."
+        },
+        {
+          "title": "Vendor list with dates",
+          "text": "Who has been paid, who confirmed, who is late."
+        },
+        {
+          "title": "Corporate events apart",
+          "text": "A different page and tone. They need invoices and safety plans."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Weddings",
+        "Corporate events",
+        "What we handle",
+        "Real events",
+        "About",
+        "Check your date"
+      ],
+      "rule": {
+        "title": "Guest lists are private",
+        "text": "Phone numbers and room lists of three hundred people don’t belong in an open sheet. Use a login, share only what a vendor needs, and delete the list after the event."
+      },
+      "links": [
+        "work/kora-threads",
+        "projects/real-estate-lead-crm"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Our best work is only on Instagram. Can you use it?",
+          "a": "Yes, if you own the photos or have the photographer’s consent. We turn a few posts into full stories, because a family can’t judge you from a reel."
+        },
+        {
+          "q": "Can guests reply in Hindi or another language?",
+          "a": "Yes. The RSVP page can offer several languages, and you see all answers in one list."
+        },
+        {
+          "q": "We only take ten weddings a year. Do we need SEO?",
+          "a": "Not much of it. You need a site that convinces the people who already heard your name."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "bakeries",
+      "name": "Bakeries & home bakers",
+      "keys": [
+        "bakery",
+        "baker",
+        "bakers",
+        "cake",
+        "cakes",
+        "home baker",
+        "caterer",
+        "catering"
+      ],
+      "ask": "Baking to order?",
+      "emoji": "teatable",
+      "seo": {
+        "title": "Bakery Website Design: Cake Orders Without the Chaos",
+        "description": "Websites for bakeries and home bakers: cake orders with date, size and message, pickup slots, eggless filters and UPI. Try a live sample, free demo call."
+      },
+      "h1": "Bakery websites that take the order <span class=\"serif\">and the spelling</span>",
+      "lead": "“Happy Birthday Aarav” with two a’s, one kilo, eggless, Saturday five o’clock. All of it was in a voice note.",
+      "example": "A website for my home bakery with cake orders",
+      "checks": [
+        {
+          "q": "Is it eggless?",
+          "a": "A filter, not a footnote."
+        },
+        {
+          "q": "How big is one kilo?",
+          "a": "“Feeds 8 to 10”, with a hand next to the cake in the photo."
+        },
+        {
+          "q": "Can I get it tomorrow?",
+          "a": "The site knows how much time each cake needs."
+        },
+        {
+          "q": "Can you copy this picture?",
+          "a": "They upload it, and you say what is possible."
+        }
+      ],
+      "features": [
+        {
+          "title": "Orders with every detail",
+          "text": "Flavour, size, message on the cake, date, pickup or delivery. In that order."
+        },
+        {
+          "title": "A limit for each day",
+          "text": "Twelve cakes on Saturday. The thirteenth customer sees Sunday."
+        },
+        {
+          "title": "Allergens in view",
+          "text": "Nuts, gluten, egg, milk. On each product, in words."
+        },
+        {
+          "title": "Pay part or all",
+          "text": "UPI with the order, so nobody forgets to collect."
+        },
+        {
+          "title": "A list for the kitchen",
+          "text": "What to bake today, sorted by pickup time, with the message in large letters."
+        },
+        {
+          "title": "Festival boxes",
+          "text": "A page you switch on for Diwali and off again after."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Cakes",
+        "Today’s bakes",
+        "Order",
+        "Custom cakes",
+        "Delivery and pickup",
+        "Contact"
+      ],
+      "rule": {
+        "title": "Food licence and labels",
+        "text": "If you sell food, you need the right food registration, also from a home kitchen. Show the number on the site and on the box. Check the current rules for your size and state."
+      },
+      "links": [
+        "work/kesar-and-kettle",
+        "projects/restaurant-qr-ordering-kitchen-display"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "I take orders on WhatsApp. Why change?",
+          "a": "Keep WhatsApp for talking. Let the site collect the details, then the order lands in your chat complete, with the name spelled by the customer."
+        },
+        {
+          "q": "Can customers design their own cake?",
+          "a": "A few choices work well: size, flavour, colour, message. A full 3D designer looks great and confuses most people."
+        },
+        {
+          "q": "Can I block days when I’m away?",
+          "a": "Yes. Tap the date on your phone, and nobody can order for it."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "travel-agents",
+      "name": "Travel agents & tour operators",
+      "keys": [
+        "travel",
+        "travel agent",
+        "travel agency",
+        "tours",
+        "tour operator",
+        "tourism"
+      ],
+      "ask": "Selling journeys?",
+      "emoji": "wave",
+      "seo": {
+        "title": "Travel Agency Website Design: Tours & Enquiries",
+        "description": "Websites for travel agents and tour operators: day-by-day plans, what is included, seat counts and quick quotes on WhatsApp. See a live sample, free demo."
+      },
+      "h1": "Travel agency websites that answer <span class=\"serif\">“what’s included?”</span>",
+      "lead": "They have seen the same photo of Pangong on ten sites. What they can’t find is whether lunch is included.",
+      "example": "A website for my tour company with day-wise plans",
+      "checks": [
+        {
+          "q": "What is in the price?",
+          "a": "Two lists side by side: included, and not included."
+        },
+        {
+          "q": "What do we do on day 3?",
+          "a": "Drive times, stops and free hours, written honestly."
+        },
+        {
+          "q": "Is it right for my parents?",
+          "a": "Walking, stairs, height above sea level."
+        },
+        {
+          "q": "What if we cancel?",
+          "a": "A small table with dates, before they pay."
+        }
+      ],
+      "features": [
+        {
+          "title": "Plans, day by day",
+          "text": "Each day opens with distance, hotel type and meals. Prints on one page."
+        },
+        {
+          "title": "Dates and seats",
+          "text": "Fixed departures show how many places are left."
+        },
+        {
+          "title": "A quote in five taps",
+          "text": "Where, when, how many, which hotel level, from which city."
+        },
+        {
+          "title": "Your own map",
+          "text": "The route on one light picture, not a heavy map that eats data."
+        },
+        {
+          "title": "Documents in one place",
+          "text": "Tickets, vouchers and numbers on a page that also opens without signal."
+        },
+        {
+          "title": "Seasons, truthfully",
+          "text": "What July in Ladakh or Kerala is really like. This brings readers all year."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Tours",
+        "Dates and seats",
+        "Custom trips",
+        "Before you travel",
+        "About",
+        "Contact"
+      ],
+      "rule": {
+        "title": "Photos of places you go",
+        "text": "Use your own pictures, or pay for a licence. Hotels must be the ones people will sleep in, or marked “similar to”. Most angry reviews begin with a photo."
+      },
+      "links": [
+        "work/monsoon-run-club",
+        "projects/real-estate-lead-crm"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Can people book and pay for the whole trip online?",
+          "a": "For fixed departures, yes. For custom trips a quote comes first, and then a payment link for the advance."
+        },
+        {
+          "q": "We have eighty packages. Do all need a page?",
+          "a": "Start with the ten that sell. Pages for the others follow with real text, since eighty thin pages help nobody."
+        },
+        {
+          "q": "Can you connect flight and hotel prices?",
+          "a": "It is possible through a supplier’s API, and it is a bigger project. Most small agencies earn more from a clear enquiry form."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "preschools",
+      "name": "Preschools & daycare",
+      "keys": [
+        "preschool",
+        "play school",
+        "playschool",
+        "daycare",
+        "creche",
+        "kindergarten",
+        "nursery"
+      ],
+      "ask": "Looking after little ones?",
+      "emoji": "reading",
+      "seo": {
+        "title": "Preschool & Daycare Website Design for Parents",
+        "description": "Websites for play schools and daycares: a normal day hour by hour, safety, ages, fees on request and visit slots. Free demo call before you decide."
+      },
+      "h1": "Preschool websites for parents leaving <span class=\"serif\">for the first time</span>",
+      "lead": "They aren’t choosing a curriculum. They are choosing who holds the hand when they leave.",
+      "example": "A website for my play school with visit booking",
+      "checks": [
+        {
+          "q": "Who will be with my child?",
+          "a": "Faces, names, years here, and how many children for each adult."
+        },
+        {
+          "q": "What does a day look like?",
+          "a": "Hour by hour: arrival, play, food, sleep, pickup."
+        },
+        {
+          "q": "Is it safe?",
+          "a": "Gate, cameras, who may pick up, what happens with a fever."
+        },
+        {
+          "q": "When can we visit?",
+          "a": "Slots in the mornings, when the rooms are alive."
+        }
+      ],
+      "features": [
+        {
+          "title": "A day in pictures",
+          "text": "Rooms, toys, food, hands at work. Faces only with consent."
+        },
+        {
+          "title": "Visit booking",
+          "text": "Two families at a time, so you can really talk."
+        },
+        {
+          "title": "Age groups, clearly",
+          "text": "From which month, which hours, how many places."
+        },
+        {
+          "title": "Pickup list",
+          "text": "Who may collect the child, with photo. Changed only by the parents."
+        },
+        {
+          "title": "A daily note home",
+          "text": "Ate, slept, played. Three taps by the teacher, one message to the parents."
+        },
+        {
+          "title": "Holiday list",
+          "text": "One page everybody saves, in place of a forwarded picture."
+        }
+      ],
+      "pages": [
+        "Home",
+        "A day here",
+        "Age groups",
+        "Safety",
+        "Our teachers",
+        "Visit us",
+        "Contact"
+      ],
+      "rule": {
+        "title": "Children’s photos",
+        "text": "Don’t publish a child’s face without written consent from the parents, and never with a name or a timetable. A photo from behind, painting, tells the same story."
+      },
+      "links": [
+        "projects/school-fees-attendance-portal",
+        "work/vidya-loop"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Should fees be on the website?",
+          "a": "At least say what they cover: meals, material, extra hours. If you prefer to give the number in person, write when and how parents get it."
+        },
+        {
+          "q": "Can parents watch a camera online?",
+          "a": "It is possible, and we would think hard about it first. Other people’s children are in the picture too. A daily note with a photo is often the better answer."
+        },
+        {
+          "q": "We have three branches. One website?",
+          "a": "Yes, with one page for each branch: its own rooms, teachers, map and visit slots."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "driving-schools",
+      "name": "Driving schools",
+      "keys": [
+        "driving school",
+        "driving classes",
+        "motor training"
+      ],
+      "ask": "Teaching people to drive?",
+      "emoji": "steam",
+      "seo": {
+        "title": "Driving School Website Design: Slots & Packages",
+        "description": "Websites for driving schools: course packages, instructor and car details, pickup areas and lesson slots people book themselves. Free demo call first."
+      },
+      "h1": "Driving school websites for learners with <span class=\"serif\">shaky knees</span>",
+      "lead": "They have wanted to learn for three years. A calm page and a free slot on Sunday is all that was missing.",
+      "example": "A website for my driving school with lesson booking",
+      "checks": [
+        {
+          "q": "How many lessons do I need?",
+          "a": "An honest range for a beginner, and for someone who only lacks practice."
+        },
+        {
+          "q": "Can a woman teach me?",
+          "a": "If you have a woman instructor, say it on the first screen."
+        },
+        {
+          "q": "Will you pick me up?",
+          "a": "Areas and extra time."
+        },
+        {
+          "q": "Do you help with the licence?",
+          "a": "Which steps you do, and which the learner must do in person."
+        }
+      ],
+      "features": [
+        {
+          "title": "Lessons people book themselves",
+          "text": "They see free hours for each instructor and car, and choose."
+        },
+        {
+          "title": "Pick your gearbox",
+          "text": "Manual or automatic, small car or large. Shown with photos."
+        },
+        {
+          "title": "A progress card",
+          "text": "Reverse, slope, parking, highway. Both see what comes next."
+        },
+        {
+          "title": "Practice for licence holders",
+          "text": "Its own page. This group is large and rarely addressed."
+        },
+        {
+          "title": "Reminders",
+          "text": "The evening before, with the meeting point."
+        },
+        {
+          "title": "A theory corner",
+          "text": "Signs and rules to practise on the phone while waiting for the bus."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Courses",
+        "Instructors and cars",
+        "Pickup areas",
+        "Licence steps",
+        "Book a lesson",
+        "Contact"
+      ],
+      "rule": {
+        "title": "The licence is not yours to promise",
+        "text": "You teach, the transport office decides. Avoid “licence guaranteed”. Explain the steps instead and link to the official site for forms and fees, because those change."
+      },
+      "links": [
+        "projects/clinic-appointment-booking-system",
+        "work/vidya-loop"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Can it stop two learners booking one car?",
+          "a": "Yes. A lesson needs an instructor and a car, and both must be free before the hour is shown."
+        },
+        {
+          "q": "What about learners who don’t turn up?",
+          "a": "You set the rule: how late they may cancel and what it costs them. They agree to it when they book."
+        },
+        {
+          "q": "Do we need an app?",
+          "a": "No. A page saved to the phone’s home screen does the same job, and nobody has to install anything."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "music-academies",
+      "name": "Music & art academies",
+      "keys": [
+        "music class",
+        "music school",
+        "music academy",
+        "art class",
+        "singing",
+        "guitar classes",
+        "art academy"
+      ],
+      "ask": "Teaching music or art?",
+      "emoji": "kandinsky",
+      "seo": {
+        "title": "Music & Art Academy Website Design with Trial Classes",
+        "description": "Websites for music and art teachers: trial class booking, batches by age and level, student concerts and monthly fees by UPI. Try a live sample, free demo."
+      },
+      "h1": "Music academy websites that lead to <span class=\"serif\">the first lesson</span>",
+      "lead": "Nobody signs up for a year of tabla from a price list. They sign up after one good half-hour.",
+      "example": "A website for my music academy with trial classes",
+      "checks": [
+        {
+          "q": "Is my child too young?",
+          "a": "Ages for each instrument, and why."
+        },
+        {
+          "q": "Do we have to buy one first?",
+          "a": "Whether you lend, rent or advise."
+        },
+        {
+          "q": "Can I hear the teacher play?",
+          "a": "One minute of sound says more than a page of text."
+        },
+        {
+          "q": "What if we miss a class?",
+          "a": "Your rule for make-up lessons, in one line."
+        }
+      ],
+      "features": [
+        {
+          "title": "Trial lesson booking",
+          "text": "Instrument, age, a time. A teacher’s name in the confirmation."
+        },
+        {
+          "title": "Batches with free places",
+          "text": "By day, level and room."
+        },
+        {
+          "title": "Sound and pictures",
+          "text": "Short clips that play on tap, never by themselves."
+        },
+        {
+          "title": "Monthly fees",
+          "text": "A UPI link on the first of the month and a receipt, without anybody asking."
+        },
+        {
+          "title": "Homework page",
+          "text": "This week’s piece, the recording, the tempo."
+        },
+        {
+          "title": "Concerts",
+          "text": "Dates, programme, and last year’s evening to look at."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Instruments and arts",
+        "Teachers",
+        "Timetable",
+        "Trial lesson",
+        "Concerts",
+        "Contact"
+      ],
+      "rule": {
+        "title": "Songs belong to someone",
+        "text": "Clips of students playing film songs can raise copyright questions. Use music you may use, keep clips short, and ask the parents before a child appears."
+      },
+      "links": [
+        "work/vidya-loop",
+        "projects/school-fees-attendance-portal"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "I teach at home. Should my address be public?",
+          "a": "No. Show the area, and send the exact address after the trial lesson is confirmed."
+        },
+        {
+          "q": "Can we teach online as well?",
+          "a": "Yes. Online lessons get their own times and page, because parents ask different things: which app, which microphone, how long."
+        },
+        {
+          "q": "Can grown-ups join?",
+          "a": "If you want them, give them a page. “Beginners over 40” is a sentence people are happy to find."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "jewellers",
+      "name": "Jewellers",
+      "keys": [
+        "jeweller",
+        "jewellers",
+        "jewellery",
+        "gold",
+        "jewelry"
+      ],
+      "ask": "Selling jewellery?",
+      "emoji": "balance",
+      "seo": {
+        "title": "Jewellery Website Design: Gold Rate, Catalogue & Visits",
+        "description": "Websites for jewellers: a catalogue with weight and purity, how the price is worked out, video calls and shop visits. See live samples, free demo call."
+      },
+      "h1": "Jewellery websites that show <span class=\"serif\">the weight and the making</span>",
+      "lead": "People compare gold like they compare nothing else. The shop that explains its bill is the shop they drive to.",
+      "example": "A website for my jewellery shop with a catalogue",
+      "checks": [
+        {
+          "q": "How is the price made up?",
+          "a": "Metal, making charge, stones, tax. Shown as a sum."
+        },
+        {
+          "q": "Is it hallmarked?",
+          "a": "What the mark means, and where to look for it."
+        },
+        {
+          "q": "Can I see it on someone?",
+          "a": "On a hand, next to a coin, with a length in centimetres."
+        },
+        {
+          "q": "Will you take it back?",
+          "a": "Exchange and buy-back rules, before the purchase."
+        }
+      ],
+      "features": [
+        {
+          "title": "Today’s rate",
+          "text": "You change one number in the morning, and all prices follow."
+        },
+        {
+          "title": "A catalogue by occasion",
+          "text": "Daily wear, engagement, a gift under a certain budget."
+        },
+        {
+          "title": "Look at it by video",
+          "text": "A slot with a person who holds the piece to the light."
+        },
+        {
+          "title": "Put aside for a visit",
+          "text": "Choose five pieces, come on Saturday, they are on the tray."
+        },
+        {
+          "title": "Repairs and resizing",
+          "text": "Take a photo, get an estimate, see when it’s ready."
+        },
+        {
+          "title": "Close pictures",
+          "text": "You can zoom to the setting. Real colour, no glitter effects."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Collections",
+        "How we price",
+        "Hallmark and purity",
+        "Video visit",
+        "Repairs",
+        "Shop and hours"
+      ],
+      "rule": {
+        "title": "Be exact with words",
+        "text": "“Diamond” and “lab-grown diamond” are different products, and so are 22 and 18 carat. Write purity, weight and stone on every piece, the way they will stand on the bill."
+      },
+      "links": [
+        "work/kadam",
+        "work/mitti-and-co"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Do people buy gold online?",
+          "a": "Small pieces, yes. For large ones the website prepares the visit. So we plan for both: a cart for gifts, and “put aside” for the rest."
+        },
+        {
+          "q": "We don’t want competitors to see everything. What now?",
+          "a": "Show the pieces that explain your hand, and send the full catalogue by a private link to customers who ask."
+        },
+        {
+          "q": "Can the gold rate update by itself?",
+          "a": "It can come from a paid data source, but most shops set their own rate each morning. One number on your phone is simpler and matches your bill."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "furniture-stores",
+      "name": "Furniture stores & makers",
+      "keys": [
+        "furniture",
+        "sofa",
+        "carpentry",
+        "wood",
+        "mattress"
+      ],
+      "ask": "Making or selling furniture?",
+      "emoji": "bedroom",
+      "seo": {
+        "title": "Furniture Store Website Design: Sizes, Fabrics & Orders",
+        "description": "Websites for furniture shops and makers: exact sizes, fabric and wood choices, delivery up the stairs and custom orders. See live samples, free demo."
+      },
+      "h1": "Furniture websites for a sofa that <span class=\"serif\">fits through the door</span>",
+      "lead": "They love the sofa. Then they measure the lift. Put the sizes where they look, and the order survives.",
+      "example": "A website for my furniture workshop with custom orders",
+      "checks": [
+        {
+          "q": "Will it fit?",
+          "a": "Width, depth, height, and the size of the largest part in the box."
+        },
+        {
+          "q": "What is it made of?",
+          "a": "Solid wood, ply, foam density. Words your carpenter would use."
+        },
+        {
+          "q": "Which floor do you deliver to?",
+          "a": "Stairs, lift, assembly, and what it adds."
+        },
+        {
+          "q": "Can I have it 10 cm shorter?",
+          "a": "What can be changed, and how much longer it takes."
+        }
+      ],
+      "features": [
+        {
+          "title": "A drawing with every piece",
+          "text": "Front, side, centimetres and feet. Saves half the calls."
+        },
+        {
+          "title": "Fabric and polish",
+          "text": "Tap a sample and the photo changes. Order three real samples by post."
+        },
+        {
+          "title": "Custom order form",
+          "text": "Size, wood, a photo of the corner where it will stand."
+        },
+        {
+          "title": "Where is my order?",
+          "text": "Cutting, polishing, on the way. The workshop taps, the customer sees."
+        },
+        {
+          "title": "Visit the showroom",
+          "text": "What is on display this week, so nobody drives for nothing."
+        },
+        {
+          "title": "Care pages",
+          "text": "Water rings, squeaks, termites. Useful for years, and people find you through it."
+        }
+      ],
+      "pages": [
+        "Home",
+        "By room",
+        "By wood or fabric",
+        "Made to order",
+        "Delivery",
+        "Showroom",
+        "Contact"
+      ],
+      "rule": {
+        "title": "Wood names and photos",
+        "text": "Say “sheesham finish” only when it is a finish. Colour on a screen differs from wood in a room, so write it next to the photo and offer a sample. It prevents most returns."
+      },
+      "links": [
+        "work/mitti-and-co",
+        "projects/ecommerce-inventory-order-management"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Should we sell online or only show?",
+          "a": "Sell the pieces that fit in a box: stools, shelves, lamps. For sofas and beds, take a deposit online and settle the rest after the fabric is chosen."
+        },
+        {
+          "q": "Can customers see it in their room through the camera?",
+          "a": "It works when you have 3D models, and making them costs time. A clear drawing and masking tape on the floor do the same for free."
+        },
+        {
+          "q": "How do we handle many sizes of one bed?",
+          "a": "One page, a size picker, and one price rule for each size. Not six pages with the same photo."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "car-workshops",
+      "name": "Garages & car workshops",
+      "keys": [
+        "garage",
+        "car service",
+        "car workshop",
+        "mechanic",
+        "bike service",
+        "car repair",
+        "detailing"
+      ],
+      "ask": "Running a garage?",
+      "emoji": "mill",
+      "seo": {
+        "title": "Car Garage Website Design: Service Slots & Estimates",
+        "description": "Websites for garages and car workshops: service slots, estimates with photos, pickup and reminders before the next service. Free demo call first."
+      },
+      "h1": "Garage websites that send <span class=\"serif\">the photo before the bill</span>",
+      "lead": "Nobody understands the bill. Show the worn brake pad in a photo, and they not only pay, they come back.",
+      "example": "A website for my car garage with service booking",
+      "checks": [
+        {
+          "q": "Do you work on my car?",
+          "a": "Makes and models you know well, and those you don’t."
+        },
+        {
+          "q": "What will it cost, roughly?",
+          "a": "Usual jobs with what they include."
+        },
+        {
+          "q": "How long will it be with you?",
+          "a": "Same day or two days, and whether you pick it up."
+        },
+        {
+          "q": "Are the parts original?",
+          "a": "Original, equal quality or used. They choose, you write it down."
+        }
+      ],
+      "features": [
+        {
+          "title": "Service booking",
+          "text": "Number plate, problem, day. The history opens by itself."
+        },
+        {
+          "title": "Estimates to approve",
+          "text": "Each job with a photo and a price. The customer taps yes or later."
+        },
+        {
+          "title": "Pickup and drop",
+          "text": "Slots, driver’s name, photos of the car before it leaves."
+        },
+        {
+          "title": "Reminders by date or distance",
+          "text": "Oil, tyres, insurance, pollution certificate."
+        },
+        {
+          "title": "The job board",
+          "text": "Waiting, in work, needs part, ready. On a screen in the workshop."
+        },
+        {
+          "title": "Before a long drive",
+          "text": "A checklist page people share in May and October."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Services",
+        "Cars we know",
+        "Pickup",
+        "Book a service",
+        "Offers for fleets",
+        "Contact"
+      ],
+      "rule": {
+        "title": "Old parts",
+        "text": "Offer to show or return what you replaced. One line on the website about it brings more trust than ten stars."
+      },
+      "links": [
+        "projects/clinic-appointment-booking-system",
+        "projects/ecommerce-inventory-order-management"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Can the site read the car’s details from the number plate?",
+          "a": "That needs a data provider and has rules of its own. We usually ask for model and year once, and the system remembers."
+        },
+        {
+          "q": "We also do taxis and company cars. Does that fit?",
+          "a": "Yes. A company gets one login with all its cars, one monthly bill, and its own prices."
+        },
+        {
+          "q": "Can it keep the stock of parts too?",
+          "a": "Yes. When a job uses four plugs, the shelf count goes down by four. We would add this after the booking part works."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "recruitment-agencies",
+      "name": "Recruitment agencies",
+      "keys": [
+        "recruitment",
+        "placement",
+        "hr",
+        "staffing",
+        "job consultancy",
+        "manpower"
+      ],
+      "ask": "Finding people for companies?",
+      "emoji": "letter",
+      "seo": {
+        "title": "Recruitment Agency Website Design: Jobs & CVs",
+        "description": "Websites for recruitment and staffing agencies: job pages Google can read, two-minute applications and a clear page for employers. Free demo call first."
+      },
+      "h1": "Recruitment websites with <span class=\"serif\">two front doors</span>",
+      "lead": "A company wants to know how fast. A candidate wants to know if the job is real. Send them through different doors.",
+      "example": "A website for my recruitment agency with a jobs page",
+      "checks": [
+        {
+          "q": "Is this job real?",
+          "a": "Company type, city, salary range, date posted."
+        },
+        {
+          "q": "Do I have to pay?",
+          "a": "If candidates never pay, write it large."
+        },
+        {
+          "q": "Will anybody answer?",
+          "a": "When they hear from you, also if it’s a no."
+        },
+        {
+          "q": "Do you know our industry?",
+          "a": "For employers: roles you filled, and how long it took."
+        }
+      ],
+      "features": [
+        {
+          "title": "Job pages that can be found",
+          "text": "Marked up so that they can appear in Google’s job search, and removed when filled."
+        },
+        {
+          "title": "Apply in two minutes",
+          "text": "Name, phone, CV or a photo of it. Everything else later."
+        },
+        {
+          "title": "One list of people",
+          "text": "The same person applies five times and stays one record."
+        },
+        {
+          "title": "Employers send a role",
+          "text": "A short form that asks what you always have to call about."
+        },
+        {
+          "title": "Status by message",
+          "text": "Received, shortlisted, interview, no. Kind and quick."
+        },
+        {
+          "title": "Find people again",
+          "text": "By skill, city and notice period, also from last year."
+        }
+      ],
+      "pages": [
+        "Home",
+        "Jobs",
+        "For candidates",
+        "For employers",
+        "Industries",
+        "About",
+        "Contact"
+      ],
+      "rule": {
+        "title": "CVs are personal data",
+        "text": "Ask for consent, say how long you keep a CV, and delete it when asked. Don’t send it to a company before the candidate knows which one."
+      },
+      "links": [
+        "projects/real-estate-lead-crm",
+        "projects/ai-support-assistant-knowledge-base"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "Can jobs go to portals from our site?",
+          "a": "Often, through a feed or the portal’s own tools. It depends on the portal and your plan with it, so we check that first."
+        },
+        {
+          "q": "Can software read the CVs for us?",
+          "a": "It can fill in name, phone, skills and years, and you correct it. We would not let it reject anyone. That is your job, and the fair way."
+        },
+        {
+          "q": "Do we need separate sites for India and the Gulf?",
+          "a": "One site with separate sections. Overseas recruitment has its own licence rules in India, so show your registration there."
+        }
+      ],
+      "more": true
+    },
+    {
+      "slug": "ngos",
+      "name": "NGOs & trusts",
+      "keys": [
+        "ngo",
+        "ngos",
+        "trust",
+        "charity",
+        "foundation",
+        "non profit"
+      ],
+      "ask": "Running an NGO or a trust?",
+      "emoji": "watering",
+      "seo": {
+        "title": "NGO Website Design: Donations, Reports & Volunteers",
+        "description": "Websites for NGOs and trusts: what the money does, receipts by email, yearly reports and volunteer sign-up. Easy to update. Free demo call first."
+      },
+      "h1": "NGO websites that show <span class=\"serif\">where the money went</span>",
+      "lead": "A donor asks two things: is it real, and did it help? Your website should answer both before they ask for your bank details.",
+      "example": "A website for our NGO with donations and reports",
+      "checks": [
+        {
+          "q": "Is it registered?",
+          "a": "Registration numbers and trustees, one click from the top."
+        },
+        {
+          "q": "What does my money do?",
+          "a": "One amount, one result, from last year’s real figures."
+        },
+        {
+          "q": "Do I get a receipt?",
+          "a": "By email, at once, with what the tax office wants to see."
+        },
+        {
+          "q": "Can I come and help?",
+          "a": "Days, tasks, and what you don’t need right now."
+        }
+      ],
+      "features": [
+        {
+          "title": "Donate in a minute",
+          "text": "UPI, card, monthly. Few fields, clear amounts."
+        },
+        {
+          "title": "Receipts by themselves",
+          "text": "Numbered, correct, sent by email and kept in a list."
+        },
+        {
+          "title": "Reports people read",
+          "text": "One page of the year in pictures, and the full PDF below it."
+        },
+        {
+          "title": "Stories with dignity",
+          "text": "People as they want to be seen, with their consent."
+        },
+        {
+          "title": "Volunteer calendar",
+          "text": "Shifts, places left, a reminder the evening before."
+        },
+        {
+          "title": "Your team can edit it",
+          "text": "News and photos from a phone, in the field."
+        }
+      ],
+      "pages": [
+        "Home",
+        "What we do",
+        "Where the money goes",
+        "Donate",
+        "Volunteer",
+        "Reports",
+        "Contact"
+      ],
+      "rule": {
+        "title": "Before you switch on donations",
+        "text": "Ask your auditor which donations you may accept, from whom, and what a receipt must contain. Money from abroad needs its own permission in India. The website follows those answers, not the other way round."
+      },
+      "links": [
+        "work/hara",
+        "projects/school-fees-attendance-portal"
+      ],
+      "service": "website-design-development",
+      "faqs": [
+        {
+          "q": "We have no budget for photos. Now what?",
+          "a": "Use fewer. Three honest phone pictures from your own work are better than twenty from a stock library."
+        },
+        {
+          "q": "Can donors choose a project?",
+          "a": "Yes, but only if you can really keep the money apart. Otherwise write “for our work in general” and explain why that helps you most."
+        },
+        {
+          "q": "Do you give NGOs a discount?",
+          "a": "Ask us on the call. We will tell you what we can do, and which parts you can leave out to keep it small."
+        }
+      ],
+      "more": true
     }
   ]
 }

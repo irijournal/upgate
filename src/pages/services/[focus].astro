@@ -1,0 +1,137 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Button from '../../components/Button.astro';
+import Faq from '../../components/Faq.astro';
+import Fits from '../../components/Fits.astro';
+import Reading from '../../components/Reading.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import { FOCUS, type Focus } from '../../data/focus';
+import { PROJECTS } from '../../data/work';
+import { breadcrumbs, faqSchema } from '../../lib/schema';
+import { absolute, url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return FOCUS.map((x) => ({ params: { focus: x.slug }, props: { x } }));
+}
+interface Props { x: Focus }
+const { x } = Astro.props;
+const path = `services/${x.slug}/`;
+const systems = await getCollection('projects', (p) => !p.data.draft);
+const demos = x.demos.map((href) => {
+  const [kind, slug] = href.split('/');
+  const w = kind === 'work' && PROJECTS.find((p) => p.slug === slug);
+  const s = kind === 'projects' && systems.find((p) => p.id === slug);
+  if (w) return { href, kind: 'Concept brand · live demo', title: w.name, text: w.summary, img: `work/${slug}/cover.webp` };
+  if (s) return { href, kind: 'Sample system · live demo', title: s.data.title, text: s.data.summary, img: `projects/${slug}.webp` };
+  return null;
+}).filter((d) => !!d);
+const ld = {
+  '@type': 'Service', '@id': `${absolute(path, Astro.site)}#service`, name: x.title, serviceType: x.name, description: x.description, url: absolute(path, Astro.site),
+  provider: { '@id': `${absolute('', Astro.site)}#studio` }, areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
+};
+const crumbs = [{ name: 'Services', path: 'services/' }, { name: x.name, path }];
+---
+
+<Base title={x.title} description={x.description} path={path} schema={[ld, faqSchema(x.faqs), breadcrumbs([{ name: 'Home', path: '' }, ...crumbs], Astro.site)]}>
+  <PageHero eyebrow={x.name} title={x.h1} lead={x.lead} crumbs={crumbs} stickers={x.art}>
+    <div class="fo__cta">
+      <Button href={x.button.href} variant="dark">{x.button.label}</Button>
+      {x.button.href !== 'contact/' && <Button href="contact/" variant="ghost">Book a free call</Button>}
+    </div>
+  </PageHero>
+
+  <section class="section--tight">
+    <div class="wrap fo__two">
+      <div>
+        <h2 class="h2" data-split>You need this <span class="serif">when…</span></h2>
+        <ul class="fo__signs" role="list">{x.signs.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <aside class="fo__skip"><h2 class="h3">You don’t need it when…</h2><p>{x.skip}</p></aside>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h2" set:html={x.table.title} />
+      <table class="fo__t">
+        <thead><tr>{x.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{x.table.rows.map(([a, ...r]) => <tr><th scope="row">{a}</th>{r.map((c, i) => <td data-l={x.table.head[i + 1]}>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <h2 class="h2">What you <span class="serif">get</span></h2>
+      <ul class="fo__build" role="list">{x.build.map((b) => <li><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2">Click around <span class="serif">first</span></h2>
+      <p class="lead fo__sub">These are our own samples, made to show how we work. They are not client projects.</p>
+      <ul class="fo__demos" role="list">
+        {demos.map((d) => (
+          <li><a href={url(d.href)}>
+            <img src={url(d.img)} alt={`${d.title}, sample by Upgate`} width="1200" height="750" loading="lazy" decoding="async" />
+            <small>{d.kind}</small><b>{d.title}</b><span>{d.text}</span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap fo__two">
+      <div><h2 class="h3">How long it takes</h2><p class="fo__p">{x.time}</p></div>
+      <div>
+        <h2 class="h3">What you pay to others</h2>
+        <ul class="fo__others">{x.others.map((o) => <li>{o}</li>)}</ul>
+        <p class="fo__p">Our own quote comes in writing after a free demo call. <a class="link-u" href={url('how-we-work/')}>See how that works</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={x.faqs} title={'Asked <span class="serif">before we start</span>'} />
+  <Fits title="Close to this" links={x.links.map(([name, href]) => ({ name, href }))} />
+  <Reading ids={x.read} />
+  <CtaBig about={x.name} title={'Tell us how it <span class="serif">works today</span>'} sub="Leave a number or an email. We’ll come to the call with a demo that fits, and it costs you nothing." />
+</Base>
+
+<style>
+  .fo__cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .fo__two { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(28px, 5vw, 90px); align-items: start; }
+  .fo__signs { list-style: none; margin: clamp(18px, 2.4vw, 34px) 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
+  .fo__signs li { padding: 15px 0; border-bottom: 1px solid var(--line-2); font-size: clamp(18px, 1.4vw, 21px); font-weight: 600; line-height: 1.35; }
+  .fo__skip { padding: clamp(24px, 2.6vw, 36px); background: var(--cream); border-radius: 6px; box-shadow: 0 0 0 1px rgba(201, 139, 28, 0.25); display: grid; gap: 12px; }
+  .fo__t { width: 100%; border-collapse: collapse; margin-top: clamp(20px, 3vw, 40px); }
+  .fo__t th, .fo__t td { text-align: left; vertical-align: top; padding: 15px 20px 15px 0; border-bottom: 1px solid var(--line-2); }
+  .fo__t thead th { font-size: 15px; font-weight: 600; color: var(--muted-2); border-bottom: 1.5px solid var(--ink); }
+  .fo__t tbody th { font-weight: 700; width: 30%; }
+  .fo__t td { width: 35%; color: var(--muted-2); }
+  .fo__build { list-style: none; margin: clamp(22px, 3vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(24px, 3vw, 48px); }
+  .fo__build li { padding: 22px 0 28px; border-top: 1px solid var(--line-dark); }
+  .fo__build h3 { font-family: var(--f-sans); font-weight: 700; font-size: 21px; line-height: 1.2; color: #fff; }
+  .fo__build p { margin-top: 8px; color: #cfcaea; }
+  .fo__sub { max-width: 60ch; margin: 12px 0 26px; }
+  .fo__demos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .fo__demos a { display: grid; gap: 7px; }
+  .fo__demos img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px var(--line-2); margin-bottom: 8px; }
+  .fo__demos small { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted-2); }
+  .fo__demos b { font-family: var(--f-display); font-weight: 400; font-size: clamp(24px, 2vw, 32px); line-height: 1.1; }
+  .fo__demos a:hover b { color: var(--p); }
+  .fo__demos span { color: var(--muted-2); }
+  .fo__p { margin-top: 12px; max-width: 56ch; color: var(--muted-2); }
+  .fo__others { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 6px; color: var(--muted-2); }
+  @media (max-width: 900px) { .fo__two { grid-template-columns: 1fr; } .fo__build { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) {
+    .fo__build, .fo__demos { grid-template-columns: 1fr; }
+    .fo__t thead { display: none; }
+    .fo__t tr { display: grid; padding: 14px 0; border-bottom: 1px solid var(--line-2); }
+    .fo__t tbody th, .fo__t td { width: auto; padding: 2px 0; border: 0; }
+    .fo__t td::before { content: attr(data-l) ': '; font-weight: 600; color: var(--ink); }
+  }
+</style>

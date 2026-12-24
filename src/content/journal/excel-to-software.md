@@ -64,3 +64,5 @@ Fix these by hand, with the person who knows the customers. A program can find t
 - **Keep an export button.** Your data should leave the new system as easily as it came in.
 
 You can click through working demos, such as our [stock and orders](/projects/ecommerce-inventory-order-management/) or [school fees](/projects/school-fees-attendance-portal/) systems, before you decide anything.
+
+If stock and invoices are the problem, start with [billing and stock software](/services/billing-inventory-software/).

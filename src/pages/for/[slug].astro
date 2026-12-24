@@ -8,10 +8,11 @@ import Faq from '../../components/Faq.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import Reading from '../../components/Reading.astro';
 import Fits from '../../components/Fits.astro';
-import { INDUSTRIES, type Industry } from '../../data/industries';
+import { INDUSTRIES, industriesNear, type Industry } from '../../data/industries';
 import { SERVICES } from '../../data/services';
 import { PROJECTS } from '../../data/work';
-import { READ_INDUSTRY, SERVICES_FOR } from '../../data/reading';
+import { FOCUS_FOR, READ_INDUSTRY, SERVICES_FOR } from '../../data/reading';
+import { FOCUS } from '../../data/focus';
 import { breadcrumbs, faqSchema } from '../../lib/schema';
 import { absolute, url } from '../../lib/url';
 
@@ -34,7 +35,8 @@ const demos = x.links
   })
   .filter((d) => !!d);
 const fits = (SERVICES_FOR[x.slug] ?? []).map((slug) => SERVICES.find((s) => s.slug === slug)).filter((s) => !!s).map((s) => ({ name: s.name, href: `services/${s.slug}/` }));
-const others = INDUSTRIES.filter((o) => o.slug !== x.slug);
+const others = industriesNear(x.slug);
+const focus = FOCUS.filter((f) => FOCUS_FOR[f.slug]?.includes(x.slug)).map((f) => ({ name: f.name, href: `services/${f.slug}/` }));
 const ld = {
   '@type': 'Service',
   '@id': `${absolute(`for/${x.slug}/`, Astro.site)}#service`,
@@ -139,7 +141,7 @@ const GUIDES: Record<string, [string, string]> = {
       <aside class="fi-rule">
         <h2 class="h3">{x.rule.title}</h2>
         <p>{x.rule.text}</p>
-        <p class="fi-rule__src">Source: <a class="link-u" href={x.rule.url} target="_blank" rel="noopener">{x.rule.source}</a></p>
+        {x.rule.url && <p class="fi-rule__src">Source: <a class="link-u" href={x.rule.url} target="_blank" rel="noopener">{x.rule.source}</a></p>}
         {GUIDES[x.slug] && <p class="fi-rule__src">Our guide: <a class="link-u" href={url(`journal/${GUIDES[x.slug][0]}/`)}>{GUIDES[x.slug][1]}</a></p>}
       </aside>
     </div>
@@ -147,14 +149,14 @@ const GUIDES: Record<string, [string, string]> = {
 
   <Faq items={x.faqs} title={`Asked by <span class="serif">${x.name.toLowerCase()}</span>`} id="fi-faq" />
 
-  <Fits title={`What we build for ${x.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`} links={[...fits, { name: 'How we work', href: 'how-we-work/' }]} />
+  <Fits title={`What we build for ${x.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`} links={[...focus, ...fits, { name: 'How we work', href: 'how-we-work/' }]} />
 
   <Reading ids={READ_INDUSTRY[x.slug]?.filter((id) => id !== GUIDES[x.slug]?.[0])} />
 
   <section class="section--tight fi-more">
     <div class="wrap">
       <h2 class="h3">Something else?</h2>
-      <ul role="list">{others.map((o) => <li><a class="pill" href={url(`for/${o.slug}/`)}>{o.name}</a></li>)}</ul>
+      <ul role="list">{others.map((o) => <li><a class="pill" href={url(`for/${o.slug}/`)}>{o.name}</a></li>)}<li><a class="pill" href={url('for/')}>All kinds of business</a></li></ul>
     </div>
   </section>
 

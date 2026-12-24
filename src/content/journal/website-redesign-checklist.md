@@ -78,3 +78,5 @@ Pick a quiet morning at the start of the week. Never a Friday evening.
 If a quote says nothing about your existing pages, the person has not thought about your Google traffic. Ask before you sign. Our guide to [website cost](../what-decides-website-cost/) has eight more questions.
 
 Not sure whether to repair or replace? Try the [free audit](../../audit/). Sometimes the honest answer is “keep it, and fix these three things”.
+
+Want it done for you? This is [how we redesign a website](/services/website-redesign/) and what happens to each old page.
