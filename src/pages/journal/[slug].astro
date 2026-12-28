@@ -54,7 +54,14 @@ const ld = {
   <div class="jp-progress" aria-hidden="true"><i data-jp-bar></i></div>
   <article class="jp">
     <header class="wrap jp__head">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href={url('journal/')}>Journal</a> <span aria-hidden="true">/</span> <a href={url(topicPath)}>{topic.name}</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href={url('')}>Home</a></li>
+          <li><a href={url('journal/')}>Journal</a></li>
+          <li><a href={url(topicPath)}>{topic.name}</a></li>
+          <li><span aria-current="page">{post.data.title}</span></li>
+        </ol>
+      </nav>
       <span class="museum-label">{fmt(post.data.date)} · {mins} min read · {post.data.tags.join(' · ')}</span>
       <h1 class="h1 jp__title" data-split>{post.data.title}</h1>
       <p class="lead">{post.data.description}</p>
