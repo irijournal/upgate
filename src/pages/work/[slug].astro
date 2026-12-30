@@ -50,7 +50,7 @@ const cw = {
         <nav class="crumbs" aria-label="Breadcrumb">
           <ol><li><a href={url('')}>Home</a></li><li><a href={url('work/')}>Work</a></li><li><span aria-current="page">{p.name}</span></li></ol>
         </nav>
-        <h1 class="cs-title">{p.name}{p.seoTitle && <span class="cs-title__what">{p.seoTitle.split(':')[0]}</span>}</h1>
+        <h1 class="cs-title">{p.name}{' '}{p.seoTitle && <span class="cs-title__what">{p.seoTitle.split(':')[0]}</span>}</h1>
         <p class="lead">{p.summary}</p>
         <Do href={`demos/${p.slug}/`} label="Open the live demo" also={{ href: 'contact/', label: 'I want one like this' }} note="A brand we invented and built ourselves, not a client project." />
       </div>

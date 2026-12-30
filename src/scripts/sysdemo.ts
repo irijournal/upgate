@@ -143,7 +143,7 @@ const metrics: Make = (b, body, say) => {
 };
 
 const chat: Make = (b, body, say) => {
-  body.innerHTML = '<div class="sd-chat"><div class="sd-msgs" aria-live="polite" data-lenis-prevent></div><div class="sd-chips"></div><form class="sd-ask"><input type="text" maxlength="160" placeholder="Ask about returns, delivery, care…" aria-label="Your question" /><button type="submit" class="sd-btn">Send</button></form></div>';
+  body.innerHTML = '<div class="sd-chat"><div class="sd-msgs" aria-live="polite"></div><div class="sd-chips"></div><form class="sd-ask"><input type="text" maxlength="160" placeholder="Ask about returns, delivery, care…" aria-label="Your question" /><button type="submit" class="sd-btn">Send</button></form></div>';
   const msgs = body.querySelector<HTMLElement>('.sd-msgs')!, form = body.querySelector('form')!, input = form.querySelector('input')!;
   const bubble = (who: string, text: string, src = '') => {
     const d = document.createElement('div');
@@ -178,13 +178,13 @@ const LINE_STATE: Record<string, string> = { waiting: 'waiting', done: 'done', d
 const tableHtml = (rows: Row[], max = 8) => {
   if (!rows.length) return '<p class="srv__none">No rows.</p>';
   const cols = Object.keys(rows[0]);
-  return `<div class="srv__scroll" data-lenis-prevent><table><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(0, max).map((r) => `<tr>${cols.map((c) => `<td>${r[c] === null ? '<i>null</i>' : esc(r[c]).slice(0, 60)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="srv__scroll"><table><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(0, max).map((r) => `<tr>${cols.map((c) => `<td>${r[c] === null ? '<i>null</i>' : esc(r[c]).slice(0, 60)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 };
 const callHtml = (c: Call, open: boolean) => `<details class="srv__call" ${open ? 'open' : ''}><summary><b>${c.method}</b><code>${esc(decodeURIComponent(c.path))}</code><em class="s${String(c.status)[0]}">${c.status}</em><small>${c.ms < 1 ? '<1' : Math.round(c.ms)} ms</small></summary><ol>${c.steps.map((s) => `<li class="${s.error ? 'is-no' : s.job ? 'is-job' : ''}"><code>${esc(s.job ? `queue ← ${s.job}` : s.sql)}</code><small>${s.error ? esc(s.error) : s.job ? 'saved in the line' : `${s.rows} row${s.rows === 1 ? '' : 's'}`}</small></li>`).join('')}${c.why ? `<li class="is-why">${esc(c.why)}</li>` : ''}</ol></details>`;
 
 function panel(el: HTMLElement, b: Backend, tables: string[], redraw: () => void) {
   let tab = 'requests', table = tables[0], query = `SELECT * FROM ${tables[0]} ORDER BY 1 DESC LIMIT 5`, answer = '';
-  el.innerHTML = '<p class="srv__h"><i></i>What the server is doing</p><div class="srv__tabs"></div><div class="srv__view" data-lenis-prevent></div>';
+  el.innerHTML = '<p class="srv__h"><i></i>What the server is doing</p><div class="srv__tabs"></div><div class="srv__view"></div>';
   const tabs = el.querySelector('.srv__tabs')!, view = el.querySelector<HTMLElement>('.srv__view')!;
   const NAMES: Record<string, string> = { requests: 'Requests', database: 'Database', line: 'Job line', sql: 'Ask in SQL' };
   const draw = () => {

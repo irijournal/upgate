@@ -1,6 +1,6 @@
 ---
-/** The soft blue light behind the first and the last thing on a page. One smooth gradient, dark in the middle so the words stay easy to read,
-    and faded out before it meets the next section, so no line shows anywhere.
+/** The soft blue light behind the first and the last thing on a page. One smooth gradient,
+    faded out before it meets the next section, so no line shows anywhere.
     `soft` hangs from the top of a page. `open` is for a first screen: it fades in once and runs on under the next section. */
 interface Props { open?: boolean; soft?: boolean }
 const { open = false, soft = false } = Astro.props;
@@ -9,13 +9,13 @@ const { open = false, soft = false } = Astro.props;
 <div class:list={['gate', open && 'gate--open', soft && 'gate--soft']} aria-hidden="true"></div>
 
 <style is:global>
-  .gate { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(38% 46% at 50% 50%, var(--shade)), radial-gradient(74% 50% at 50% 50%, var(--light)); }
-  .gate--soft { inset: 0 0 -8%; background: radial-gradient(46% 62% at 50% 52%, var(--shade)), radial-gradient(78% 100% at 50% 0, var(--light)); }
-  .gate--open { inset: 0 0 -46%; background: radial-gradient(44% 40% at 50% 34%, var(--shade)), radial-gradient(88% 52% at 50% 48%, var(--light)); animation: gate-in 1.2s ease-out backwards; }
+  .gate { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(86% 50% at 50% 50%, var(--light)); }
+  .gate--soft { inset: 0 0 -8%; background: radial-gradient(88% 100% at 50% 0, var(--light)); }
+  .gate--open { inset: 0 0 -46%; background: radial-gradient(92% 46% at 50% 54%, var(--light)); animation: gate-in 1.2s ease-out backwards; }
   @media (max-width: 760px) {
-    .gate { background: radial-gradient(80% 46% at 50% 50%, var(--shade)), radial-gradient(150% 50% at 50% 50%, var(--light)); }
-    .gate--soft { background: radial-gradient(90% 60% at 50% 56%, var(--shade)), radial-gradient(150% 100% at 50% 0, var(--light)); }
-    .gate--open { background: radial-gradient(90% 38% at 50% 34%, var(--shade)), radial-gradient(170% 52% at 50% 48%, var(--light)); }
+    .gate { background: radial-gradient(150% 50% at 50% 50%, var(--light)); }
+    .gate--soft { background: radial-gradient(160% 100% at 50% 0, var(--light)); }
+    .gate--open { background: radial-gradient(170% 46% at 50% 54%, var(--light)); }
   }
   @keyframes gate-in { from { opacity: 0; } }
 </style>

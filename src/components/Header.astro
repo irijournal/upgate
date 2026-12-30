@@ -38,8 +38,10 @@ const here = (href: string) => (path.endsWith('/' + href) ? 'page' : path.includ
     .hdr__menu { display: inline-flex; padding: 0 12px; margin-right: -10px; }
     .hdr :global(.btn) { padding: 10px 18px; font-size: 16px; }
   }
-  @media (max-width: 560px) {
-    .hdr :global(.logo__sub), .hdr__menu-t { display: none; }
+  @media (max-width: 560px) { .hdr :global(.logo__sub) { display: none; } }
+  /* no room for the word on a small phone: it stays for screen readers */
+  @media (max-width: 400px) {
+    .hdr__menu-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .hdr__menu { padding: 0; }
   }
 </style>
