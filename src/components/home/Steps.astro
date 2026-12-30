@@ -1,0 +1,33 @@
+---
+import H from '../../data/home.json';
+import { url } from '../../lib/url';
+---
+
+<section class="st section" aria-labelledby="st-t">
+  <div class="wrap st__in">
+    <h2 id="st-t" class="h2" set:html={H.steps.heading} />
+    <ol class="st__l" role="list">
+      {H.steps.items.map((s, i) => (
+        <li>
+          <span class="st__n serif" aria-hidden="true">#{i + 1}</span>
+          <h3 class="serif">{s.title}</h3>
+          <p>{s.text} <b>{s.answer}</b></p>
+        </li>
+      ))}
+    </ol>
+    <p class="st__more"><a class="link-u" href={url('how-we-work/')}>{H.steps.link}</a></p>
+  </div>
+</section>
+
+<style>
+  .st { background: radial-gradient(100% 50% at 50% 50%, var(--dusk)); }
+  .st__in { max-width: calc(980px + 2 * var(--pad)); }
+  .st h2, .st__more { text-align: center; }
+  .st__l { display: grid; gap: clamp(34px, 4vw, 56px); margin: clamp(30px, 4vw, 56px) 0; }
+  .st__l li { width: min(100%, 520px); }
+  .st__l li:nth-child(even) { margin-left: auto; }
+  .st__n { display: block; font-size: clamp(92px, 9vw, 136px); line-height: 0.86; color: #1c4f8f; }
+  .st h3 { font-size: clamp(32px, 2.9vw, 42px); line-height: 1.1; margin: 6px 0 12px; }
+  .st p { color: var(--muted-2); font-size: 19px; line-height: 1.55; }
+  .st p b { font-weight: 500; color: #fff; }
+</style>

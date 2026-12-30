@@ -1,0 +1,25 @@
+---
+import H from '../../data/home.json';
+const words = (t: string, c = '') => t.split(' ').map((w) => ({ w, c }));
+const all = [...words(H.statement.text), ...words(H.statement.answer, 'is-key')];
+---
+
+<section class="stm" aria-label="Why Upgate">
+  <div class="wrap">
+    <p class="stm__t"><span class="sr-only">{H.statement.text} {H.statement.answer}</span><span aria-hidden="true">{all.map((x, i) => <><span class:list={['stm__w', x.c]} style={`--i:${i};--n:${all.length}`}>{x.w}</span>{' '}</>)}</span></p>
+  </div>
+</section>
+
+<style>
+  .stm { position: relative; padding: clamp(96px, 15vw, 220px) 0; }
+  .stm__t { max-width: 22em; margin: 0 auto; text-align: center; font-size: clamp(27px, 3.1vw, 46px); line-height: 1.32; font-weight: 500; text-wrap: balance; color: #8b93a1; }
+  .stm__w.is-key { color: #fff; }
+  /* the words light up as the sentence comes up the screen, where the browser can do it without a script */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .stm__t { view-timeline: --stm block; }
+      .stm__w.is-key { animation: stm-on linear both; animation-timeline: --stm; animation-range: entry calc(60% + var(--i) / var(--n) * 40%) contain calc(4% + var(--i) / var(--n) * 34%); }
+      @keyframes stm-on { from { color: #4e5665; } to { color: #fff; } }
+    }
+  }
+</style>

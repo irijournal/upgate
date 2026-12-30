@@ -1,8 +1,9 @@
 ---
 import '../../styles/brand-fonts.css';
 import Base from '../../layouts/Base.astro';
-import Button from '../../components/Button.astro';
-import Sticker from '../../components/Sticker.astro';
+import Gate from '../../components/Gate.astro';
+import Do from '../../components/Do.astro';
+import Fits from '../../components/Fits.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import MatchStrip from '../../components/MatchStrip.astro';
 import Reading from '../../components/Reading.astro';
@@ -24,7 +25,7 @@ const display = fontStack(p.fonts.display);
 const guides = [...new Set([0, 1, 2, 3].flatMap((i) => p.services.map((s) => READ_SERVICE[s]?.[i])))].filter((x) => !!x).slice(0, 4) as string[];
 const cw = {
   '@type': 'CreativeWork',
-  name: `${p.name} — concept by Upgate`,
+  name: `${p.name}, concept by Upgate`,
   description: p.summary,
   url: absolute(`work/${p.slug}/`, Astro.site),
   image: absolute(`work/${p.slug}/cover.webp`, Astro.site),
@@ -40,207 +41,95 @@ const cw = {
   title={p.seoTitle || `${p.name}: ${p.industry} concept`}
   description={p.seoDescription || p.summary}
   path={`work/${p.slug}/`}
-  schema={[cw, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Selected work', path: 'work/' }, { name: p.name, path: `work/${p.slug}/` }], Astro.site)]}
+  schema={[cw, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Work', path: 'work/' }, { name: p.name, path: `work/${p.slug}/` }], Astro.site)]}
 >
   <article style={`--b-bg:${p.bg};--b-ink:${p.ink};--b-accent:${p.accent};--b-font:${display}`}>
     <header class="cs-hero">
-      <div class="wrap cs-hero__wrap">
+      <Gate soft />
+      <div class="wrap cs-hero__in">
         <nav class="crumbs" aria-label="Breadcrumb">
           <ol><li><a href={url('')}>Home</a></li><li><a href={url('work/')}>Work</a></li><li><span aria-current="page">{p.name}</span></li></ol>
         </nav>
-        <div class="cs-hero__top">
-          <span class="concept-badge">Concept project</span>
-          <span class="cs-hero__ind">{p.industry} · {p.place} · {p.year}</span>
-        </div>
-        <div class="cs-hero__art" aria-hidden="true">
-          <span class="cs-hero__disc"></span>
-          <span data-parallax="16"><Sticker name={p.emoji} size={250} rotate={-10} eager /></span>
-          <span class="cs-hero__mini" data-parallax="40"><Sticker name={p.emojis[1] ?? p.emoji} size={96} rotate={12} eager /></span>
-        </div>
         <h1 class="cs-title">{p.name}{p.seoTitle && <span class="cs-title__what">{p.seoTitle.split(':')[0]}</span>}</h1>
-        <p class="cs-tagline">{p.tagline}</p>
-        <p class="lead cs-summary">{p.summary}</p>
-        <div class="cs-ctas">
-          <Button href={`demos/${p.slug}/`} variant="dark" size="lg" icon="arrow-up-right" cursor="play">Open the live demo</Button>
-          <Button href="contact/" variant="ghost">Start a similar project</Button>
-        </div>
-        <dl class="cs-meta">
-          <div><dt>Services</dt><dd>{svc.map((s) => <a class="link-u" href={url(`services/${s.slug}/`)}>{s.name}</a>)}</dd></div>
-          <div><dt>Typeface</dt><dd>{p.fonts.display}{p.fonts.text !== p.fonts.display ? ` + ${p.fonts.text}` : ''}</dd></div>
-          <div><dt>Built with</dt><dd>{p.build.slice(0, 3).join(', ')}</dd></div>
-        </dl>
+        <p class="lead">{p.summary}</p>
+        <Do href={`demos/${p.slug}/`} label="Open the live demo" also={{ href: 'contact/', label: 'I want one like this' }} note="A brand we invented and built ourselves, not a client project." />
       </div>
     </header>
 
-    <section class="cs-shot" aria-label="Screens">
+    <section aria-label="Screens">
       <div class="wrap">
-        <div class="cs-stage" data-reveal="scale">
-          <div class="browser browser--lg">
-            <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.slug}.upgate.demo</span></div>
-            <div class="cs-scroll"><img src={url(`work/${p.slug}/full.webp`)} alt={`${p.name} concept website — full page`} width="960" height="1600" loading="eager" /></div>
-          </div>
-          <img class="cs-phone" src={url(`work/${p.slug}/mobile.webp`)} alt={`${p.name} on mobile`} width="585" height="996" loading="lazy" />
-          <span class="cs-hint hand" aria-hidden="true">hover to scroll the page ↑</span>
+        <div class="cs-stage">
+          <div class="cs-scroll" tabindex="0" role="region" aria-label={`The whole ${p.name} home page. Scroll to see it.`}><img src={url(`work/${p.slug}/full.webp`)} alt={`${p.name} concept website, full page`} width="960" height="1600" loading="eager" /></div>
+          <img class="cs-phone" src={url(`work/${p.slug}/mobile.webp`)} alt={`${p.name} on a phone`} width="585" height="996" loading="lazy" />
         </div>
       </div>
     </section>
 
-    <section class="section cs-body">
-      <div class="wrap cs-grid">
-        <div class="cs-side">
-          <span class="eyebrow">The brief</span>
-          <Sticker name={p.emoji} size={130} rotate={-8} />
-        </div>
-        <div class="cs-main">
-          <h2 class="h2">The challenge</h2>
-          <p class="cs-p">{p.challenge}</p>
-
-          <h2 class="h2">How we approached it</h2>
-          <ol class="cs-steps">{p.approach.map((a, i) => <li data-reveal><span>{String(i + 1).padStart(2, '0')}</span><p>{a}</p></li>)}</ol>
-        </div>
+    <section class="section">
+      <div class="wrap cs-two">
+        <div><h2 class="h2">The <span class="serif">challenge</span></h2><p class="cs-p">{p.challenge}</p></div>
+        <div><h2 class="h2">What <span class="serif">we did</span></h2><ul class="ticks" role="list">{p.approach.map((a) => <li>{a}</li>)}</ul></div>
       </div>
     </section>
 
-    <section class="cs-dir section--tight">
+    <section class="section dark">
       <div class="wrap">
-        <span class="eyebrow">Design direction</span>
+        <div class="head"><h2 class="h2">Look for these <span class="serif">in the demo</span></h2></div>
+        <ul class="cols" role="list">{p.experience.map((e) => <li class="panel"><h3>{e.title}</h3><p>{e.text}</p></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="cs-dir">
+      <div class="wrap">
+        <h2 class="cs-dir__h">Design direction</h2>
         <p class="cs-dirtext">{p.direction}</p>
-        <div class="cs-palette">
-          {p.palette.map((c) => (
-            <div class="swatch" style={`--c:${c.hex}`} data-reveal><span class="swatch__chip"></span><b>{c.name}</b><code>{c.hex}</code></div>
-          ))}
-        </div>
-        <div class="cs-type" data-reveal>
-          <span class="cs-type__aa">Aa</span>
-          <div>
-            <b>{p.fonts.display}</b>
-            <p class="cs-type__sample">{p.tagline}</p>
-            <p class="muted">ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz · 0123456789</p>
-          </div>
-        </div>
+        <ul class="cs-palette" role="list">{p.palette.map((c) => <li style={`--c:${c.hex}`}><span></span><b>{c.name}</b><code>{c.hex}</code></li>)}</ul>
+        <p class="cs-type"><b>{p.fonts.display}</b><span aria-hidden="true">Aa Bb Cc 0123</span></p>
       </div>
     </section>
 
-    <section class="section cs-exp">
-      <div class="wrap">
-        <h2 class="h2">Inside the experience</h2>
-        <div class="cs-cards">
-          {p.experience.map((e, i) => (
-            <article class="card cs-card" data-reveal>
-              <span class="idx">{String(i + 1).padStart(2, '0')}</span>
-              <h3 class="h3">{e.title}</h3>
-              <p>{e.text}</p>
-            </article>
-          ))}
-        </div>
-        <div class="cs-lists">
-          <div>
-            <h3 class="h3">Deliverables</h3>
-            <ul>{p.deliverables.map((d) => <li>{d}</li>)}</ul>
-          </div>
-          <div>
-            <h3 class="h3">Stack</h3>
-            <p class="cs-tags">{p.build.map((b) => <span class="tag">{b}</span>)}</p>
-          </div>
-          <div class="cs-measure">
-            <h3 class="h3">What we’d measure</h3>
-            <p class="muted">It’s a concept, so there are no results to brag about — and we won’t invent any. After a real launch, these are the numbers we’d watch:</p>
-            <ul>{p.measure.map((m) => <li>{m}</li>)}</ul>
-          </div>
-        </div>
+    <section class="section--tight">
+      <div class="wrap cols">
+        <div class="panel"><h2>What was made</h2><ul class="ticks" role="list">{p.deliverables.map((d) => <li>{d}</li>)}</ul></div>
+        <div class="panel"><h2>Built with</h2><p class="cs-tags">{p.build.map((b) => <span class="tag">{b}</span>)}</p></div>
+        <div class="panel panel--blue"><h2>What we’d measure</h2><p>It’s a concept, so there are no results to show, and we won’t invent any. After a real launch we’d watch:</p><ul class="ticks" role="list">{p.measure.map((m) => <li>{m}</li>)}</ul></div>
       </div>
     </section>
 
     <MatchStrip slug={p.slug} />
     <Reading ids={guides} title="Guides for a project like this" />
-
-    <section class="cs-next">
-      <a class="wrap cs-next__link" href={url(`work/${next.slug}/`)} data-cursor="next">
-        <span class="eyebrow">Next concept</span>
-        <span class="cs-next__name">{next.name} <span aria-hidden="true">→</span></span>
-        <span class="muted">{next.tagline}</span>
-      </a>
-    </section>
+    <Fits title="Keep looking" links={[{ name: `Next: ${next.name}`, href: `work/${next.slug}/` }, { name: 'All concept websites', href: 'work/' }, ...svc.map((s) => ({ name: s.name, href: `services/${s.slug}/` }))]} />
   </article>
 
-  <CtaBig about={`A site like ${p.name}`} title='Want one <span class="serif">like this?</span>' sub={`We can design and build something like ${p.name} for your business — with your real story, products and goals.`} />
+  <CtaBig about={`A site like ${p.name}`} title='Want one <span class="serif">like this?</span>' sub="Same care, but with your story, your products and your goals. Leave a number or an email." />
 </Base>
 
 <style>
-  .cs-hero { padding: calc(var(--header-h) + clamp(40px, 6vw, 90px)) 0 clamp(40px, 5vw, 70px); }
-  .cs-hero__wrap { position: relative; display: grid; gap: 20px; justify-items: start; }
-  .cs-hero__art { position: absolute; right: var(--pad); top: 40px; width: clamp(240px, 26vw, 380px); aspect-ratio: 1; display: grid; place-items: center; pointer-events: none; }
-  .cs-hero__disc { position: absolute; inset: 6%; border-radius: 50%; background: var(--b-bg); box-shadow: inset 0 0 0 1px var(--line), 0 40px 70px -40px rgba(28, 25, 78, 0.5); }
-  .cs-hero__disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 70% 80%, color-mix(in srgb, var(--b-accent) 55%, transparent), transparent 60%); }
-  .cs-hero__art > span:not(.cs-hero__disc) { position: relative; }
-  .cs-hero__mini { position: absolute !important; right: 2%; top: 4%; }
-  @media (max-width: 1100px) { .cs-hero__art { display: none; } }
-  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; font-size: 14px; color: var(--muted); }
-  .crumbs li + li::before { content: '/'; margin-right: 8px; opacity: 0.5; }
-  .cs-hero__top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .cs-hero__ind { font-weight: 600; color: var(--muted-2); }
-  .cs-title { font-family: var(--b-font); font-size: clamp(56px, 9vw, 150px); line-height: 0.9; letter-spacing: -0.02em; font-weight: 600; color: var(--ink); }
-  .cs-title__what { display: block; margin-top: 0.9em; font-family: var(--f-sans); font-size: clamp(18px, 1.5vw, 24px); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
-  .cs-tagline { font-family: var(--f-serif); font-style: italic; font-size: clamp(26px, 2.6vw, 40px); color: var(--p2); line-height: 1.1; }
-  .cs-summary { max-width: 60ch; }
-  .cs-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-  .cs-meta { display: grid; grid-template-columns: repeat(3, auto); gap: 14px 50px; margin: 24px 0 0; padding-top: 22px; border-top: 1px solid var(--line-2); }
-  .cs-meta dt { font-family: var(--f-mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .cs-meta dd { margin: 0; font-weight: 600; display: flex; gap: 12px; flex-wrap: wrap; }
+  .cs-hero { position: relative; isolation: isolate; padding: calc(var(--header-h) + clamp(36px, 5.4vw, 84px)) 0 clamp(40px, 5vw, 72px); }
+  .cs-hero__in { display: grid; justify-items: center; gap: 22px; text-align: center; }
+  .cs-title { font-family: var(--b-font); font-size: clamp(46px, 7.4vw, 112px); line-height: 1; font-weight: 600; }
+  .cs-title__what { display: block; margin-top: 18px; font-family: var(--f-sans); font-size: clamp(18px, 1.5vw, 23px); font-weight: 500; line-height: 1.3; color: var(--p2); }
 
-  .cs-stage { position: relative; padding: clamp(20px, 4vw, 60px) clamp(20px, 5vw, 80px) 0; border-radius: 36px; background: var(--b-bg); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
-  .cs-stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 60% at 85% 100%, color-mix(in srgb, var(--b-accent) 50%, transparent), transparent 70%); }
-  .browser { position: relative; border-radius: 14px 14px 0 0; overflow: hidden; background: #fff; box-shadow: 0 40px 80px -40px rgba(28, 25, 78, 0.55), 0 0 0 1px rgba(28, 25, 78, 0.08); }
-  .browser__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #f4efe4; font-size: 12px; color: var(--muted); }
-  .browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: #dcd5c4; }
-  .browser__bar span { margin-left: 10px; padding: 3px 12px; border-radius: 6px; background: #fff; }
-  .cs-scroll { height: clamp(320px, 46vw, 660px); overflow: hidden; }
-  .cs-scroll img { width: 100%; height: auto; transition: transform 7s cubic-bezier(0.45, 0, 0.55, 1); }
-  .cs-stage:hover .cs-scroll img { transform: translateY(calc(-100% + clamp(320px, 46vw, 660px))); }
-  .cs-phone { position: absolute; right: clamp(16px, 4vw, 60px); bottom: -40px; width: clamp(120px, 17vw, 240px); border-radius: 26px; border: 7px solid #1c194e; box-shadow: 0 40px 60px -20px rgba(28, 25, 78, 0.6); }
-  .cs-hint { position: absolute; left: clamp(20px, 5vw, 80px); bottom: 14px; z-index: 2; color: var(--ink); font-size: 20px; background: rgba(255, 255, 255, 0.8); padding: 2px 12px; border-radius: 10px; }
+  .cs-stage { position: relative; padding: clamp(14px, 4vw, 60px) clamp(14px, 5vw, 80px) 0; border-radius: var(--r-lg); background: var(--b-bg); overflow: hidden; }
+  .cs-scroll { height: clamp(340px, 50vw, 700px); overflow-y: auto; border-radius: 12px 12px 0 0; background: #fff; scrollbar-width: thin; }
+  .cs-scroll img { width: 100%; height: auto; }
+  .cs-phone { position: absolute; right: clamp(16px, 4vw, 60px); bottom: -40px; width: clamp(110px, 17vw, 230px); border-radius: 24px; border: 6px solid #000; }
 
-  .cs-grid { display: grid; grid-template-columns: 0.6fr 1.4fr; gap: clamp(30px, 5vw, 80px); }
-  .cs-side { display: grid; gap: 30px; align-content: start; position: sticky; top: calc(var(--header-h) + 30px); height: max-content; }
-  .cs-main { display: grid; gap: 26px; }
-  .cs-main .h2 { font-size: clamp(30px, 3.4vw, 54px); margin-top: 20px; }
-  .cs-p { font-size: clamp(18px, 1.45vw, 22px); line-height: 1.6; color: var(--muted-2); max-width: 62ch; }
-  .cs-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .cs-steps li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line-2); }
-  .cs-steps span { font-family: var(--f-display); font-weight: 400; color: var(--p); }
-  .cs-steps p { font-size: 18px; line-height: 1.55; }
+  .cs-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); }
+  .cs-two h2 { margin-bottom: 20px; }
+  .cs-p { font-size: clamp(18px, 1.4vw, 21px); color: var(--muted-2); }
+  .cs-two .ticks { color: var(--muted-2); }
 
-  .cs-dir { background: var(--b-bg); color: var(--b-ink); }
-  .cs-dir .eyebrow { color: var(--b-ink); }
-  .cs-dirtext { font-family: var(--b-font); font-size: clamp(26px, 2.8vw, 44px); line-height: 1.2; max-width: 32ch; margin: 22px 0 40px; }
-  .cs-palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-  .swatch { display: grid; gap: 4px; }
-  .swatch__chip { height: clamp(90px, 10vw, 150px); border-radius: 20px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); margin-bottom: 8px; }
-  .swatch code { font-size: 13px; opacity: 0.7; }
-  .cs-type { display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center; margin-top: 40px; padding: 30px; border-radius: 28px; background: rgba(255, 255, 255, 0.55); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
-  .cs-type__aa { font-family: var(--b-font); font-size: clamp(90px, 12vw, 180px); line-height: 0.8; color: var(--b-accent); }
-  .cs-type__sample { font-family: var(--b-font); font-size: clamp(24px, 2.4vw, 38px); line-height: 1.1; margin: 6px 0 10px; }
-
-  .cs-exp .h2 { margin-bottom: 30px; }
-  .cs-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .cs-card { padding: 28px; display: grid; gap: 12px; align-content: start; }
-  .cs-card p { color: var(--muted-2); }
-  .cs-lists { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 30px; margin-top: 60px; }
-  .cs-lists ul { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted-2); }
-  .cs-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-  .cs-measure { padding: 26px; border-radius: 24px; background: var(--p-xlight); }
-  .cs-measure .muted { margin-top: 10px; font-size: 15px; }
-
-  .cs-next { border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
-  .cs-next__link { display: grid; gap: 10px; padding-top: clamp(50px, 7vw, 100px); padding-bottom: clamp(50px, 7vw, 100px); }
-  .cs-next__name { font-family: var(--f-display); font-weight: 400; text-transform: none; font-size: clamp(40px, 7vw, 120px); line-height: 0.9; transition: color 0.3s; }
-  .cs-next__link:hover .cs-next__name { color: var(--p); }
-  @media (max-width: 900px) {
-    .cs-meta { grid-template-columns: 1fr; }
-    .cs-grid, .cs-lists, .cs-cards { grid-template-columns: 1fr; }
-    .cs-side { position: static; }
-    .cs-palette { grid-template-columns: repeat(3, 1fr); }
-    .cs-type { grid-template-columns: 1fr; }
-    .cs-hint { display: none; }
-  }
+  .cs-dir { padding: clamp(56px, 7vw, 104px) 0; background: var(--b-bg); color: var(--b-ink); }
+  .cs-dir__h { font-size: 19px; }
+  .cs-dirtext { font-family: var(--b-font); font-size: clamp(24px, 2.6vw, 40px); line-height: 1.28; max-width: 34ch; margin: 14px 0 44px; }
+  .cs-palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .cs-palette li { display: grid; gap: 2px; font-size: 16px; line-height: 1.35; }
+  .cs-palette span { height: clamp(80px, 9vw, 130px); margin-bottom: 8px; border-radius: 12px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.4); }
+  .cs-palette code { font-family: var(--f-code); font-size: 15px; }
+  .cs-type { display: grid; gap: 6px; margin-top: 44px; }
+  .cs-type span { font-family: var(--b-font); font-size: clamp(44px, 7vw, 104px); line-height: 1.05; }
+  .cs-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 900px) { .cs-two { grid-template-columns: 1fr; } .cs-palette { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) { .cs-phone { display: none; } }
 </style>

@@ -1,36 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
-import Button from '../components/Button.astro';
-import { art } from '../lib/url';
+import Gate from '../components/Gate.astro';
+import Do from '../components/Do.astro';
+import { url } from '../lib/url';
+const ways = [['services/', 'Services'], ['work/', 'Concept websites'], ['projects/', 'Systems to try'], ['journal/', 'Journal'], ['tools/', 'Free tools']];
 ---
 
-<Base title="Page Not Found | Upgate Creative" description="This gate leads nowhere." path="404/" noindex>
+<Base title="Page Not Found | Upgate Creative" description="This page moved or never existed." path="404/" noindex>
   <section class="nf">
-    <div class="wrap nf__wrap">
-      <div>
-        <span class="eyebrow">Error 404</span>
-        <h1 class="h1">This gate <span class="serif">leads nowhere.</span></h1>
-        <p class="lead">Even Bruegel’s tower had a few unfinished floors. The page you wanted moved, or never existed.</p>
-        <div class="nf__ctas">
-          <Button href="" variant="dark">Back to the entrance</Button>
-          <Button href="work/" variant="ghost">See the work</Button>
-          <Button href="contact/" variant="ghost">Start a project</Button>
-        </div>
-      </div>
-      <figure class="art-frame nf__art">
-        <img src={art('wanderer', 'm')} alt="Wanderer above the Sea of Fog by Caspar David Friedrich, c. 1818" width="500" height="640" />
-        <figcaption class="museum-label"><b>The Tower of Babel</b>Pieter Bruegel the Elder, 1563 · still under construction</figcaption>
-      </figure>
+    <Gate open />
+    <div class="wrap nf__in">
+      <h1 class="h1">This page <span class="serif">isn’t here.</span></h1>
+      <p class="lead">It moved, or the address has a small typo. These will get you back on track.</p>
+      <Do href="" label="Go to the home page" also={{ href: 'contact/', label: 'Ask us' }} />
+      <ul class="pills" role="list">{ways.map(([href, name]) => <li><a class="pill" href={url(href)}>{name}</a></li>)}</ul>
     </div>
   </section>
 </Base>
 
 <style>
-  .nf { padding: calc(var(--header-h) + clamp(50px, 8vw, 120px)) 0 clamp(70px, 9vw, 130px); }
-  .nf__wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
-  .nf__wrap > div { display: grid; gap: 20px; justify-items: start; }
-  .nf__ctas { display: flex; flex-wrap: wrap; gap: 10px; }
-  .nf__art { margin: 0; transform: rotate(2deg); }
-  .nf__art figcaption { padding-top: 10px; }
-  @media (max-width: 900px) { .nf__wrap { grid-template-columns: 1fr; } }
+  .nf { position: relative; isolation: isolate; display: grid; align-items: center; min-height: 78vh; min-height: 78svh; padding: calc(var(--header-h) + 60px) 0 90px; }
+  .nf__in { display: grid; justify-items: center; gap: 22px; text-align: center; }
+  .nf .pills { justify-content: center; margin-top: 18px; }
 </style>

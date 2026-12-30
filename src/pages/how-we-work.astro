@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Button from '../components/Button.astro';
+import Do from '../components/Do.astro';
 import Faq from '../components/Faq.astro';
 import Fits from '../components/Fits.astro';
 import Reading from '../components/Reading.astro';
@@ -35,50 +35,46 @@ const need = [
   path="how-we-work/"
   schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'How we work', path: 'how-we-work/' }], Astro.site)]}
 >
-  <PageHero eyebrow="How we work" title={'Our website process, <span class="serif">start to launch</span>'} lead="What happens in which week, when you pay, and what we need from you. It starts with a free demo call, and nothing is built until you have said yes to a written proposal." crumbs={[{ name: 'How we work', path: 'how-we-work/' }]} stickers={['babel', 'geographer', 'orrery']}>
-    <div class="hw__cta">
-      <Button href="contact/" variant="dark">Book a free demo call</Button>
-      <Button href="plan/" variant="ghost">Write your brief first</Button>
-    </div>
+  <PageHero title={'Our website process, <span class="serif">start to launch</span>'} lead="What happens in which week, when you pay, and what we need from you. Nothing is built until you have said yes to a written proposal." crumbs={[{ name: 'How we work', path: 'how-we-work/' }]}>
+    <Do also={{ href: 'plan/', label: 'Write your brief first' }} />
   </PageHero>
 
   <section class="section--tight">
-    <div class="wrap">
-      <h2 class="h2" data-split>Five steps, <span class="serif">week by week</span></h2>
+    <div class="wrap hw">
+      <h2 class="h2">Five steps, <span class="serif">week by week</span></h2>
       <ol class="hw__steps" role="list">
         {steps.map((s) => (
           <li>
-            <span class="museum-label">{s.time}</span>
-            <div><h3 class="h3">{s.key}</h3><p>{s.text}</p></div>
-            <ul role="list">{s.out.map((o) => <li>{o}</li>)}</ul>
+            <div><h3 class="h3">{s.key}</h3><small>{s.time}</small></div>
+            <div><p>{s.text}</p><p class="hw__out"><b>You get:</b> {s.out.map((o, i) => (i ? o.replace(/^(?!UI|AI|SEO|GST|PDF)[A-Z](?=[a-z])/, (c) => c.toLowerCase()) : o)).join(', ')}.</p></div>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section class="section--tight">
+  <section class="section dark">
     <div class="wrap hw__two">
       <div>
-        <h2 class="h3">How long it takes</h2>
-        <table class="hw__t">
+        <h2 class="h2">How long <span class="serif">it takes</span></h2>
+        <table class="tbl hw__t">
           <thead><tr><th scope="col">Project</th><th scope="col">Usual time</th></tr></thead>
           <tbody>{projects.map((s) => <tr><th scope="row"><a class="link-u" href={url(`services/${s.slug}/`)}>{s.name}</a></th><td>{s.timeline}</td></tr>)}</tbody>
         </table>
-        <p class="hw__n">The proposal has the dates for your project. What usually moves them is content that arrives late, so we ask for it early.</p>
+        <p>The proposal has the dates for your project. What usually moves them is content that arrives late, so we ask for it early.</p>
       </div>
       <div>
-        <h2 class="h3">When you pay</h2>
-        <ol class="hw__pay" role="list">{pays.map((x) => <li style={`--w:${x.p}%`}><b>{x.p}%</b><span><strong>{x.t}</strong>{x.d}</span></li>)}</ol>
-        <p class="hw__n">This is the usual split. Larger projects can be divided into monthly milestones. We don’t publish a price list, because the quote depends on what you need. You see it in writing before anything starts.</p>
+        <h2 class="h2">When <span class="serif">you pay</span></h2>
+        <ol class="hw__pay" role="list">{pays.map((x) => <li style={`--w:${x.p}%`}><b>{x.p}%</b><div><h3>{x.t}</h3><p>{x.d}</p></div></li>)}</ol>
+        <p>This is the usual split. Larger projects can be divided into monthly milestones. We don’t publish a price list, because the quote depends on what you need. You see it in writing before anything starts.</p>
       </div>
     </div>
   </section>
 
-  <section class="section--tight dark">
+  <section class="section">
     <div class="wrap">
-      <h2 class="h2">What we need <span class="serif">from you</span></h2>
-      <ul class="hw__need" role="list">{need.map((n) => <li><h3>{n.t}</h3><p>{n.d}</p></li>)}</ul>
+      <div class="head"><h2 class="h2">What we need <span class="serif">from you</span></h2></div>
+      <ul class="cols cols--4" role="list">{need.map((n) => <li class="panel"><h3>{n.t}</h3><p>{n.d}</p></li>)}</ul>
     </div>
   </section>
 
@@ -89,28 +85,25 @@ const need = [
 </Base>
 
 <style>
-  .hw__cta { display: flex; flex-wrap: wrap; gap: 12px; }
-  .hw__steps { list-style: none; margin: clamp(24px, 3vw, 44px) 0 0; padding: 0; }
-  .hw__steps > li { display: grid; grid-template-columns: 150px minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px clamp(20px, 4vw, 60px); padding: clamp(20px, 2.4vw, 32px) 0; border-top: 1.5px solid var(--ink); }
-  .hw__steps p { margin-top: 10px; color: var(--muted-2); max-width: 56ch; }
-  .hw__steps ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-content: start; }
-  .hw__steps ul li { padding: 7px 13px; border-radius: 99px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); font-size: 15px; font-weight: 600; }
-  .hw__two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(34px, 6vw, 90px); align-items: start; }
-  .hw__t { width: 100%; border-collapse: collapse; margin-top: 18px; }
-  .hw__t th, .hw__t td { text-align: left; padding: 13px 0; border-bottom: 1px solid var(--line-2); font-weight: 500; }
-  .hw__t thead th { font-size: 14px; color: var(--muted-2); }
-  .hw__t td { white-space: nowrap; padding-left: 16px; font-weight: 700; }
-  .hw__pay { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
-  .hw__pay li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; padding-bottom: 14px; background: linear-gradient(var(--p), var(--p)) 0 100% / var(--w) 4px no-repeat, linear-gradient(var(--line-2), var(--line-2)) 0 100% / 100% 4px no-repeat; }
-  .hw__pay b { font-family: var(--f-display); font-weight: 400; font-size: 40px; line-height: 1; color: var(--p2); }
-  .hw__pay strong { display: block; }
-  .hw__pay span { color: var(--muted-2); }
-  .hw__pay strong { color: var(--ink); }
-  .hw__n { margin-top: 16px; font-size: 16px; color: var(--muted-2); }
-  .hw__need { list-style: none; margin: clamp(22px, 3vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 44px); }
-  .hw__need h3 { font-family: var(--f-sans); font-weight: 700; font-size: 20px; line-height: 1.25; }
-  .hw__need p { margin-top: 8px; color: #cfcaea; }
-  @media (max-width: 1000px) { .hw__need { grid-template-columns: 1fr 1fr; } .hw__two { grid-template-columns: 1fr; } }
-  @media (max-width: 760px) { .hw__steps > li { grid-template-columns: 1fr; } }
-  @media (max-width: 520px) { .hw__need { grid-template-columns: 1fr; } }
+  .hw { max-width: calc(1040px + 2 * var(--pad)); }
+  .hw > h2 { text-align: center; margin-bottom: clamp(28px, 3.4vw, 48px); }
+  .hw__steps { border-top: 1px solid var(--line-2); counter-reset: s; }
+  .hw__steps > li { counter-increment: s; display: grid; grid-template-columns: 84px minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 10px clamp(18px, 3vw, 44px); padding: clamp(24px, 2.6vw, 36px) 0; border-bottom: 1px solid var(--line-2); }
+  .hw__steps > li::before { content: '#' counter(s); font: italic 400 58px/0.9 var(--f-serif); color: #4d8fe0; }
+  .hw__steps small { display: block; margin-top: 4px; font-size: 17px; color: var(--p2); }
+  .hw__steps p { color: var(--muted-2); }
+  .hw__steps .hw__out { margin-top: 12px; }
+  .hw__steps b { font-weight: 500; color: var(--ink); }
+  .hw__two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 110px); align-items: start; }
+  .hw__two h2 { margin-bottom: 20px; }
+  .hw__two > div > p { margin-top: 20px; color: var(--muted-2); }
+  .hw__t td { white-space: nowrap; color: var(--ink); text-align: right; padding-right: 0; }
+  .hw__t thead th:last-child { text-align: right; padding-right: 0; }
+  .hw__pay { display: grid; gap: 18px; }
+  .hw__pay li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding-bottom: 18px; background: linear-gradient(var(--p), var(--p)) 0 100% / var(--w) 4px no-repeat, linear-gradient(var(--line-2), var(--line-2)) 0 100% / 100% 4px no-repeat; }
+  .hw__pay b { font-weight: 500; font-size: 40px; line-height: 1; color: var(--p2); }
+  .hw__pay h3 { font-size: 20px; line-height: 1.3; }
+  .hw__pay p { color: var(--muted-2); }
+  @media (max-width: 1000px) { .hw__two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .hw__steps > li { grid-template-columns: 62px minmax(0, 1fr); } .hw__steps > li > div:last-child { grid-column: 1 / -1; } .hw__steps > li::before { font-size: 46px; } }
 </style>

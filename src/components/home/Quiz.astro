@@ -1,0 +1,46 @@
+---
+/** Five statements, two buttons. Without a script it is a plain list with the answers, which is also what search engines read. */
+import H from '../../data/home.json';
+import Button from '../Button.astro';
+import { url } from '../../lib/url';
+const Q = H.quiz;
+---
+
+<section class="qz section" aria-labelledby="qz-t">
+  <div class="wrap qz__in">
+    <h2 id="qz-t" class="h1 serif">{Q.heading}</h2>
+    <p class="lead">{Q.sub}</p>
+    <div class="qz__box" data-quiz>
+      <p class="qz__n" data-quiz-n hidden></p>
+      <ol role="list">
+        {Q.items.map((x) => (
+          <li data-fact={String(x.fact)}>
+            <p class="qz__say" tabindex="-1">{x.say}</p>
+            <div class="qz__pick" hidden><button type="button" class="btn btn--soft btn--lg" data-say="false">Myth</button><button type="button" class="btn btn--soft btn--lg" data-say="true">Fact</button></div>
+            <div class="qz__why" data-quiz-why><p><b data-quiz-verdict>{x.fact ? 'Fact.' : 'Myth.'}</b> {x.why} <a class="link-u" href={url(`journal/${x.guide}/`)}>{x.link}</a></p></div>
+          </li>
+        ))}
+      </ol>
+      <button type="button" class="btn" data-quiz-next hidden>Next one</button>
+      <div class="qz__end" data-quiz-end hidden><p class="h2" data-quiz-score tabindex="-1"></p><p>{Q.end}</p><Button href="contact/">{Q.endButton}</Button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .qz__in { display: grid; justify-items: center; gap: 14px; text-align: center; }
+  .qz__box { width: min(100%, 760px); margin-top: clamp(20px, 2.6vw, 36px); padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 60px); border-radius: var(--r-lg); background: linear-gradient(180deg, #14171d, #0e1014); }
+  .qz__n { font-size: 16px; color: var(--muted-2); margin-bottom: 14px; }
+  .qz ol { display: grid; gap: 34px; }
+  .qz__say { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.3; font-weight: 500; text-wrap: balance; outline-offset: 8px; }
+  .qz__pick { display: flex; justify-content: center; gap: 12px; margin-top: 28px; }
+  .qz__pick[hidden] { display: none; }
+  .qz__pick .btn { min-width: 132px; }
+  .qz__pick .btn[aria-pressed='true'] { --bg: #fff; --fg: #000; opacity: 1; }
+  .qz__why { margin-top: 20px; color: var(--muted-2); font-size: 19px; }
+  .qz__why p { max-width: 46ch; margin: 0 auto; }
+  .qz__why b { color: #fff; }
+  .qz__box > .btn { margin-top: 26px; }
+  .qz__box > .btn[hidden], .qz__end[hidden] { display: none; }
+  .qz__end { display: grid; justify-items: center; gap: 18px; }
+</style>

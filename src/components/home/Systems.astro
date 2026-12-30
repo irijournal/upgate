@@ -1,0 +1,51 @@
+---
+import H from '../../data/home.json';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { getCollection } from 'astro:content';
+import { url } from '../../lib/url';
+const items = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="sl section" aria-labelledby="sl-t" data-slider>
+  <div class="wrap sl__in">
+    <div class="sl__top">
+      <h2 id="sl-t" class="h2" set:html={H.systems.heading} />
+      <div class="sl__nav">
+        <span class="sl__n" aria-live="polite"><span class="sr-only">System </span><span data-slide-n>1</span> of {items.length}</span>
+        <button type="button" data-slide="-1" aria-label="Previous system"><Icon name="arrow-left" size={20} /></button>
+        <button type="button" data-slide="1" aria-label="Next system"><Icon name="arrow-right" size={20} /></button>
+      </div>
+    </div>
+    <ul class="sl__track" role="list" data-slide-track>
+      {items.map((p) => (
+        <li>
+          <div class="sl__copy">
+            <h3 class="serif">{p.data.short}</h3>
+            <p>{p.data.summary}</p>
+            <Button href={`projects/${p.id}/`} variant="soft" aria-label={`${H.systems.button}: ${p.data.short}`}>{H.systems.button}</Button>
+          </div>
+          <img src={url(`projects/${p.id}.webp`)} alt={`Screen of the sample ${p.data.title}`} width="1200" height="750" loading="lazy" decoding="async" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sl__in { max-width: 1160px; }
+  .sl__top { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line-2); }
+  .sl__nav { display: flex; align-items: center; gap: 10px; }
+  .sl__n { margin-right: 8px; font-size: 16px; color: var(--muted-2); white-space: nowrap; }
+  .sl__nav button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #000; transition: background 0.2s; }
+  .sl__nav button:hover { background: var(--p2); }
+  .sl__track { display: flex; margin: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .sl__track::-webkit-scrollbar { display: none; }
+  .sl__track li { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: 0.82fr 1.18fr; gap: clamp(24px, 5vw, 72px); align-items: center; padding: clamp(24px, 3vw, 40px) 2px 6px; }
+  .sl__copy { display: grid; gap: 18px; justify-items: start; }
+  .sl h3 { font-size: clamp(34px, 3.8vw, 54px); line-height: 1.05; }
+  .sl__copy p { font-size: 19px; line-height: 1.55; color: var(--muted-2); max-width: 40ch; }
+  .sl img { width: 100%; height: auto; border-radius: 12px; }
+  @media (max-width: 860px) { .sl__track li { grid-template-columns: 1fr; align-content: start; } .sl__track img { order: -1; } .sl__track { gap: 16px; } }
+  @media (max-width: 480px) { .sl__n { display: none; } }
+</style>

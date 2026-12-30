@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
+import { url } from '../lib/url';
 ---
 
-<Base title="Website Terms | Upgate Creative" description="Terms for using the Upgate website, its free tools and its concept projects." path="terms/">
+<Base title="Website Terms | Upgate Creative" description="The terms for using the Upgate website: its free tools, the concept projects and live demos, the automated audit, and how proposals work." path="terms/">
   <article class="legal wrap">
-    <span class="eyebrow">Terms</span>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href={url('')}>Home</a></li><li><span aria-current="page">Terms</span></li></ol></nav>
     <h1 class="h1">Website <span class="serif">terms.</span></h1>
-    <p class="muted">Last updated 17 December 2026</p>
+    <p class="muted">Last updated 30 December 2026</p>
     <h2 class="h3">Using this site</h2>
     <p>You’re welcome to browse, share links and use the free tools. Please don’t copy the site’s design, code or writing to pass it off as your own.</p>
     <h2 class="h3">Proposals</h2>
@@ -16,15 +17,15 @@ import { SITE } from '../config/site';
     <p>The brands in our portfolio (for example Kesar &amp; Kettle or Mitti &amp; Co.) are fictional, self-initiated concept projects made to show our work. Any resemblance to real businesses is unintended. Their demo pages are design samples, not real shops or services.</p>
     <h2 class="h3">Free audit</h2>
     <p>Audit results come from Google PageSpeed Insights and are automated. They are a starting point, not professional advice for your specific situation.</p>
-    <h2 class="h3">Artworks</h2>
-    <p>Paintings shown on this site are public-domain works, credited on the <a class="link-u" href="../credits/">credits page</a>.</p>
+    <h2 class="h3">Pictures, fonts and icons</h2>
+    <p>The fonts, the icons and the museum photographs in our concept demos come from other people, with free licences. They are listed on the <a class="link-u" href={url('credits/')}>credits page</a>.</p>
     <h2 class="h3">Contact</h2>
     <p>Questions about these terms: <a class="link-u" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   </article>
 </Base>
 
 <style>
-  .legal { max-width: 820px; padding-top: calc(var(--header-h) + clamp(40px, 6vw, 90px)); padding-bottom: clamp(70px, 9vw, 130px); display: grid; gap: 16px; }
-  .legal h2 { margin-top: 18px; }
+  .legal { position: relative; max-width: calc(760px + 2 * var(--pad)); padding-top: calc(var(--header-h) + clamp(36px, 5.4vw, 84px)); padding-bottom: clamp(70px, 9vw, 130px); display: grid; gap: 14px; }
+  .legal h2 { margin-top: 26px; }
   .legal p { color: var(--muted-2); }
 </style>

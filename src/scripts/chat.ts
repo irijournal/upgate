@@ -21,8 +21,6 @@ if (root) {
   const form = root.querySelector<HTMLFormElement>('[data-chat-form]')!;
   const input = form.querySelector<HTMLInputElement>('input')!;
   const toggle = root.querySelector<HTMLButtonElement>('[data-chat-toggle]')!;
-  const teaser = root.querySelector<HTMLElement>('[data-chat-teaser]')!;
-  const avatar = root.querySelector('[data-chat-ava] svg');
   const KEY = 'ug-chat-v2';
 
   const store = (() => { try { return JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch { return {}; } })();
@@ -211,14 +209,6 @@ if (root) {
   function bubble(m: Msg) {
     const row = document.createElement('div');
     row.className = `cb-row cb-row--${m.r === 'u' ? 'user' : 'bot'}`;
-    if (m.r === 'b' && avatar) {
-      const mini = document.createElement('span');
-      mini.className = 'cb-mini';
-      const svg = avatar.cloneNode(true) as SVGSVGElement;
-      svg.setAttribute('width', '22'); svg.setAttribute('height', '16');
-      mini.append(svg);
-      row.append(mini);
-    }
     const b = document.createElement('div');
     b.className = 'cb-msg';
     if (m.r === 'u') b.textContent = m.t; else rich(b, m.t, !m.ai);
@@ -325,7 +315,6 @@ if (root) {
   async function open(on: boolean) {
     root!.classList.toggle('is-open', on);
     toggle.setAttribute('aria-expanded', String(on));
-    hideTeaser();
     if (!on) { toggle.focus({ preventScroll: true }); return; }
     setTimeout(() => input.focus({ preventScroll: true }), 250);
     if (log.childElementCount) return;
@@ -344,30 +333,8 @@ if (root) {
   }
 
   toggle.addEventListener('click', () => open(!root.classList.contains('is-open')));
-  root.querySelectorAll('[data-chat-open]').forEach((b) => b.addEventListener('click', () => open(true)));
   root.querySelector('[data-chat-close]')?.addEventListener('click', () => open(false));
   root.querySelector('[data-chat-reset]')?.addEventListener('click', () => { if (!busy) reset(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('is-open')) open(false); });
   form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; send(v); });
-
-  /* ---------- teaser, once per visit ---------- */
-  function hideTeaser() { teaser.classList.remove('is-on'); }
-  root.querySelector('[data-chat-teaser-x]')?.addEventListener('click', () => { hideTeaser(); save(); });
-  if (!store.seen) {
-    setTimeout(() => { if (!root.classList.contains('is-open')) { teaser.classList.add('is-on'); save(); setTimeout(hideTeaser, 9000); } }, 6500);
-  }
-
-  /* ---------- eyes follow the cursor ---------- */
-  const pupils = root.querySelectorAll<SVGGElement>('.udaan__pupils');
-  let raf = 0;
-  addEventListener('pointermove', (e) => {
-    if (raf || e.pointerType === 'touch') return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      const r = toggle.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) * 1.4;
-      pupils.forEach((p) => (p.style.transform = `translate(${((dx / d) * k).toFixed(2)}px, ${((dy / d) * k).toFixed(2)}px)`));
-    });
-  }, { passive: true });
 }

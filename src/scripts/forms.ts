@@ -8,7 +8,6 @@
  * • posts JSON to SITE.formsEndpoint (Google Apps Script), or to FormSubmit while there is none (SITE.emailRelay)
  * • if neither answers, the visitor can send the same text by Gmail, email app or copy, so no lead is lost
  */
-import { gsap } from 'gsap';
 import { SITE } from '../config/site';
 import { getAttribution, track } from './attribution';
 import { url } from '../lib/url';
@@ -253,7 +252,7 @@ function initSteps(form: HTMLFormElement) {
     if (label) label.textContent = steps[i].dataset.title || '';
     if (count) count.textContent = `${i + 1} / ${steps.length}`;
     if (steps[i].hasAttribute('data-review')) renderReview(form, steps, steps[i]);
-    if (!reduce) gsap.fromTo(steps[i], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out' });
+    if (!reduce) steps[i].animate([{ opacity: 0 }, { opacity: 1 }], 200);
     if (focus) steps[i].querySelector<HTMLElement>('[data-step-title]')?.focus({ preventScroll: true });
     form.dataset.stepIndex = String(i);
   };

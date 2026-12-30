@@ -1,12 +1,15 @@
 ---
 import DemoMore from './DemoMore.astro';
 import Icon from '../Icon.astro';
-import { url } from '../../lib/url';
-import museum from '../../data/museum.json';
-type Obj = { title: string; date: string; culture: string; url: string; w: number; h: number };
-const MUS = museum as unknown as Record<string, Obj>;
-const pic = (k: string) => url(`demos/m/${k}.webp`);
-const plates = ['botanical-1', 'botanical-16', 'botanical-32', 'botanical-35', 'botanical-30', 'botanical-28'];
+// Four plants cut from one leaf shape: where it grows from, how long, how wide, which way it leans.
+type Leaf = [x: number, y: number, long: number, wide: number, lean: number];
+const cut = ([x, y, l, w, a]: Leaf) => ({ d: `M0 0C${w} ${-l * 0.28} ${w * 0.8} ${-l * 0.74} 0 ${-l}C${-w * 0.8} ${-l * 0.74} ${-w} ${-l * 0.28} 0 0Z`, t: `translate(${x} ${y}) rotate(${a})` });
+const cards: { name: string; light: string; water: string; watch: string; tile: string; leaf: string; leaves: Leaf[] }[] = [
+  { name: 'Golden pothos', light: 'Any room with a window', water: 'Once a week', watch: 'Yellow leaves mean too much water', tile: '#cef26d', leaf: '#2f7a4d', leaves: [[100, 168, 62, 34, -78], [100, 160, 70, 38, -40], [100, 160, 78, 40, -4], [100, 160, 70, 38, 34], [100, 168, 62, 34, 74]] },
+  { name: 'Spider plant', light: 'Bright, not direct sun', water: 'Once a week', watch: 'Brown tips mean dry air', tile: '#8dc2ff', leaf: '#1f6a55', leaves: [[100, 168, 92, 11, -74], [100, 168, 104, 11, -52], [100, 168, 112, 11, -30], [100, 168, 116, 11, -9], [100, 168, 116, 11, 12], [100, 168, 110, 11, 33], [100, 168, 102, 11, 54], [100, 168, 90, 11, 75]] },
+  { name: 'ZZ plant', light: 'Even a dark corner', water: 'Every two or three weeks', watch: 'It would rather be dry than wet', tile: '#ffd9c9', leaf: '#205c43', leaves: [0, 1, 2, 3, 4].flatMap((i) => [[100, 158 - i * 23, 40 - i * 3, 14, -62] as Leaf, [100, 158 - i * 23, 40 - i * 3, 14, 62] as Leaf]).concat([[100, 50, 34, 12, 0]]) },
+  { name: 'Zebra haworthia', light: 'A sunny sill', water: 'Every two or three weeks', watch: 'Soft leaves mean soggy soil', tile: '#f3f6ff', leaf: '#33806a', leaves: [[100, 168, 74, 15, -66], [100, 168, 86, 16, -42], [100, 168, 94, 17, -20], [100, 168, 98, 17, 0], [100, 168, 94, 17, 20], [100, 168, 86, 16, 42], [100, 168, 74, 15, 66]] },
+];
 ---
 
 <header class="ha-nav d-wrap">
@@ -67,15 +70,20 @@ const plates = ['botanical-1', 'botanical-16', 'botanical-32', 'botanical-35', '
 
   <section class="ha-herb d-wrap" aria-labelledby="ha-herb-t">
     <div class="ha-herb__head">
-      <h2 id="ha-herb-t">Care cards, the <em>old</em> way.</h2>
-      <p>Botanists once drew one plant per page, slowly, with everything you needed written underneath. Every Hara plant arrives with a card in the same spirit. These are the plates that taught us how.</p>
+      <h2 id="ha-herb-t">Every plant brings its <em>own</em> card.</h2>
+      <p>Three lines, stuck to the pot: where it likes to stand, when it drinks, and the first sign that something is wrong. That is all you need to know.</p>
     </div>
     <div class="ha-herb__row">
-      {plates.map((k, i) => (
-        <figure style={`--r:${[-2, 1.5, -1, 2, -1.5, 1][i]}deg`}>
-          <img src={pic(k)} alt={MUS[k].title} width={MUS[k].w} height={MUS[k].h} loading="lazy" />
-          <figcaption><a href={MUS[k].url} target="_blank" rel="noopener">{MUS[k].title.replace(/^\(Botanical: ([^)]*)\)$/, '$1').replace(/\s*\(Botanical:[^)]*\)/, '')}</a>, {MUS[k].date}</figcaption>
-        </figure>
+      {cards.map((c) => (
+        <article>
+          <svg viewBox="0 0 200 224" style={`background:${c.tile}`} aria-hidden="true">
+            {c.leaves.map(cut).map((l, i) => <path d={l.d} transform={l.t} fill={c.leaf} fill-opacity={i % 2 ? 0.82 : 1} />)}
+            <path d="M66 164h68l-8 48a8 8 0 0 1-8 7H82a8 8 0 0 1-8-7z" fill="#e5704c" />
+            <path d="M60 156h80v14H60z" fill="#cf5c39" />
+          </svg>
+          <h3>{c.name}</h3>
+          <dl><div><dt>Light</dt><dd>{c.light}</dd></div><div><dt>Water</dt><dd>{c.water}</dd></div><div><dt>Watch</dt><dd>{c.watch}</dd></div></dl>
+        </article>
       ))}
     </div>
   </section>
@@ -85,7 +93,7 @@ const plates = ['botanical-1', 'botanical-16', 'botanical-32', 'botanical-35', '
     <article class="is-hot"><h3>Jungle</h3><p class="ha-amt">₹899<span>/mo</span></p><p>A new plant monthly, repotting kit, WhatsApp plant doctor (humans!).</p></article>
   </section>
   <DemoMore slug="hara" />
-  <footer class="ha-foot d-wrap">Hara is a fictional brand · subscription concept by Upgate · prices illustrative · Botanical plates from <a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener">The Cleveland Museum of Art, Open Access (CC0)</a></footer>
+  <footer class="ha-foot d-wrap">Hara is a fictional brand · subscription concept by Upgate · prices illustrative</footer>
 </main>
 
 <style is:global>
@@ -119,12 +127,14 @@ const plates = ['botanical-1', 'botanical-16', 'botanical-32', 'botanical-35', '
   .ha-herb h2 { font-size: clamp(38px, 4.6vw, 70px); line-height: .95; }
   .ha-herb h2 em { color: var(--pot); }
   .ha-herb__head p { font-size: 18px; max-width: 48ch; }
-  .ha-herb__row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; align-items: start; }
-  .ha-herb figure { margin: 0; padding: 10px 10px 12px; background: #fcfdff; box-shadow: 0 20px 40px -24px rgba(6, 15, 28, .4); rotate: var(--r); transition: rotate .4s, transform .4s; }
-  .ha-herb figure:hover { rotate: 0deg; transform: translateY(-8px) scale(1.03); }
-  .ha-herb img { width: 100%; height: auto; }
-  .ha-herb figcaption { font-size: 12px; line-height: 1.35; margin-top: 8px; }
-  .ha-herb figcaption a, .ha-foot a { text-decoration: underline; text-underline-offset: 2px; }
+  .ha-herb__row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .ha-herb article { display: grid; gap: 14px; align-content: start; padding: 14px 14px 22px; border-radius: 26px; background: #ffffff; box-shadow: inset 0 0 0 1.5px rgba(17, 39, 73, .12); }
+  .ha-herb svg { width: 100%; height: auto; border-radius: 16px; }
+  .ha-herb h3 { font-size: 27px; line-height: 1.05; padding: 0 6px; }
+  .ha-herb dl { display: grid; gap: 8px; margin: 0; padding: 0 6px; font-size: 16px; line-height: 1.35; }
+  .ha-herb dl div { display: grid; grid-template-columns: 56px 1fr; gap: 10px; }
+  .ha-herb dt { color: #4b5c78; }
+  .ha-herb dd { margin: 0; font-weight: 600; }
   @keyframes habob { 50% { translate: 0 -10px; } }
   .ha-result h2 { font-size: 44px; line-height: 1; }
   .ha-badges { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0 10px; }
@@ -150,8 +160,9 @@ const plates = ['botanical-1', 'botanical-16', 'botanical-32', 'botanical-35', '
     .ha-result { position: static; }
     .ha-week { grid-template-columns: repeat(4, 1fr); }
     .ha-herb__head { grid-template-columns: 1fr; }
-    .ha-herb__row { grid-template-columns: repeat(3, 1fr); }
+    .ha-herb__row { grid-template-columns: repeat(2, 1fr); }
   }
+  @media (max-width: 560px) { .ha-herb__row { grid-template-columns: 1fr; } }
 </style>
 
 <script>

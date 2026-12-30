@@ -28,7 +28,7 @@ if (check) {
     const open = items.filter((_, i) => a[i] && a[i] !== 'Yes').map((li) => li.querySelector('h3')!.textContent!);
     check.querySelector('[data-check-n]')!.textContent = String(yes);
     say.textContent = left
-      ? `${left} to go.${open.length ? ' The yellow notes are your to-do list.' : ''}`
+      ? `${left} to go.${open.length ? ' The notes under the questions are your to-do list.' : ''}`
       : yes === items.length ? 'All good. If enquiries are still slow, the offer or the traffic needs a look, not the page.'
       : `Start with this one: ${open[0]}`;
     note('check', `Enquiry check ${yes}/${items.length - left}${open.length ? `, open: ${open.join(' / ')}` : ''}`);
@@ -52,7 +52,7 @@ if (sec && form) {
     if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
     try { const x = new URL(u); return /\./.test(x.hostname) ? x.href : ''; } catch { return ''; }
   };
-  const color = (n: number) => (n >= 90 ? '#4f8a45' : n >= 50 ? '#e9b845' : '#6d4bc3');
+  const color = (n: number) => (n >= 90 ? '#62d493' : n >= 50 ? '#ffc861' : '#ff9583');
 
   async function run(raw: string) {
     const target = normalise(raw);
@@ -82,7 +82,7 @@ if (sec && form) {
         : 'Google could not finish the test on this address. Check the spelling, or run it on Google’s own page. The eight questions below work either way.';
       const row = document.createElement('div'); row.className = 'au-error__row';
       const link = (href: string, label: string, cls: string, out: boolean) => { const a = document.createElement('a'); a.href = href; a.className = `btn ${cls}`; if (out) { a.target = '_blank'; a.rel = 'noopener'; } const s = document.createElement('span'); s.textContent = label; a.appendChild(s); return a; };
-      row.append(link(`https://pagespeed.web.dev/analysis?url=${encodeURIComponent(target)}`, 'Run it on Google', 'btn--dark', true), link('#enquiry-check', 'Go to the eight questions', 'btn--ghost', false));
+      row.append(link(`https://pagespeed.web.dev/analysis?url=${encodeURIComponent(target)}`, 'Run it on Google', '', true), link('#enquiry-check', 'Go to the eight questions', 'btn--ghost', false));
       box.append(p, row);
       track('audit_failed', { reason: /quota/i.test(msg) ? 'quota' : 'other' });
     } finally {

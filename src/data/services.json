@@ -4,7 +4,6 @@
       "slug": "web-apps-saas",
       "name": "Web apps & SaaS",
       "short": "MVPs, dashboards, portals and internal tools. Small scope, solid build, shipped in weeks.",
-      "emoji": "mill",
       "color": "var(--sage)",
       "timeline": "6–16 weeks",
       "next": {
@@ -86,7 +85,6 @@
       "slug": "ai-assistants-automation",
       "name": "AI assistants & automation",
       "short": "Website and WhatsApp assistants that answer, qualify and book, and automations that take boring work off your plate.",
-      "emoji": "librarian",
       "color": "var(--blue)",
       "timeline": "2–6 weeks",
       "next": {
@@ -172,7 +170,6 @@
       "slug": "ecommerce-online-stores",
       "name": "Online stores",
       "short": "Shopify, WooCommerce or custom stores with product pages that sell and a checkout that doesn’t lose people.",
-      "emoji": "appleseller",
       "color": "var(--coral)",
       "timeline": "4–8 weeks",
       "next": {
@@ -260,7 +257,6 @@
       "slug": "website-design-development",
       "name": "Websites",
       "short": "Fast, good-looking business websites that bring in enquiries. We design, write and build them in-house.",
-      "emoji": "street",
       "color": "var(--blue)",
       "timeline": "3–6 weeks",
       "next": {
@@ -352,7 +348,6 @@
       "slug": "ui-ux-app-design",
       "name": "UI/UX & app design",
       "short": "Interfaces for apps and dashboards that feel obvious to use, and design systems that grow with you.",
-      "emoji": "mondrian",
       "color": "var(--p)",
       "timeline": "3–8 weeks",
       "next": {
@@ -434,7 +429,6 @@
       "slug": "branding-identity",
       "name": "Brand identity",
       "short": "Names, logos, colours, type and a way of speaking, ready to use from day one.",
-      "emoji": "pearl",
       "color": "var(--mustard)",
       "timeline": "2–5 weeks",
       "next": {
@@ -521,7 +515,6 @@
       "slug": "3d-animated-websites",
       "name": "3D & animated sites",
       "short": "Scroll stories, 3D scenes and micro-interactions that make people stop, play and remember you.",
-      "emoji": "melencolia",
       "color": "var(--orchid)",
       "timeline": "4–8 weeks",
       "next": {
@@ -607,7 +600,6 @@
       "slug": "care-seo-growth",
       "name": "Care & growth plans",
       "short": "We stay after launch: updates, speed, security, SEO content and monthly improvements.",
-      "emoji": "watering",
       "color": "var(--sage)",
       "timeline": "Monthly, cancel anytime",
       "next": {

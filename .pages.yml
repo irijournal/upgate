@@ -9,7 +9,7 @@ content:
     label: Home page
     type: file
     path: src/data/home.json
-    description: 'Every heading and line on the home page. Headings can wrap words in <span class="serif">…</span> to set them in the italic serif.'
+    description: 'Every heading and line on the home page. In a heading, <span class="serif">…</span> sets words in the italic serif and <span class="blue">…</span> in blue.'
     fields:
       - name: seo
         label: Google title and description
@@ -18,74 +18,104 @@ content:
           - { name: title, label: Title, type: string }
           - { name: description, label: Description, type: text }
       - name: hero
-        label: Hero (the window)
+        label: First screen
         type: object
         fields:
           - { name: heading, label: Heading, type: string }
           - { name: sub, label: Line under the heading, type: text }
           - { name: cta, label: Main button, type: string }
-          - { name: cta2, label: Second button, type: string }
-          - { name: windowEyebrow, label: Small label inside the window, type: string }
-          - { name: statement, label: Big line inside the window, type: string }
-          - { name: statementSub, label: Line under it, type: text }
-      - name: proof
-        label: Numbers strip
+          - { name: cta2, label: Second link, type: string }
+      - name: statement
+        label: The sentence that lights up
         type: object
         fields:
-          - { name: eyebrow, label: Small label, type: string }
-          - { name: heading, label: Heading, type: string }
-          - { name: lead, label: Text, type: text }
-      - name: intro
-        label: Studio intro
-        type: object
-        fields:
-          - { name: eyebrow, label: Small label, type: string }
-          - { name: lines, label: Big sentence (a sticker sits between each piece), type: string, list: true }
-      - name: services
-        label: Services section
-        type: object
-        fields:
-          - { name: eyebrow, label: Small label, type: string }
-          - { name: heading, label: Heading, type: string }
-          - { name: lead, label: Text, type: text }
-      - name: industries
-        label: Kinds of business (sticker shelf)
-        type: object
-        fields:
-          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Grey part, type: text }
+          - { name: answer, label: White part, type: text }
       - name: work
-        label: Concept work (TV)
-        type: object
-        fields:
-          - { name: eyebrow, label: Small label, type: string }
-          - { name: heading, label: Heading, type: string }
-          - { name: lead, label: Text, type: text, description: '{count} becomes the number of concept brands.' }
-          - { name: badge, label: Badge, type: string }
-          - { name: honest, label: Line next to the badge, type: string }
-      - name: collection
-        label: Museum dome
-        type: object
-        fields:
-          - { name: eyebrow, label: Small label, type: string }
-          - { name: heading, label: Heading, type: string }
-          - { name: lead, label: Text, type: text }
-      - name: brandwall
-        label: Brand wall
+        label: Moving rows of work
         type: object
         fields:
           - { name: heading, label: Heading, type: string }
-      - name: capsule
-        label: Capsule (studio pharmacy)
+          - name: tabs
+            label: Tabs
+            type: object
+            fields:
+              - { name: websites, label: First tab, type: string }
+              - { name: systems, label: Second tab, type: string }
+          - { name: note, label: Line under the websites, type: text }
+          - { name: noteSystems, label: Line under the systems, type: text }
+          - { name: link, label: Link to the websites, type: string }
+          - { name: linkSystems, label: Link to the systems, type: string }
+      - name: build
+        label: What we build
         type: object
         fields:
-          - { name: eyebrow, label: Small label, type: string }
           - { name: heading, label: Heading, type: string }
-          - { name: lead, label: Text, type: text }
+          - { name: text, label: Grey part, type: text }
+          - { name: answer, label: White part, type: text }
+      - name: systems
+        label: Slider of systems
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: button, label: Button, type: string }
+      - name: promises
+        label: Promises
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - name: cards
+            label: Cards
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: 'Icon (a name from phosphoricons.com)', type: string }
+              - { name: title, label: Promise, type: string }
+              - { name: text, label: Grey part, type: text }
+              - { name: answer, label: White part, type: text }
+      - name: steps
+        label: How it works
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - name: items
+            label: Steps
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Step, type: string }
+              - { name: text, label: Grey part, type: text }
+              - { name: answer, label: White part, type: text }
+          - { name: link, label: Link to the long version, type: string }
+      - name: quiz
+        label: Myth or fact?
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: sub, label: Line under it, type: text }
+          - name: items
+            label: Statements
+            type: object
+            list: true
+            fields:
+              - { name: say, label: Statement, type: text }
+              - { name: fact, label: It is a fact, type: boolean }
+              - { name: why, label: Why, type: text }
+              - { name: guide, label: 'Guide to link to (the name of its file, without .md)', type: string }
+              - { name: link, label: Words of that link, type: string }
+          - { name: end, label: Line at the end, type: text }
+          - { name: endButton, label: Button at the end, type: string }
+      - name: archives
+        label: Archives
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: guides, label: 'Five guides (the names of their files, without .md)', type: string, list: true }
+          - { name: texts, label: 'Five text pages (the last part of their address)', type: string, list: true }
       - name: process
-        label: Process
+        label: 'Process (on the page How we work)'
         type: object
         fields:
-          - { name: eyebrow, label: Small label, type: string }
           - { name: heading, label: Heading, type: string }
           - name: steps
             label: Steps
@@ -93,59 +123,16 @@ content:
             list: true
             fields:
               - { name: key, label: Step name, type: string }
-              - { name: emoji, label: 'Painting (a key from the Collection that shows this subject, e.g. doctor)', type: string }
               - { name: time, label: When, type: string }
               - { name: text, label: What happens, type: text }
               - { name: out, label: What you get, type: string, list: true }
-      - name: promises
-        label: Promises
-        type: object
-        fields:
-          - { name: eyebrow, label: Small label, type: string }
-          - { name: heading, label: Heading, type: string }
-          - { name: lead, label: Text, type: text }
-          - name: cards
-            label: Cards
-            type: object
-            list: true
-            fields:
-              - { name: n, label: Number, type: string }
-              - { name: title, label: Promise, type: string }
-              - { name: text, label: Text, type: text }
-              - { name: emoji, label: 'Painting (a key from the Collection that shows this subject, e.g. doctor)', type: string }
-              - { name: bg, label: Card colour, type: string }
-              - { name: fg, label: Text colour, type: string }
-      - name: lookout
-        label: The lookout (3D man on the cliff)
-        type: object
-        fields:
-          - { name: eyebrow, label: Small label, type: string }
-          - { name: heading, label: Heading, type: string }
-          - { name: lead, label: Text, type: text }
-          - { name: say, label: What the man says when he turns round, type: string }
-      - name: playground
-        label: Sticker playground
-        type: object
-        fields:
-          - { name: eyebrow, label: Small label, type: string }
-          - { name: heading, label: Heading, type: string }
-          - { name: lead, label: Text, type: text }
-      - name: kind
-        label: Kind words
-        type: object
-        fields:
-          - { name: eyebrow, label: Small label, type: string }
-          - { name: heading, label: Heading when there are testimonials, type: string }
-          - { name: emptyHeading, label: Heading while there are none yet, type: string }
-      - name: tools
-        label: Free tools
-        type: object
-        fields:
-          - { name: auditEyebrow, label: Audit label, type: string }
-          - { name: auditTitle, label: Audit heading, type: string }
-          - { name: planEyebrow, label: Planner label, type: string }
-          - { name: planTitle, label: Planner heading, type: string }
       - { name: faqTitle, label: FAQ heading, type: string }
+      - name: contact
+        label: The last call
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: sub, label: Line under it, type: text }
 
   - name: industries
     label: Websites for… (clinics, cafés, schools)
@@ -162,7 +149,6 @@ content:
           - { name: name, label: Kind of business, type: string }
           - { name: keys, label: 'Words people type in the chat for this business', type: string, list: true }
           - { name: ask, label: 'Question shown under matching samples', type: string }
-          - { name: emoji, label: 'Painting (a key from the Collection that shows this subject, e.g. doctor)', type: string }
           - name: seo
             label: On Google
             type: object
@@ -219,7 +205,6 @@ content:
         fields:
           - { name: slug, label: Address (keep as it is), type: string }
           - { name: name, label: Short name, type: string }
-          - { name: emoji, label: 'Painting (a key from the Collection that shows this subject, e.g. doctor)', type: string }
           - { name: short, label: One line for lists, type: text }
           - name: seo
             label: On Google
@@ -279,7 +264,6 @@ content:
           - { name: slug, label: Page address, type: string, required: true, description: 'Changing it changes the page URL.' }
           - { name: name, label: Name, type: string, required: true }
           - { name: short, label: One-line pitch, type: text }
-          - { name: emoji, label: 'Painting (a key from the Collection that shows this subject, e.g. doctor)', type: string }
           - { name: color, label: Colour, type: string }
           - { name: timeline, label: Typical timeline, type: string }
           - name: next
@@ -339,8 +323,6 @@ content:
           - { name: year, label: Year, type: string }
           - { name: services, label: Services (page addresses), type: string, list: true }
           - { name: icon, label: 'Icon in the demo’s browser tab (a file name from public/emoji)', type: string }
-          - { name: emoji, label: 'Painting (a key from the Collection that shows this subject, e.g. doctor)', type: string }
-          - { name: emojis, label: 'Paintings on the case study (keys from the Collection)', type: string, list: true }
           - name: palette
             label: Palette
             type: object
@@ -457,6 +439,7 @@ content:
       sort: [order, title]
     fields:
       - { name: title, label: Title, type: string, required: true }
+      - { name: short, label: 'Short name (two or three words, for the home page)', type: string, required: true }
       - { name: order, label: Order on the page, type: number, default: 99 }
       - { name: sector, label: Sector, type: string, required: true }
       - name: demo
@@ -465,7 +448,6 @@ content:
         required: true
         options:
           values: [bookings, orders, kanban, kds, school, metrics, chat]
-      - { name: sticker, label: 'Painting (a key from the Collection that shows this subject)', type: string, default: mill }
       - { name: timeline, label: Typical timeline, type: string, required: true }
       - { name: summary, label: One-line summary, type: text, required: true }
       - { name: seoTitle, label: Title for Google, type: string, required: true }
@@ -526,7 +508,7 @@ content:
     fields:
       - name: stats
         label: Numbers
-        description: "Real numbers only (e.g. 12 / projects delivered). Leave empty and the site shows honest studio facts instead."
+        description: "Real numbers only (e.g. 12 / projects delivered). Leave empty and nothing is shown."
         type: object
         list:
           max: 4
@@ -623,7 +605,7 @@ content:
     fields:
       - name: items
         label: Questions
-        description: "The first seven also appear on the home page."
+        description: "The first five also appear on the home page."
         type: object
         list: true
         fields:

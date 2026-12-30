@@ -1,0 +1,13 @@
+{
+  "heading": "Try to break <span class=\"serif\">our backend.</span>",
+  "lead": "A pretty page is half the job. This is the other half: a sample shop, taking orders right now on a real database inside this page. Be mean to it.",
+  "acts": {
+    "sale": "Start a festival sale",
+    "cut": "Cut the WhatsApp line",
+    "twice": "Send one order twice",
+    "last": "200 people, one piece left",
+    "unplug": "Pull the plug on half the servers"
+  },
+  "start": "Every order becomes three jobs: a WhatsApp message, an invoice and a courier pickup. Press a button and see what happens to them.",
+  "note": "Sample shop, sample orders. Everything you see is counted from the database, and it all runs in your browser."
+}

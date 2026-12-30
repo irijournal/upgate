@@ -15,6 +15,7 @@ faqs:
     a: 'Google kehta hai ki video dekhne mein paanch working days tak lag sakte hain. Tab tak profile mein bade badlaav mat kijiye.'
   - q: 'Map par sabse upar kaise aaye?'
     a: 'Google teen cheezein dekhta hai: search se kitna match, kitni door, aur kitna jaana-maana. Paise dekar upar aane ka koi tareeka nahi hai. Poori jaankari, asli photos aur lagataar reviews hi kaam aate hain.'
+featured: true
 topic: 'local'
 ---
 

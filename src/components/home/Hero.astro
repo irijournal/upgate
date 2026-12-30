@@ -1,0 +1,22 @@
+---
+import H from '../../data/home.json';
+import Gate from '../Gate.astro';
+import Do from '../Do.astro';
+import { SITE } from '../../config/site';
+---
+
+<section class="hero" aria-labelledby="hero-t">
+  <Gate open />
+  <div class="wrap hero__in">
+    <h1 id="hero-t" class="display" set:html={H.hero.heading} />
+    <p class="hero__sub">{H.hero.sub}</p>
+    <div class="hero__do"><Do label={H.hero.cta} also={{ href: 'work/', label: H.hero.cta2 }} note={`We reply ${SITE.replyPromise}`} /></div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: min(92svh, 920px); padding: calc(var(--header-h) + 24px) 0 clamp(40px, 7vh, 90px); }
+  .hero__in { display: grid; justify-items: center; text-align: center; }
+  .hero__sub { max-width: 38em; margin-top: 24px; font-size: clamp(19px, 1.65vw, 24px); line-height: 1.45; color: #dfe6f0; text-wrap: balance; }
+  .hero__do { margin-top: 36px; }
+</style>

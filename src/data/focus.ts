@@ -3,8 +3,6 @@ import data from './focus.json';
 
 export interface Focus {
   slug: string; name: string;
-  /** Three paintings from art.ts for the top of the page. */
-  art: string[];
   title: string; description: string; h1: string; lead: string;
   button: { label: string; href: string };
   signs: string[];

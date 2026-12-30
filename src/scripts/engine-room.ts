@@ -1,14 +1,14 @@
-/** The home page engine room: draws what src/systems/engine.ts is really doing. Runs only while it is on screen. */
+/** The busy-day demo on /projects/: draws what src/systems/engine.ts is really doing. Runs only while it is on screen. */
 import { Engine, SERVICES, type Service, type Signal } from '../systems/engine.ts';
 import { openSQL, whenNear } from '../lib/sqlite';
 import { track } from './attribution';
 
 type Dot = { pts: number[]; t: number; ms: number; color: string; r: number; fall?: boolean };
-const COLOR = { order: '#f6f3ff', job: '#e9b845', done: '#8fe0b0', fail: '#ff8f70' };
+const COLOR = { order: '#ffffff', job: '#7cb7ff', done: '#62d493', fail: '#ff9583' };
 
 const root = document.querySelector<HTMLElement>('[data-engine]');
 if (root) whenNear(root, () => openSQL(root.dataset.base || '/').then((SQL) => run(root, new Engine(SQL))).catch(() => {
-  root.querySelector('[data-er-said]')!.textContent = 'The engine could not start in this browser. The systems below explain the same ideas in words.';
+  root.querySelector('[data-er-said]')!.textContent = 'The engine could not start in this browser. The systems above explain the same ideas in words.';
 }), 700);
 
 function run(root: HTMLElement, e: Engine) {
@@ -41,7 +41,7 @@ function run(root: HTMLElement, e: Engine) {
   const paint = (dt: number) => {
     g.clearRect(0, 0, W, H);
     g.lineWidth = 1.5;
-    g.strokeStyle = 'rgba(207, 200, 238, 0.32)';
+    g.strokeStyle = 'rgba(124, 183, 255, 0.4)';
     g.setLineDash([2, 7]);
     g.lineCap = 'round';
     for (const [a, b] of wires) { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
@@ -130,12 +130,13 @@ function run(root: HTMLElement, e: Engine) {
     const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-act]');
     if (!b) return;
     told = b.dataset.act!;
+    if (paused) pause.click();
     acts[told]();
     if (!used) { used = true; track('engine_room', { act: told }); }
   });
 
   /* ── the clock ── */
-  let seen = false, raf = 0, last = 0, tick = 0, sec = 0;
+  let seen = false, paused = false, raf = 0, last = 0, tick = 0, sec = 0;
   const numbers = () => {
     const show: Record<string, number> = { placed: e.placed, finished: e.finished, waiting: e.waiting, twice: e.twice, oversold: 0, lost: 0 };
     if (sec % 4 === 0) { out.lost.textContent = String(e.lost()); out.oversold.textContent = String(e.b.one('SELECT COUNT(*) FROM stock WHERE qty < 0')); }
@@ -146,18 +147,20 @@ function run(root: HTMLElement, e: Engine) {
     sec++;
   };
   const loop = (now: number) => {
-    raf = seen && !document.hidden ? requestAnimationFrame(loop) : 0;
+    raf = seen && !paused && !document.hidden ? requestAnimationFrame(loop) : 0;
     const dt = Math.min(60, now - last);
     last = now;
     if ((tick += dt) >= 50) { e.step(tick); tick = 0; if (wantHands) drawHands(); if (Math.floor(now / 250) !== Math.floor((now - 50) / 250)) numbers(); }
     paint(dt);
   };
-  const wake = () => { if (!raf && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  const wake = () => { if (!raf && seen && !paused && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   drawHands();
   measure();
   new ResizeObserver(measure).observe(cv);
   new IntersectionObserver(([x]) => { seen = x.isIntersecting; wake(); }, { rootMargin: '80px' }).observe(root.querySelector('.er__room')!.parentElement!);
   document.addEventListener('visibilitychange', wake);
+  const pause = $<HTMLButtonElement>('[data-er-pause]');
+  pause.addEventListener('click', () => { paused = !paused; pause.setAttribute('aria-pressed', String(paused)); pause.textContent = paused ? 'Carry on' : 'Pause'; wake(); });
   if (import.meta.env.DEV) (window as unknown as { engine: Engine }).engine = e;
 }
 export type { Service };

@@ -54,12 +54,12 @@ export const SITE = {
   pagespeedApiKey: '',
 } as const;
 
-export const NAV = [
-  { label: 'Selected work', href: 'work/', emoji: 'picturegallery' },
-  { label: 'Technical projects', href: 'projects/', emoji: 'mill' },
-  { label: 'Services', href: 'services/', emoji: 'scrapers' },
-  { label: 'Studio', href: 'about/', emoji: 'studio' },
-  { label: 'Journal', href: 'journal/', emoji: 'reading' },
-  { label: 'Website audit', href: 'audit/', emoji: 'lighthouse' },
-  { label: 'Start a project', href: 'contact/', emoji: 'letter' },
-] as const;
+/** `main`: also in the bar at the top. The phone menu shows all of them. */
+export const NAV: { label: string; href: string; main?: boolean }[] = [
+  { label: 'Services', href: 'services/', main: true },
+  { label: 'Work', href: 'work/', main: true },
+  { label: 'Systems to try', href: 'projects/' },
+  { label: 'Guides', href: 'journal/', main: true },
+  { label: 'Free tools', href: 'tools/' },
+  { label: 'About us', href: 'about/', main: true },
+];

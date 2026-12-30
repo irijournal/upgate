@@ -2,11 +2,12 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import Sample from '../../components/Sample.astro';
+import EngineRoom from '../../components/EngineRoom.astro';
 import Fits from '../../components/Fits.astro';
 import CtaBig from '../../components/CtaBig.astro';
-import Sticker from '../../components/Sticker.astro';
 import { breadcrumbs } from '../../lib/schema';
-import { absolute, url } from '../../lib/url';
+import { absolute } from '../../lib/url';
 
 const items = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
 const list = {
@@ -21,52 +22,27 @@ const list = {
   title="Booking System, CRM & SaaS Project Examples (Live Demos)"
   description="Seven working systems you can use and try to break: clinic booking, inventory, real estate CRM, QR ordering, school fees, SaaS billing, AI support."
   path="projects/"
-  schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Technical projects', path: 'projects/' }], Astro.site)]}
+  schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Systems to try', path: 'projects/' }], Astro.site)]}
 >
   <PageHero
-    eyebrow="Technical projects"
     title='Booking systems, CRMs & billing <span class="serif">you can try.</span>'
-    lead="Booking engines, CRMs, dashboards, ordering systems and AI assistants. Open one and use it: a real SQL database and a real job queue run inside the page, and you can watch every request, table and query. Then press the buttons that usually break a system like it."
-    crumbs={[{ name: 'Technical projects', path: 'projects/' }]}
-    stickers={['mill', 'cotton', 'balance']}
+    lead="Open one and use it like your own. Everything works inside the page, on sample data, and nothing you do is saved or sent."
+    crumbs={[{ name: 'Systems to try', path: 'projects/' }]}
   />
   <section class="section--tight">
     <div class="wrap">
-      <ul class="pj-grid" role="list">
-        {
-          items.map((p, i) => (
-            <li data-reveal>
-              <a class="pj-card" href={url(`projects/${p.id}/`)}>
-                <span class="pj-card__top">
-                  <span class="idx">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="pj-tag">{p.data.sector}</span>
-                </span>
-                <Sticker name={p.data.sticker} size={60} rotate={i % 2 ? 8 : -6} />
-                <h2 class="h3">{p.data.title}</h2>
-                <p>{p.data.summary}</p>
-                <span class="pj-stack">{p.data.stack.slice(0, 4).join(' · ')}</span>
-                <span class="pj-card__foot">{p.data.timeline} · use it, break it <span aria-hidden="true">→</span></span>
-              </a>
-            </li>
-          ))
-        }
+      <ul class="cols" role="list">
+        {items.map((p, i) => <li class:list={[i === 0 && 'pj-1']}><Sample href={`projects/${p.id}/`} name={p.data.title} text={p.data.summary} kind={`${p.data.sector}, usually ${p.data.timeline}`} level="h2" eager={i < 3} wide={i === 0} /></li>)}
       </ul>
-      <p class="pj-note"><b>Good to know:</b> these are sample projects we built to show how we work, not client case studies. Numbers in the demos are sample data.</p>
+      <p class="pj-note">These are sample projects we built to show how we work, not client case studies. The numbers in them are sample data.</p>
     </div>
   </section>
+  <EngineRoom />
   <Fits title="Look further" links={[{ name: 'Web apps & SaaS', href: 'services/web-apps-saas/' }, { name: 'AI assistants & automation', href: 'services/ai-assistants-automation/' }, { name: 'Concept brands with live demos', href: 'work/' }, { name: 'Websites by industry', href: 'for/' }, { name: 'How we work, week by week', href: 'how-we-work/' }]} />
-  <CtaBig title='Need a system <span class="serif">like these?</span>' sub="Tell us how the work happens today. We will show you a demo and a written plan, free." />
+  <CtaBig title='Need a system <span class="serif">like these?</span>' sub="Tell us how the work happens today. We will show you a demo and a written plan, free." about="Systems to try" />
 </Base>
 
 <style>
-  .pj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
-  .pj-card { height: 100%; display: grid; gap: 10px; align-content: start; padding: 22px; border-radius: 14px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); transition: transform 0.35s var(--ease-out), box-shadow 0.35s; }
-  .pj-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--line-2), 0 30px 50px -30px rgba(28, 25, 78, 0.45); }
-  .pj-card__top { display: flex; justify-content: space-between; align-items: center; }
-  .pj-tag { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--paper); box-shadow: 0 0 0 1px var(--line-2); }
-  .pj-card h2 { margin: 4px 0 0; }
-  .pj-card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
-  .pj-stack { font-family: var(--f-mono); font-size: 12px; color: var(--muted-2); }
-  .pj-card__foot { margin-top: 6px; font-weight: 600; color: var(--p2); }
-  .pj-note { margin: 28px 0 0; color: var(--muted); font-size: 15px; max-width: 72ch; }
+  .pj-1 { grid-column: 1 / -1; margin-bottom: clamp(16px, 2.4vw, 36px); }
+  .pj-note { margin: clamp(36px, 4vw, 56px) auto 0; max-width: 64ch; text-align: center; color: var(--muted-2); }
 </style>

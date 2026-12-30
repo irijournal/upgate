@@ -28,9 +28,10 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
+    /** Two or three words, for the cards on the home page. */
+    short: z.string(),
     order: z.number().default(99),
     sector: z.string(),
-    sticker: z.string().default('gear'),
     demo: z.enum(['bookings', 'orders', 'kanban', 'kds', 'school', 'metrics', 'chat']),
     timeline: z.string(),
     summary: z.string(),

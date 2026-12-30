@@ -1,8 +1,8 @@
 ---
 order: 2
 title: D2C store with one stock count & an order desk
+short: Stock and orders
 sector: Retail / D2C
-sticker: cotton
 demo: orders
 timeline: 8–10 weeks
 summary: A fast storefront plus one stock count across the website, marketplaces and the shop counter, and an order desk that ships faster.

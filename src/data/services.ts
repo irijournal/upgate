@@ -5,7 +5,6 @@ export type Service = {
   slug: string;
   name: string;
   short: string;
-  emoji: string;
   color: string;
   timeline: string;
   /** The second button on the page: something to try before talking to us. */

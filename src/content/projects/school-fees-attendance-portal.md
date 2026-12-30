@@ -1,8 +1,8 @@
 ---
 order: 5
 title: School fees, attendance & results portal
+short: School portal
 sector: Education
-sticker: school
 demo: school
 timeline: 8–12 weeks
 summary: Attendance in two taps, online fees with automatic reminders, and one parent login for results and notices.

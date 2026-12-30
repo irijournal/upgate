@@ -48,7 +48,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Notes',
     '- Portfolio brands are self-initiated concept projects, not paying clients.',
-    `- Artworks on the site are public-domain paintings, credited at ${u('credits/')}.`,
+    `- Fonts, icons and the museum photographs in the demos are credited at ${u('credits/')}.`,
   ];
   return new Response(lines.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

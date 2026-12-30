@@ -1,0 +1,37 @@
+---
+/** One sample of our work: a picture, a name, a line. The same card wherever a concept website or a sample system is shown. */
+import Mark from './Mark.astro';
+import { url } from '../lib/url';
+interface Props { href: string; name: string; text: string; kind?: string; level?: 'h2' | 'h3'; eager?: boolean; wide?: boolean }
+const { href, name, text, kind, level: H = 'h3', eager = false, wide = false } = Astro.props;
+const [area, slug] = href.split('/');
+const pic = area === 'work' ? [`work/${slug}/card.webp`, `work/${slug}/cover.webp`] : area === 'projects' ? [`projects/${slug}-card.webp`, `projects/${slug}.webp`] : null;
+---
+
+<a class:list={['smp', wide && 'smp--wide']} href={url(href)}>
+  <span class="smp__pic">
+    {pic ? <img src={url(pic[0])} srcset={`${url(pic[0])} 640w, ${url(pic[1])} 1200w`} sizes={`(max-width: 760px) 92vw, ${wide ? '(max-width: 1328px) 58vw, 780px' : '(max-width: 1000px) 46vw, 430px'}`} alt="" width="640" height="400" loading={eager ? 'eager' : 'lazy'} decoding="async" /> : <Mark of={slug} size={64} />}
+  </span>
+  <div class="smp__t">
+    <H class="smp__n">{name}</H>
+    {kind && <small>{kind}</small>}
+    <p>{text}</p>
+  </div>
+</a>
+
+<style>
+  .smp { display: grid; gap: 18px; align-content: start; height: 100%; }
+  .smp__t { display: grid; gap: 8px; align-content: start; }
+  .smp__pic { display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: linear-gradient(180deg, #0a2a54, #071a34); }
+  .smp__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: opacity 0.2s; }
+  .smp:hover img { opacity: 0.82; }
+  .smp__n { font-size: clamp(21px, 1.7vw, 25px); line-height: 1.25; }
+  .smp:hover .smp__n { text-decoration: underline; text-decoration-color: var(--p); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .smp small { font-size: 16px; line-height: 1.4; color: var(--p2); }
+  .smp p { color: var(--muted-2); }
+  .smp--wide { grid-template-columns: 1.45fr 1fr; gap: clamp(28px, 4vw, 60px); align-items: center; }
+  .smp--wide .smp__t { gap: 12px; }
+  .smp--wide .smp__n { font-size: clamp(26px, 2.7vw, 40px); line-height: 1.15; }
+  .smp--wide p { font-size: clamp(18px, 1.4vw, 20px); }
+  @media (max-width: 760px) { .smp, .smp--wide { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-bottom: 24px; } }
+</style>

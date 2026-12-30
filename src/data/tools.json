@@ -3,7 +3,6 @@
     {
       "slug": "whatsapp-link-generator",
       "name": "WhatsApp link & QR",
-      "emoji": "parrot",
       "short": "A link and a QR code that open a chat with you, with the first message already typed.",
       "seo": {
         "title": "WhatsApp Link Generator with QR Code: Free, No Sign-up",
@@ -76,7 +75,6 @@
     {
       "slug": "upi-qr-code-generator",
       "name": "UPI QR code",
-      "emoji": "moneylender",
       "short": "A payment QR and a small poster for your counter, made from your UPI ID.",
       "seo": {
         "title": "UPI QR Code Generator: Free Printable Poster, No Sign-up",
@@ -149,7 +147,6 @@
     {
       "slug": "google-review-qr-code",
       "name": "Google review QR",
-      "emoji": "letter",
       "short": "A counter poster that opens your Google review form in one scan.",
       "seo": {
         "title": "Google Review QR Code Generator: Free Printable Poster",
@@ -222,7 +219,6 @@
     {
       "slug": "wifi-qr-code-generator",
       "name": "Wi-Fi QR code",
-      "emoji": "cafe",
       "short": "Guests scan and they are online. Nobody has to ask for the password again.",
       "seo": {
         "title": "WiFi QR Code Generator: Free Printable Poster, No Sign-up",
@@ -295,7 +291,6 @@
     {
       "slug": "visiting-card-qr-code-generator",
       "name": "Visiting card QR code",
-      "emoji": "openletter",
       "short": "One scan saves your name, number and business in the other person’s phone.",
       "seo": {
         "title": "Visiting Card QR Code Generator: Free vCard, No Sign-up",
@@ -368,7 +363,6 @@
     {
       "slug": "google-title-preview",
       "name": "Google title preview",
-      "emoji": "lighthouse",
       "short": "See how your page title and description look in Google before you publish them.",
       "seo": {
         "title": "Google Title & Description Preview: Free Snippet Tool",

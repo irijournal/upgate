@@ -1,8 +1,8 @@
 ---
 order: 3
 title: Real estate lead CRM
+short: Property leads
 sector: Real estate
-sticker: yellowhouse
 demo: kanban
 timeline: 6–8 weeks
 summary: Leads from the website, property portals and ads land in one pipeline, get assigned in seconds and never go cold.

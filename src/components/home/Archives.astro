@@ -1,0 +1,47 @@
+---
+import H from '../../data/home.json';
+import { getPosts } from '../../lib/posts';
+import { TEXTS, kindOf } from '../../data/texts';
+import { TOOLS } from '../../data/tools';
+import { url } from '../../lib/url';
+
+const posts = await getPosts();
+type Card = { t: string; href: string; lang?: string };
+const guides: Card[] = H.archives.guides.map((id) => posts.find((p) => p.id === id)).filter((p) => !!p).map((p) => ({ t: p.data.title, href: `journal/${p.id}/`, lang: p.data.lang }));
+const texts: Card[] = H.archives.texts.map((s) => TEXTS.find((t) => t.slug === s)).filter((t) => !!t).map((t) => ({ t: kindOf(t.kind).of(t.name), href: `texts/${t.slug}/` }));
+const tools: Card[] = TOOLS.slice(0, 5).map((t) => ({ t: t.name, href: `tools/${t.slug}/` }));
+const panels = [
+  { id: 'guides', label: 'Guides', kind: 'Guide', cards: guides, all: `All ${posts.length} guides`, href: 'journal/' },
+  { id: 'texts', label: 'Texts to copy', kind: 'Ready text', cards: texts, all: `All ${TEXTS.length} text pages`, href: 'texts/' },
+  { id: 'tools', label: 'Free tools', kind: 'Free tool', cards: tools, all: 'All free tools', href: 'tools/' },
+];
+---
+
+<section class="ar section" aria-labelledby="ar-t" data-tabs>
+  <div class="wrap">
+    <h2 id="ar-t" class="h2" set:html={H.archives.heading} />
+    <div class="tabs tabs--left" role="tablist" aria-labelledby="ar-t">
+      {panels.map((p, i) => <button type="button" role="tab" id={`ar-tab-${p.id}`} aria-controls={`ar-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1}>{p.label}</button>)}
+    </div>
+    {panels.map((p, i) => (
+      <div role="tabpanel" id={`ar-${p.id}`} aria-labelledby={`ar-tab-${p.id}`} hidden={i > 0}>
+        <ul class="ar__l" role="list">
+          {p.cards.map((c) => <li><a href={url(c.href)} lang={c.lang}><span>{c.t}</span><small lang="en">{p.kind}</small></a></li>)}
+        </ul>
+        <p class="ar__all"><a class="link-u" href={url(p.href)}>{p.all}</a></p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .ar h2 { padding-bottom: 20px; border-bottom: 1px dashed var(--line-2); }
+  .ar__l { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .ar__l a { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; height: 100%; min-height: 258px; padding: 22px 20px; border-radius: 6px; font-size: 19px; line-height: 1.35; background: linear-gradient(160deg, #1469d6, #0b4796); transition: filter 0.2s; }
+  .ar__l a:hover { filter: brightness(1.14); }
+  .ar__l a:hover span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .ar__l small { font-size: 16px; }
+  .ar__all { margin-top: 26px; }
+  @media (max-width: 1100px) { .ar__l { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 700px) { .ar__l { display: flex; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 8px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--pad); } .ar__l li { flex: 0 0 min(64vw, 250px); scroll-snap-align: start; } }
+</style>

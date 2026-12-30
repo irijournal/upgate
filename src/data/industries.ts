@@ -8,7 +8,6 @@ export interface Industry {
   keys: string[];
   /** Shown under a sample that fits this business. */
   ask: string;
-  emoji: string;
   seo: { title: string; description: string };
   h1: string;
   lead: string;
@@ -61,8 +60,8 @@ const SERVICE_OF: Record<string, keyof typeof SERVICE_FIT> = {
   'mitti-and-co': 'store', hara: 'store', 'ecommerce-inventory-order-management': 'store',
   hisaab: 'product', 'saas-dashboard-subscription-billing': 'product', 'ai-support-assistant-knowledge-base': 'assistant',
 };
-export function nextFor(slug: string): { ask: string; label: string; href: string; emoji?: string } | undefined {
+export function nextFor(slug: string): { ask: string; label: string; href: string } | undefined {
   const x = INDUSTRIES.find((i) => i.slug === FITS[slug]);
-  if (x) return { ask: x.ask, label: `Websites for ${x.name.replace(/^[A-Z](?=[a-zé])/, (c) => c.toLowerCase())}`, href: `for/${x.slug}/`, emoji: x.emoji };
+  if (x) return { ask: x.ask, label: `Websites for ${x.name.replace(/^[A-Z](?=[a-zé])/, (c) => c.toLowerCase())}`, href: `for/${x.slug}/` };
   return SERVICE_FIT[SERVICE_OF[slug]];
 }

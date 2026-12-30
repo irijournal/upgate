@@ -3,7 +3,6 @@
     {
       "slug": "website-redesign",
       "name": "Website redesign",
-      "art": ["scrapers", "steam", "street"],
       "title": "Website Redesign Services for Small Business in India",
       "description": "A faster, clearer website, without losing the pages Google already sends people to. Old addresses redirected and a live link every week. Free audit first.",
       "h1": "Website redesign that keeps <span class='serif'>what already works</span>",
@@ -45,7 +44,6 @@
     {
       "slug": "landing-page-design",
       "name": "Landing pages",
-      "art": ["sunflowers", "wave", "pearl"],
       "title": "Landing Page Design for Google & Meta Ads",
       "description": "One page, one promise, one button. Landing pages written and built for your ads, quick on mobile data, with every enquiry counted. Free demo call first.",
       "h1": "Landing page design for ads <span class='serif'>you already pay for</span>",
@@ -87,7 +85,6 @@
     {
       "slug": "custom-crm-software",
       "name": "Custom CRM software",
-      "art": ["yellowhouse", "librarian", "letter"],
       "title": "Custom CRM Software Development for Small Business",
       "description": "Every lead in one list, with a name next to it and a next step. A CRM built around how your team sells, with WhatsApp follow-ups. Try the live demo board.",
       "h1": "Custom CRM software for teams who <span class='serif'>sell on WhatsApp</span>",
@@ -129,7 +126,6 @@
     {
       "slug": "online-booking-system",
       "name": "Online booking systems",
-      "art": ["doctor", "dance", "orrery"],
       "title": "Online Booking System Development for Business",
       "description": "Customers pick a free slot, you get fewer calls and no double bookings. Built for clinics, salons, classes and studios, with reminders. Try the live demo.",
       "h1": "Online booking systems that never <span class='serif'>book twice</span>",
@@ -170,7 +166,6 @@
     {
       "slug": "billing-inventory-software",
       "name": "Billing & stock software",
-      "art": ["cotton", "balance", "ledger"],
       "title": "Custom Billing & Inventory Software for Small Business",
       "description": "One stock count for the shop, the website and the godown, with GST invoices from the same screen. Built around your work. Try the live demo first.",
       "h1": "Billing and inventory software that <span class='serif'>agrees with the shelf</span>",

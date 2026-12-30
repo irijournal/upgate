@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import Mark from '../../components/Mark.astro';
 import Fits from '../../components/Fits.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import { KINDS, TEXTS, titleCase } from '../../data/texts';
@@ -15,13 +16,13 @@ const list = { '@type': 'ItemList', name: 'Ready texts for small businesses', it
 ---
 
 <Base title="Ready Business Texts: WhatsApp, Google and Reviews" description={`${total} texts for ${businesses} kinds of business: WhatsApp messages, Google profile descriptions and review replies, in English and Hinglish. Free to copy.`} path="texts/" image="og/texts.jpg" schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Ready texts', path: 'texts/' }], Astro.site)]}>
-  <PageHero eyebrow="Ready texts" title={'Business texts <span class="serif">to copy</span>'} lead={`${total} short texts for WhatsApp, your Google profile and your reviews. Find your business, copy, change the names. Free, no sign-up.`} crumbs={[{ name: 'Ready texts', path: 'texts/' }]} stickers={['letter', 'parrot', 'openletter']} />
+  <PageHero title={'Business texts <span class="serif">to copy</span>'} lead={`${total} short texts for WhatsApp, your Google profile and your reviews. Find your business, copy, change the names. Free, no sign-up.`} crumbs={[{ name: 'Ready texts', path: 'texts/' }]} />
   <section class="section--tight">
-    <div class="wrap"><ul class="tk" role="list">{KINDS.map((k) => <li><a href={url(k.hub)}><h2>{k.name}</h2><p>{about[k.kind]}</p><b>See all →</b></a></li>)}</ul></div>
+    <div class="wrap"><ul class="cols" role="list">{KINDS.map((k) => <li><a class="panel tk" href={url(k.hub)}><Mark of={{ whatsapp: 'whatsapp-link-generator', google: 'google-title-preview', reviews: 'google-review-qr-code' }[k.kind]} size={32} /><h2>{k.name}</h2><p>{about[k.kind]}</p></a></li>)}</ul></div>
   </section>
   <section class="section--tight">
     <div class="wrap ti">
-      <h2 class="h2">Find your business</h2>
+      <h2 class="h2">Find <span class="serif">your business</span></h2>
       {groups.map((g) => (
         <div>
           <h3 class="h3">{g.name}</h3>
@@ -35,19 +36,14 @@ const list = { '@type': 'ItemList', name: 'Ready texts for small businesses', it
 </Base>
 
 <style>
-  .tk { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .tk a { display: grid; gap: 10px; align-content: start; height: 100%; padding: clamp(20px, 2.4vw, 34px); border-radius: 12px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); }
-  .tk a:hover h2 { color: var(--p); }
-  .tk h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 2.2vw, 34px); line-height: 1.1; letter-spacing: -0.02em; }
-  .tk p { color: var(--muted-2); }
-  .tk b { color: var(--p2); font-weight: 600; }
-  .ti { display: grid; gap: clamp(30px, 3.6vw, 52px); }
-  .ti ul { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
-  .ti li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 30px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line-2); }
-  .ti li > b { font-size: 19px; }
-  .ti li > span { display: flex; flex-wrap: wrap; gap: 0 26px; }
-  .ti li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
-  .ti li a:hover { color: var(--p); }
-  @media (max-width: 900px) { .tk { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { .ti li { grid-template-columns: 1fr; padding: 14px 0 6px; } .ti li > span { gap: 0 20px; } }
+  .tk { height: 100%; }
+  .ti { display: grid; gap: clamp(34px, 4vw, 56px); }
+  .ti > h2 { text-align: center; }
+  .ti ul { margin-top: 12px; border-top: 1px solid var(--line-2); }
+  .ti li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 30px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line-2); }
+  .ti li > b { font-size: 20px; font-weight: 500; }
+  .ti li > span { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  .ti li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--p); text-underline-offset: 5px; }
+  .ti li a:hover { color: var(--p2); }
+  @media (max-width: 640px) { .ti li { grid-template-columns: minmax(0, 1fr); padding: 16px 0 8px; } .ti li > span { gap: 0 22px; } }
 </style>

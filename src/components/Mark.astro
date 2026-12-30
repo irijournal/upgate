@@ -1,0 +1,13 @@
+---
+/** The small blue icon that stands for a service, a business, a tool or a system. `of` is a slug or a path. */
+import Icon from './Icon.astro';
+import { iconOf } from '../data/icons';
+interface Props { of: string; size?: number; class?: string }
+const { of, size = 28, class: cls = '' } = Astro.props;
+---
+
+<span class:list={['mark', cls]} aria-hidden="true"><Icon name={iconOf(of)} weight="regular" size={size} /></span>
+
+<style>
+  .mark { display: inline-grid; color: var(--p); }
+</style>

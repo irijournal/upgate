@@ -4,7 +4,6 @@ import data from './tools.json';
 export interface Tool {
   slug: string;
   name: string;
-  emoji: string;
   short: string;
   seo: { title: string; description: string };
   h1: string;
@@ -20,6 +19,6 @@ export const TOOLS: Tool[] = data.items;
 
 /** The two bigger tools with pages of their own, for lists. */
 export const MORE_TOOLS = [
-  { name: 'Website audit', short: 'Google’s speed test in plain words, and eight questions about lost enquiries.', emoji: 'doctor', href: 'audit/' },
-  { name: 'Project planner', short: 'Five questions that turn an idea into a brief you can send to anyone.', emoji: 'geographer', href: 'plan/' },
+  { name: 'Website audit', short: 'Google’s speed test in plain words, and eight questions about lost enquiries.', href: 'audit/' },
+  { name: 'Project planner', short: 'Five questions that turn an idea into a brief you can send to anyone.', href: 'plan/' },
 ];

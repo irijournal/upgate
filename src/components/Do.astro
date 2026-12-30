@@ -1,0 +1,20 @@
+---
+/** What to do next: one blue button, one quiet link beside it, one line of small print. The same on every page. */
+import Button from './Button.astro';
+import { url } from '../lib/url';
+interface Props { href?: string; label?: string; also?: { href: string; label: string }; note?: string }
+const { href = 'contact/', label = 'Get a free demo', also, note } = Astro.props;
+---
+
+<div class="do">
+  <Button href={href} size="lg">{label}</Button>
+  {also && <a class="do__also" href={url(also.href)}>{also.label}</a>}
+  {note && <p class="do__note">{note}</p>}
+</div>
+
+<style>
+  .do { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 12px; }
+  .do__also { display: inline-flex; align-items: center; min-height: 58px; padding: 0 18px; border-radius: 999px; font-size: 19px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: text-decoration-color 0.2s; }
+  .do__also:hover { text-decoration-color: var(--p); }
+  .do__note { width: 100%; font-size: 16px; color: var(--muted-2); }
+</style>

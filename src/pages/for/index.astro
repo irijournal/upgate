@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import Sticker from '../../components/Sticker.astro';
+import Mark from '../../components/Mark.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import Fits from '../../components/Fits.astro';
 import { INDUSTRIES, INDUSTRY_GROUPS } from '../../data/industries';
@@ -16,57 +16,48 @@ const list = { '@type': 'ItemList', itemListElement: INDUSTRIES.map((x, i) => ({
   path="for/"
   schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Websites for', path: 'for/' }], Astro.site)]}
 >
-  <PageHero eyebrow="Websites for" title={'Website design by industry, <span class="serif">not by template</span>'} lead="A patient, a diner and a factory buyer look for different things. Pick yours and see what your website should answer." crumbs={[{ name: 'Websites for', path: 'for/' }]} stickers={['doctor', 'cafe', 'forge']} />
+  <PageHero title={'Website design by industry, <span class="serif">not by template</span>'} lead="A patient, a diner and a factory buyer look for different things. Pick yours and see what your website should answer." crumbs={[{ name: 'Websites for', path: 'for/' }]} />
+
   <section class="section--tight">
-    <div class="wrap">
+    <div class="wrap fx">
       {INDUSTRY_GROUPS.map((g) => (
-        <h2 class="h3 fx-g">{g.name}</h2>
-        <ul class="fx" role="list">
-          {g.items.map((x) => (
-            <li>
-              <a href={url(`for/${x.slug}/`)}>
-                <Sticker name={x.emoji} size={92} rotate={-6} />
+        <div>
+          <h2 class="h3">{g.name}</h2>
+          <ul class="cols" role="list">
+            {g.items.map((x) => (
+              <li><a class="panel" href={url(`for/${x.slug}/`)}>
+                <Mark of={x.slug} size={30} />
                 <h3>{x.name}</h3>
                 <p>{x.checks[0].q.replace(/(?<![.?!])$/, '.')} {x.checks[1].q}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
+              </a></li>
+            ))}
+          </ul>
+        </div>
       ))}
     </div>
   </section>
 
-  <section class="section--tight">
+  <section class="section dark">
     <div class="wrap">
-      <h2 class="h2" data-split>What stays <span class="serif">the same</span></h2>
-      <p class="lead fx-lead">The questions change with the trade. A few things do not, and they are part of every website we build.</p>
-      <ul class="fx-same" role="list">
-        <li><h3>Made for the phone first</h3><p>Your customer is standing outside, on mobile data. The page opens fast, and the number can be tapped.</p></li>
-        <li><h3>Found on Google</h3><p>Titles, page structure, schema, a sitemap and Search Console are set up before launch, not sold later.</p></li>
-        <li><h3>Enquiries that arrive</h3><p>Forms are wired to your email and a lead sheet, and we test them before we hand over.</p></li>
-        <li><h3>Yours to keep</h3><p>Domain, hosting, logins and code are in your name. A training video shows your team how to edit.</p></li>
+      <div class="head">
+        <h2 class="h2">What stays <span class="serif">the same</span></h2>
+        <p class="lead">The questions change with the trade. A few things do not, and they are part of every website we build.</p>
+      </div>
+      <ul class="cols cols--4" role="list">
+        <li class="panel"><h3>Made for the phone first</h3><p>Your customer is standing outside, on mobile data. The page opens fast, and the number can be tapped.</p></li>
+        <li class="panel"><h3>Found on Google</h3><p>Titles, page structure, schema, a sitemap and Search Console are set up before launch, not sold later.</p></li>
+        <li class="panel"><h3>Enquiries that arrive</h3><p>Forms are wired to your email and a lead sheet, and we test them before we hand over.</p></li>
+        <li class="panel"><h3>Yours to keep</h3><p>Domain, hosting, logins and code are in your name. A training video shows your team how to edit.</p></li>
       </ul>
     </div>
   </section>
   <Fits title="Then look at" links={[{ name: 'Website design', href: 'services/website-design-development/' }, { name: 'Booking, billing & CRM software', href: 'services/web-apps-saas/' }, { name: 'Online stores', href: 'services/ecommerce-online-stores/' }, { name: 'Concept brands with live demos', href: 'work/' }, { name: 'How we work, week by week', href: 'how-we-work/' }]} />
-  <CtaBig title={'Not on <span class="serif">the list?</span>'} sub="Tell us what you do. We have probably thought about it over chai." />
+  <CtaBig title={'Not on <span class="serif">the list?</span>'} sub="Tell us what you do. We have probably thought about it over chai." about="Websites by industry" />
 </Base>
 
 <style>
-  .fx-g { margin: clamp(34px, 4vw, 60px) 0 14px; }
-  .fx-g:first-child { margin-top: 0; }
-  .fx-lead { margin-top: 14px; max-width: 56ch; }
-  .fx-same { list-style: none; margin: clamp(22px, 3vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 44px); }
-  .fx-same li { padding-top: 16px; border-top: 1.5px solid var(--ink); }
-  .fx-same h3 { font-family: var(--f-sans); font-weight: 700; font-size: 20px; line-height: 1.25; }
-  .fx-same p { margin-top: 8px; color: var(--muted-2); }
-  @media (max-width: 1000px) { .fx-same { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { .fx-same { grid-template-columns: 1fr; } }
-  .fx { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); border-top: 1.5px solid var(--ink); }
-  .fx a { height: 100%; display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; align-items: center; padding: 22px 18px 22px 0; border-bottom: 1px solid var(--line-2); }
-  .fx a :global(.sticker) { grid-row: 1 / 3; transition: rotate 0.5s var(--ease-out), scale 0.5s var(--ease-out); }
-  .fx a:hover :global(.sticker) { scale: 1.08; }
-  .fx h3 { align-self: end; font-family: var(--f-sans); font-weight: 700; font-size: 24px; letter-spacing: -0.02em; line-height: 1.1; }
-  .fx a:hover h2 { color: var(--p); }
-  .fx p { align-self: start; color: var(--muted-2); font-size: 16px; }
+  .fx { display: grid; gap: clamp(40px, 4.6vw, 68px); }
+  .fx .cols { margin-top: 18px; gap: 16px; }
+  .fx a { height: 100%; }
+  @media (max-width: 760px) { .fx a { grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; padding: 20px; } .fx a :global(.mark) { grid-row: 1 / 3; } }
 </style>

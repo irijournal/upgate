@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import Button from '../../components/Button.astro';
+import Gate from '../../components/Gate.astro';
 import Faq from '../../components/Faq.astro';
 import PostCard from '../../components/PostCard.astro';
 import Share from '../../components/Share.astro';
@@ -29,6 +30,7 @@ const topicPath = `journal/topics/${topic.slug}/`;
 const { headings } = await render(post);
 // Root-relative links and images in a post (e.g. /media/… uploaded through the CMS) get the site's base path.
 const html = (post.rendered?.html ?? '').replace(/(src|href)="\/(?!\/)/g, (_m, attr) => `${attr}="${import.meta.env.BASE_URL}`);
+const hi = !!post.data.lang;
 const words = (post.body || '').split(/\s+/).length;
 const mins = Math.max(2, Math.round(words / 220));
 const svc = post.data.service ? serviceBySlug(post.data.service) : undefined;
@@ -53,38 +55,43 @@ const ld = {
 <Base title={post.data.seoTitle || post.data.title} description={post.data.description} path={`journal/${post.id}/`} type="article" published={post.data.date.toISOString()} modified={(post.data.updated || post.data.date).toISOString()} lang={post.data.lang} schema={[ld, ...(post.data.faqs.length ? [faqSchema(post.data.faqs)] : []), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }, { name: topic.name, path: topicPath }, { name: post.data.title, path: `journal/${post.id}/` }], Astro.site)]}>
   <div class="jp-progress" aria-hidden="true"><i data-jp-bar></i></div>
   <article class="jp">
-    <header class="wrap jp__head">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href={url('journal/')}>Journal</a> <span aria-hidden="true">/</span> <a href={url(topicPath)}>{topic.name}</a></nav>
-      <span class="museum-label">{fmt(post.data.date)} · {mins} min read · {post.data.tags.join(' · ')}</span>
-      <h1 class="h1 jp__title" data-split>{post.data.title}</h1>
-      <p class="lead">{post.data.description}</p>
+    <header class="jp__head">
+      <Gate soft />
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href={url('journal/')}>Journal</a></li><li><a href={url(topicPath)}>{topic.name}</a></li></ol></nav>
+        <h1 class="h1">{post.data.title}</h1>
+        <p class="lead">{post.data.description}</p>
+        <p class="jp__meta"><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmt(post.data.date)}</time>, {mins} min read</p>
+      </div>
     </header>
     <div class="wrap jp__grid">
-      <aside class="jp__toc" aria-label="On this page">
-        <p class="museum-label">On this page</p>
+      <nav class="jp__toc" aria-label={hi ? 'Is page par' : 'On this page'}>
+        <p>{hi ? 'Is page par' : 'On this page'}</p>
         <ol role="list">{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
-      </aside>
+      </nav>
       <div class="jp__body">
         <div class="prose" set:html={html} />
-        <Share kind="guide" path={`journal/${post.id}/`} text={post.data.title} ask={post.data.lang ? 'Kisi ke kaam aayega? Bhej dijiye.' : 'Know someone who needs this? Send it.'} copyLabel={post.data.lang ? 'Link copy karein' : undefined} copied={post.data.lang ? 'Copy ho gaya' : undefined} />
+        <aside class="panel panel--blue jp__cta">
+          <h2>{hi ? 'Khud karne ka time nahi hai?' : 'Rather have it done for you?'}</h2>
+          <p>{svc ? (hi ? `Ye hum aapke liye kar sakte hain: ${svc.name}. Pehle free demo, phir aapka faisla.` : `This is what we do: ${svc.name}. First a free demo, then you decide.`) : (hi ? 'Do minute mein bataiye kya chahiye, hum free demo dikhayenge.' : 'Tell us what you need, and we show you a free demo.')}</p>
+          <div>
+            <Button href={svc ? `contact/?service=${svc.slug}` : 'contact/'}>{hi ? 'Free demo lijiye' : 'Get a free demo'}</Button>
+            <a class="link-u" href={url(topic.try.href)}>{topic.try.label}</a>
+          </div>
+        </aside>
+        <Share kind="guide" path={`journal/${post.id}/`} text={post.data.title} ask={hi ? 'Kisi ke kaam aayega? Bhej dijiye.' : 'Know someone who needs this? Send it.'} copyLabel={hi ? 'Link copy karein' : undefined} copied={hi ? 'Copy ho gaya' : undefined} />
       </div>
-      <aside class="jp__side">
-        <div class="jp__cta">
-          <p class="museum-label">Working on something?</p>
-          <p class="jp__cta-t">{svc ? `See how we do ${svc.name.toLowerCase()}.` : 'Plan your project in two minutes.'}</p>
-          <Button href={svc ? `services/${svc.slug}/` : 'plan/'} variant="dark">{svc ? svc.name : 'Project planner'}</Button>
-          <a class="link-arrow" href={url(topic.try.href)}>{topic.try.label} →</a>
-        </div>
-      </aside>
     </div>
-    {post.data.faqs.length > 0 && <Faq items={post.data.faqs} title={'Short <span class="serif">answers</span>'} />}
-    <section class="wrap jp__next">
-      <h2 class="h3">{post.data.lang ? 'Ye bhi padhiye' : 'Read next'}</h2>
-      <div class="jp__more">{more.map((p) => <PostCard post={p} level="h3" />)}</div>
-      <p><a class="link-arrow" href={url(topicPath)}>{post.data.lang ? `${topic.name} ke saare guides` : `More on ${topic.name}`} →</a></p>
+    {post.data.faqs.length > 0 && <Faq items={post.data.faqs} title={hi ? 'Chhote <span class="serif">jawab</span>' : 'Short <span class="serif">answers</span>'} />}
+    <section class="section--tight">
+      <div class="wrap jp__next">
+        <h2 class="h3">{hi ? 'Ye bhi padhiye' : 'Read next'}</h2>
+        <div class="cols">{more.map((p) => <PostCard post={p} level="h3" />)}</div>
+        <p><a class="link-u" href={url(topicPath)}>{hi ? `${topic.name} ke saare guides` : `All guides on ${topic.name.replace(/^(?!SEO|AI)[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`}</a></p>
+      </div>
     </section>
   </article>
-  <CtaBig plain />
+  <CtaBig about={`Journal: ${post.data.title}`} />
 </Base>
 
 <script>
@@ -114,42 +121,47 @@ const ld = {
 <style>
   .jp-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120; pointer-events: none; }
   .jp-progress i { display: block; height: 100%; background: var(--p); transform-origin: 0 50%; transform: scaleX(0); }
-  .jp__head { padding-top: calc(var(--header-h) + clamp(40px, 6vw, 90px)); display: grid; gap: 18px; justify-items: start; max-width: 1100px; }
-  .crumbs { font-size: 14px; color: var(--muted-2); }
-  .crumbs a { color: var(--muted-2); }
-  .crumbs a:hover { color: var(--p); }
-  .jp__title { font-size: clamp(38px, 5vw, 84px); max-width: 20ch; }
-  .jp__grid { display: grid; grid-template-columns: 200px minmax(0, 68ch) 1fr; gap: clamp(24px, 4vw, 60px); margin-top: clamp(30px, 4vw, 56px); padding-top: clamp(30px, 4vw, 56px); padding-bottom: clamp(40px, 6vw, 80px); align-items: start; }
-  .jp__toc, .jp__side { position: sticky; top: calc(var(--header-h) + 20px); }
-  .jp__toc ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
-  .jp__toc a { color: var(--muted-2); }
-  .jp__toc a:hover { color: var(--p); }
-  .jp__cta { display: grid; gap: 12px; justify-items: start; padding: 20px; background: var(--white); box-shadow: 0 0 0 1px var(--line-2); }
-  .jp__cta-t { font-family: var(--f-display); font-size: 22px; line-height: 1.15; }
-  .jp__body { display: grid; gap: 28px; min-width: 0; }
-  .jp__body > .prose { min-width: 0; }
-  .prose { font-size: 19px; line-height: 1.7; color: #2c2d29; }
-  .prose :global(h2) { font-family: var(--f-display); font-weight: 400; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin: 1.8em 0 0.5em; scroll-margin-top: 100px; color: var(--ink); }
+  .jp__head { position: relative; isolation: isolate; padding: calc(var(--header-h) + clamp(36px, 5.4vw, 84px)) 0 clamp(20px, 3vw, 40px); }
+  .jp__head .wrap { display: grid; justify-items: center; gap: 18px; text-align: center; }
+  .jp__head h1 { max-width: 23ch; }
+  .jp__head .lead { max-width: 56ch; }
+  .jp__meta { font-size: 16px; color: var(--muted); }
+  .jp__grid { display: grid; grid-template-columns: 230px minmax(0, 70ch); justify-content: center; gap: clamp(30px, 5vw, 84px); padding-top: clamp(24px, 3vw, 44px); padding-bottom: clamp(30px, 4vw, 60px); align-items: start; }
+  .jp__toc { position: sticky; top: calc(var(--header-h) + 24px); max-height: calc(100vh - var(--header-h) - 60px); overflow-y: auto; scrollbar-width: thin; font-size: 16px; line-height: 1.4; }
+  .jp__toc p { font-weight: 500; }
+  .jp__toc ol { display: grid; margin-top: 6px; }
+  .jp__toc a { display: block; padding: 7px 0; color: var(--muted-2); }
+  .jp__toc a:hover { color: var(--p2); }
+  .jp__body { display: grid; gap: 36px; min-width: 0; }
+  .jp__cta { padding: clamp(24px, 3vw, 38px); }
+  .jp__cta p { color: #d5e6fb; }
+  .jp__cta > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 8px; }
+  .prose { min-width: 0; font-size: clamp(18px, 1.3vw, 20px); line-height: 1.7; color: #d3d8e0; }
+  .prose :global(h2) { font-size: clamp(26px, 2.3vw, 34px); line-height: 1.2; margin: 1.7em 0 0.55em; scroll-margin-top: 100px; color: var(--ink); }
+  .prose :global(h3) { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.3; margin: 1.5em 0 0.4em; color: var(--ink); }
+  .prose :global(> :first-child) { margin-top: 0; }
   .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 1.1em; }
-  .prose :global(li) { margin-bottom: 0.4em; }
-  .prose :global(a) { color: var(--p2); text-decoration: underline; text-underline-offset: 3px; }
-  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 16px; line-height: 1.45; display: block; overflow-x: auto; }
-  .prose :global(th), .prose :global(td) { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line-2); }
-  .prose :global(thead th) { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted-2); border-bottom: 1.5px solid var(--ink); }
-  .prose :global(tbody tr:nth-child(odd)) { background: rgba(28, 25, 78, 0.03); }
-  .prose :global(strong) { color: var(--ink); }
-  .prose :global(code) { font-family: var(--f-mono); font-size: 0.84em; overflow-wrap: anywhere; }
-  .prose :global(:not(pre) > code) { padding: 2px 6px; border-radius: 6px; background: var(--p-xlight); color: var(--ink); }
-  .prose :global(pre) { margin: 0 0 1.4em; padding: 18px 20px; border-radius: 14px; background: var(--white) !important; box-shadow: 0 0 0 1px var(--line-2); font-size: 16px; line-height: 1.6; overflow-x: auto; tab-size: 2; }
-  .prose :global(pre code) { overflow-wrap: normal; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; }
+  .prose :global(li) { margin-bottom: 0.45em; }
+  .prose :global(li::marker) { color: var(--p2); }
+  .prose :global(a) { color: var(--p2); text-decoration: underline; text-underline-offset: 4px; }
+  .prose :global(a:hover) { color: #fff; }
+  .prose :global(strong) { color: var(--ink); font-weight: 500; }
+  .prose :global(blockquote) { margin: 0 0 1.2em; padding: 18px 22px; border-radius: 12px; background: var(--cream); }
+  .prose :global(blockquote p:last-child) { margin: 0; }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--line-2); margin: 2em 0; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 0 0 1.5em; font-size: 17px; line-height: 1.45; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { text-align: left; vertical-align: top; padding: 12px 18px 12px 0; border-bottom: 1px solid var(--line-2); min-width: 110px; }
+  .prose :global(thead th) { font-weight: 500; color: var(--ink); border-bottom-color: var(--field); }
+  .prose :global(code) { font-family: var(--f-code); font-size: 0.86em; overflow-wrap: anywhere; }
+  .prose :global(:not(pre) > code) { padding: 2px 7px; border-radius: 6px; background: var(--p-xlight); color: var(--p3); }
+  .prose :global(pre) { margin: 0; padding: 20px 22px; border-radius: 12px; background: var(--white) !important; font-size: 16px; line-height: 1.65; overflow-x: auto; tab-size: 2; }
+  .prose :global(pre code) { overflow-wrap: normal; font-size: 1em; }
   .prose :global(pre[data-language='text']), .prose :global(pre[data-language='text'] code) { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .prose :global(.jp-code) { position: relative; }
-  .prose :global(.jp-code > button) { position: absolute; top: 8px; right: 8px; min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 500 13px/1 var(--f-sans); cursor: pointer; }
-  .prose :global(.jp-code > button:hover) { background: var(--p); }
-  .prose :global(.jp-code pre) { padding-top: 48px; }
-  .jp__next { display: grid; gap: 26px; padding-bottom: clamp(60px, 8vw, 110px); }
-  .jp__more { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 54px) clamp(20px, 3vw, 40px); }
-  @media (max-width: 1000px) { .jp__more { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 640px) { .jp__more { grid-template-columns: 1fr; } }
-  @media (max-width: 1100px) { .jp__grid { grid-template-columns: minmax(0, 1fr); } .jp__toc { display: none; } .jp__side { position: static; } }
+  .prose :global(.jp-code) { position: relative; margin: 0 0 1.5em; }
+  .prose :global(.jp-code > button) { position: absolute; top: 10px; right: 10px; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--btn); color: #fff; font: 500 16px/1 var(--f-sans); }
+  .prose :global(.jp-code > button:hover) { background: #fff; color: #000; }
+  .prose :global(.jp-code pre) { padding-top: 58px; }
+  .jp__next { display: grid; gap: 24px; }
+  @media (max-width: 1040px) { .jp__grid { grid-template-columns: minmax(0, 70ch); } .jp__toc { display: none; } }
 </style>

@@ -1,76 +1,32 @@
 ---
 import H from '../../data/home.json';
-/** WHY UPGATE — honest promises as cards that stack on top of each other while you scroll (depth). */
-import Sticker from '../Sticker.astro';
-
-const cards = H.promises.cards;
+import Icon from '../Icon.astro';
 ---
 
-<section class="why section" aria-labelledby="why-title">
-  <div class="wrap why__wrap">
-    <div class="why__intro">
-      <span class="eyebrow">{H.promises.eyebrow}</span>
-      <h2 id="why-title" class="h2" data-split set:html={H.promises.heading} />
-      <p class="lead" set:html={H.promises.lead} />
-      <p class="hand why__scribble" aria-hidden="true">keep scrolling, they stack ↓</p>
-    </div>
-
-    <ol class="why__stack" role="list">
-      {
-        cards.map((c, i) => (
-          <li class="pcard" style={`--bg:${c.bg};--fg:${c.fg};--i:${i};top:calc(var(--header-h) + 20px + ${i * 14}px)`} data-stack-card>
-            <div class="pcard__inner">
-              <span class="pcard__n">{c.n}</span>
-              <h3 class="pcard__title">{c.title}</h3>
-              <p class="pcard__text">{c.text}</p>
-              <Sticker name={c.emoji} size={150} rotate={i % 2 ? 10 : -10} class="pcard__sticker" />
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+<section class="pr section" aria-labelledby="pr-t">
+  <div class="wrap">
+    <h2 id="pr-t" class="h2" set:html={H.promises.heading} />
+    <ul class="pr__l" role="list">
+      {H.promises.cards.map((c) => (
+        <li class="card">
+          <Icon name={c.icon} weight="regular" size={32} />
+          <h3 class="serif">{c.title}</h3>
+          <p>{c.text}</p>
+          <p class="pr__a">{c.answer}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
-  .why__wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(30px, 5vw, 80px); align-items: start; }
-  .why__intro { position: sticky; top: calc(var(--header-h) + 30px); display: grid; gap: 20px; }
-  .why__scribble { font-size: 22px; color: var(--p2); rotate: -3deg; }
-  .why__stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; padding-bottom: 6vh; }
-  .pcard { position: sticky; }
-  .pcard__inner {
-    position: relative; min-height: clamp(280px, 30vw, 380px); padding: clamp(26px, 3vw, 44px); border-radius: 34px; overflow: hidden;
-    background: var(--bg); color: var(--fg); display: grid; align-content: space-between; gap: 18px;
-    box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.3) inset, 0 30px 60px -30px rgba(28, 25, 78, 0.45); transform-origin: 50% 0;
-  }
-  .pcard__n { font-family: var(--f-mono); font-weight: 500; font-size: 14px; letter-spacing: 0.14em; opacity: 0.7; }
-  .pcard__title { font-family: var(--f-display); font-weight: 400; text-transform: none; font-size: clamp(26px, 2.7vw, 46px); line-height: 0.94; max-width: 14ch; padding-right: clamp(70px, 9vw, 130px); }
-  .pcard__text { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; max-width: 40ch; opacity: 0.92; }
-  .pcard__inner :global(.pcard__sticker) { position: absolute; right: clamp(16px, 3vw, 40px); top: clamp(16px, 3vw, 36px); --s: clamp(90px, 11vw, 150px) !important; width: var(--s); height: var(--s); }
-  @media (max-width: 900px) {
-    .why__wrap { grid-template-columns: 1fr; }
-    .why__intro { position: static; }
-    .pcard__title { max-width: 11ch; }
-    .pcard__inner :global(.pcard__sticker) { --s: 84px !important; }
-  }
+  .pr { padding-bottom: clamp(90px, 12vw, 180px); }
+  .pr h2 { text-align: center; }
+  .pr__l { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: clamp(34px, 4vw, 60px) 0 0; }
+  .pr__l li { display: grid; align-content: start; gap: 14px; padding: clamp(26px, 2.6vw, 36px); border-radius: 8px; }
+  .pr__l li > :global(svg) { color: var(--p); }
+  .pr h3 { font-size: clamp(28px, 2.2vw, 33px); line-height: 1.1; }
+  .pr p { color: var(--muted-2); font-size: 18px; line-height: 1.5; }
+  .pr .pr__a { color: #fff; }
+  @media (max-width: 860px) { .pr__l { grid-template-columns: 1fr; gap: 14px; } }
 </style>
-
-<script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  gsap.registerPlugin(ScrollTrigger);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const cards = gsap.utils.toArray<HTMLElement>('[data-stack-card]');
-    cards.forEach((card, i) => {
-      const next = cards[i + 1];
-      if (!next) return;
-      const inner = card.querySelector('.pcard__inner');
-      gsap.fromTo(inner, { scale: 1, filter: 'brightness(1)' }, {
-        scale: 0.92 - (cards.length - i) * 0.006,
-        filter: 'brightness(0.86)',
-        ease: 'none',
-        scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 25%', scrub: true },
-      });
-    });
-  }
-</script>

@@ -9,17 +9,16 @@ import { getPosts } from '../../lib/posts';
 import { TOPICS, inTopic } from '../../data/topics';
 import { url, absolute } from '../../lib/url';
 const posts = await getPosts();
-const start = posts.filter((p) => p.data.featured).slice(0, 7);
+const start = posts.filter((p) => p.data.featured).slice(0, 4);
 const rooms = TOPICS.map((t) => ({ t, list: posts.filter((p) => inTopic(t, p)) })).filter((r) => r.list.length);
 const listLd = { '@type': 'Blog', name: 'Upgate Journal', url: absolute('journal/', Astro.site), blogPost: posts.slice(0, 40).map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: absolute(`journal/${p.id}/`, Astro.site), datePublished: p.data.date.toISOString() })) };
 ---
 
 <Base title="Website, SEO, WhatsApp & Online Store Guides" description={`${posts.length} short guides for business owners and builders: websites, speed, Google, online stores, software, AI and WhatsApp. Examples and code to copy.`} path="journal/" schema={[listLd, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }], Astro.site)]}>
-  <PageHero eyebrow="The journal" title={`Website & SEO guides, <span class="serif">fresh from the studio.</span>`} lead={`${posts.length} short guides. Each one answers a single question and gives you something to copy: a message, a checklist or the code.`} crumbs={[{ name: 'Journal', path: 'journal/' }]}>
+  <PageHero title={`Website & SEO guides, <span class="serif">fresh from the studio.</span>`} lead={`${posts.length} short guides. Each one answers a single question and gives you something to copy: a message, a checklist or the code.`} crumbs={[{ name: 'Journal', path: 'journal/' }]}>
     <div class="jf" role="search" data-jfind>
-      <label for="jq" class="sr-only">Search the journal</label>
-      <Icon name="magnifying-glass" size={20} />
-      <input id="jq" type="search" placeholder="What are you stuck on? e.g. GST invoice, slow website" autocomplete="off" />
+      <label for="jq">What are you stuck on?</label>
+      <div class="jf__box"><Icon name="magnifying-glass" size={22} /><input id="jq" type="search" placeholder="GST invoice, slow website, WhatsApp" autocomplete="off" /></div>
       <div class="jf__out" data-out aria-live="polite" hidden></div>
     </div>
     <ul class="jt-chips" role="list" aria-label="Topics">
@@ -29,8 +28,8 @@ const listLd = { '@type': 'Blog', name: 'Upgate Journal', url: absolute('journal
 
   <section class="section--tight">
     <div class="wrap">
-      <h2 class="h3 jh__h">Start here</h2>
-      <div class="jl">{start.map((p, i) => <PostCard post={p} big={i === 0} level="h3" />)}</div>
+      <h2 class="h2 jh__h">Start <span class="serif">here</span></h2>
+      <div class="cols">{start.map((p, i) => <PostCard post={p} big={i === 0} level="h3" />)}</div>
     </div>
   </section>
 
@@ -38,16 +37,16 @@ const listLd = { '@type': 'Blog', name: 'Upgate Journal', url: absolute('journal
     <div class="wrap jr">
       {
         rooms.map(({ t, list }) => (
-          <article class="jr__i" lang={t.lang} data-reveal>
+          <article class="jr__i" lang={t.lang}>
             <h2 class="jr__t"><a href={url(`journal/topics/${t.slug}/`)}>{t.name}</a></h2>
-            <ul role="list">{list.slice(0, 5).map((p) => <li><a href={url(`journal/${p.id}/`)}>{p.data.title}</a></li>)}</ul>
-            <a class="link-arrow" href={url(`journal/topics/${t.slug}/`)}>{t.lang ? `Saare ${list.length} guides` : `All ${list.length} guides`} →</a>
+            <ul role="list">{list.slice(0, 4).map((p) => <li><a href={url(`journal/${p.id}/`)}>{p.data.title}</a></li>)}</ul>
+            <a class="link-u" href={url(`journal/topics/${t.slug}/`)}>{t.lang ? `Saare ${list.length} guides` : `All ${list.length} guides`}<span class="sr-only">: {t.name}</span></a>
           </article>
         ))
       }
     </div>
   </section>
-  <CtaBig plain />
+  <CtaBig about="Journal" />
 </Base>
 
 <script>
@@ -83,29 +82,28 @@ const listLd = { '@type': 'Blog', name: 'Upgate Journal', url: absolute('journal
 </script>
 
 <style>
-  .jf { position: relative; z-index: 5; display: flex; align-items: center; gap: 12px; width: min(620px, 100%); margin-top: 6px; padding: 0 20px; background: var(--white); border-radius: 18px; box-shadow: 0 0 0 1px var(--line-2), var(--shadow); }
-  .jf:focus-within { box-shadow: 0 0 0 2px var(--p), var(--shadow); }
-  .jf :global(svg) { color: var(--p); flex: none; }
-  .jf input { flex: 1; min-width: 0; height: 60px; border: 0; background: none; font: inherit; font-size: 17px; color: var(--ink); outline: 0; }
-  .jf__out { position: absolute; left: 0; right: 0; top: calc(100% + 8px); max-height: 60vh; overflow: auto; padding: 8px; background: var(--white); border-radius: 18px; box-shadow: 0 0 0 1px var(--line-2), 0 30px 60px -20px rgba(28, 25, 78, 0.4); }
+  .jf { position: relative; z-index: 5; display: grid; gap: 10px; width: min(620px, 100%); margin-top: 10px; text-align: left; }
+  .jf label { font-weight: 500; font-size: 17px; }
+  .jf__box { display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--card-2); border: 1px solid var(--field); border-radius: 999px; }
+  .jf__box:focus-within { border-color: var(--p); box-shadow: 0 0 0 3px rgba(59, 144, 249, 0.45); }
+  .jf__box :global(svg) { color: var(--p2); flex: none; }
+  .jf input { flex: 1; min-width: 0; height: 60px; border: 0; background: none; font-size: 18px; color: var(--ink); outline: 0; }
+  .jf input::placeholder { color: var(--muted); opacity: 1; }
+  .jf input::-webkit-search-cancel-button { filter: invert(1); }
+  .jf__out { position: absolute; left: 0; right: 0; top: calc(100% + 8px); max-height: 60vh; overflow: auto; padding: 8px; background: var(--card-2); border-radius: 18px; box-shadow: 0 0 0 1px var(--line-2), 0 30px 60px -10px #000; }
   .jf__out :global(a) { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; }
-  .jf__out :global(a:hover), .jf__out :global(a:focus-visible) { background: var(--p-xlight); }
-  .jf__out :global(b) { font-weight: 600; }
-  .jf__out :global(span) { font-size: 14px; color: var(--muted-2); }
+  .jf__out :global(a:hover), .jf__out :global(a:focus-visible) { background: #0d2f5c; }
+  .jf__out :global(b) { font-weight: 500; }
+  .jf__out :global(span) { font-size: 16px; line-height: 1.4; color: var(--muted-2); }
   .jf__out :global(p) { padding: 14px; color: var(--muted-2); }
-  .jt-chips { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 900px; }
-  .jt-chips small { margin-left: 4px; color: var(--muted-2); font-family: var(--f-mono); font-size: 11px; }
-  .jt-chips a:hover { background: var(--ink); color: var(--paper); }
-  .jt-chips a:hover small { color: inherit; }
-  .jh__h { margin-bottom: 26px; }
-  .jl { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 54px) clamp(20px, 3vw, 40px); }
-  .jr { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(36px, 5vw, 70px) clamp(28px, 5vw, 80px); }
-  .jr__i { border-top: 1.5px solid var(--ink); padding-top: 20px; }
-  .jr__t { font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 2.6vw, 40px); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 14px; }
-  .jr__t a:hover, .jr__i li a:hover { color: var(--p); }
-  .jr__i ul { list-style: none; margin: 0 0 14px; padding: 0; }
+  .jt-chips { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 900px; }
+  .jt-chips small { color: var(--muted-2); font-size: 15px; }
+  .jh__h { text-align: center; margin-bottom: clamp(28px, 3.4vw, 48px); }
+  .jr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(44px, 5vw, 72px) clamp(36px, 6vw, 96px); }
+  .jr__t { font-size: clamp(23px, 2vw, 30px); line-height: 1.2; margin-bottom: 14px; }
+  .jr__t a:hover, .jr__i li a:hover { color: var(--p2); }
+  .jr__i ul { margin: 0 0 18px; border-top: 1px solid var(--line-2); }
   .jr__i li { border-bottom: 1px solid var(--line-2); }
-  .jr__i li a { display: block; padding: 11px 0; line-height: 1.35; }
-  @media (max-width: 1100px) { .jl, .jr { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 700px) { .jl, .jr { grid-template-columns: 1fr; } .jf { padding: 0 14px; } .jf input { font-size: 16px; } }
+  .jr__i li a { display: block; padding: 13px 0; line-height: 1.4; }
+  @media (max-width: 760px) { .jr { grid-template-columns: minmax(0, 1fr); } .jt-chips { justify-content: flex-start; } }
 </style>

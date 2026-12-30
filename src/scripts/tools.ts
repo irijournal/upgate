@@ -3,7 +3,7 @@ import { encode, renderSVG } from 'uqr';
 import { track } from './attribution';
 
 type Made = { link: string; heading: string; name: string; sub: string; file: string } | { error: string } | null;
-const INK = '#110f33';
+const INK = '#0b1220';
 
 /** The grey example shown before anything is typed. */
 const EXAMPLE: Record<string, { heading: string; sub: string }> = {
@@ -30,7 +30,6 @@ if (root) start(root);
 
 function start(root: HTMLElement) {
   const kind = root.dataset.tool!;
-  const base = root.dataset.base!;
   const form = root.querySelector('form')!;
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s);
   const val = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | RadioNodeList | null)?.value ?? '').trim();
@@ -122,11 +121,7 @@ function start(root: HTMLElement) {
   const canvas = $<HTMLCanvasElement>('[data-poster]')!;
   const g = canvas.getContext('2d')!;
   const [W, H] = [canvas.width, canvas.height];
-  const pics = new Map<string, Promise<HTMLImageElement>>();
-  const pic = (key: string) => {
-    if (!pics.has(key)) pics.set(key, new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `${base}art/${key}.webp`; }));
-    return pics.get(key)!;
-  };
+  const LOOKS: Record<string, string[]> = { blue: ['#2c86f6', '#0a3f86'], night: ['#0b4a94', '#000814'] };
   const words = (t: string, y: number, font: (px: number) => string, px: number, max: number) => {
     do { g.font = font(px); px -= 2; } while (g.measureText(t).width > max && px > 24);
     g.fillText(t, W / 2, y);
@@ -135,30 +130,33 @@ function start(root: HTMLElement) {
   let now: Made = null;
   const draw = async () => {
     const mine = ++turn;
-    const look = val('look') || 'plain';
+    const look = LOOKS[val('look')];
     const d = now && 'link' in now ? now : null;
     const example = !d;
     const show = d ?? { link: 'https://upgate.in/tools/', name: 'Your business', file: '', ...EXAMPLE[kind] };
-    const img = look === 'plain' ? null : await pic(look).catch(() => null);
-    await Promise.all([document.fonts.load('italic 560 90px "Fraunces Variable"'), document.fonts.load('600 60px "Familjen Grotesk Variable"')]).catch(() => {});
+    await Promise.all([document.fonts.load('italic 400 90px "Instrument Serif"'), document.fonts.load('500 60px "Host Grotesk"')]).catch(() => {});
     if (mine !== turn) return;
-    const m = img ? 92 : 44;
-    g.fillStyle = '#f5f2fa';
+    const m = look ? 84 : 44;
+    g.fillStyle = '#ffffff';
     g.fillRect(0, 0, W, H);
-    if (img) {
-      const k = Math.max(W / img.width, H / img.height);
-      g.drawImage(img, (W - img.width * k) / 2, (H - img.height * k) / 2, img.width * k, img.height * k);
+    // one smooth colour from top to bottom
+    if (look) {
+      const fill = g.createLinearGradient(0, 0, 0, H);
+      fill.addColorStop(0, look[0]);
+      fill.addColorStop(1, look[1]);
+      g.fillStyle = fill;
+      g.fillRect(0, 0, W, H);
     }
     g.fillStyle = '#ffffff';
     g.beginPath();
     g.roundRect(m, m, W - m * 2, H - m * 2, 52);
     g.fill();
-    if (!img) { g.lineWidth = 6; g.strokeStyle = '#1c194e'; g.stroke(); }
+    if (!look) { g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); }
     const max = W - m * 2 - 110;
     g.textAlign = 'center';
-    g.fillStyle = '#1c194e';
-    words(show.heading, m + 205, (p) => `italic 560 ${p}px "Fraunces Variable", Georgia, serif`, 138, max);
-    if (show.name) words(show.name, m + 305, (p) => `600 ${p}px "Familjen Grotesk Variable", system-ui, sans-serif`, 58, max);
+    g.fillStyle = INK;
+    words(show.heading, m + 205, (p) => `italic 400 ${p}px "Instrument Serif", Georgia, serif`, 154, max);
+    if (show.name) words(show.name, m + 305, (p) => `500 ${p}px "Host Grotesk", system-ui, sans-serif`, 58, max);
     const q = encode(show.link, { ecc: 'M', border: 0 });
     const box = 860;
     const cell = Math.floor(box / (q.size + 4));
@@ -169,12 +167,12 @@ function start(root: HTMLElement) {
     g.globalAlpha = example ? 0.22 : 1;
     q.data.forEach((row, y) => row.forEach((on, x) => on && g.fillRect(x0 + x * cell, y0 + y * cell, cell, cell)));
     g.globalAlpha = 1;
-    if (example) words('your code appears here', y0 + size / 2 + 20, (p) => `400 ${p}px Mansalva, cursive`, 64, size);
-    g.fillStyle = '#1c194e';
-    words(show.sub, m + 372 + box + 92, (p) => `600 ${p}px "Familjen Grotesk Variable", system-ui, sans-serif`, 52, max);
+    if (example) words('your code appears here', y0 + size / 2 + 20, (p) => `500 ${p}px "Host Grotesk", system-ui, sans-serif`, 54, size);
+    g.fillStyle = INK;
+    words(show.sub, m + 372 + box + 92, (p) => `500 ${p}px "Host Grotesk", system-ui, sans-serif`, 52, max);
     if (ticked('credit')) {
-      g.fillStyle = '#6b6787';
-      words('made free at upgate.in/tools', H - m - 54, (p) => `400 ${p}px "Familjen Grotesk Variable", system-ui, sans-serif`, 32, max);
+      g.fillStyle = '#5a6373';
+      words('made free at upgate.in/tools', H - m - 54, (p) => `400 ${p}px "Host Grotesk", system-ui, sans-serif`, 32, max);
     }
   };
 

@@ -1,52 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroGate from '../components/home/HeroGate.astro';
-import Intro from '../components/home/Intro.astro';
-import EngineRoom from '../components/home/EngineRoom.astro';
-import Proof from '../components/home/Proof.astro';
-import ServicesList from '../components/home/ServicesList.astro';
-import Industries from '../components/home/Industries.astro';
-import GateViewer from '../components/home/GateViewer.astro';
-import Collection from '../components/home/Collection.astro';
-import BrandWall from '../components/home/BrandWall.astro';
-import Capsule from '../components/home/Capsule.astro';
-import Process from '../components/home/Process.astro';
+import Hero from '../components/home/Hero.astro';
+import Statement from '../components/home/Statement.astro';
+import WorkRows from '../components/home/WorkRows.astro';
+import Build from '../components/home/Build.astro';
+import Systems from '../components/home/Systems.astro';
 import Promises from '../components/home/Promises.astro';
-import Lookout from '../components/home/Lookout.astro';
-import Playground from '../components/home/Playground.astro';
-import KindWords from '../components/home/KindWords.astro';
-import Tools from '../components/home/Tools.astro';
+import Steps from '../components/home/Steps.astro';
+import Quiz from '../components/home/Quiz.astro';
+import Archives from '../components/home/Archives.astro';
+import Proof from '../components/Proof.astro';
 import Faq from '../components/Faq.astro';
 import CtaBig from '../components/CtaBig.astro';
 import H from '../data/home.json';
 import { FAQS } from '../data/faqs';
 import { faqSchema } from '../lib/schema';
 
-const homeFaqs = FAQS.slice(0, 7);
+const faqs = FAQS.slice(0, 5);
 ---
 
-<Base
-  title={H.seo.title}
-  description={H.seo.description}
-  path=""
-  schema={[faqSchema(homeFaqs)]}
->
-  <HeroGate />
+<Base title={H.seo.title} description={H.seo.description} path="" schema={[faqSchema(faqs)]}>
+  <Hero />
+  <Statement />
+  <WorkRows />
   <Proof />
-  <EngineRoom />
-  <Intro />
-  <ServicesList />
-  <Industries />
-  <GateViewer />
-  <Collection />
-  <BrandWall />
-  <Capsule />
-  <Process />
+  <Build />
+  <Systems />
   <Promises />
-  <Lookout {...H.lookout} />
-  <Playground />
-  <KindWords />
-  <Tools />
-  <Faq items={homeFaqs} title={H.faqTitle} />
-  <CtaBig />
+  <Steps />
+  <Quiz />
+  <Archives />
+  <Faq items={faqs} title={H.faqTitle} />
+  <CtaBig title={H.contact.heading} sub={H.contact.sub} about="Home page" />
 </Base>
+
+<script>
+  import '../scripts/home';
+</script>

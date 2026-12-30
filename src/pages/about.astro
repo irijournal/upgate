@@ -2,87 +2,66 @@
 import Team from '../components/Team.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Do from '../components/Do.astro';
+import Proof from '../components/Proof.astro';
 import CtaBig from '../components/CtaBig.astro';
 import Fits from '../components/Fits.astro';
 import { SITE } from '../config/site';
 import { breadcrumbs } from '../lib/schema';
-import { art, absolute } from '../lib/url';
-import { artBy } from '../data/art';
+import { absolute } from '../lib/url';
 
 const beliefs = [
-  { k: 'pearl', t: 'Point of view over templates', d: 'Every project gets its own art direction. If it could belong to anyone, it isn’t finished.' },
-  { k: 'mondrian', t: 'Clarity is a design feature', d: 'Five seconds to understand what you do. Grids, hierarchy, restraint. Then the fun.' },
-  { k: 'wave', t: 'Motion with a reason', d: 'One extraordinary moment beats fifteen competing effects. Animation should guide, not shout.' },
-  { k: 'babel', t: 'Scope before scaffolding', d: 'Written proposals, agreed sitemaps, weekly demos. Nobody builds a tower without a plan.' },
-  { k: 'hare', t: 'Detail, on purpose', d: 'Fast pages, accessible forms, real SEO, tidy code. The parts nobody sees are the ones that work.' },
-  { k: 'lilies', t: 'We stay after launch', d: 'Care plans, small fixes every month and a short report. Monet painted the same pond for 30 years.' },
+  { t: 'Clear in five seconds', d: 'A visitor should know what you do before they scroll. Everything else on the page waits its turn.' },
+  { t: 'A point of view, not a template', d: 'Every project gets its own look. If it could belong to anyone, it isn’t finished.' },
+  { t: 'Motion with a reason', d: 'One moment that helps beats fifteen effects that compete. Animation should guide, not shout.' },
+  { t: 'Agreed before it is built', d: 'A written proposal, a page list you approve, and a live link every week. No surprises at the end.' },
+  { t: 'Care where nobody looks', d: 'Fast pages, forms everyone can use, proper SEO, tidy code. The parts nobody sees are the ones that work.' },
+  { t: 'Still here after launch', d: 'Small fixes every month and a short report, if you want us to stay.' },
 ];
+const fit = ['You care how your business looks and feels online.', 'You want enquiries, sales or sign-ups, and you want to measure them.', 'You like clear plans, weekly progress and plain language.'];
 const notFor = ['You need the cheapest possible template by Friday.', 'You want us to copy a competitor’s site pixel for pixel.', 'You’d rather not be involved at all. Good work needs a few of your decisions.'];
 ---
 
 <Base
   title="About Upgate Creative: Design & Technology Studio, India"
-  description="The design and technology studio of Upgate, working remotely from India for clients everywhere. How we work, what we promise, and why we hang art here."
+  description="The design and technology studio of Upgate, working remotely from India for clients everywhere. How we work, what we promise and who we are right for."
   path="about/"
   schema={[{ '@type': 'AboutPage', name: 'About Upgate Creative', url: absolute('about/', Astro.site), about: { '@id': `${absolute('', Astro.site)}#studio` } }, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Studio', path: 'about/' }], Astro.site)]}
 >
-  <PageHero eyebrow="Independent creative technology studio" title={`Upgate Creative: <span class="serif">digital things, differently.</span>`} lead="Upgate Creative sits where art, the internet and technology meet. We design and build software, websites, stores, brands and AI tools for businesses that would rather be remembered than blend in." crumbs={[{ name: 'Studio', path: 'about/' }]} stickers={['studio', 'scrapers', 'hare']} />
+  <PageHero title={`Upgate Creative: <span class="serif">a step up for your business.</span>`} lead="We design and build websites, stores, software, brands and AI tools for businesses that would rather be remembered than blend in." crumbs={[{ name: 'Studio', path: 'about/' }]}>
+    <Do also={{ href: 'work/', label: 'See our work' }} />
+  </PageHero>
 
-  <section class="section--tight">
-    <div class="wrap ab-story">
-      <figure class="art-frame ab-story__art" data-tilt>
-        <img src={art('street', 'm')} alt="The Little Street by Johannes Vermeer, with its open gateway, c. 1658" width="517" height="640" loading="lazy" />
-        <figcaption class="museum-label"><b>The Little Street</b>Johannes Vermeer, c. 1658 · an open gateway, second door from the left</figcaption>
-      </figure>
-      <div class="ab-story__copy">
-        <h2 class="h2" data-split>Why <span class="serif">“Upgate”?</span></h2>
-        <p class="lead">A gate is a threshold, the step between where a business is and where it could be. We build that step.</p>
-        <p>Most agency websites look like they came from the same template, because they did. We think the internet could be more interesting. So we borrow from six centuries of image-making (Vermeer’s light, Hokusai’s rhythm, Mondrian’s grid) and pair it with modern engineering: fast, accessible, search-friendly sites that bring real enquiries.</p>
-        <p>We are remote-first, based in India ({SITE.timezone}), and work with founders across India and worldwide. You talk directly to the people designing and building your project. No account managers in the middle.</p>
-      </div>
+  <section class="section dark">
+    <div class="wrap ab-why">
+      <h2 class="h2">Why <span class="serif">“Upgate”?</span></h2>
+      <p class="ab-big">A gate is the step between <b>where a business is and where it could be.</b> We build that step.</p>
+      <p>Most business websites look like they came from the same template, because they did. We think yours should look like you, open fast on an ordinary phone, and make it easy for a customer to say hello.</p>
+      <p>We work remotely from India ({SITE.timezone}) with businesses across India and worldwide. You talk directly to the people who design and build your project. No account managers in the middle.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <span class="eyebrow">What we believe</span>
-      <h2 class="h2 ab-h2" data-split>Six beliefs, <span class="serif">hung on the wall.</span></h2>
-      <ol class="ab-grid" role="list">
-        {beliefs.map((b, i) => (
-          <li class="ab-card" data-reveal>
-            <img src={art(b.k, 'm')} alt={`${artBy(b.k)?.title}, painting by ${artBy(b.k)?.artist}`} width="640" height="480" loading="lazy" />
-            <span class="idx">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="h3">{b.t}</h3>
-            <p>{b.d}</p>
-          </li>
-        ))}
-      </ol>
+      <div class="head"><h2 class="h2">What we <span class="serif">hold on to</span></h2></div>
+      <ul class="cols" role="list">{beliefs.map((b) => <li class="panel"><h3>{b.t}</h3><p>{b.d}</p></li>)}</ul>
     </div>
   </section>
 
   <section class="section--tight">
-    <div class="wrap ab-two">
-      <div class="ab-box">
-        <h2 class="h3">We’re a good fit if…</h2>
-        <ul role="list">
-          <li>You care how your business looks and feels online.</li>
-          <li>You want enquiries, sales or sign-ups, and you want to measure them.</li>
-          <li>You like clear plans, weekly progress and plain language.</li>
-        </ul>
-      </div>
-      <div class="ab-box ab-box--warm">
-        <h2 class="h3">We’re probably not, if…</h2>
-        <ul role="list">{notFor.map((n) => <li>{n}</li>)}</ul>
-      </div>
+    <div class="wrap cols cols--2">
+      <div class="panel panel--blue"><h2>We’re a good fit if…</h2><ul class="ticks" role="list">{fit.map((n) => <li>{n}</li>)}</ul></div>
+      <div class="panel"><h2>We’re probably not, if…</h2><ul class="ticks ticks--no" role="list">{notFor.map((n) => <li>{n}</li>)}</ul></div>
     </div>
   </section>
 
   <Team />
+  <Proof />
 
   <section class="section--tight">
     <div class="wrap ab-honest">
-      <span class="eyebrow">Good to know</span>
-      <p class="lead">Upgate Creative is the young creative studio of Upgate. The brands in our portfolio are self-initiated <b>concept projects</b>: made-up businesses we designed and built to show our range. They’re labelled that way everywhere. Client testimonials will appear here only when real clients write them.</p>
+      <h2 class="h3">Good to know</h2>
+      <p class="lead">Upgate Creative is the young creative studio of Upgate. The brands in our portfolio are <b>concept projects</b>: made-up businesses we designed and built to show our range. They’re labelled that way everywhere. Client testimonials will appear here only when real clients write them.</p>
     </div>
   </section>
 
@@ -91,22 +70,9 @@ const notFor = ['You need the cheapest possible template by Friday.', 'You want 
 </Base>
 
 <style>
-  .ab-story { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
-  .ab-story__art { margin: 0; transform: rotate(-1.5deg); }
-  .ab-story__art figcaption { padding-top: 10px; }
-  .ab-story__copy { display: grid; gap: 18px; }
-  .ab-story__copy p:not(.lead) { color: var(--muted-2); max-width: 62ch; }
-  .ab-h2 { margin: 16px 0 34px; }
-  .ab-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .ab-card { display: grid; gap: 10px; align-content: start; padding: 14px 14px 22px; background: var(--white); box-shadow: 0 0 0 1px var(--line), 0 30px 40px -34px rgba(28, 25, 78, 0.5); }
-  .ab-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 6px; }
-  .ab-card p { color: var(--muted-2); font-size: 16px; }
-  .ab-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .ab-box { padding: clamp(24px, 3vw, 40px); background: var(--white); box-shadow: 0 0 0 1px var(--line); display: grid; gap: 14px; }
-  .ab-box--warm { background: var(--cream); }
-  .ab-box ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--muted-2); }
-  .ab-honest { display: grid; gap: 14px; max-width: 900px; }
-  .ab-honest b { color: var(--ink); }
-  @media (max-width: 900px) { .ab-story, .ab-two { grid-template-columns: 1fr; } .ab-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .ab-grid { grid-template-columns: 1fr; } }
+  .ab-why { display: grid; justify-items: center; gap: 20px; text-align: center; }
+  .ab-why p { max-width: 62ch; color: var(--muted-2); }
+  .ab-why .ab-big { max-width: 26ch; font-size: clamp(25px, 2.7vw, 40px); line-height: 1.28; margin-bottom: 10px; }
+  .ab-big b { font-weight: 500; color: var(--ink); }
+  .ab-honest { display: grid; justify-items: center; gap: 14px; text-align: center; }
 </style>

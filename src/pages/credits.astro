@@ -1,46 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { ART } from '../data/art';
-import { art } from '../lib/url';
+import museum from '../data/museum.json';
+import { breadcrumbs } from '../lib/schema';
+type Obj = { title: string; date: string; culture?: string; url: string };
+const groups = [['ceramics', 'Ceramics, in the Mitti & Co. demo'], ['tea', 'Teapots and cups, in the Kesar & Kettle demo'], ['textiles', 'Textiles, in the Kora Threads demo'], ['shoes', 'Shoes, in the Kadam demo']]
+  .map(([k, name]) => ({ name, items: Object.entries(museum as unknown as Record<string, Obj>).filter(([id]) => id.startsWith(`${k}-`)).map(([, v]) => v) }))
+  .filter((g) => g.items.length);
+const tools = [
+  ['Astro', 'https://astro.build', 'puts the pages together'],
+  ['sql.js', 'https://sql.js.org', 'the real database inside the live systems'],
+  ['uqr', 'https://github.com/unjs/uqr', 'draws the QR codes'],
+  ['Three.js, GSAP and matter-js', 'https://threejs.org', 'move things in the concept demos'],
+  ['Phosphor Icons', 'https://phosphoricons.com', 'the line icons, MIT licence'],
+  ['Fluent Emoji', 'https://github.com/microsoft/fluentui-emoji', 'the icons in the concept demos, by Microsoft, MIT licence'],
+  ['Host Grotesk', 'https://github.com/Element-Type/HostGrotesk', 'the font you are reading, by Element Type, SIL Open Font License'],
+  ['Instrument Serif', 'https://github.com/Instrument/instrument-serif', 'the italic in our headings, by Instrument, SIL Open Font License'],
+];
 ---
 
-<Base title="Art Credits & Wall Labels | Upgate Creative" description="Every artwork on the Upgate website is in the public domain. Here are the wall labels, sources and the open-source tools we build with." path="credits/">
-  <PageHero eyebrow="Wall labels" title={`The collection, <span class="serif">credited.</span>`} lead="Every painting on this site is in the public domain, reproduced from Wikimedia Commons and the open collection of the Cleveland Museum of Art. Here is what hangs where — and why we chose it." crumbs={[{ name: 'Credits', path: 'credits/' }]} />
+<Base title="Credits: Fonts, Icons & Pictures We Use | Upgate" description="The open-source tools, fonts, icons and museum photographs behind the Upgate website and its concept demos, with their makers, sources and licences." path="credits/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Credits', path: 'credits/' }], Astro.site)]}>
+  <PageHero title={`Made with the work of <span class="serif">generous people.</span>`} lead="The open-source tools, fonts and icons this website is built with, and the museum photographs in our concept demos." crumbs={[{ name: 'Credits', path: 'credits/' }]} />
   <section class="section--tight">
-    <div class="wrap">
-      <ol class="labels" role="list">
-        {ART.map((a, i) => (
-          <li class="label" data-reveal>
-            <figure class="art-frame"><img src={art(a.key, 'm')} alt={`${a.title} by ${a.artist}`} width="640" height="480" loading={i < 3 ? 'eager' : 'lazy'} /></figure>
-            <div class="label__card">
-              <span class="idx">No. {String(i + 1).padStart(3, '0')}</span>
-              <h2 class="label__t">{a.title}</h2>
-              <p class="museum-label">{a.artist}, {a.year}<br />{a.medium} · {a.place}</p>
-              <p class="label__note">{a.note}</p>
-              <a class="link-u label__src" href={a.file} rel="noopener" target="_blank">Source & licence (public domain) ↗</a>
-            </div>
-          </li>
+    <div class="wrap cr">
+      <div>
+        <h2 class="h3">Tools, fonts and icons</h2>
+        <ul class="lines" role="list">{tools.map(([name, href, what]) => <li><a class="link-u" href={href} target="_blank" rel="noopener">{name}</a>, {what}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="h3">Photographs in the concept demos</h2>
+        <p>These are real objects from <a class="link-u" href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener">The Cleveland Museum of Art, Open Access (CC0)</a>. They stand in for the products of brands we made up.</p>
+        {groups.map((g) => (
+          <details>
+            <summary>{g.name} ({g.items.length})</summary>
+            <ul role="list">{g.items.map((o) => <li><a class="link-u" href={o.url} target="_blank" rel="noopener">{o.title}</a>, {[o.culture, o.date].filter(Boolean).join(', ')}</li>)}</ul>
+          </details>
         ))}
-      </ol>
-      <div class="oss">
-        <h2 class="h3">Built with open source</h2>
-        <p>Astro · GSAP (ScrollTrigger, SplitText) · Lenis · Three.js · matter-js · React · <a class="link-u" href="https://github.com/DavidHDev/react-bits" rel="noopener" target="_blank">React Bits</a> (ImageTrail, DomeGallery — MIT + Commons Clause, © David Haz) · Phosphor Icons (MIT) · Microsoft Fluent Emoji (MIT, used in the concept demos) · Fonts: Fraunces, Familjen Grotesk, IBM Plex Mono, Mansalva (SIL Open Font License).</p>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .labels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(30px, 5vw, 70px) clamp(20px, 4vw, 60px); }
-  .label { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 22px; align-items: start; }
-  .label .art-frame { margin: 0; }
-  .label img { aspect-ratio: 4 / 3; }
-  .label__card { display: grid; gap: 8px; padding: 14px 16px; background: #fdfcff; box-shadow: 0 0 0 1px var(--line-2); }
-  .label__t { font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: 22px; line-height: 1.15; }
-  .label__note { font-size: 15px; color: var(--muted-2); }
-  .label__src { font-size: 13px; font-family: var(--f-mono); }
-  .oss { margin-top: clamp(50px, 7vw, 100px); display: grid; gap: 12px; max-width: 900px; color: var(--muted-2); }
-  @media (max-width: 1000px) { .labels { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .label { grid-template-columns: 1fr; } }
+  .cr { max-width: calc(860px + 2 * var(--pad)); display: grid; gap: clamp(48px, 6vw, 84px); }
+  .cr > div { display: grid; gap: 16px; }
+  .cr p, .cr li { color: var(--muted-2); }
+  .cr details { border-bottom: 1px solid var(--line-2); }
+  .cr summary { min-height: 56px; display: flex; align-items: center; cursor: pointer; font-weight: 500; }
+  .cr summary:hover { color: var(--p2); }
+  .cr details ul { display: grid; gap: 8px; padding: 4px 0 24px; }
 </style>

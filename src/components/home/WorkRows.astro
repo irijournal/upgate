@@ -1,0 +1,81 @@
+---
+/** Two rows of our own work that drift past each other. They stop on hover, on focus, with the button, and for people who asked for less motion. */
+import H from '../../data/home.json';
+import Icon from '../Icon.astro';
+import { getCollection } from 'astro:content';
+import { PROJECTS } from '../../data/work';
+import { url } from '../../lib/url';
+
+type Card = { name: string; sub: string; href: string; img: string };
+const sites: Card[] = PROJECTS.map((p) => ({ name: p.name, sub: p.industry.split(' · ').pop()!.replace(/^./, (c) => c.toUpperCase()), href: `work/${p.slug}/`, img: `work/${p.slug}/card.webp` }));
+const systems: Card[] = (await getCollection('projects', (p) => !p.data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((p) => ({ name: p.data.short, sub: p.data.sector, href: `projects/${p.id}/`, img: `projects/${p.id}-card.webp` }));
+const half = <T,>(l: T[]) => [l.slice(0, Math.ceil(l.length / 2)), l.slice(Math.ceil(l.length / 2))];
+const panels = [
+  { id: 'websites', label: H.work.tabs.websites, rows: half(sites), note: H.work.note, link: H.work.link, href: 'work/' },
+  { id: 'systems', label: H.work.tabs.systems, rows: half(systems), note: H.work.noteSystems, link: H.work.linkSystems, href: 'projects/' },
+];
+---
+
+<section class="wr section" aria-labelledby="wr-t" data-tabs data-moving-rows>
+  <div class="wrap">
+    <h2 id="wr-t" class="h2" set:html={H.work.heading} />
+    <div class="tabs" role="tablist" aria-labelledby="wr-t">
+      {panels.map((p, i) => <button type="button" role="tab" id={`wr-tab-${p.id}`} aria-controls={`wr-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1}>{p.label}</button>)}
+    </div>
+  </div>
+  {panels.map((p, i) => (
+    <div role="tabpanel" id={`wr-${p.id}`} aria-labelledby={`wr-tab-${p.id}`} hidden={i > 0}>
+      <div class="rows">
+        {p.rows.map((row, r) => (
+          <div class:list={['row', r === 1 && 'row--back']} style={`--t:${row.length * 13}s`}>
+            {[0, 1, 2].map((copy) => (
+              <ul role="list" aria-hidden={copy ? 'true' : undefined} inert={copy ? true : undefined}>
+                {row.map((c) => (
+                  <li><a href={url(c.href)}>
+                    <img src={url(c.img)} alt="" width="640" height="400" loading="lazy" decoding="async" />
+                    <span><b>{c.name}</b>{c.sub}</span>
+                  </a></li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div class="wrap wr__foot">
+        <p>{p.note} <a class="link-u" href={url(p.href)}>{p.link}</a></p>
+      </div>
+    </div>
+  ))}
+  <div class="wrap wr__pause"><button type="button" data-pause aria-pressed="false"><Icon name="pause" weight="fill" size={16} class="is-pause" /><Icon name="play" weight="fill" size={16} class="is-play" /><span>Pause the movement</span></button></div>
+</section>
+
+<style>
+  .wr { background: radial-gradient(95% 50% at 50% 50%, var(--light)); overflow: hidden; }
+  .wr h2 { text-align: center; }
+  .rows { display: grid; gap: 16px; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%); }
+  .row { display: flex; width: max-content; }
+  .row ul { display: flex; gap: 16px; padding-right: 16px; animation: row var(--t, 60s) linear infinite; }
+  .row--back ul { animation-direction: reverse; }
+  @keyframes row { to { transform: translateX(-100%); } }
+  .rows:hover ul, .rows:focus-within ul, .is-paused .rows ul { animation-play-state: paused; }
+  .row a { position: relative; display: block; width: clamp(250px, 25vw, 350px); aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: var(--card-2); }
+  .row img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .row a > span { position: absolute; inset: auto 0 0; display: grid; padding: 54px 18px 14px; font-size: 16px; line-height: 1.35; color: #d7dde6; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.82) 52%, rgba(0, 0, 0, 0.94)); }
+  .row b { font-size: 19px; font-weight: 500; color: #fff; }
+  .row a:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--p); }
+  .row a:focus-visible { outline-offset: -4px; border-radius: 12px; }
+  .wr__foot { margin-top: 34px; text-align: center; color: var(--muted-2); }
+  .wr__foot p { max-width: 60ch; margin: 0 auto; }
+  .wr__pause { display: flex; justify-content: center; margin-top: 14px; }
+  .wr__pause button { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 18px; border-radius: 999px; font-size: 16px; color: var(--muted-2); }
+  .wr__pause button:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+  .wr__pause :global(.is-play), .is-paused .wr__pause :global(.is-pause) { display: none; }
+  .is-paused .wr__pause :global(.is-play) { display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    .rows { overflow-x: auto; -webkit-mask-image: none; mask-image: none; padding: 0 var(--pad) 10px; }
+    .row ul { animation: none !important; }
+    .row [aria-hidden='true'], .wr__pause { display: none; }
+  }
+</style>

@@ -1,51 +1,37 @@
 ---
 import Icon from './Icon.astro';
+import { SITE } from '../config/site';
 import { url } from '../lib/url';
-interface Props { items: { q: string; a: string }[]; title?: string; eyebrow?: string; id?: string }
-const { items, title = 'Questions, answered', eyebrow = 'FAQ', id = 'faq' } = Astro.props;
+interface Props { items: { q: string; a: string }[]; title?: string; id?: string }
+const { items, title = 'Questions, <span class="serif">answered</span>', id = 'faq' } = Astro.props;
 ---
 
 <section class="faq section" id={id} aria-labelledby={`${id}-title`}>
-  <div class="wrap faq__wrap">
-    <div class="faq__intro">
-      <span class="eyebrow">{eyebrow}</span>
-      <h2 id={`${id}-title`} class="h2" data-split set:html={title} />
-      <p class="muted faq__more">Still curious? <a class="link-u" href="mailto:upgate.in@gmail.com">Ask us anything</a>{!Astro.url.pathname.endsWith('/faq/') && <>, or read <a class="link-u" href={url('faq/')}>all our answers</a></>}.</p>
-    </div>
+  <div class="wrap faq__in">
+    <h2 id={`${id}-title`} class="h2" set:html={title} />
     <div class="faq__list">
-      {
-        items.map((f, i) => (
-          <details class="qa" name={`${id}-acc`} open={i === 0}>
-            <summary>
-              <span>{f.q}</span>
-              <span class="qa__icon" aria-hidden="true"><Icon name="plus" size={18} /></span>
-            </summary>
-            <div class="qa__a"><p>{f.a}</p></div>
-          </details>
-        ))
-      }
+      {items.map((f) => (
+        <details class="qa" name={`${id}-acc`}>
+          <summary><span>{f.q}</span><Icon name="plus" size={20} class="qa__i" /></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
     </div>
+    <p class="faq__more">Something else? <a class="link-u" href={`mailto:${SITE.email}`}>Ask us</a>{!Astro.url.pathname.endsWith('/faq/') && <>, or read <a class="link-u" href={url('faq/')}>all our answers</a></>}.</p>
   </div>
 </section>
 
 <style>
-  .faq__wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(30px, 5vw, 80px); align-items: start; }
-  .faq__intro { position: sticky; top: calc(var(--header-h) + 30px); display: grid; gap: 20px; }
-  .faq__more { font-size: 16px; }
-  .faq__list { border-top: 1.5px solid var(--ink); }
+  .faq__in { max-width: calc(820px + 2 * var(--pad)); display: grid; gap: clamp(26px, 3.4vw, 46px); }
+  .faq h2 { text-align: center; }
+  .faq__list { border-top: 1px solid var(--line-2); }
   .qa { border-bottom: 1px solid var(--line-2); }
-  .qa summary {
-    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 4px;
-    font-weight: 700; font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -0.015em;
-  }
+  .qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 68px; padding: 18px 4px; font-size: clamp(18px, 1.4vw, 21px); font-weight: 500; line-height: 1.35; }
   .qa summary::-webkit-details-marker { display: none; }
-  .qa__icon { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--p-xlight); transition: background 0.3s; }
-  .qa[open] .qa__icon { background: var(--mustard); }
-  .qa__icon :global(svg) { transition: transform 0.4s var(--ease-out); }
-  .qa[open] .qa__icon :global(svg) { transform: rotate(45deg); }
-  .qa summary:hover .qa__icon { background: var(--p-light); }
-  .qa__a { padding: 0 60px 26px 4px; color: var(--muted-2); font-size: 17px; line-height: 1.6; max-width: 70ch; }
-  .qa[open] .qa__a { animation: qa-in 0.5s var(--ease-out); }
-  @keyframes qa-in { from { opacity: 0; transform: translateY(-6px); } }
-  @media (max-width: 900px) { .faq__wrap { grid-template-columns: 1fr; } .faq__intro { position: static; } .qa__a { padding-right: 4px; } }
+  .qa summary:hover { color: var(--p2); }
+  .qa :global(.qa__i) { flex: none; color: var(--p); transition: transform 0.25s var(--ease-out); }
+  .qa[open] :global(.qa__i) { transform: rotate(45deg); }
+  .qa p { padding: 0 44px 26px 4px; color: var(--muted-2); max-width: 66ch; }
+  .faq__more { text-align: center; color: var(--muted-2); }
+  @media (max-width: 640px) { .qa p { padding-right: 4px; } }
 </style>
