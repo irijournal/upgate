@@ -32,14 +32,29 @@ function sources(/** @type {string} */ path) {
   return [`src/pages/${section}.astro`];
 }
 
+/** @type {[string, string][] | undefined} Every file with the date of its last change, newest first. */
+let history;
+
+/** Asks git once for all files. One question per page took longer than the rest of the build. */
+function readHistory() {
+  if (history) return history;
+  history = [];
+  try {
+    const out = execFileSync('git', ['-c', 'core.quotepath=off', 'log', '--format=>%cI', '--name-only', '--', 'src'], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
+    let date = '';
+    for (const line of out.split('\n')) {
+      if (line.startsWith('>')) date = line.slice(1).trim();
+      else if (line) history.push([line, date]);
+    }
+  } catch {
+    // No git here (a downloaded copy, for example): the sitemap simply has no dates.
+  }
+  return history;
+}
+
 function changed(/** @type {string[]} */ files) {
   const real = files.filter((f) => existsSync(f));
-  if (!real.length) return '';
-  try {
-    return execFileSync('git', ['log', '-1', '--format=%cI', '--', ...real], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  } catch {
-    return '';
-  }
+  return readHistory().find(([name]) => real.some((f) => name === f || name.startsWith(`${f}/`)))?.[1] ?? '';
 }
 
 /** @returns {import('astro').AstroIntegration} */
