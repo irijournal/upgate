@@ -8,6 +8,7 @@ const MAP: Record<string, string> = {
   'Familjen Grotesk': "'Familjen Grotesk Variable', system-ui, sans-serif",
   'Josefin Sans': "'Josefin Sans Variable', 'Futura', sans-serif",
   Jost: "'Jost Variable', 'Futura', sans-serif",
+  'Instrument Serif': "'Instrument Serif', Georgia, serif",
   Newsreader: "'Newsreader Variable', Georgia, serif",
 };
 export const fontStack = (name: string) => MAP[name] ?? MAP['Familjen Grotesk'];

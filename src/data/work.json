@@ -261,6 +261,93 @@
       ]
     },
     {
+      "slug": "tinka",
+      "concept": true,
+      "name": "Tinka",
+      "tagline": "Good materials for whatever you’re making tonight.",
+      "seoTitle": "Art Supply Store Website: Tinka (Live Demo)",
+      "seoDescription": "An online store concept for art supplies: a swallow with a twig, a flock that avoids your finger, six bird stamps that pack a kit, and a nest that grows.",
+      "industry": "D2C · art supplies",
+      "place": "Banyan Lane (fictional)",
+      "year": "2026",
+      "services": [
+        "ecommerce-online-stores",
+        "branding-identity",
+        "3d-animated-websites"
+      ],
+      "icon": "pencil",
+      "palette": [
+        {
+          "name": "Ink",
+          "hex": "#141414"
+        },
+        {
+          "name": "Paper",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Envelope blue",
+          "hex": "#B0CDD9"
+        },
+        {
+          "name": "Stamp sage",
+          "hex": "#D6D9CB"
+        },
+        {
+          "name": "Soft grey",
+          "hex": "#EDF3F6"
+        }
+      ],
+      "ink": "#141414",
+      "bg": "#ffffff",
+      "accent": "#b0cdd9",
+      "fonts": {
+        "display": "Instrument Serif",
+        "text": "Instrument Serif"
+      },
+      "summary": "A shop for paper, pigment and charcoal, told through birds. A swallow lands with a twig in its beak, and every thing you buy adds one more twig to the nest at the bottom.",
+      "challenge": "Beginners walk into an art shop and freeze, because there are forty kinds of everything. The site had to help them choose three good things, and still look serious to a painter.",
+      "approach": [
+        "Drew seven birds as linocuts and gave six of them a job: each one packs a starting kit.",
+        "Left gaps in the product grid, so it reads like things laid out on a table.",
+        "Let the flock scatter when a finger or mouse comes near, because birds do.",
+        "Used a growing nest in place of the usual basket page."
+      ],
+      "direction": "Black ink on plain white, one pale blue from the inside of an envelope, and a tall narrow serif. The colour comes from the materials themselves.",
+      "experience": [
+        {
+          "title": "Six bird stamps",
+          "text": "Tap the owl or the sparrow and three things light up in the shop, with one total."
+        },
+        {
+          "title": "Sorting that moves",
+          "text": "Press “New arrivals” and the cards slide to their new places."
+        },
+        {
+          "title": "The nest",
+          "text": "Add something to the bag, then scroll down and look at the twigs."
+        }
+      ],
+      "build": [
+        "Astro",
+        "Hand-drawn SVG birds",
+        "Our own 3D product pictures",
+        "No tracking"
+      ],
+      "deliverables": [
+        "Name lettering",
+        "Seven bird drawings",
+        "Eight product pictures",
+        "Store front page",
+        "Kit finder"
+      ],
+      "measure": [
+        "Kits added per visitor",
+        "First orders from beginners",
+        "Return visits"
+      ]
+    },
+    {
       "slug": "kesar-and-kettle",
       "concept": true,
       "name": "Kesar & Kettle",
