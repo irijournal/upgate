@@ -69,7 +69,7 @@ const kanban: Make = (b, body, say) => {
   return {
     draw() {
       const all = b.sql('SELECT * FROM leads ORDER BY id DESC');
-      kb.innerHTML = STAGES.map((c, i) => { const mine = all.filter((l) => l.stage === i); return `<div class="sd-kb__col"><h4>${c} <span>${mine.length}</span></h4>${mine.slice(0, 4).map((l) => `<div class="sd-kb__card"><b>${esc(l.name)}</b><span>${esc(l.wants)}</span><small>${esc(l.sources)} · ${esc(l.owner)}</small>${l.call_by ? `<small class="sd-due" data-by="${l.call_by}"></small>` : ''}${i < 3 ? `<button type="button" class="sd-btn sd-btn--sm" data-mv="${l.id}">${act[i]} →</button>` : '<em>Booked ✓</em>'}</div>`).join('')}</div>`; }).join('');
+      kb.innerHTML = STAGES.map((c, i) => { const mine = all.filter((l) => l.stage === i); return `<div class="sd-kb__col"><h3>${c} <span>${mine.length}</span></h3>${mine.slice(0, 4).map((l) => `<div class="sd-kb__card"><b>${esc(l.name)}</b><span>${esc(l.wants)}</span><small>${esc(l.sources)} · ${esc(l.owner)}</small>${l.call_by ? `<small class="sd-due" data-by="${l.call_by}"></small>` : ''}${i < 3 ? `<button type="button" class="sd-btn sd-btn--sm" data-mv="${l.id}">${act[i]} →</button>` : '<em>Booked ✓</em>'}</div>`).join('')}</div>`; }).join('');
       this.tick!();
     },
     tick() { kb.querySelectorAll<HTMLElement>('[data-by]').forEach((e) => { const s = Math.max(0, Math.round((+e.dataset.by! - b.now()) / 1000)); e.textContent = `call within ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }); },
@@ -86,7 +86,7 @@ const kds: Make = (b, body, say) => {
   return {
     draw() {
       const all = b.sql('SELECT * FROM tickets WHERE ready_at IS NULL ORDER BY placed_at');
-      wrap.innerHTML = ['Tandoor', 'Curry', 'Bar'].map((s) => `<div class="sd-kds__col"><h4>${s}</h4>${all.filter((t) => t.station === s).slice(0, 4).map((t) => `<div class="sd-tk" data-at="${t.placed_at}"><b>Table ${t.table_no} · ${esc(t.id).slice(0, 10)}</b><span>${esc(t.item)}</span><small></small><button type="button" class="sd-btn sd-btn--sm" data-ready="${esc(t.id)}">Ready</button></div>`).join('') || '<p class="sd-empty">All clear</p>'}</div>`).join('');
+      wrap.innerHTML = ['Tandoor', 'Curry', 'Bar'].map((s) => `<div class="sd-kds__col"><h3>${s}</h3>${all.filter((t) => t.station === s).slice(0, 4).map((t) => `<div class="sd-tk" data-at="${t.placed_at}"><b>Table ${t.table_no} · ${esc(t.id).slice(0, 10)}</b><span>${esc(t.item)}</span><small></small><button type="button" class="sd-btn sd-btn--sm" data-ready="${esc(t.id)}">Ready</button></div>`).join('') || '<p class="sd-empty">All clear</p>'}</div>`).join('');
       this.tick!();
     },
     tick() { wrap.querySelectorAll<HTMLElement>('[data-at]').forEach((e) => { const s = age(+e.dataset.at!); e.className = `sd-tk ${look(s)}`; e.querySelector('small')!.textContent = `${s}s`; }); },

@@ -74,6 +74,22 @@
         {
           "q": "Who owns the code?",
           "a": "You do. The repository, accounts and documentation are handed over at the end."
+        },
+        {
+          "q": "How much does it cost to build a web app or a SaaS MVP?",
+          "a": "The number of screens, user roles and connections to other systems decide it. We write down the first version with you, smaller than you think, and send a fixed quote for exactly that. Larger projects can be split into monthly milestones."
+        },
+        {
+          "q": "What is an MVP?",
+          "a": "A minimum viable product: the smallest version that real users can use, and pay for. One problem, solved from start to finish. Everything else waits until people ask for it."
+        },
+        {
+          "q": "Web app or mobile app: which one first?",
+          "a": "Usually the web app. It opens on every phone and laptop without an app store, and you can change it the same day. A native app makes sense when people need it offline or use the camera and GPS all day."
+        },
+        {
+          "q": "Can you continue an app that someone else started?",
+          "a": "Often, yes. We look at the code, the database and the accounts first. Then we tell you whether to continue or start again, with the reasons in writing."
         }
       ],
       "related": [
@@ -159,6 +175,18 @@
         {
           "q": "What does it cost to run each month?",
           "a": "Usually a small usage-based AI cost plus messaging fees. We estimate it with you before we build."
+        },
+        {
+          "q": "How much does an AI chatbot cost to build?",
+          "a": "It depends on where it answers (website, WhatsApp or both), how many documents it learns from, and what it may do by itself, such as booking a slot. You get a fixed quote for the build after a free demo call."
+        },
+        {
+          "q": "How long does it take to build a WhatsApp chatbot?",
+          "a": "Two to six weeks. The approval of your WhatsApp number and message templates takes part of that time, so we apply in the first week."
+        },
+        {
+          "q": "Can the chatbot answer in Hindi or Hinglish?",
+          "a": "Yes. It can answer in the language of the question, also in Hinglish. We test it with real questions from your customers, spelling mistakes included."
         }
       ],
       "related": []
@@ -242,6 +270,18 @@
         {
           "q": "Do you upload products?",
           "a": "We set up the catalogue structure and upload the first batch with you, then show your team how to add the rest."
+        },
+        {
+          "q": "How much does an e-commerce website cost?",
+          "a": "The platform, sizes and variants, shipping rules, and the connection to your stock or billing decide it. The number of products matters less. You get a fixed quote in writing after a free demo call."
+        },
+        {
+          "q": "How long does it take to launch an online store?",
+          "a": "Four to eight weeks. Payment gateways ask for documents first, so we apply in the first week. Start with twenty good products instead of two hundred half-finished ones."
+        },
+        {
+          "q": "Can customers still order on WhatsApp?",
+          "a": "Yes. The store can send the finished cart to WhatsApp or take the payment itself. Many people want to ask one question first, so the button stays on every product page."
         }
       ],
       "related": [
@@ -320,7 +360,7 @@
       ],
       "faqs": [
         {
-          "q": "How do you price a website?",
+          "q": "How much does a small business website cost?",
           "a": "We don’t publish price lists, because no two businesses need the same site. It starts with a free demo call: we show you relevant work, understand your goals and then send a written proposal with scope and timeline."
         },
         {
@@ -334,6 +374,18 @@
         {
           "q": "Is SEO included?",
           "a": "Technical SEO is part of every build: clean structure, fast loading, meta tags, schema, sitemap and Search Console. Ongoing content SEO is available as a care plan."
+        },
+        {
+          "q": "How long does it take to build a website?",
+          "a": "Three to six weeks for most business websites. What usually slows it down is missing text and photos, so we help with both from the first week. You see the progress on a live link."
+        },
+        {
+          "q": "What do I need before we start?",
+          "a": "A list of what you sell, your logo if you have one, and ten real photos. If you already own a domain, keep the login ready. Missing something? That isn’t a reason to wait, we plan it with you."
+        },
+        {
+          "q": "Do you use templates?",
+          "a": "No. We design the pages for your business and write the code by hand, because that keeps them light and quick. You still get an easy editor for texts, pictures and blog posts."
         }
       ],
       "related": [
@@ -415,6 +467,18 @@
         {
           "q": "Can you also build the app?",
           "a": "For web apps and PWAs, yes. For native apps we work alongside your developers or a trusted partner team."
+        },
+        {
+          "q": "How much does UI/UX design for an app cost?",
+          "a": "The number of screens and user roles decides it, and whether you already have a design system. We count the screens with you on the call, then send a fixed quote in writing."
+        },
+        {
+          "q": "How long does app design take?",
+          "a": "Three to eight weeks. First the flow as a clickable prototype, then the look, then every state a developer needs: empty, loading, wrong and done."
+        },
+        {
+          "q": "What is the difference between UI and UX?",
+          "a": "UX is whether people get the job done: the steps, the words, the order. UI is what they see and tap: colours, type, buttons. A beautiful screen with a confusing step is still a problem."
         }
       ],
       "related": [
@@ -500,6 +564,18 @@
         {
           "q": "Can you do the website too?",
           "a": "Yes. Brand + website together is our favourite kind of project because everything is designed as one system."
+        },
+        {
+          "q": "How much does a logo design cost?",
+          "a": "A logo alone is a smaller job than a full identity with colours, type, templates and guidelines. Tell us where people will see it first: the shop sign, the pack or Instagram. We quote exactly that, in writing."
+        },
+        {
+          "q": "What is the difference between a logo and a brand identity?",
+          "a": "The logo is the signature. The identity is everything around it: colours, type, pictures, tone, and the rules for using them. With an identity, even a post without the logo looks like yours."
+        },
+        {
+          "q": "How long does a brand identity take?",
+          "a": "Two to five weeks. We start with a workshop about your business, then show two directions, refine one and hand over the files."
         }
       ],
       "related": [
@@ -586,6 +662,14 @@
         {
           "q": "Can you animate my existing website?",
           "a": "Often, yes. We can add a 3D hero or scroll story to an existing site, or rebuild the key pages."
+        },
+        {
+          "q": "How much does a 3D website cost?",
+          "a": "A 3D scene at the top of a normal website is a small addition. A full scroll story with its own models is a project of its own. Do you already have 3D files? That saves work. You get one fixed quote in writing."
+        },
+        {
+          "q": "Does a 3D website work on phones?",
+          "a": "Yes, with a lighter version. We test it on ordinary Android phones, and people who have asked their phone for less motion get a still page."
         }
       ],
       "related": [
@@ -666,6 +750,22 @@
         {
           "q": "Is there a lock-in?",
           "a": "No. Plans are monthly and you can cancel anytime."
+        },
+        {
+          "q": "What is included in website maintenance?",
+          "a": "Updates, backups, a check that the site is online, small changes to text and pictures, a monthly look at speed and SEO, and a short report in plain language."
+        },
+        {
+          "q": "How much does website maintenance cost per month?",
+          "a": "It depends on how often your site changes and whether articles are part of the plan. After a quick audit we suggest one, with a fixed monthly price in writing. You can cancel anytime."
+        },
+        {
+          "q": "How long does SEO take to show results?",
+          "a": "Think in months, not days. Google has to find new pages first, and searches that many businesses want take longest. The monthly report shows what moved and what didn’t."
+        },
+        {
+          "q": "Can you guarantee the first place on Google?",
+          "a": "No, and nobody can. What we can promise is the work: pages that answer real searches, a fast site, and honest numbers every month."
         }
       ],
       "related": [

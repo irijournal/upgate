@@ -90,7 +90,9 @@ if (root) {
     const t = norm(q), words = t.trim().split(' '), hi = isHinglish(t), qt = toks(q);
     const rank = <T extends Intent>(list: T[]) => list.map((it) => ({ it, s: score(t, words, it.keys) })).filter((r) => r.s > 0).sort((a, b) => b.s - a.s);
     const ints = rank(kb.intents), svcs = rank(kb.services);
-    const docs = idx.map((e) => ({ d: e.d, ...docScore(qt, e) })).filter((r) => r.s > 0).sort((a, b) => b.s - a.s);
+    // a page that asks exactly this comes before a longer one that only mentions it
+    const fit = (r: { s: number; hit: number; n: number }) => r.s * (1 + r.hit / r.n);
+    const docs = idx.map((e) => ({ d: e.d, ...docScore(qt, e) })).filter((r) => r.s > 0).sort((a, b) => fit(b) - fit(a));
     const top = ints[0], svc = svcs[0]?.it, doc = docs[0];
     const sI = top?.s || 0, sS = svcs[0]?.s || 0, sD = doc?.s || 0;
     if (svc) lastSvc = svc;
@@ -99,6 +101,9 @@ if (root) {
     if (top?.it.id === 'lead' && sI >= sS) return { id: 'lead', text: '', sure: true, chips: svcs.filter((r) => r.s >= sS * 0.6).map((r) => r.it.slug) };
     // “a website for my school”: the page for that kind of business says more than the general one
     const biz = ints.find((r) => r.it.id.startsWith('for:'))?.it;
+    // “clinic website cost”: the answer for that kind of business
+    const cost = biz && ints.some((r) => r.it.id === 'price') && kb.docs.find((d) => d.l === `${biz.id.replace(':', '/')}/` && d.t.startsWith('How much'));
+    if (biz && cost) return { id: biz.id, text: cost.a, chips: biz.chips || kb.start, sure: true };
     if (biz && (!svc || svc.slug === 'website-design-development') && ints.every((r) => r.it.id.startsWith('for:') || GENERIC.has(r.it.id)) && (svc || !(doc && sD >= 8))) return { id: biz.id, text: said(biz, hi), chips: biz.chips || kb.start, sure: true };
     // how long, for a particular service or the project being looked at
     if (top?.it.id === 'time') {

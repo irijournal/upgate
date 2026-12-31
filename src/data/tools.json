@@ -60,6 +60,18 @@
         {
           "q": "Can I change the message later?",
           "a": "Make a new link with the new message. A printed QR code always opens the message it was made with, so test it before you print a hundred cards."
+        },
+        {
+          "q": "How do I make a WhatsApp link without saving the number?",
+          "a": "Write wa.me/ and the number with its country code, without a plus or spaces, such as wa.me/919876543210. Whoever taps it opens the chat straight away. The form above adds the first message for you."
+        },
+        {
+          "q": "How do I add a WhatsApp link to my Instagram bio?",
+          "a": "Make the link here and copy it. In Instagram, open “Edit profile”, then “Links”, and add it as an external link with a title such as “Order on WhatsApp”."
+        },
+        {
+          "q": "Can I make a link for a WhatsApp group?",
+          "a": "Not with this tool. A group has its own invite link: open the group, tap its name and choose “Invite via link”. Share it only where strangers may join."
         }
       ],
       "next": {
@@ -132,6 +144,18 @@
         {
           "q": "Can people pay with a credit card?",
           "a": "RuPay credit cards on UPI usually work only with a merchant account. A personal UPI ID may refuse them. Ask your bank or payment app for a merchant code if you need that."
+        },
+        {
+          "q": "How do I make a UPI QR code with a fixed amount?",
+          "a": "Type the amount into the form before you download the code. The payer’s app then opens with the amount filled in. Make one code for each price, such as a class fee or a ticket."
+        },
+        {
+          "q": "Do I need separate QR codes for PhonePe, Google Pay and Paytm?",
+          "a": "No. They read the same UPI code. Enter the UPI ID of the account where you want the money to arrive."
+        },
+        {
+          "q": "Is there a charge for using this UPI QR code?",
+          "a": "Not from us. The tool is free, and the money goes straight to your account. For a business account, ask your bank or payment app which charges apply."
         }
       ],
       "next": {
@@ -204,6 +228,18 @@
         {
           "q": "Do you save my link?",
           "a": "No. The poster is made on your own device and nothing is sent to us."
+        },
+        {
+          "q": "How do I create a QR code for Google reviews?",
+          "a": "Copy the review link from your Google Business Profile, paste it above, add your business name and download the poster. One scan opens the review form."
+        },
+        {
+          "q": "Where should I put a Google review QR code?",
+          "a": "Where people have a free minute: at the counter, on the bill, on the table, in the parcel. One clear sign at eye level is better than five small ones."
+        },
+        {
+          "q": "Does a Google review QR code expire?",
+          "a": "No. The code holds your Google link itself. It works for as long as your Google profile exists."
         }
       ],
       "next": {
@@ -276,6 +312,14 @@
         {
           "q": "My router uses WPA2 or WPA3. Which one do I pick?",
           "a": "You don’t have to pick. The code uses the setting that phones accept for WPA, WPA2 and WPA3 home and shop networks. Office networks that ask for a username as well are not supported."
+        },
+        {
+          "q": "How do I share my Wi-Fi password with a QR code?",
+          "a": "Type the network name and the password above and download the poster. Guests point their camera at it and tap to join. Nobody has to spell the password."
+        },
+        {
+          "q": "Can guests see the password after scanning?",
+          "a": "Yes, if they want to. It’s inside the code, and many phones can show it later. That’s why a separate guest network is the safer choice."
         }
       ],
       "next": {
@@ -348,6 +392,18 @@
         {
           "q": "What is a vCard?",
           "a": "It is the standard format phones use for a contact. That is why the phone offers to save it, with no app to install."
+        },
+        {
+          "q": "How big should a QR code on a visiting card be?",
+          "a": "About 2 cm wide at least, with an empty margin around it. If it holds many details, make it larger or leave some out. Print one card and scan it before you order 500."
+        },
+        {
+          "q": "Can I add my WhatsApp or Instagram to the code?",
+          "a": "Yes, put the link into the website field. One link is enough. If you want several, link to a page on your website that lists them all."
+        },
+        {
+          "q": "Does scanning save my contact automatically?",
+          "a": "No. The phone shows your details and offers to save them. One tap, and your number is in their contacts with the right spelling."
         }
       ],
       "next": {
@@ -420,6 +476,18 @@
         {
           "q": "Why does Google show different text?",
           "a": "It picks the part of your page that fits the search. A description that answers what people type is used more often."
+        },
+        {
+          "q": "How do I write a title that gets more clicks?",
+          "a": "Use the words people type, say what they get, and add one honest detail, such as a place, a time or a number. “Kids’ Dentist in Indore: Same-Day Visits” says more than “Welcome to Smile Care”."
+        },
+        {
+          "q": "Do meta keywords still help with SEO?",
+          "a": "No. Google has said since 2009 that it doesn’t use the keywords tag for ranking. Put that effort into the title, the headings and the answers on the page."
+        },
+        {
+          "q": "How do I change what Google shows for my page?",
+          "a": "Change the title and the description on your website, then ask for the page to be indexed again in Search Console. It can take days until you see it."
         }
       ],
       "next": {

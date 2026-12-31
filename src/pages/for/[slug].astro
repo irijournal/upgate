@@ -52,6 +52,9 @@ const ld = {
   audience: { '@type': 'BusinessAudience', name: x.name },
   areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
 };
+/** “a clinic website”, “an NGO website” */
+const aSite = `${/^([aeiou]|NGO)/i.test(x.site) ? 'an' : 'a'} ${x.site}`;
+const Site = x.site.replace(/^\p{L}/u, (c) => c.toUpperCase());
 /** The guide that helps this kind of business most. */
 const GUIDES: Record<string, [string, string]> = {
   clinics: ['dpdp-act-website-checklist', 'patient details and the new data law'],
@@ -92,14 +95,14 @@ const GUIDES: Record<string, [string, string]> = {
 
   <section class="section--tight" aria-labelledby="fi-checks">
     <div class="wrap">
-      <div class="head"><h2 class="h2" id="fi-checks">What people check <span class="serif">before they call you</span></h2></div>
+      <div class="head"><h2 class="h2" id="fi-checks">What {x.visitors} check <span class="serif">on {aSite}</span></h2></div>
       <dl class="cols cols--4">{x.checks.map((c) => <div class="panel"><dt>“{c.q}”</dt><dd>{c.a}</dd></div>)}</dl>
     </div>
   </section>
 
   <section class="section dark" aria-labelledby="fi-feats">
     <div class="wrap">
-      <div class="head"><h2 class="h2" id="fi-feats">What we would <span class="serif">build for you</span></h2></div>
+      <div class="head"><h2 class="h2" id="fi-feats">{Site} features <span class="serif">we would build</span></h2></div>
       <ul class="cols" role="list">{x.features.map((f) => <li class="panel"><h3>{f.title}</h3><p>{f.text}</p></li>)}</ul>
     </div>
   </section>
@@ -109,7 +112,7 @@ const GUIDES: Record<string, [string, string]> = {
       <section class="section" aria-labelledby="fi-demos">
         <div class="wrap">
           <div class="head">
-            <h2 class="h2" id="fi-demos">Try something <span class="serif">close to it</span></h2>
+            <h2 class="h2" id="fi-demos">{x.samples} <span class="serif">to try</span></h2>
             <p class="lead">Our own samples, made to show how we work. They are not client projects.</p>
           </div>
           <ul class:list={['cols', demos.length < 3 && 'cols--2']} role="list">{demos.map((d) => <li><Sample {...d} /></li>)}</ul>
@@ -121,7 +124,7 @@ const GUIDES: Record<string, [string, string]> = {
   <section class="section--tight">
     <div class="wrap cols cols--2">
       <div class="panel">
-        <h2>Pages we would plan</h2>
+        <h2>Pages {aSite} needs</h2>
         <ul class="ticks fi__pages" role="list">{x.pages.map((p) => <li>{p}</li>)}</ul>
         <p>You may need fewer. We decide together on the call, and it goes in the written proposal.</p>
       </div>
@@ -134,11 +137,11 @@ const GUIDES: Record<string, [string, string]> = {
     </div>
   </section>
 
-  <Faq items={x.faqs} title={`Asked by <span class="serif">${x.name.toLowerCase()}</span>`} id="fi-faq" />
+  <Faq items={x.faqs} title={`Questions about <span class="serif">${x.site}s</span>`} id="fi-faq" />
 
   <Fits title={`Also for ${x.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`} links={[...focus, ...fits, ...TEXTS.filter((t) => t.for === x.slug).map((t) => ({ name: `${kindOf(t.kind).name}, free to copy`, href: `texts/${t.slug}/` })), { name: 'How we work', href: 'how-we-work/' }]} />
   <Reading ids={READ_INDUSTRY[x.slug]?.filter((id) => id !== GUIDES[x.slug]?.[0])} />
-  <Fits title="Other kinds of business" links={[...others.map((o) => ({ name: o.name, href: `for/${o.slug}/` })), { name: 'All of them', href: 'for/' }]} />
+  <Fits title="Websites for other businesses" links={[...others.map((o) => ({ name: o.name, href: `for/${o.slug}/` })), { name: 'All of them', href: 'for/' }]} />
 
   <CtaBig about={`Website for ${x.name.toLowerCase()}`} title={`Shall we <span class="serif">start?</span>`} sub="Leave a number or an email. We’ll come to the call with ideas for your business, not a sales pitch." />
 </Base>

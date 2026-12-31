@@ -62,21 +62,21 @@ const crumbs = [AT.projects, { name: d.title, path: `projects/${p.id}/` }];
 
   <section class="section--tight">
     <div class="wrap cols cols--2">
-      <div class="panel panel--blue"><h2>The problem</h2><p>{d.problem}</p></div>
+      <div class="panel panel--blue"><h2>The problem it solves</h2><p>{d.problem}</p></div>
       <div class="panel"><h2>What it does for the business</h2><ul class="ticks" role="list">{d.outcomes.map((o) => <li>{o}</li>)}</ul></div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="head"><h2 class="h2">What we would <span class="serif">build</span></h2></div>
+      <div class="head"><h2 class="h2">Features <span class="serif">we would build</span></h2></div>
       <ul class="cols" role="list">{d.features.map((f) => <li class="panel"><h3>{f.title}</h3><p>{f.text}</p></li>)}</ul>
     </div>
   </section>
 
   <section class="section dark">
     <div class="wrap">
-      <div class="head"><h2 class="h2">From the first week <span class="serif">to launch</span></h2></div>
+      <div class="head"><h2 class="h2">Timeline, <span class="serif">from week one to launch</span></h2></div>
       <ol class="steps" role="list">{d.plan.map((s) => <li><h3>{s.when}</h3><p>{s.what}</p></li>)}</ol>
       <div class="panel pd-safe"><h3>Kept safe and running</h3><ul class="ticks" role="list">{d.security.map((s) => <li>{s}</li>)}</ul></div>
     </div>
@@ -87,16 +87,16 @@ const crumbs = [AT.projects, { name: d.title, path: `projects/${p.id}/` }];
       <details class="pd-dev">
         <summary><span><b class="h3">For developers</b>Architecture, tables and API</span><Icon name="plus" size={22} class="pd-dev__i" /></summary>
         <div class="pd-dev__in">
-          <h2 class="h3">How it fits together</h2>
+          <h2 class="h3">System architecture</h2>
           <ol class="pd-arch" role="list">{d.architecture.map((l) => <li><b>{l.layer}</b><ul role="list">{l.items.map((it) => <li>{it}</li>)}</ul></li>)}</ol>
           <p class="pd-stack">{d.stack.map((s) => <span class="tag">{s}</span>)}</p>
           <div class="cols cols--2 pd-two">
             <div>
-              <h2 class="h3">The main tables</h2>
+              <h2 class="h3">Database tables</h2>
               <ul class="pd-code" role="list">{d.data.map((t) => <li><code class="pd-code__n">{t.table}</code><code>{t.fields}</code></li>)}</ul>
             </div>
             <div>
-              <h2 class="h3">Key endpoints</h2>
+              <h2 class="h3">API endpoints</h2>
               <ul class="pd-code" role="list">{d.api.map((a) => <li><code class="pd-code__n"><span class={`pd-m pd-m--${a.method.toLowerCase()}`}>{a.method}</span> {a.path}</code><span>{a.text}</span></li>)}</ul>
             </div>
           </div>

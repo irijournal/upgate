@@ -36,7 +36,8 @@
         { "q": "Will we lose our Google ranking?", "a": "A small dip for a few weeks is common while Google visits the new pages. The big losses come from old addresses that lead nowhere and useful text that was deleted. We plan for both. Nobody can honestly promise a position." },
         { "q": "Can you redesign a site someone else built?", "a": "Yes. We need access to the domain, the hosting and the site itself. If you are not sure who holds them, we help you find out first." },
         { "q": "Do we have to go offline?", "a": "No. The new site is built on its own link. The old one stays up until the morning we switch." },
-        { "q": "Can we do it in parts?", "a": "Yes. Often the home page and the three busiest pages go first, and the rest follows." }
+        { "q": "Can we do it in parts?", "a": "Yes. Often the home page and the three busiest pages go first, and the rest follows." },
+        { "q": "How much does a website redesign cost?", "a": "Mostly the number of old pages decides it, because each one has to move, merge or go. New texts and photos add to it. We look at your site before the call and bring a first list. Our quote is fixed, in writing." }
       ],
       "links": [["Website design", "services/website-design-development/"], ["Landing pages", "services/landing-page-design/"], ["Care & growth plans", "services/care-seo-growth/"], ["Websites by industry", "for/"], ["How we work", "how-we-work/"]],
       "read": ["website-redesign-checklist", "take-over-website-from-old-developer", "301-vs-302-redirect", "small-business-website-mistakes", "who-owns-your-website", "why-website-gets-no-enquiries"]
@@ -77,7 +78,8 @@
         { "q": "Do you run the ads too?", "a": "No. We build the page and the counting, and work with the person who runs your ads. If you do it yourself, we show you which links to use." },
         { "q": "Can the page live on our existing website?", "a": "Usually yes, under your own address. If your current system makes that hard, we can put it on a subdomain." },
         { "q": "How many landing pages do we need?", "a": "Start with one, for the offer that earns you most. Make a second when a second ad promises something different." },
-        { "q": "Can you promise a conversion rate?", "a": "No. It depends on the offer, the price and who sees the ad. We agree on a number to watch and change one thing at a time." }
+        { "q": "Can you promise a conversion rate?", "a": "No. It depends on the offer, the price and who sees the ad. We agree on a number to watch and change one thing at a time." },
+        { "q": "How much does a landing page cost?", "a": "Less than a website, because it’s one page. The words, the photos, the form and the counting decide the rest. If you plan several ads, say so: a second page on the same layout is a much smaller job." }
       ],
       "links": [["Website design", "services/website-design-development/"], ["Website redesign", "services/website-redesign/"], ["AI assistants & automation", "services/ai-assistants-automation/"], ["Free website audit", "audit/"], ["How we work", "how-we-work/"]],
       "read": ["landing-page-structure", "google-ads-or-seo", "what-is-meta-pixel", "thank-you-page-after-form", "utm-links", "track-whatsapp-clicks-ga4"]
@@ -118,7 +120,8 @@
         { "q": "Should we use Zoho or HubSpot instead?", "a": "Often, yes. If your steps are like everyone’s, a ready-made tool is quicker. We build one when your team keeps working around the tool instead of in it." },
         { "q": "Can you move our Excel leads into it?", "a": "Yes. We remove duplicates by phone number and agree with you which old leads are worth keeping. Cleaning years of old data beyond the agreed import is quoted separately." },
         { "q": "Will the team really use it?", "a": "Only if it saves them typing. So we build the phone screen first, sit with two of your salespeople, and leave out every field nobody needs." },
-        { "q": "Who owns the data and the code?", "a": "You do. The code and accounts are handed over, and there is an export button from the first day." }
+        { "q": "Who owns the data and the code?", "a": "You do. The code and accounts are handed over, and there is an export button from the first day." },
+        { "q": "How much does custom CRM software cost?", "a": "The steps in your pipeline, the roles, and connections such as WhatsApp, portals or ads decide it. We start with one team and one pipeline and send a fixed quote for that. There’s no fee per user from us, only your hosting and message charges." }
       ],
       "links": [["Web apps & SaaS", "services/web-apps-saas/"], ["Booking systems", "services/online-booking-system/"], ["Billing & stock software", "services/billing-inventory-software/"], ["Websites for real estate", "for/real-estate/"], ["How we work", "how-we-work/"]],
       "read": ["what-is-a-crm", "clean-customer-list-excel", "win-back-old-customers", "whatsapp-labels", "reply-to-enquiries-fast", "excel-to-software"]
@@ -158,7 +161,8 @@
         { "q": "Can it work with our existing website?", "a": "Usually yes. The booking page can sit under your own address and take your colours, and a button on the old site leads to it." },
         { "q": "Can it show up in Google Calendar?", "a": "Yes. Bookings can be copied to each person’s Google Calendar, so they see the day where they already look." },
         { "q": "What if a customer does not have WhatsApp?", "a": "They get an SMS or an email. The front desk also sees who has not confirmed and can call." },
-        { "q": "Can customers move their own booking?", "a": "Yes, up to the hour you decide. The old slot opens again at once for someone else." }
+        { "q": "Can customers move their own booking?", "a": "Yes, up to the hour you decide. The old slot opens again at once for someone else." },
+        { "q": "How much does an online booking system cost?", "a": "One calendar for one person is a small job. Several people, rooms or branches, payments and reminders make it bigger. We go through a normal week with you, then send a fixed quote in writing." }
       ],
       "links": [["Websites for clinics", "for/clinics/"], ["Websites for gyms, salons & studios", "for/gyms-salons/"], ["Web apps & SaaS", "services/web-apps-saas/"], ["AI assistants & automation", "services/ai-assistants-automation/"], ["How we work", "how-we-work/"]],
       "read": ["prevent-double-booking", "booking-advance-policy", "appointment-reminders-no-shows", "google-form-or-website-form", "whatsapp-template-approval", "what-is-a-payment-gateway"]
@@ -198,7 +202,8 @@
         { "q": "Does it replace Tally?", "a": "No, and it shouldn’t. Tally or your accountant’s software keeps the books. Ours runs the counter and the godown, and hands over clean numbers." },
         { "q": "Will it work when the internet is slow?", "a": "We keep the billing screen light. If your counter often loses the connection, tell us on the first call, because working offline changes how it has to be built." },
         { "q": "Can we start with the stock we have in Excel?", "a": "Yes. We import it, then you count one shelf at a time and correct it in the system. After that the software is right and the sheet is history." },
-        { "q": "Who can change a price or a count?", "a": "Only the people you choose. Every change keeps the name, the time and the old value." }
+        { "q": "Who can change a price or a count?", "a": "Only the people you choose. Every change keeps the name, the time and the old value." },
+        { "q": "How much does custom billing software cost?", "a": "Counters, godowns, GST cases, barcodes and the connection to your online store decide it. One process first, such as stock only, keeps it small. You get a fixed quote in writing, and the software belongs to you." }
       ],
       "links": [["Web apps & SaaS", "services/web-apps-saas/"], ["Online stores", "services/ecommerce-online-stores/"], ["Custom CRM", "services/custom-crm-software/"], ["Websites for manufacturers", "for/manufacturers/"], ["How we work", "how-we-work/"]],
       "read": ["stock-register-format", "stock-count-small-shop", "how-to-make-barcodes", "daily-sales-report-format", "stock-sync-overselling", "gst-invoice-online-store", "gst-changes-january-2027", "what-is-a-credit-note"]

@@ -22,6 +22,16 @@ const noLink = ['wifi-qr-code-generator', 'visiting-card-qr-code-generator'].inc
 const says = ['Hi! I saw your website and want to know more.', 'Hello, I’d like to book an appointment.', 'Hi, please send me your catalogue.'];
 const looks = [['blue', 'Blue'], ['night', 'Night'], ['plain', 'White, saves ink']];
 const others = [...TOOLS.filter((x) => x.slug !== t.slug).map((x) => ({ name: x.name, short: x.short, href: `tools/${x.slug}/` })), ...MORE_TOOLS].slice(0, 4);
+/** Headings in the words people search for: the steps, the notes, the questions. */
+const HEADS: Record<string, [string, string, string]> = {
+  'whatsapp-link-generator': ['How to create a WhatsApp link <span class="serif">in 3 steps</span>', 'Before you share <span class="serif">your WhatsApp link</span>', 'Questions about <span class="serif">WhatsApp links</span>'],
+  'upi-qr-code-generator': ['How to make a UPI QR code <span class="serif">in 3 steps</span>', 'UPI QR code <span class="serif">safety tips</span>', 'Questions about <span class="serif">UPI QR codes</span>'],
+  'google-review-qr-code': ['How to make a Google review QR code <span class="serif">in 3 steps</span>', 'How to ask for Google reviews <span class="serif">the right way</span>', 'Questions about <span class="serif">Google review QR codes</span>'],
+  'wifi-qr-code-generator': ['How to make a WiFi QR code <span class="serif">in 3 steps</span>', 'WiFi QR code <span class="serif">safety tips</span>', 'Questions about <span class="serif">WiFi QR codes</span>'],
+  'visiting-card-qr-code-generator': ['How to make a visiting card QR code <span class="serif">in 3 steps</span>', 'QR code <span class="serif">printing tips</span>', 'Questions about <span class="serif">visiting card QR codes</span>'],
+  'google-title-preview': ['How to write a title and description <span class="serif">for Google</span>', 'Title tag rules <span class="serif">worth knowing</span>', 'Questions about <span class="serif">titles and descriptions</span>'],
+};
+const H = HEADS[t.slug];
 const app = {
   '@type': 'WebApplication',
   name: t.seo.title.split(':')[0],
@@ -151,21 +161,21 @@ const app = {
 
   <section class="section dark">
     <div class="wrap">
-      <div class="head"><h2 class="h2">Three steps, <span class="serif">two minutes</span></h2></div>
+      <div class="head"><h2 class="h2" set:html={H[0]} /></div>
       <ol class="steps" role="list">{t.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="head"><h2 class="h2">Good to <span class="serif">know</span></h2></div>
+      <div class="head"><h2 class="h2" set:html={H[1]} /></div>
       <div class="cols">{t.notes.map((n) => <div class="panel"><h3>{n.title}</h3><p>{n.text}</p>{n.url && <p><a class="link-u" href={n.url} target="_blank" rel="noopener">{n.label}</a></p>}</div>)}</div>
       <p class="tl__next">{t.next.ask} <a class="link-u" href={url(t.next.href)}>{t.next.label}</a></p>
       <p class="tl__next">Read next: <a class="link-u" href={url(t.guide.href)}>{t.guide.label}</a></p>
     </div>
   </section>
 
-  <Faq items={t.faqs} title={'Quick <span class="serif">answers</span>'} />
+  <Faq items={t.faqs} title={H[2]} />
 
   <section class="section--tight">
     <div class="wrap">

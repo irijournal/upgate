@@ -173,6 +173,9 @@ content:
         fields:
           - { name: slug, label: Address (small letters and dashes), type: string }
           - { name: name, label: Kind of business, type: string }
+          - { name: site, label: 'In headings, for example: clinic website', type: string }
+          - { name: visitors, label: 'Who visits it, for example: patients', type: string }
+          - { name: samples, label: 'What our samples show, for example: Clinic booking system', type: string }
           - { name: keys, label: 'Words people type in the chat for this business', type: string, list: true }
           - { name: ask, label: 'Question shown under matching samples', type: string }
           - name: seo

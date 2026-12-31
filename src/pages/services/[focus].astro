@@ -34,6 +34,15 @@ const ld = {
   provider: { '@id': `${absolute('', Astro.site)}#studio` }, areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
 };
 const crumbs = [AT.services, { name: x.name, path }];
+/** The headings, in the words people search for: when, what's included, samples, how long, questions. */
+const HEADS: Record<string, [string, string, string, string, string]> = {
+  'website-redesign': ['When do you need a website redesign?', 'What’s included <span class="serif">in a website redesign</span>', 'Website examples <span class="serif">to click through</span>', 'How long does a website redesign take?', 'Questions about <span class="serif">website redesign</span>'],
+  'landing-page-design': ['When do you need a landing page?', 'What’s included <span class="serif">in a landing page</span>', 'Page examples <span class="serif">to click through</span>', 'How long does a landing page take?', 'Questions about <span class="serif">landing pages</span>'],
+  'custom-crm-software': ['When do you need a custom CRM?', 'What’s included <span class="serif">in a custom CRM</span>', 'CRM demo <span class="serif">to click through</span>', 'How long does a custom CRM take?', 'Questions about <span class="serif">custom CRM software</span>'],
+  'online-booking-system': ['When do you need a booking system?', 'What’s included <span class="serif">in a booking system</span>', 'Booking system demo <span class="serif">to click through</span>', 'How long does a booking system take?', 'Questions about <span class="serif">online booking systems</span>'],
+  'billing-inventory-software': ['When do you need your own billing software?', 'What’s included <span class="serif">in billing and stock software</span>', 'Billing and stock demo <span class="serif">to click through</span>', 'How long does billing software take?', 'Questions about <span class="serif">billing and inventory software</span>'],
+};
+const H = HEADS[x.slug];
 ---
 
 <Base title={x.title} description={x.description} path={path} schema={[ld, faqSchema(x.faqs)]} trails={[crumbs]}>
@@ -44,10 +53,10 @@ const crumbs = [AT.services, { name: x.name, path }];
   <section class="section--tight">
     <div class="wrap cols cols--2">
       <div class="panel panel--blue">
-        <h2>You need this when…</h2>
+        <h2>{H[0]}</h2>
         <ul class="ticks" role="list">{x.signs.map((s) => <li>{s}</li>)}</ul>
       </div>
-      <div class="panel"><h2>You don’t need it when…</h2><p>{x.skip}</p></div>
+      <div class="panel"><h2>When you don’t need one</h2><p>{x.skip}</p></div>
     </div>
   </section>
 
@@ -55,7 +64,7 @@ const crumbs = [AT.services, { name: x.name, path }];
     <div class="wrap fo">
       <div class="head"><h2 class="h2" set:html={x.table.title} /></div>
       <table class="tbl tbl--stack">
-        <thead><tr>{x.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <thead><tr>{x.table.head.map((h) => (h ? <th scope="col">{h}</th> : <td></td>))}</tr></thead>
         <tbody>{x.table.rows.map(([a, ...r]) => <tr><th scope="row">{a}</th>{r.map((c, i) => <td data-l={x.table.head[i + 1]}>{c}</td>)}</tr>)}</tbody>
       </table>
     </div>
@@ -63,7 +72,7 @@ const crumbs = [AT.services, { name: x.name, path }];
 
   <section class="section dark">
     <div class="wrap">
-      <div class="head"><h2 class="h2">What you <span class="serif">get</span></h2></div>
+      <div class="head"><h2 class="h2" set:html={H[1]} /></div>
       <ul class="cols" role="list">{x.build.map((b) => <li class="panel"><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>
     </div>
   </section>
@@ -71,7 +80,7 @@ const crumbs = [AT.services, { name: x.name, path }];
   <section class="section">
     <div class="wrap">
       <div class="head">
-        <h2 class="h2">Click around <span class="serif">first</span></h2>
+        <h2 class="h2" set:html={H[2]} />
         <p class="lead">These are our own samples, made to show how we work. They are not client projects.</p>
       </div>
       <ul class:list={['cols', demos.length === 2 && 'cols--2']} role="list">{demos.map((d) => <li><Sample {...d} /></li>)}</ul>
@@ -80,7 +89,7 @@ const crumbs = [AT.services, { name: x.name, path }];
 
   <section class="section--tight">
     <div class="wrap cols cols--2">
-      <div class="panel"><h2>How long it takes</h2><p>{x.time}</p></div>
+      <div class="panel"><h2>{H[3]}</h2><p>{x.time}</p></div>
       <div class="panel">
         <h2>What you pay to others</h2>
         <ul class="ticks" role="list">{x.others.map((o) => <li>{o}</li>)}</ul>
@@ -89,7 +98,7 @@ const crumbs = [AT.services, { name: x.name, path }];
     </div>
   </section>
 
-  <Faq items={x.faqs} title={'Asked <span class="serif">before we start</span>'} />
+  <Faq items={x.faqs} title={H[4]} />
   <Fits title="Close to this" links={x.links.map(([name, href]) => ({ name, href }))} />
   <Reading ids={x.read} />
   <CtaBig about={x.name} title={'Tell us how it <span class="serif">works today</span>'} sub="Leave a number or an email. We’ll come to the call with a demo that fits, and it costs you nothing." />

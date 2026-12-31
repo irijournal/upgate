@@ -109,8 +109,8 @@
 /* kanban */
 .sd-kb { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 10px; overflow-x: auto; }
 .sd-kb__col { background: var(--paper); border-radius: 12px; padding: 10px; display: grid; gap: 8px; align-content: start; min-height: 220px; }
-.sd-kb__col h4 { margin: 0 0 2px; font-size: 15px; display: flex; justify-content: space-between; }
-.sd-kb__col h4 span { font-family: var(--f-mono); color: var(--muted); }
+.sd-kb__col h3 { margin: 0 0 2px; font-size: 15px; display: flex; justify-content: space-between; }
+.sd-kb__col h3 span { font-family: var(--f-mono); color: var(--muted); }
 .sd-kb__card { background: var(--white); border-radius: 10px; padding: 10px; display: grid; gap: 3px; box-shadow: 0 0 0 1px var(--line-2), 0 8px 16px -12px rgba(11, 18, 32, 0.5); animation: sd-in 0.35s var(--ease-out); }
 .sd-kb__card span { font-size: 14px; color: var(--muted-2); }
 .sd-kb__card small { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
@@ -123,7 +123,7 @@
 .sd-live i { width: 8px; height: 8px; border-radius: 50%; background: #d23b3b; animation: sd-pulse 1.2s infinite; }
 .sd-kds { display: grid; grid-template-columns: repeat(3, minmax(170px, 1fr)); gap: 10px; overflow-x: auto; }
 .sd-kds__col { background: #0c1a2e; border-radius: 12px; padding: 10px; display: grid; gap: 8px; align-content: start; min-height: 240px; }
-.sd-kds__col h4 { margin: 0; color: #bcd9ff; font-family: var(--f-mono); font-size: 14px; }
+.sd-kds__col h3 { margin: 0; color: #bcd9ff; font-family: var(--f-mono); font-size: 14px; }
 .sd-tk { background: #fff; border-radius: 10px; padding: 10px; display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; border-left: 5px solid #2f8f5b; animation: sd-in 0.35s var(--ease-out); }
 .sd-tk b { font-size: 14px; }
 .sd-tk span { grid-column: 1; font-size: 15px; }

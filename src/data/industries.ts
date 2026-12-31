@@ -4,6 +4,8 @@ import data from './industries.json';
 export interface Industry {
   slug: string;
   name: string;
+  /** For the headings: “clinic website”, who visits it (“patients”), and what our samples show (“Clinic booking system”). */
+  site: string; visitors: string; samples: string;
   /** Words people type in the chat when they mean this business. */
   keys: string[];
   /** Shown under a sample that fits this business. */

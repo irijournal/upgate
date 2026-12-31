@@ -3,6 +3,9 @@
     {
       "slug": "clinics",
       "name": "Clinics & doctors",
+      "site": "clinic website",
+      "visitors": "patients",
+      "samples": "Clinic booking system",
       "keys": [
         "clinic",
         "clinics",
@@ -100,12 +103,23 @@
         {
           "q": "Can our receptionist update it?",
           "a": "Yes. Timings, doctors, holidays and notices are simple forms. We record a short walkthrough so nobody has to remember anything."
+        },
+        {
+          "q": "How much does a clinic website cost?",
+          "a": "Three things decide it: how many treatments get their own page, whether patients book a slot online, and whether it has to talk to your clinic software. After a free demo call you get one fixed price in writing."
+        },
+        {
+          "q": "What do you need from us to build a clinic website?",
+          "a": "Doctors’ names and degrees, timings, the treatments you do most, and photos of the real clinic. A phone camera in daylight is enough. We write the texts, you check the medical facts."
         }
       ]
     },
     {
       "slug": "restaurants",
       "name": "Cafés & restaurants",
+      "site": "restaurant website",
+      "visitors": "guests",
+      "samples": "Restaurant ordering system",
       "keys": [
         "restaurant",
         "restaurants",
@@ -204,12 +218,23 @@
         {
           "q": "Do you also do the logo and the printed menu?",
           "a": "Yes. The logo, the menu, the cups and the website come off one drawing table, so they look like one place. Our sample pottery, Neeli Haandi, shows how far a single colour can go. See it below."
+        },
+        {
+          "q": "How much does a restaurant website cost?",
+          "a": "Menu, photos and a map are a small job. Table booking, online orders and QR ordering add to it, because the kitchen needs a screen too. After a free demo call you get one fixed price in writing."
+        },
+        {
+          "q": "What do you need from us to start a restaurant website?",
+          "a": "Your current menu, even as a photo, the opening hours, and ten pictures of your real food and room. If you already have a domain or a Google profile, send us that too. We do the typing."
         }
       ]
     },
     {
       "slug": "schools",
       "name": "Schools",
+      "site": "school website",
+      "visitors": "parents",
+      "samples": "School portal",
       "keys": [
         "school",
         "schools",
@@ -307,12 +332,23 @@
         {
           "q": "Do you build ERP features too?",
           "a": "We build the parts that touch parents: enquiries, fees, attendance, notices and results. If you already have an ERP, we connect to it when it allows that."
+        },
+        {
+          "q": "How much does a school website cost?",
+          "a": "It depends on how many old pages and documents have to move, how many languages you need, and whether fees are paid online. A parent portal is a project of its own. We look at your current site together, then you get a fixed price in writing."
+        },
+        {
+          "q": "What does a school have to prepare for a new website?",
+          "a": "The documents for the disclosure page, this year’s fee structure, the calendar, and photos that may be shown. And one person on your side who can say yes. That saves more time than anything else."
         }
       ]
     },
     {
       "slug": "coaching",
       "name": "Coaching institutes",
+      "site": "coaching institute website",
+      "visitors": "students and parents",
+      "samples": "Student portal",
       "keys": [
         "coaching",
         "coaching institute",
@@ -412,12 +448,23 @@
         {
           "q": "How do we show results without getting into trouble?",
           "a": "Real names with written consent, the exam and year, and the course the student actually took. No “100% selection”. We help you set up the consent form too."
+        },
+        {
+          "q": "How much does a coaching institute website cost?",
+          "a": "Less if it shows courses, batches and teachers and sends demo requests to WhatsApp. More if you want tests, notes or videos behind a login. We begin with the part that fills the next batch, and quote it in writing."
+        },
+        {
+          "q": "What do you need from us for a coaching website?",
+          "a": "The courses with timings and batch size, a photo and two lines about each teacher, and results you can prove, with the student’s consent. The start of your next batch sets our date."
         }
       ]
     },
     {
       "slug": "real-estate",
       "name": "Real estate",
+      "site": "real estate website",
+      "visitors": "home buyers",
+      "samples": "Real estate CRM",
       "keys": [
         "real estate",
         "property",
@@ -515,12 +562,23 @@
         {
           "q": "How quickly can a project page go live?",
           "a": "Once the site exists, a new project page is a form your team can fill in an hour."
+        },
+        {
+          "q": "How much does a real estate website cost?",
+          "a": "Count your projects first: each one needs its own page with plans, RERA number and photos. Lead routing, a CRM or a 3D view come on top. You get a price in writing for the part you need now, and can add the rest later."
+        },
+        {
+          "q": "What do you need from a builder or agent to start?",
+          "a": "For each project: floor plans, RERA number, location, price range and honest photos of the site. And the name of the person who calls the leads back, because that decides how well the page works."
         }
       ]
     },
     {
       "slug": "fashion",
       "name": "Boutiques & fashion brands",
+      "site": "boutique website",
+      "visitors": "shoppers",
+      "samples": "Online store examples",
       "keys": [
         "boutique",
         "boutiques",
@@ -620,12 +678,23 @@
         {
           "q": "How long does a store take?",
           "a": "Four to eight weeks, depending on how many products are ready with photos and sizes."
+        },
+        {
+          "q": "How much does a boutique website cost?",
+          "a": "The number of products matters less than you’d think. What counts is the platform, sizes and variants, shipping rules, and whether the stock is shared with a shop. Gateway and platform fees go to those companies. Our own price is fixed and in writing."
+        },
+        {
+          "q": "What do I need before I open an online store for clothes?",
+          "a": "Photos in daylight, sizes measured in inches, prices, a rule for exchanges, and a GST number where you need one. Twenty pieces are a good start. The rest can follow week by week."
         }
       ]
     },
     {
       "slug": "hotels",
       "name": "Hotels & homestays",
+      "site": "hotel website",
+      "visitors": "guests",
+      "samples": "Booking system",
       "keys": [
         "hotel",
         "hotels",
@@ -725,12 +794,23 @@
         {
           "q": "Do you have a sample for hotels?",
           "a": "Not a hotel yet. The booking engine is the same idea as our clinic sample, which you can try now, and our 3D page shows how we would present a place."
+        },
+        {
+          "q": "How much does a hotel or homestay website cost?",
+          "a": "A homestay with four rooms needs a few pages and an enquiry button. A hotel with live dates, online payment and a link to its booking software needs more. On the call we tell you if the simple version is enough."
+        },
+        {
+          "q": "What do you need from us to start a hotel website?",
+          "a": "Honest photos of every kind of room, the way to reach you, prices by season, and your rules for children, pets and cancelling. If you use a channel manager, its name. We write the rest."
         }
       ]
     },
     {
       "slug": "ca-law-firms",
       "name": "CA & law firms",
+      "site": "CA or law firm website",
+      "visitors": "clients",
+      "samples": "A calm website",
       "keys": [
         "chartered accountant",
         "ca firm",
@@ -827,12 +907,23 @@
         {
           "q": "Will Google show us without ads?",
           "a": "A firm with clear practice pages, a complete Business Profile and regular articles has a fair chance for local searches. Nobody can promise a position, and you should be careful with anyone who does."
+        },
+        {
+          "q": "How much does a CA or law firm website cost?",
+          "a": "These sites are usually small: practice areas, people, articles, contact. A private client area with document upload is what makes it bigger. You get one fixed price in writing after a free demo call."
+        },
+        {
+          "q": "What do you need from our firm to start?",
+          "a": "Names with registration or enrolment numbers, your areas of work, office hours, and three questions that clients ask every week. The answers to those three become your first articles."
         }
       ]
     },
     {
       "slug": "gyms-salons",
       "name": "Gyms, salons & studios",
+      "site": "gym or salon website",
+      "visitors": "clients",
+      "samples": "Booking system",
       "keys": [
         "gym",
         "gyms",
@@ -932,12 +1023,23 @@
         {
           "q": "We have three branches. Do we need three websites?",
           "a": "No. One website with a page for each branch, its own timetable and its own map."
+        },
+        {
+          "q": "How much does a gym or salon website cost?",
+          "a": "It depends on the booking part. Services, team and prices are quick to show. Slots for each stylist or trainer, memberships and advance payment take more work. You can start with the pages and add booking later, each at a fixed price."
+        },
+        {
+          "q": "What do you need from us for a gym or salon website?",
+          "a": "Your price list, the timetable or opening hours, names and photos of the team, and pictures of real work, with the client’s consent. And the one thing people call about most. That goes to the top."
         }
       ]
     },
     {
       "slug": "manufacturers",
       "name": "Manufacturers & exporters",
+      "site": "manufacturer website",
+      "visitors": "buyers",
+      "samples": "Order and catalogue system",
       "keys": [
         "factory",
         "manufacturer",
@@ -1037,12 +1139,23 @@
         {
           "q": "Do you write the technical content?",
           "a": "We interview your engineer for an hour, draft it, and they correct it. It ends up accurate and readable."
+        },
+        {
+          "q": "How much does a website for a manufacturer cost?",
+          "a": "The catalogue decides it: ten products with spec sheets are a different job from four hundred with filters. More languages and an export page add to it. We often suggest one product family first, so you see how buyers react before you pay for everything."
+        },
+        {
+          "q": "What do you need from a factory to start?",
+          "a": "A product list, even in Excel, drawings or spec sheets, current certificates, and photos of the plant. One engineer who answers our questions for two hours helps more than a brochure."
         }
       ]
     },
     {
       "slug": "dentists",
       "name": "Dentists",
+      "site": "dental clinic website",
+      "visitors": "patients",
+      "samples": "Appointment system",
       "keys": [
         "dentist",
         "dentists",
@@ -1132,6 +1245,14 @@
         {
           "q": "Can we show aligners and implants without looking like an ad?",
           "a": "Yes. Explain who it suits, who it doesn’t, and how long it takes. That reads as advice."
+        },
+        {
+          "q": "How much does a dental website cost?",
+          "a": "Each treatment you want to be found for, such as root canal or aligners, needs its own page. That number, and online booking with slots of different length, decide the price. You get it in writing after a free demo call, and it stays fixed."
+        },
+        {
+          "q": "What do you need from a dentist to start?",
+          "a": "The treatments you do most, the usual number of visits, what happens at the first one, and photos of the room and the team. Before-and-after pictures only with written consent."
         }
       ],
       "more": true
@@ -1139,6 +1260,9 @@
     {
       "slug": "physiotherapists",
       "name": "Physiotherapists",
+      "site": "physiotherapy website",
+      "visitors": "patients",
+      "samples": "Appointment system",
       "keys": [
         "physiotherapist",
         "physiotherapy",
@@ -1227,6 +1351,14 @@
         {
           "q": "Can sports clubs and offices book me too?",
           "a": "Yes, with their own short page. They ask different things: group size, place, invoice."
+        },
+        {
+          "q": "How much does a physiotherapy website cost?",
+          "a": "For one therapist it’s a small site: problems you treat, areas for home visits, booking. Session packages, reminders and notes between visits make it larger. We tell you honestly what you can leave out for now."
+        },
+        {
+          "q": "What should I prepare for a physiotherapy website?",
+          "a": "Five problems you treat most, the areas you visit, the length of a session, and a photo of you at work. We write the pages in plain words, and you check every medical line."
         }
       ],
       "more": true
@@ -1234,6 +1366,9 @@
     {
       "slug": "diagnostic-labs",
       "name": "Diagnostic labs",
+      "site": "diagnostic lab website",
+      "visitors": "patients",
+      "samples": "Booking system",
       "keys": [
         "diagnostic",
         "pathology",
@@ -1324,6 +1459,14 @@
         {
           "q": "Can one website cover several collection centres?",
           "a": "Yes. Each centre gets its own page with hours, map and phone, and the test list is shared."
+        },
+        {
+          "q": "How much does a diagnostic lab website cost?",
+          "a": "Test list, home collection and reports are three separate parts. The list alone is quick. Reports behind a code depend on your lab software. You get a fixed price for each part, so you can start with one."
+        },
+        {
+          "q": "What do you need from a lab to start?",
+          "a": "The test list with prices, fasting rules and report times, in Excel or from your software. Then the areas and hours for home collection, and your accreditation, if you have one."
         }
       ],
       "more": true
@@ -1331,6 +1474,9 @@
     {
       "slug": "veterinary-clinics",
       "name": "Vets & pet clinics",
+      "site": "vet website",
+      "visitors": "pet owners",
+      "samples": "Appointment system",
       "keys": [
         "vet",
         "vets",
@@ -1421,6 +1567,14 @@
         {
           "q": "Can we sell food and medicines too?",
           "a": "Food and accessories, yes, as a small store. For medicines, check first which licence and prescription rules apply to you."
+        },
+        {
+          "q": "How much does a vet website cost?",
+          "a": "Emergency info, the animals you treat and a map are quick to build. Online booking, a card for each pet and vaccine reminders take more. You can start with the first part. The price is fixed and in writing before we begin."
+        },
+        {
+          "q": "What do you need from a vet clinic to start?",
+          "a": "Opening and emergency hours, which animals you treat and which you don’t, your vaccination plan, and photos of the team with animals. Owners look for kind hands first."
         }
       ],
       "more": true
@@ -1428,6 +1582,9 @@
     {
       "slug": "interior-designers",
       "name": "Interior designers",
+      "site": "interior design website",
+      "visitors": "clients",
+      "samples": "Website examples",
       "keys": [
         "interior",
         "interiors",
@@ -1517,6 +1674,14 @@
         {
           "q": "Can the site keep away people who only want free ideas?",
           "a": "A little. Ask for the city, the size and the possession date in the form. Those who are serious fill it in."
+        },
+        {
+          "q": "How much does an interior designer website cost?",
+          "a": "It depends on how many projects you want to show and how ready the photos are. Five projects told well beat thirty thumbnails, and cost less. A client area for drawings and approvals is extra. The price is fixed, in writing."
+        },
+        {
+          "q": "What do you need from an interior designer to start?",
+          "a": "Three to five finished homes: photos, a floor plan, the size, and what the client had asked for. No good photos yet? Begin with one project and book a photographer for the next."
         }
       ],
       "more": true
@@ -1524,6 +1689,9 @@
     {
       "slug": "architects",
       "name": "Architects",
+      "site": "architect website",
+      "visitors": "clients",
+      "samples": "Portfolio websites",
       "keys": [
         "architect",
         "architects",
@@ -1611,6 +1779,14 @@
         {
           "q": "Do we need English and a local language?",
           "a": "For private homes, the local language helps a lot. We can start with the client’s guide and leave the portfolio in English."
+        },
+        {
+          "q": "How much does an architect website cost?",
+          "a": "Few pages, large images, careful details: the work is in the design, not in the number of pages. A second language, a private area for clients or many drawings to prepare add to it. You get one fixed price in writing."
+        },
+        {
+          "q": "What do you need from an architecture practice to start?",
+          "a": "Six projects with plans, photos and facts: place, year, size, status. And your own words about how you work, even as a voice note. We shorten them, you correct them."
         }
       ],
       "more": true
@@ -1618,6 +1794,9 @@
     {
       "slug": "home-services",
       "name": "Home repair & services",
+      "site": "home service website",
+      "visitors": "customers",
+      "samples": "Booking and job system",
       "keys": [
         "plumber",
         "electrician",
@@ -1709,6 +1888,14 @@
         {
           "q": "Our technicians don’t like software. Now what?",
           "a": "Then the job screen has three buttons: on the way, done, problem. We test it with one of them before we build the rest."
+        },
+        {
+          "q": "How much does a website for a plumber or electrician cost?",
+          "a": "The small version is one page with your services, areas, visit charge and a call button. Pages for each job, online booking and a job list for technicians make it bigger. Start small. It can grow when the phone rings."
+        },
+        {
+          "q": "What do I need for a home service website?",
+          "a": "Your areas, what a visit costs, the ten jobs you do most, and a photo of your team with ID cards. No logo yet? That isn’t a reason to wait."
         }
       ],
       "more": true
@@ -1716,6 +1903,9 @@
     {
       "slug": "packers-movers",
       "name": "Packers & movers",
+      "site": "packers and movers website",
+      "visitors": "customers",
+      "samples": "Enquiry and order system",
       "keys": [
         "packers",
         "movers",
@@ -1806,6 +1996,14 @@
         {
           "q": "Can customers sign online?",
           "a": "Yes. They read the list and the quote on the phone and confirm with a code. Both sides keep a copy."
+        },
+        {
+          "q": "How much does a packers and movers website cost?",
+          "a": "A clear site with services, insurance and reviews is one job. A quote form with a room-by-room list and tracking on moving day is a second one. We can build them one after the other, each at a fixed price in writing."
+        },
+        {
+          "q": "What do packers and movers need to start a website?",
+          "a": "Registered name and GST number, the cities you serve, photos of your own truck and team, and a real quote from last month without the customer’s name. We turn that quote into the form."
         }
       ],
       "more": true
@@ -1813,6 +2011,9 @@
     {
       "slug": "photographers",
       "name": "Photographers",
+      "site": "photography website",
+      "visitors": "clients",
+      "samples": "Portfolio websites",
       "keys": [
         "photographer",
         "photographers",
@@ -1902,6 +2103,14 @@
         {
           "q": "I shoot weddings and products. One site?",
           "a": "One site with two clear doors. A bride and a brand manager should never see each other’s page first."
+        },
+        {
+          "q": "How much does a photography website cost?",
+          "a": "It depends on the number of galleries, and on extras such as private albums, a date check or paying the booking amount online. After a free demo call you get one fixed price in writing."
+        },
+        {
+          "q": "What do you need from a photographer to start?",
+          "a": "Three full stories rather than a hundred single hits, the full-size files, your packages in plain words, and the dates you’re already booked. We take care of speed and order."
         }
       ],
       "more": true
@@ -1909,6 +2118,9 @@
     {
       "slug": "wedding-planners",
       "name": "Wedding & event planners",
+      "site": "wedding planner website",
+      "visitors": "families",
+      "samples": "Website and enquiry system",
       "keys": [
         "wedding planner",
         "event planner",
@@ -1998,6 +2210,14 @@
         {
           "q": "We only take ten weddings a year. Do we need SEO?",
           "a": "Not much of it. You need a site that convinces the people who already heard your name."
+        },
+        {
+          "q": "How much does a wedding planner website cost?",
+          "a": "Real events with photos, what you take over, and an enquiry form with date and guests: that’s the core. RSVP pages for single weddings are extra, but once built you can use them again. You get a fixed price in writing."
+        },
+        {
+          "q": "What do you need from a wedding planner to start?",
+          "a": "Three events with photos you may show, the number of guests, what went wrong and how you solved it. That last story convinces fathers. And the dates you still have free."
         }
       ],
       "more": true
@@ -2005,6 +2225,9 @@
     {
       "slug": "bakeries",
       "name": "Bakeries & home bakers",
+      "site": "bakery website",
+      "visitors": "customers",
+      "samples": "Store and ordering system",
       "keys": [
         "bakery",
         "baker",
@@ -2097,6 +2320,14 @@
         {
           "q": "Can I block days when I’m away?",
           "a": "Yes. Tap the date on your phone, and nobody can order for it."
+        },
+        {
+          "q": "How much does a bakery website cost?",
+          "a": "A menu with photos and a WhatsApp button is quick. An order form with size, date, message and advance payment takes longer, and saves you the voice notes. You can begin with the first. The price is fixed before we start."
+        },
+        {
+          "q": "What do I need for a bakery website?",
+          "a": "Your cakes with sizes and prices, days of notice, delivery areas, allergens, and photos taken at a window. Your FSSAI number belongs on the site too, so keep it ready."
         }
       ],
       "more": true
@@ -2104,6 +2335,9 @@
     {
       "slug": "travel-agents",
       "name": "Travel agents & tour operators",
+      "site": "travel agency website",
+      "visitors": "travellers",
+      "samples": "Travel website",
       "keys": [
         "travel",
         "travel agent",
@@ -2194,6 +2428,14 @@
         {
           "q": "Can you connect flight and hotel prices?",
           "a": "It is possible through a supplier’s API, and it is a bigger project. Most small agencies earn more from a clear enquiry form."
+        },
+        {
+          "q": "How much does a travel agency website cost?",
+          "a": "It depends on how many tours get a full day-by-day page, and whether seats and payments run online. Live flight and hotel prices cost the most, and you may not need them at the start. We tell you what to leave out, then quote a fixed price."
+        },
+        {
+          "q": "What do you need from a travel agency to start?",
+          "a": "Your five best tours with plan, price, dates and what is not included. Photos from your own trips. Your cancellation rules in normal words. We make the pages from that."
         }
       ],
       "more": true
@@ -2201,6 +2443,9 @@
     {
       "slug": "preschools",
       "name": "Preschools & daycare",
+      "site": "preschool website",
+      "visitors": "parents",
+      "samples": "School portal",
       "keys": [
         "preschool",
         "play school",
@@ -2292,6 +2537,14 @@
         {
           "q": "We have three branches. One website?",
           "a": "Yes, with one page for each branch: its own rooms, teachers, map and visit slots."
+        },
+        {
+          "q": "How much does a preschool website cost?",
+          "a": "A normal day in pictures, safety, age groups and visit slots make a small, warm site. More branches, a daily note for parents or online fees add to it. After a free demo call you get one fixed price in writing."
+        },
+        {
+          "q": "What do you need from a preschool to start?",
+          "a": "Timings, age groups, the number of children for each teacher, your pickup rules, and photos of rooms and hands, not faces. The permission of the parents comes first."
         }
       ],
       "more": true
@@ -2299,6 +2552,9 @@
     {
       "slug": "driving-schools",
       "name": "Driving schools",
+      "site": "driving school website",
+      "visitors": "learners",
+      "samples": "Booking system",
       "keys": [
         "driving school",
         "driving classes",
@@ -2386,6 +2642,14 @@
         {
           "q": "Do we need an app?",
           "a": "No. A page saved to the phone’s home screen does the same job, and nobody has to install anything."
+        },
+        {
+          "q": "How much does a driving school website cost?",
+          "a": "Courses, cars, pickup areas and a call button are one small job. Lesson slots that people book themselves need a calendar for each car and instructor. That part decides the price. You get it in writing before we begin."
+        },
+        {
+          "q": "What do you need from a driving school to start?",
+          "a": "Your packages with the number of lessons, cars and gearbox, areas for pickup, the instructors’ names, and the hours when cars stand still. Those empty hours are what the site should fill."
         }
       ],
       "more": true
@@ -2393,6 +2657,9 @@
     {
       "slug": "music-academies",
       "name": "Music & art academies",
+      "site": "music school website",
+      "visitors": "parents and students",
+      "samples": "Student portal and app",
       "keys": [
         "music class",
         "music school",
@@ -2484,6 +2751,14 @@
         {
           "q": "Can grown-ups join?",
           "a": "If you want them, give them a page. “Beginners over 40” is a sentence people are happy to find."
+        },
+        {
+          "q": "How much does a music or art class website cost?",
+          "a": "A teacher with one room needs a few pages and a button for the trial lesson. An academy with batches, monthly fees and a homework page needs more. We plan for what you teach this year, and quote it in writing."
+        },
+        {
+          "q": "What do I need for a music class website?",
+          "a": "The instruments, ages, days and times, a two-minute recording of you or your students, and a photo of the room. The recording does more than any text we could write."
         }
       ],
       "more": true
@@ -2491,6 +2766,9 @@
     {
       "slug": "jewellers",
       "name": "Jewellers",
+      "site": "jewellery website",
+      "visitors": "buyers",
+      "samples": "Online store examples",
       "keys": [
         "jeweller",
         "jewellers",
@@ -2580,6 +2858,14 @@
         {
           "q": "Can the gold rate update by itself?",
           "a": "It can come from a paid data source, but most shops set their own rate each morning. One number on your phone is simpler and matches your bill."
+        },
+        {
+          "q": "How much does a jewellery website cost?",
+          "a": "The catalogue decides it: number of pieces, weight and purity for each, and whether the price follows the gold rate by itself. Selling online adds payment and insured delivery. A catalogue with shop visits is the smaller start. Your price is fixed, in writing."
+        },
+        {
+          "q": "What do you need from a jeweller to start?",
+          "a": "Thirty pieces with weight, purity and making charge, close photos on a plain background, your hallmark details and shop hours. And the answer you give when someone asks “why is yours more?”."
         }
       ],
       "more": true
@@ -2587,6 +2873,9 @@
     {
       "slug": "furniture-stores",
       "name": "Furniture stores & makers",
+      "site": "furniture store website",
+      "visitors": "buyers",
+      "samples": "Store and order system",
       "keys": [
         "furniture",
         "sofa",
@@ -2676,6 +2965,14 @@
         {
           "q": "How do we handle many sizes of one bed?",
           "a": "One page, a size picker, and one price rule for each size. Not six pages with the same photo."
+        },
+        {
+          "q": "How much does a furniture store website cost?",
+          "a": "Sizes, woods and fabrics multiply quickly: one sofa can have dozens of variants. How you want to show and price them decides the work. A catalogue with an enquiry button is smaller than a store with payment and delivery slots. We can quote both."
+        },
+        {
+          "q": "What do you need from a furniture shop to start?",
+          "a": "Twenty pieces with exact sizes in inches, wood, fabric choices, delivery areas, and photos against a plain wall. A drawing with measurements is worth more than a styled room."
         }
       ],
       "more": true
@@ -2683,6 +2980,9 @@
     {
       "slug": "car-workshops",
       "name": "Garages & car workshops",
+      "site": "car garage website",
+      "visitors": "car owners",
+      "samples": "Booking and stock system",
       "keys": [
         "garage",
         "car service",
@@ -2774,6 +3074,14 @@
         {
           "q": "Can it keep the stock of parts too?",
           "a": "Yes. When a job uses four plugs, the shelf count goes down by four. We would add this after the booking part works."
+        },
+        {
+          "q": "How much does a garage website cost?",
+          "a": "Services, makes, pickup and a booking request make a small site. Estimates with photos that customers approve on their phone, and a job board for the team, are software and cost more. You can add them once the site brings work."
+        },
+        {
+          "q": "What do you need from a car workshop to start?",
+          "a": "The makes you know, ten common jobs with a price range, opening hours, pickup areas and photos of your bays. And one estimate with a photo of a worn part. That’s your best advertisement."
         }
       ],
       "more": true
@@ -2781,6 +3089,9 @@
     {
       "slug": "recruitment-agencies",
       "name": "Recruitment agencies",
+      "site": "recruitment website",
+      "visitors": "candidates and employers",
+      "samples": "CRM and AI system",
       "keys": [
         "recruitment",
         "placement",
@@ -2871,6 +3182,14 @@
         {
           "q": "Do we need separate sites for India and the Gulf?",
           "a": "One site with separate sections. Overseas recruitment has its own licence rules in India, so show your registration there."
+        },
+        {
+          "q": "How much does a recruitment agency website cost?",
+          "a": "Job pages that Google can read and a short application form are the core. A searchable list of candidates, status messages or reading CVs by software add to it. You get a fixed price in writing for the first version."
+        },
+        {
+          "q": "What do you need from a recruitment agency to start?",
+          "a": "Your current openings, the industries you know, how you charge employers, and a person who answers candidates. If you have an Excel list of people, we check with you which data you may keep."
         }
       ],
       "more": true
@@ -2878,6 +3197,9 @@
     {
       "slug": "ngos",
       "name": "NGOs & trusts",
+      "site": "NGO website",
+      "visitors": "donors",
+      "samples": "Website and portal",
       "keys": [
         "ngo",
         "ngos",
@@ -2968,6 +3290,14 @@
         {
           "q": "Do you give NGOs a discount?",
           "a": "Ask us on the call. We will tell you what we can do, and which parts you can leave out to keep it small."
+        },
+        {
+          "q": "How much does an NGO website cost?",
+          "a": "What you do, reports, volunteer sign-up and a donation page cover most needs. Receipts that send themselves and a page for each project add to it. We tell you what you can skip, and the price is fixed in writing."
+        },
+        {
+          "q": "What does an NGO need before it starts a website?",
+          "a": "Registration papers, last year’s accounts, three stories with permission to tell them, the payment details, and one person who will keep the site up to date after the launch."
         }
       ],
       "more": true

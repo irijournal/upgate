@@ -43,6 +43,18 @@ const REL: Record<string, string[]> = {
   'ai-assistants-automation': ['ai-support-assistant-knowledge-base', 'real-estate-lead-crm'],
   'ui-ux-app-design': ['saas-dashboard-subscription-billing', 'school-fees-attendance-portal'],
 };
+/** The headings, in the words people search for: who needs it, what it solves, what's included, how it goes, samples, questions. */
+const HEADS: Record<string, [string, string, string, string, string, string]> = {
+  'website-design-development': ['Who needs a new website?', 'Problems a new website solves', 'What’s included <span class="serif">in website design</span>', 'Our website design <span class="serif">process</span>', 'Website examples <span class="serif">to try</span>', 'Questions about <span class="serif">website design</span>'],
+  'web-apps-saas': ['Who needs a custom web app?', 'Problems a web app solves', 'What’s included <span class="serif">in web app development</span>', 'Our web app development <span class="serif">process</span>', 'Web app demos <span class="serif">to try</span>', 'Questions about <span class="serif">web apps and SaaS</span>'],
+  'ecommerce-online-stores': ['Who needs an online store?', 'Problems a good store solves', 'What’s included <span class="serif">in an online store</span>', 'How we build <span class="serif">an e-commerce website</span>', 'Online store examples <span class="serif">to try</span>', 'Questions about <span class="serif">e-commerce websites</span>'],
+  'ai-assistants-automation': ['Who needs an AI chatbot?', 'Problems automation solves', 'What’s included <span class="serif">in AI and WhatsApp automation</span>', 'How we build <span class="serif">an AI chatbot</span>', 'AI chatbot and CRM demos <span class="serif">to try</span>', 'Questions about <span class="serif">AI chatbots and WhatsApp automation</span>'],
+  'ui-ux-app-design': ['Who needs UI/UX design?', 'Problems UI/UX design solves', 'What’s included <span class="serif">in UI/UX design</span>', 'Our UI/UX design <span class="serif">process</span>', 'App and dashboard designs <span class="serif">to try</span>', 'Questions about <span class="serif">UI/UX and app design</span>'],
+  'branding-identity': ['Who needs a brand identity?', 'Problems a brand identity solves', 'What’s included <span class="serif">in brand identity design</span>', 'Our logo and branding <span class="serif">process</span>', 'Brand identity examples <span class="serif">to look at</span>', 'Questions about <span class="serif">logo and brand design</span>'],
+  '3d-animated-websites': ['Who needs a 3D website?', 'Problems an animated website solves', 'What’s included <span class="serif">in a 3D website</span>', 'How we build <span class="serif">an animated website</span>', 'Animated website examples <span class="serif">to try</span>', 'Questions about <span class="serif">3D and animated websites</span>'],
+  'care-seo-growth': ['Who needs website maintenance?', 'Problems a care plan solves', 'What’s included <span class="serif">in website maintenance and SEO</span>', 'How a care plan <span class="serif">works</span>', 'Websites <span class="serif">to try</span>', 'Questions about <span class="serif">website maintenance and SEO</span>'],
+};
+const [who, solves, gets, how, tries, asks] = HEADS[s.slug];
 const allSystems = await getCollection('projects', (p) => !p.data.draft);
 const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === id)).filter((p) => !!p);
 ---
@@ -60,11 +72,11 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
   <section class="section--tight">
     <div class="wrap cols cols--2">
       <div class="panel">
-        <h2>This is for you if…</h2>
+        <h2>{who}</h2>
         <ul class="ticks" role="list">{s.forWho.map((x) => <li>{x}</li>)}</ul>
       </div>
       <div class="panel panel--blue">
-        <h2>Sound familiar?</h2>
+        <h2>{solves}</h2>
         <ul class="ticks" role="list">{s.problems.map((x) => <li>{x}</li>)}</ul>
       </div>
     </div>
@@ -72,7 +84,7 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
 
   <section class="section">
     <div class="wrap">
-      <div class="head"><h2 class="h2">What you get, <span class="serif">in writing</span></h2></div>
+      <div class="head"><h2 class="h2" set:html={gets} /></div>
       <ul class="ticks sd-get" role="list">{s.deliverables.map((d) => <li>{d}</li>)}</ul>
       <div class="panel sd-not">
         <h3>Not included, so you know</h3>
@@ -84,7 +96,7 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
 
   <section class="section dark">
     <div class="wrap">
-      <div class="head"><h2 class="h2">How it <span class="serif">unfolds</span></h2></div>
+      <div class="head"><h2 class="h2" set:html={how} /></div>
       <ol class="steps" role="list">{s.process.map((p) => <li><h3>{p.step}</h3><p>{p.text}</p></li>)}</ol>
     </div>
   </section>
@@ -94,7 +106,7 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
       <section class="section">
         <div class="wrap">
           <div class="head">
-            <h2 class="h2">Try something <span class="serif">like it</span></h2>
+            <h2 class="h2" set:html={tries} />
             <p class="lead">Our own samples, made to show how we work. They are not client projects.</p>
           </div>
           <ul class="cols sd-try" role="list">
@@ -106,7 +118,7 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
     )
   }
 
-  <Faq items={s.faqs} title={`${s.name}: <span class="serif">questions</span>`} id="service-faq" />
+  <Faq items={s.faqs} title={asks} id="service-faq" />
 
   <Fits title="One particular thing?" links={FOCUS.filter((f) => f.links.some(([, href]) => href === `services/${s.slug}/`)).map((f) => ({ name: f.name, href: `services/${f.slug}/` }))} />
   {['website-design-development', 'ecommerce-online-stores'].includes(s.slug) && <Fits title="Made for your kind of business" links={[...MAIN_INDUSTRIES.map((x) => ({ name: x.name, href: `for/${x.slug}/` })), { name: 'All kinds of business', href: 'for/' }]} />}
