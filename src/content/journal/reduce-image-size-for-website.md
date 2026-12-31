@@ -62,4 +62,4 @@ Keep the originals. Always. In a folder called "Originals, don't touch".
 
 Open your page on PageSpeed Insights. If it still complains about pictures, it names them. The first big one on the page counts most, [because it decides when the page feels ready](/journal/lcp-fix-largest-contentful-paint/).
 
-A page with twelve photos went from 40 megabytes to under two in this way, simply by doing the sums above: 12 times 150 KB. If you'd rather never think about it, let the website do it by itself. On ours you upload the poster, and visitors get the matchbox. That's part of [how we build](/services/website-design-development/) and of [our care plan](/services/care-seo-growth/).
+The sum for a page with twelve photos: 12 times 5 MB is 60 MB. 12 times 150 KB is less than two. If you'd rather never think about it, let the website do it by itself. On ours you upload the poster, and visitors get the matchbox. That's part of [how we build](/services/website-design-development/) and of [our care plan](/services/care-seo-growth/).

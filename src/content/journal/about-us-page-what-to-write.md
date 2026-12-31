@@ -48,7 +48,7 @@ Open Monday to Saturday, 10 to 8, opposite the water tank.
 WhatsApp: ______________
 ```
 
-126 words. You'd buy a uniform there, wouldn't you?
+108 words. You'd buy a uniform there, wouldn't you?
 
 ## Take these out
 

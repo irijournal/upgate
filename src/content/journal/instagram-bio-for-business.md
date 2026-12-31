@@ -35,7 +35,7 @@ Fort Kochi, daily 11 to 7
 This week's lamps with prices 👇
 ```
 
-117 characters. There's room for one more emoji, but you don't have to.
+122 characters. There's room for one more emoji, but you don't have to.
 
 ## The name field is a search field
 
