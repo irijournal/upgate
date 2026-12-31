@@ -12,7 +12,7 @@ import { SITE } from '../config/site';
 
 <div class="cb" data-chat data-endpoint={SITE.formsEndpoint || undefined}>
   <button class="cb-fab" type="button" aria-label="Ask a question" aria-expanded="false" aria-controls="cb-panel" data-chat-toggle>
-    <Udaan id="ud-fab" size={46} /><span aria-hidden="true">Ask</span>
+    <Icon name="chat-circle-dots" weight="regular" size={26} /><span aria-hidden="true">Ask</span>
   </button>
 
   <section class="cb-panel" id="cb-panel" role="dialog" aria-labelledby="cb-title">
@@ -42,18 +42,12 @@ import { SITE } from '../config/site';
 <style is:global>
   .cb { --cb-gap: 20px; }
   .udaan { display: block; overflow: visible; }
-  .udaan__eyes { transform-box: fill-box; transform-origin: center; animation: ud-blink 2.4s 1s 2; }
-  .udaan__pupils { transition: transform 0.25s ease-out; }
-  .cb-fab .udaan { animation: ud-bob 2.4s ease-in-out 2; }
-  .cb-fab:hover .udaan { animation: ud-bob 1.3s ease-in-out infinite; }
-  @keyframes ud-blink { 0%, 40%, 60%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.1); } }
-  @keyframes ud-bob { 0%, 100% { transform: translateY(1px) rotate(-4deg); } 50% { transform: translateY(-4px) rotate(5deg); } }
   .cb-fab {
     position: fixed; right: var(--cb-gap); bottom: calc(var(--cb-gap) + env(safe-area-inset-bottom)); z-index: 70;
-    display: inline-flex; align-items: center; gap: 9px; min-height: 52px; padding: 0 20px 0 10px; border-radius: 999px;
-    background: #fff; color: #000; font-size: 17px; font-weight: 500; box-shadow: 0 0 18px 1px rgba(44, 134, 246, 0.55), 0 12px 30px -10px #000; transition: background 0.2s;
+    display: inline-flex; align-items: center; gap: 9px; min-height: 52px; padding: 0 20px 0 16px; border-radius: 999px;
+    background: #1b2029; color: #fff; font-size: 17px; font-weight: 500; box-shadow: 0 0 0 1px var(--line-2), 0 12px 30px -10px #000; transition: background 0.2s, color 0.2s;
   }
-  .cb-fab:hover { background: var(--p3); }
+  .cb-fab:hover { background: #fff; color: #000; }
   .cb.is-open .cb-fab { visibility: hidden; }
 
   .cb-panel {

@@ -1,11 +1,9 @@
 ---
 /**
- * Upgate Creative logo: the Upgate wordmark (traced from the brand logo), the arrowhead that launches up out of the
- * shared u/p stem, and the dot. The wordmark path lives in /brand/upgate-sprite.svg, so every page caches it once.
- * The arrowhead is a little plane (Udaan, also the face of the chat). It flies a loop and lands back in its place:
- * when a cursor comes near, when the logo is tapped, and once by itself where `autofly` is set.
+ * Upgate Creative logo: the word drawn from circles and straight stems (so it stays sharp at any size), the arrowhead
+ * that launches up out of the shared u/p stem, and the dot. The arrowhead is a small plane: it flies a loop and lands
+ * back in its place when a cursor comes near, when the logo is tapped, and once by itself where `autofly` is set.
  */
-import { url } from '../lib/url';
 interface Props {
   class?: string;
   /** Show the "creative" word. */
@@ -16,7 +14,9 @@ interface Props {
   autofly?: boolean;
 }
 const { class: cls = '', sub = true, id = 'lg', autofly = false } = Astro.props;
-const sprite = url('brand/upgate-sprite.svg#word');
+/** The same drawing as /brand/upgate-logo.svg, in a box of 900 x 290. */
+const word =
+  'M3.5 63.4H40V144A36.5 36 0 0 0 113 144V73.2L149.5 61.9V146A73 66 0 0 1 3.5 146ZM154.5 61.9L192 73.51V281H154.5ZM176.5 135.4A71.5 76.6 0 0 1 319.5 135.4A71.5 76.6 0 0 1 176.5 135.4ZM193 135.2A43.6 46.2 0 0 0 280.2 135.2A43.6 46.2 0 0 0 193 135.2ZM301 135.4A71.5 76.6 0 0 1 444 135.4A71.5 76.6 0 0 1 301 135.4ZM340 135.2A43.6 46.2 0 0 0 427.2 135.2A43.6 46.2 0 0 0 340 135.2ZM427 63.4H464V209A81 76 0 0 1 383 285A94 76 0 0 1 309.6 256.5L333.1 235A58 46 0 0 0 381 255A46 46 0 0 0 427 209ZM458.1 135.4A71.5 76.6 0 0 1 601.1 135.4A71.5 76.6 0 0 1 458.1 135.4ZM497 135.2A43.6 46.2 0 0 0 584.2 135.2A43.6 46.2 0 0 0 497 135.2ZM584 63.4H621V206.6H584ZM640 4H677.3V63.4H706.5V94H677.3V163C677.3 174.6 682.4 180.4 691.6 180.4C697.2 180.4 701.8 179 706 176.3L719.2 201.2C710.6 208.6 699.4 212.2 686 212.2C657.4 212.2 640 195.4 640 166V94H602V63.4H640ZM842.6 187.1A86.5 76.6 0 0 1 779 212H774.6A73.9 76.6 0 0 1 774.6 58.8A73.9 76.6 0 0 1 848.1 143.2H736.2A43.6 41.4 0 0 0 779.8 184.6C797.6 184.6 813.6 178 827 164.6ZM734.4 117.4H815.2A42 44 0 0 0 734.4 117.4Z';
 ---
 
 <span class:list={['logo', cls]} data-autofly={autofly ? '' : undefined}>
@@ -25,7 +25,7 @@ const sprite = url('brand/upgate-sprite.svg#word');
       <linearGradient id={`${id}-l`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c86f6" /><stop offset="1" stop-color="#126ddc" /></linearGradient>
       <linearGradient id={`${id}-r`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ccaff" /><stop offset="1" stop-color="#4b9bfb" /></linearGradient>
     </defs>
-    <use class="logo__word" href={sprite} width="900" height="290" />
+    <path class="logo__word" d={word} />
     <g class="logo__launch">
       <g class="logo__arrow">
         <polygon points="152,6 110,65 152,52" fill={`url(#${id}-l)`} />
@@ -67,7 +67,7 @@ const sprite = url('brand/upgate-sprite.svg#word');
       }
       const up = Math.max(5, Math.min(R * 0.9, cy - r.height * 1.3 - 3));
       const down = Math.max(24, Math.min(R * 1.1, vh - cy - r.height - 14));
-      const peak = Math.min(3.4, Math.max(1.15, 34 / r.width));
+      const peak = Math.min(3.4, Math.max(1.15, 42 / r.width));
       const N = 56, D = 1800;
       const pt = (t: number) => {
         const th = 2 * Math.PI * ease(t), sn = Math.sin(th);
@@ -96,7 +96,7 @@ const sprite = url('brand/upgate-sprite.svg#word');
         ov.appendChild(d);
         d.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 0.7, transform: 'scale(1)', offset: 0.12 }, { opacity: 0, transform: 'scale(.5)' }], { duration: 950, delay: (i / N) * D, fill: 'both', easing: 'ease-out' });
       }
-      ov.insertAdjacentHTML('beforeend', `<svg viewBox="110 6 84 59" width="${r.width}" height="${r.height}" style="position:absolute;left:${-r.width / 2}px;top:${-r.height / 2}px;max-width:none;overflow:visible;filter:drop-shadow(0 0 3px rgba(44,134,246,.8))"><defs><linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c86f6"/><stop offset="1" stop-color="#0d5abb"/></linearGradient><linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ccaff"/><stop offset="1" stop-color="#2c86f6"/></linearGradient></defs><polygon points="152,6 110,65 152,52" fill="url(#${id}l)"/><polygon points="152,6 152,52 194,65" fill="url(#${id}r)"/><ellipse cx="131.5" cy="47" rx="4.6" ry="2.8" fill="#ff8fc0" opacity=".8"/><ellipse cx="172.5" cy="47" rx="4.6" ry="2.8" fill="#ff8fc0" opacity=".8"/><ellipse cx="143" cy="37" rx="6.3" ry="7.2" fill="#fff"/><ellipse cx="161" cy="37" rx="6.3" ry="7.2" fill="#fff"/><circle cx="144" cy="38.4" r="3.7" fill="#04152b"/><circle cx="162" cy="38.4" r="3.7" fill="#04152b"/><circle cx="145.3" cy="36.6" r="1.3" fill="#fff"/><circle cx="163.3" cy="36.6" r="1.3" fill="#fff"/><path d="M145.5 46.2 Q152 52.6 158.5 46.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`);
+      ov.insertAdjacentHTML('beforeend', `<svg viewBox="110 6 84 59" width="${r.width}" height="${r.height}" style="position:absolute;left:${-r.width / 2}px;top:${-r.height / 2}px;max-width:none;overflow:visible;filter:drop-shadow(0 0 3px rgba(44,134,246,.8))"><defs><linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c86f6"/><stop offset="1" stop-color="#0d5abb"/></linearGradient><linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ccaff"/><stop offset="1" stop-color="#2c86f6"/></linearGradient></defs><polygon points="152,6 110,65 152,52" fill="url(#${id}l)"/><polygon points="152,6 152,52 194,65" fill="url(#${id}r)"/></svg>`);
       const plane = ov.lastElementChild as SVGSVGElement;
       document.body.appendChild(ov);
       arrow.style.visibility = 'hidden';

@@ -29,7 +29,7 @@ const here = (href: string) => (path.endsWith('/' + href) ? 'page' : path.includ
   .hdr__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .hdr__logo { flex: none; padding: 6px 0; }
   /* the name and the button glow a little, like signs at night */
-  .hdr__logo :global(.logo__word) { filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.55)); }
+  .hdr__logo :global(.logo__word) { filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.28)); }
   .hdr__right :global(.btn) { box-shadow: 0 0 16px 1px rgba(44, 134, 246, 0.75); }
   .hdr__nav { display: flex; gap: clamp(6px, 1.2vw, 18px); margin-left: auto; margin-right: clamp(6px, 1vw, 16px); }
   .hdr__nav a { padding: 12px 10px; font-size: 17px; color: var(--ink); border-radius: 8px; text-shadow: 0 0 14px rgba(255, 255, 255, 0.5); }
