@@ -8,5 +8,5 @@ export type Topic = {
 };
 export const TOPICS = DATA.items as Topic[];
 export const topicBySlug = (slug: string) => TOPICS.find((t) => t.slug === slug);
-/** Does this post belong on that topic's page? */
-export const inTopic = (t: Topic, p: { data: { topic: string; lang?: string } }) => (t.lang ? p.data.lang === t.lang : p.data.topic === t.slug);
+/** Does this post belong on that topic's page? “Trending” also collects every post with the tag “trending”. */
+export const inTopic = (t: Topic, p: { data: { topic: string; lang?: string; tags?: string[] } }) => (t.lang ? p.data.lang === t.lang : p.data.topic === t.slug || (t.slug === 'trending' && !!p.data.tags?.includes('trending')));

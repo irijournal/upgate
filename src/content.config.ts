@@ -16,7 +16,7 @@ const journal = defineCollection({
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     /** Which room of the journal it belongs to (src/data/topics.json). */
-    topic: z.enum(['planning', 'speed', 'seo', 'local', 'online-store', 'software', 'ai-whatsapp', 'design', 'enquiries', 'security', 'by-business']).default('planning'),
+    topic: z.enum(['trending', 'planning', 'speed', 'seo', 'local', 'online-store', 'software', 'ai-whatsapp', 'design', 'enquiries', 'security', 'by-business']).default('planning'),
     /** Shown at the top of the journal under “Start here”. */
     featured: z.boolean().default(false),
     service: z.string().optional(),

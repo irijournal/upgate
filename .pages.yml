@@ -423,7 +423,7 @@ content:
         type: select
         default: planning
         options:
-          values: [planning, speed, seo, local, online-store, software, ai-whatsapp, design, enquiries, security, by-business]
+          values: [trending, planning, speed, seo, local, online-store, software, ai-whatsapp, design, enquiries, security, by-business]
       - name: featured
         label: Show under “Start here”
         type: boolean

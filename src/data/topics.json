@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "slug": "trending",
+      "name": "New rules & trends",
+      "short": "Trending",
+      "h1": "What India is searching, <span class=\"serif\">and what to do about it.</span>",
+      "seo": {
+        "title": "New Rules & Trends for Small Business in India, 2027",
+        "description": "UPI, WhatsApp, Google, AI and festival dates: what changed, what people are searching for, and what a small business should do about it."
+      },
+      "lead": "UPI, WhatsApp, Google, AI, festivals. What changed, what people are typing into Google this week, and one thing to do about it.",
+      "service": "care-seo-growth",
+      "try": {
+        "href": "audit/",
+        "label": "Check your own website"
+      }
+    },
+    {
       "slug": "planning",
       "name": "Planning a website",
       "short": "Planning",
