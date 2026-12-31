@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBig from '../components/CtaBig.astro';
+import Icon from '../components/Icon.astro';
+import { PLAYBOOK } from '../data/playbook';
+import { getPosts } from '../lib/posts';
+import { breadcrumbs } from '../lib/schema';
+import { url, absolute } from '../lib/url';
+
+const posts = await getPosts();
+const missing = PLAYBOOK.filter((c) => !posts.some((p) => p.id === c.guide));
+if (missing.length) throw new Error(`Playbook links to guides that don't exist: ${missing.map((c) => c.guide).join(', ')}`);
+const title = 'Website Playbook: 12 Steps to Plan a Small Business Site';
+const description = 'A free website playbook for small businesses: 12 decisions in the right order, from your first customer to your first review. One small task each.';
+const ld = {
+  '@type': 'HowTo', name: 'How to plan a small business website', description,
+  step: PLAYBOOK.map((c, i) => ({ '@type': 'HowToStep', position: i + 1, name: c.title, text: `${c.text} ${c.today}`, url: `${absolute('playbook/', Astro.site)}#${c.id}` })),
+};
+---
+
+<Base title={title} description={description} path="playbook/" schema={[ld, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Playbook', path: 'playbook/' }], Astro.site)]}>
+  <PageHero title={`The Website <span class="serif">Playbook</span>`} lead="Twelve decisions, in the order we take them. Read one a day, do the small task at the end, and in two weeks your website is planned." crumbs={[{ name: 'Playbook', path: 'playbook/' }]}>
+    <button type="button" class="btn btn--soft pk__print" data-print hidden><Icon name="printer" size={20} />Print it, or save it as a PDF</button>
+  </PageHero>
+  <section class="section--tight">
+    <ol class="wrap pk" role="list">
+      {PLAYBOOK.map((c, i) => (
+        <li id={c.id}>
+          <span class="pk__n serif" aria-hidden="true">#{i + 1}</span>
+          <h2 class="serif">{c.title}</h2>
+          <p>{c.text}</p>
+          <p class="pk__do"><b>Today:</b> {c.today}</p>
+          <a class="link-u" href={url(`journal/${c.guide}/`)}>{c.link}</a>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <CtaBig title={'Done with the list? <span class="serif">Show us.</span>'} sub="Send what you wrote down, even if it’s half finished. We turn it into a demo you can open on your phone, free." about="Playbook" />
+</Base>
+
+<script>
+  const b = document.querySelector<HTMLButtonElement>('[data-print]');
+  if (b) { b.hidden = false; b.addEventListener('click', () => print()); }
+</script>
+
+<style>
+  .pk { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(56px, 6vw, 96px) clamp(40px, 8vw, 130px); max-width: calc(1080px + 2 * var(--pad)); }
+  .pk li { scroll-margin-top: 100px; }
+  .pk__n { display: block; font-size: clamp(66px, 7vw, 104px); line-height: 0.92; color: #3065ac; }
+  .pk h2 { font-size: clamp(32px, 3vw, 42px); line-height: 1.1; margin: 8px 0 14px; }
+  .pk p { color: var(--muted-2); }
+  .pk .pk__do { margin: 16px 0 18px; padding: 16px 18px; border-radius: 8px; background: linear-gradient(180deg, #15161b, #0f0f10); color: #fff; }
+  .pk__do b { font-weight: 500; color: var(--p2); }
+  .pk li:target .pk__n { color: var(--p); }
+  .pk__print[hidden] { display: none; }
+  @media (max-width: 800px) { .pk { grid-template-columns: 1fr; } }
+  @media print {
+    .pk { grid-template-columns: 1fr 1fr; gap: 24px 34px; }
+    .pk li { break-inside: avoid; }
+    .pk__print, .pk .link-u { display: none; }
+  }
+</style>

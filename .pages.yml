@@ -46,6 +46,12 @@ content:
           - { name: noteSystems, label: Line under the systems, type: text }
           - { name: link, label: Link to the websites, type: string }
           - { name: linkSystems, label: Link to the systems, type: string }
+      - name: platforms
+        label: Platforms
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: 'Text (<b>…</b> is white)', type: text }
       - name: build
         label: What we build
         type: object
@@ -59,8 +65,8 @@ content:
         fields:
           - { name: heading, label: Heading, type: string }
           - { name: button, label: Button, type: string }
-      - name: promises
-        label: Promises
+      - name: pillars
+        label: Three pillars
         type: object
         fields:
           - { name: heading, label: Heading, type: string }
@@ -70,11 +76,32 @@ content:
             list: true
             fields:
               - { name: icon, label: 'Icon (a name from phosphoricons.com)', type: string }
-              - { name: title, label: Promise, type: string }
+              - { name: title, label: Pillar, type: string }
               - { name: text, label: Grey part, type: text }
               - { name: answer, label: White part, type: text }
+      - name: playbook
+        label: Playbook
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: 'Text (<b>…</b> is white)', type: text }
+          - { name: button, label: Button, type: string }
+          - { name: after, label: Words before the email address, type: string }
+      - name: philosophies
+        label: Core philosophies
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - name: items
+            label: Philosophies
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: First line, type: text }
+              - { name: more, label: 'Second part (<b>…</b> is white)', type: text }
       - name: steps
-        label: How it works
+        label: What happens next
         type: object
         fields:
           - { name: heading, label: Heading, type: string }
@@ -84,8 +111,7 @@ content:
             list: true
             fields:
               - { name: title, label: Step, type: string }
-              - { name: text, label: Grey part, type: text }
-              - { name: answer, label: White part, type: text }
+              - { name: text, label: One line about it, type: text }
           - { name: link, label: Link to the long version, type: string }
       - name: quiz
         label: Myth or fact?
@@ -523,7 +549,7 @@ content:
             required: true
       - name: logos
         label: Client logos
-        description: "Only clients who agreed to be shown. Leave empty and the site shows the tools we build with."
+        description: "Only clients who agreed to be shown. Leave empty and nothing is shown."
         type: object
         list: true
         fields:

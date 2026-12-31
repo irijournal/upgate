@@ -1,0 +1,28 @@
+/** The website playbook: twelve decisions in the order we take them. Every chapter ends in one thing to do today and leads to a full guide. */
+export interface Chapter {
+  /** The last part of its address: /playbook/#one-customer */
+  id: string;
+  title: string;
+  /** A few words for the cover on the home page. */
+  cover: string;
+  text: string;
+  /** One small thing to do now. */
+  today: string;
+  guide: string;
+  link: string;
+}
+
+export const PLAYBOOK: Chapter[] = [
+  { id: 'one-customer', title: 'Pick one customer', cover: 'Who is it for? One person. Give them a name.', text: 'A website for everybody speaks to nobody. Think of one real customer from last month: where they stood, what had gone wrong that day, what they typed into the phone. Every later choice gets easier, because you can ask what that person would need.', today: 'Finish this line on paper: “My website helps ___ to ___.”', guide: 'website-brief-template', link: 'Write the whole brief' },
+  { id: 'one-action', title: 'Choose one action', cover: 'One page, one job, one button.', text: 'Call, book, order or ask. Pick the one that earns you the most and make it the only big button on the page. Two equal buttons make people stop and think, and a person who has to think closes the page.', today: 'Name the one button your home page should have.', guide: 'call-to-action-examples', link: 'Button words you can copy' },
+  { id: 'the-money', title: 'Settle the money', cover: 'What are you really paying for?', text: 'Two quotes for the same website can differ five times over, because they don’t cover the same things. Ask each one what happens in year two: hosting, domain, small changes, and who fixes what breaks.', today: 'Write down the most you can spend, and the yearly sum you can live with.', guide: 'what-decides-website-cost', link: 'What decides the price' },
+  { id: 'the-name', title: 'Buy the name yourself', cover: 'Your name. Your login. Your domain.', text: 'The domain is the one thing you can’t replace later. Buy it with your own email address and your own card, even if somebody else builds the website. Short, easy to say on the phone, easy to spell.', today: 'Say the name to a friend on a call. Did they write it down correctly?', guide: 'in-or-com-domain-india', link: '.in or .com?' },
+  { id: 'the-pages', title: 'List the pages', cover: 'Five good pages beat twenty thin ones.', text: 'Start with the questions people ask before they buy. Each big question gets a page, each small one a line. Home, services, about, proof and contact cover most small businesses on day one.', today: 'Write the five questions customers asked you this week.', guide: 'pages-a-business-website-needs', link: 'Which pages you need' },
+  { id: 'first-line', title: 'Write the first line', cover: 'Say what you do in one line.', text: 'The first line decides whether the rest is read. Say what you do, for whom and where. “Eggless wedding cakes in Indore, delivered” wins over “Welcome to our world of sweetness” every day of the week.', today: 'Read your first line to a stranger. Can they tell what you sell?', guide: 'home-page-first-line', link: 'A formula and twelve examples' },
+  { id: 'the-price', title: 'Decide about prices', cover: 'Show the price, or say why not.', text: 'People look for a price first and trust you more when they find one. If every job is different, show a starting price or one worked example. If you can’t show any, say in one line what the price depends on.', today: 'Write one honest sentence about what your work costs.', guide: 'prices-on-website-or-not', link: 'Show prices or not' },
+  { id: 'the-photos', title: 'Take real photos', cover: 'Your shop. Your hands. Daylight.', text: 'A plain photo of your real counter does more than a perfect one from the internet. Stand near a window, wipe the lens, take it at eye level. Six honest photos are enough to begin.', today: 'Take three photos before noon: the front, the work, the people.', guide: 'product-photos-phone', link: 'Light, angles and a shot list' },
+  { id: 'the-form', title: 'Shorten the form', cover: 'Name. Number. Send.', text: 'Every extra field costs you people. A name and a way to reach them is enough to start a conversation. Ask the rest when you call. And say when you will call, so that nobody waits by the phone.', today: 'Delete one field from your form.', guide: 'contact-form-fields', link: 'Which fields to keep' },
+  { id: 'the-speed', title: 'Make it quick', cover: 'Open it on a cheap phone.', text: 'Your office Wi-Fi hides the truth. Open the page on an old phone with mobile data and count. If you can count to three before you can read something, pictures are usually to blame, and that is quick to fix.', today: 'Open your website on somebody else’s phone and count the seconds.', guide: 'website-speed-lighthouse-report-explained', link: 'Read a speed report' },
+  { id: 'the-launch', title: 'Launch with a list', cover: 'Check the small things twice.', text: 'On the last day everybody is tired, and that is when the test number stays on the contact page. Go through a list with a second person: the form, the phone link, the map, the title Google will show.', today: 'Send yourself a message through your own form. Did it arrive?', guide: 'website-launch-checklist', link: '25 checks for the last day' },
+  { id: 'the-proof', title: 'Ask for the first review', cover: 'Ask while they are still smiling.', text: 'The website brings people to the door, and other customers bring them in. Ask on the same day, by message, with the link in it. Never pay for a review: Google removes them, and people can tell.', today: 'Send the review link to one happy customer.', guide: 'ask-for-google-reviews', link: 'Messages to copy' },
+];

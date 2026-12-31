@@ -1,0 +1,35 @@
+---
+import H from '../../data/home.json';
+import Icon from '../Icon.astro';
+---
+
+<section class="pl section" aria-labelledby="pl-t">
+  <div class="wrap">
+    <h2 id="pl-t" class="h2" set:html={H.pillars.heading} />
+    <ul class="pl__l" role="list">
+      {H.pillars.cards.map((c) => (
+        <li>
+          <div class="pl__h"><Icon name={c.icon} weight="fill" size={36} /><h3 class="serif">{c.title}</h3></div>
+          <p>{c.text}</p>
+          <p class="pl__a">{c.answer}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pl h2 { text-align: center; }
+  .pl__l { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: clamp(38px, 4.4vw, 64px); }
+  .pl__l li { display: grid; align-content: start; gap: 18px; padding: clamp(28px, 2.8vw, 40px) clamp(20px, 2.4vw, 34px) clamp(34px, 3.4vw, 48px); border-radius: 6px; background: linear-gradient(180deg, #15161b, #0f0f10); }
+  .pl__h { display: grid; gap: 22px; margin-bottom: 4px; }
+  .pl__h :global(svg) { color: #4b93f7; }
+  .pl h3 { font-size: clamp(30px, 2.5vw, 37px); line-height: 1.05; }
+  .pl p { font-size: 18px; line-height: 1.5; color: var(--muted); }
+  .pl .pl__a { color: #fff; }
+  @media (max-width: 860px) {
+    .pl__l { grid-template-columns: 1fr; gap: 9px; }
+    .pl__h { grid-template-columns: auto 1fr; align-items: center; gap: 16px; }
+    .pl__h :global(svg) { width: 32px; height: 32px; }
+  }
+</style>

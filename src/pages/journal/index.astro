@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
 import PostCard from '../../components/PostCard.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import Icon from '../../components/Icon.astro';
@@ -8,46 +7,49 @@ import { breadcrumbs } from '../../lib/schema';
 import { getPosts } from '../../lib/posts';
 import { TOPICS, inTopic } from '../../data/topics';
 import { url, absolute } from '../../lib/url';
+import H from '../../data/home.json';
+
 const posts = await getPosts();
-const start = posts.filter((p) => p.data.featured).slice(0, 4);
-const rooms = TOPICS.map((t) => ({ t, list: posts.filter((p) => inTopic(t, p)) })).filter((r) => r.list.length);
-const listLd = { '@type': 'Blog', name: 'Upgate Journal', url: absolute('journal/', Astro.site), blogPost: posts.slice(0, 40).map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: absolute(`journal/${p.id}/`, Astro.site), datePublished: p.data.date.toISOString() })) };
+const MAX = 10;
+/** English first; Hinglish guides stay on their topic pages and in the search. */
+const en = posts.filter((p) => !p.data.lang);
+const popular = [...new Set([...H.archives.guides.map((id) => en.find((p) => p.id === id)), ...en.filter((p) => p.data.featured), ...TOPICS.map((t) => en.find((p) => inTopic(t, p)))])].filter((p) => !!p).slice(0, MAX);
+const rooms = TOPICS.filter((t) => !t.lang).map((t) => ({ id: t.slug, label: t.short, name: t.name, all: posts.filter((p) => inTopic(t, p)).length, list: en.filter((p) => inTopic(t, p)).slice(0, MAX) })).filter((r) => r.list.length);
+const panels = [{ id: 'popular', label: 'Popular', name: '', all: 0, list: popular }, ...rooms];
+const listLd = { '@type': 'Blog', name: 'Upgate Archives', url: absolute('journal/', Astro.site), blogPost: posts.slice(0, 40).map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: absolute(`journal/${p.id}/`, Astro.site), datePublished: p.data.date.toISOString() })) };
 ---
 
 <Base title="Website, SEO, WhatsApp & Online Store Guides" description={`${posts.length} short guides for business owners and builders: websites, speed, Google, online stores, software, AI and WhatsApp. Examples and code to copy.`} path="journal/" schema={[listLd, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }], Astro.site)]}>
-  <PageHero title={`Website & SEO guides, <span class="serif">fresh from the studio.</span>`} lead={`${posts.length} short guides. Each one answers a single question and gives you something to copy: a message, a checklist or the code.`} crumbs={[{ name: 'Journal', path: 'journal/' }]}>
-    <div class="jf" role="search" data-jfind>
-      <label for="jq">What are you stuck on?</label>
-      <div class="jf__box"><Icon name="magnifying-glass" size={22} /><input id="jq" type="search" placeholder="GST invoice, slow website, WhatsApp" autocomplete="off" /></div>
-      <div class="jf__out" data-out aria-live="polite" hidden></div>
-    </div>
-    <ul class="jt-chips" role="list" aria-label="Topics">
-      {rooms.map(({ t, list }) => <li><a class="pill" href={url(`journal/topics/${t.slug}/`)}>{t.name} <small>{list.length}</small></a></li>)}
-    </ul>
-  </PageHero>
-
-  <section class="section--tight">
+  <section class="jh" data-tabs>
     <div class="wrap">
-      <h2 class="h2 jh__h">Start <span class="serif">here</span></h2>
-      <div class="cols">{start.map((p, i) => <PostCard post={p} big={i === 0} level="h3" />)}</div>
-    </div>
-  </section>
-
-  <section class="section--tight">
-    <div class="wrap jr">
-      {
-        rooms.map(({ t, list }) => (
-          <article class="jr__i" lang={t.lang}>
-            <h2 class="jr__t"><a href={url(`journal/topics/${t.slug}/`)}>{t.name}</a></h2>
-            <ul role="list">{list.slice(0, 4).map((p) => <li><a href={url(`journal/${p.id}/`)}>{p.data.title}</a></li>)}</ul>
-            <a class="link-u" href={url(`journal/topics/${t.slug}/`)}>{t.lang ? `Saare ${list.length} guides` : `All ${list.length} guides`}<span class="sr-only">: {t.name}</span></a>
-          </article>
-        ))
-      }
+      <div class="jh__top">
+        <div>
+          <h1 id="jh-t" class="h1">Upgate <span class="serif">Archives</span></h1>
+          <p class="lead">{posts.length} short guides on websites, Google, online stores and WhatsApp. Each one answers a single question.</p>
+        </div>
+        <div class="jf" role="search" data-jfind>
+          <label class="sr-only" for="jq">Search the guides</label>
+          <div class="jf__box"><Icon name="magnifying-glass" size={20} /><input id="jq" type="search" placeholder="What are you stuck on?" autocomplete="off" /></div>
+          <div class="jf__out" data-out aria-live="polite" hidden></div>
+        </div>
+      </div>
+      <div class="tabs tabs--left" role="tablist" aria-label="Topics">
+        {panels.map((p, i) => <button type="button" role="tab" id={`jt-${p.id}`} aria-controls={`jp-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1}>{p.label}</button>)}
+      </div>
+      {panels.map((p, i) => (
+        <div role="tabpanel" id={`jp-${p.id}`} aria-labelledby={`jt-${p.id}`} hidden={i > 0}>
+          <div class="bcs">{p.list.map((x) => <PostCard post={x} level="h2" kind={i ? 'Guide' : undefined} />)}</div>
+          {i > 0 && <p class="jh__all"><a class="link-u" href={url(`journal/topics/${p.id}/`)}>All {p.all} guides<span class="sr-only"> on {p.name}</span></a></p>}
+        </div>
+      ))}
     </div>
   </section>
   <CtaBig about="Journal" />
 </Base>
+
+<script>
+  import '../../scripts/home';
+</script>
 
 <script>
   // Search: the list is fetched when the box is first touched, then everything happens in the browser.
@@ -82,12 +84,15 @@ const listLd = { '@type': 'Blog', name: 'Upgate Journal', url: absolute('journal
 </script>
 
 <style>
-  .jf { position: relative; z-index: 5; display: grid; gap: 10px; width: min(620px, 100%); margin-top: 10px; text-align: left; }
-  .jf label { font-weight: 500; font-size: 17px; }
-  .jf__box { display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--card-2); border: 1px solid var(--field); border-radius: 999px; }
+  .jh { padding: calc(var(--header-h) + clamp(36px, 5vw, 76px)) 0 clamp(40px, 5vw, 80px); }
+  .jh__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px); align-items: end; gap: 22px 60px; padding-bottom: 28px; border-bottom: 1px dashed rgba(255, 255, 255, 0.3); }
+  .jh .lead { margin-top: 14px; max-width: 44ch; color: var(--muted); }
+  .jh__all { margin-top: 28px; }
+  .jf { position: relative; z-index: 5; }
+  .jf__box { display: flex; align-items: center; gap: 12px; padding: 0 18px; background: #101216; border: 1px solid var(--field); border-radius: 999px; }
   .jf__box:focus-within { border-color: var(--p); box-shadow: 0 0 0 3px rgba(59, 144, 249, 0.45); }
   .jf__box :global(svg) { color: var(--p2); flex: none; }
-  .jf input { flex: 1; min-width: 0; height: 60px; border: 0; background: none; font-size: 18px; color: var(--ink); outline: 0; }
+  .jf input { flex: 1; min-width: 0; height: 52px; border: 0; background: none; font-size: 18px; color: var(--ink); outline: 0; }
   .jf input::placeholder { color: var(--muted); opacity: 1; }
   .jf input::-webkit-search-cancel-button { filter: invert(1); }
   .jf__out { position: absolute; left: 0; right: 0; top: calc(100% + 8px); max-height: 60vh; overflow: auto; padding: 8px; background: var(--card-2); border-radius: 18px; box-shadow: 0 0 0 1px var(--line-2), 0 30px 60px -10px #000; }
@@ -96,14 +101,5 @@ const listLd = { '@type': 'Blog', name: 'Upgate Journal', url: absolute('journal
   .jf__out :global(b) { font-weight: 500; }
   .jf__out :global(span) { font-size: 16px; line-height: 1.4; color: var(--muted-2); }
   .jf__out :global(p) { padding: 14px; color: var(--muted-2); }
-  .jt-chips { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 900px; }
-  .jt-chips small { color: var(--muted-2); font-size: 15px; }
-  .jh__h { text-align: center; margin-bottom: clamp(28px, 3.4vw, 48px); }
-  .jr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(44px, 5vw, 72px) clamp(36px, 6vw, 96px); }
-  .jr__t { font-size: clamp(23px, 2vw, 30px); line-height: 1.2; margin-bottom: 14px; }
-  .jr__t a:hover, .jr__i li a:hover { color: var(--p2); }
-  .jr__i ul { margin: 0 0 18px; border-top: 1px solid var(--line-2); }
-  .jr__i li { border-bottom: 1px solid var(--line-2); }
-  .jr__i li a { display: block; padding: 13px 0; line-height: 1.4; }
-  @media (max-width: 760px) { .jr { grid-template-columns: minmax(0, 1fr); } .jt-chips { justify-content: flex-start; } }
+  @media (max-width: 760px) { .jh__top { grid-template-columns: minmax(0, 1fr); padding-bottom: 24px; } .jh .tabs { margin: 14px 0 22px -12px; } .jh .tabs [role='tab'] { min-height: 44px; padding: 6px 12px; } }
 </style>

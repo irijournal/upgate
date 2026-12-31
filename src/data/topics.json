@@ -3,6 +3,7 @@
     {
       "slug": "planning",
       "name": "Planning a website",
+      "short": "Planning",
       "h1": "Planning a website, <span class=\"serif\">before you build it.</span>",
       "seo": {
         "title": "Planning a Website: Guides for Business Owners",
@@ -18,6 +19,7 @@
     {
       "slug": "speed",
       "name": "Website speed",
+      "short": "Speed",
       "h1": "Website speed, <span class=\"serif\">on a cheap phone.</span>",
       "seo": {
         "title": "Website Speed & Core Web Vitals: Guides with Fixes",
@@ -33,6 +35,7 @@
     {
       "slug": "seo",
       "name": "SEO & Google",
+      "short": "SEO",
       "h1": "SEO for small business, <span class=\"serif\">step by step.</span>",
       "seo": {
         "title": "SEO Guides for Small Business, with Examples to Copy",
@@ -48,6 +51,7 @@
     {
       "slug": "local",
       "name": "Google Maps & local",
+      "short": "Google Maps",
       "h1": "Google Maps & local SEO <span class=\"serif\">for customers nearby.</span>",
       "seo": {
         "title": "Google Maps & Local SEO Guides for Shops in India",
@@ -63,6 +67,7 @@
     {
       "slug": "online-store",
       "name": "Online stores",
+      "short": "Online stores",
       "h1": "Online store guides, <span class=\"serif\">in rupees.</span>",
       "seo": {
         "title": "Online Store Guides for India: Checkout, COD, GST",
@@ -78,6 +83,7 @@
     {
       "slug": "software",
       "name": "Software & SaaS",
+      "short": "Software",
       "h1": "Business software: <span class=\"serif\">what sits behind the button.</span>",
       "seo": {
         "title": "Software & SaaS Guides: Booking, Billing, Webhooks",
@@ -93,6 +99,7 @@
     {
       "slug": "ai-whatsapp",
       "name": "AI & WhatsApp",
+      "short": "AI & WhatsApp",
       "h1": "AI chatbots & WhatsApp bots <span class=\"serif\">that know their place.</span>",
       "seo": {
         "title": "AI Chatbots & WhatsApp for Business: Plain Guides",
@@ -108,6 +115,7 @@
     {
       "slug": "design",
       "name": "Design & brand",
+      "short": "Design",
       "h1": "Logo, colour & fonts: <span class=\"serif\">looking like yourself.</span>",
       "seo": {
         "title": "Logo, Colour & Font Guides for Small Brands",
@@ -123,6 +131,7 @@
     {
       "slug": "enquiries",
       "name": "Enquiries & numbers",
+      "short": "Enquiries",
       "h1": "More enquiries <span class=\"serif\">from the visitors you have.</span>",
       "seo": {
         "title": "Get More Enquiries: Forms, Buttons & GA4 Guides",
@@ -138,6 +147,7 @@
     {
       "slug": "security",
       "name": "Security & access",
+      "short": "Security",
       "h1": "Website security, <span class=\"serif\">dull until you need it.</span>",
       "seo": {
         "title": "Website Security, Email & Accessibility Guides",
@@ -153,6 +163,7 @@
     {
       "slug": "by-business",
       "name": "By kind of business",
+      "short": "By business",
       "h1": "Website rules <span class=\"serif\">only your trade has.</span>",
       "seo": {
         "title": "Website Guides by Business: Hotels, Schools, Builders",
@@ -168,6 +179,7 @@
     {
       "slug": "hinglish",
       "name": "Hinglish mein",
+      "short": "Hinglish",
       "h1": "Website aur SEO guides, <span class=\"serif\">apni bhasha mein.</span>",
       "seo": {
         "title": "Website, SEO aur WhatsApp Guides Hinglish Mein",

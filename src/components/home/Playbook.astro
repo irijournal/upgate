@@ -1,0 +1,79 @@
+---
+/** The playbook, as twelve covers to swipe through. Each cover is made of type and light: nothing to download. */
+import H from '../../data/home.json';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { PLAYBOOK } from '../../data/playbook';
+import { SITE } from '../../config/site';
+import { url } from '../../lib/url';
+const looks = ['book', 'note', 'page'];
+---
+
+<section class="pb section" aria-labelledby="pb-t">
+  <div class="wrap">
+    <h2 id="pb-t" class="h2" set:html={H.playbook.heading} />
+    <p class="pb__t" set:html={H.playbook.text} />
+  </div>
+  <div data-slider data-plain>
+    <ol class="pb__row" role="list" data-slide-track tabindex="0" aria-label="The twelve chapters">
+      {PLAYBOOK.map((c, i) => (
+        <li><a class:list={['pb__c', `pb__c--${looks[i % 3]}`]} href={url(`playbook/#${c.id}`)} style={`--h:${[214, 262, 222, 196, 240, 252][i % 6]}`}>
+          <span class="pb__top"><i>{i + 1}</i>{c.title}</span>
+          <span class="pb__art">
+            <span class="pb__box" aria-hidden="true">upgate</span>
+            <span class="pb__o"><span class="pb__w">{c.cover}</span><span class="pb__f" aria-hidden="true">Website playbook</span></span>
+          </span>
+        </a></li>
+      ))}
+    </ol>
+    <div class="pb__nav wrap">
+      <button type="button" data-slide="-1" aria-label="Previous chapters"><Icon name="arrow-left" size={20} /></button>
+      <Button href="playbook/">{H.playbook.button}</Button>
+      <button type="button" data-slide="1" aria-label="Next chapters"><Icon name="arrow-right" size={20} /></button>
+    </div>
+  </div>
+  <p class="pb__t pb__after wrap">{H.playbook.after} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We reply {SITE.replyPromise}.</p>
+</section>
+
+<style>
+  .pb { background: radial-gradient(120% 50% at 50% 40%, var(--dusk)); overflow: hidden; }
+  .pb h2, .pb__t { text-align: center; }
+  .pb__t { max-width: 31em; margin: 20px auto 0; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+  .pb__t :global(b), .pb__t a { font-weight: 400; color: #fff; }
+  .pb__t a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .pb__after { margin-top: 28px; }
+  .pb__row {
+    display: flex; gap: 20px; margin: clamp(38px, 4vw, 56px) 0 34px; padding: 4px max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--pad); scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  }
+  .pb__row::-webkit-scrollbar { display: none; }
+  .pb__row li { flex: none; scroll-snap-align: start; }
+  .pb__c { position: relative; display: block; width: clamp(200px, 17vw, 244px); aspect-ratio: 9 / 15.6; overflow: hidden; border-radius: 14px; background: radial-gradient(110% 70% at 30% 12%, hsl(var(--h) 52% 38%), hsl(var(--h) 60% 13%) 78%); isolation: isolate; }
+  .pb__top { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; gap: 9px; padding: 12px 12px 40px; font-size: 15px; font-weight: 500; line-height: 1.2; background: linear-gradient(180deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.5) 45%, transparent); }
+  .pb__top i { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #0b1220; font-style: normal; font-size: 15px; }
+  .pb__art { position: absolute; inset: 0; }
+  /* the box behind it */
+  .pb__box { position: absolute; left: -8%; right: -8%; top: 13%; height: 27%; display: grid; place-items: center; background: linear-gradient(180deg, #20242c, #15181e); color: #fff; font-size: 21px; font-weight: 600; letter-spacing: -0.04em; transform: rotate(-3deg); box-shadow: 0 16px 26px rgba(0, 0, 0, 0.45); }
+  /* what lies in front: a booklet, a notebook or a loose page */
+  .pb__o { position: absolute; left: 13%; right: 13%; top: 38%; bottom: 7%; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border-radius: 3px; transform: rotate(var(--r, 3deg)); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3), 0 18px 30px rgba(0, 0, 0, 0.5); transition: transform 0.45s var(--ease-out); }
+  .pb__c:hover .pb__o { transform: rotate(0) translateY(-6px); }
+  .pb__w { padding: 16px 14px; font-size: 21px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+  .pb__f { padding: 12px 14px 14px; font-size: 14px; font-weight: 500; line-height: 1.2; }
+  .pb__c--book .pb__o { background: linear-gradient(180deg, #fff 0 60%, #2b45c9 60%); color: #0b0d12; }
+  .pb__c--book .pb__f { color: #fff; border-top: 0; height: 40%; display: flex; align-items: center; }
+  .pb__c--note { --r: -3deg; }
+  .pb__c--note .pb__o { background: linear-gradient(100deg, #24262b, #131417); color: #fff; border-radius: 5px 10px 10px 5px; }
+  .pb__c--note .pb__o::after { content: ''; position: absolute; top: 0; bottom: 0; right: 11%; width: 5px; background: #08090b; box-shadow: 1px 0 0 rgba(255, 255, 255, 0.12); }
+  .pb__c--note .pb__w { padding-right: 30px; font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: 27px; line-height: 1.04; letter-spacing: 0; }
+  .pb__c--note .pb__f { color: #c3c8d1; }
+  .pb__c--page { --r: 2deg; }
+  .pb__c--page .pb__o { background: #f7f9fc; color: #0f4fb0; }
+  .pb__c--page .pb__w { font-size: 23px; background: linear-gradient(90deg, #0b8a6a, #1261c9 52%, #7a35c0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .pb__c--page .pb__f { position: relative; padding-top: 58px; color: #333b49; background: linear-gradient(#d3dae5, #d3dae5) 14px 4px / 74% 4px no-repeat, linear-gradient(#d3dae5, #d3dae5) 14px 16px / 80% 4px no-repeat, linear-gradient(#d3dae5, #d3dae5) 14px 28px / 66% 4px no-repeat, linear-gradient(#d3dae5, #d3dae5) 14px 40px / 42% 4px no-repeat; }
+  .pb__nav { display: flex; justify-content: center; align-items: center; gap: 14px; }
+  .pb__nav > button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #000; transition: background 0.2s; }
+  .pb__nav > button:hover { background: var(--p2); }
+  @media (max-width: 700px) {
+    .pb__row { gap: 14px; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--pad), #000 88%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--pad), #000 88%, transparent 100%); }
+  }
+</style>

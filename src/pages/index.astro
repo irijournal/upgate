@@ -3,9 +3,12 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import Statement from '../components/home/Statement.astro';
 import WorkRows from '../components/home/WorkRows.astro';
+import Platforms from '../components/home/Platforms.astro';
 import Build from '../components/home/Build.astro';
 import Systems from '../components/home/Systems.astro';
-import Promises from '../components/home/Promises.astro';
+import Pillars from '../components/home/Pillars.astro';
+import Playbook from '../components/home/Playbook.astro';
+import Philosophies from '../components/home/Philosophies.astro';
 import Steps from '../components/home/Steps.astro';
 import Quiz from '../components/home/Quiz.astro';
 import Archives from '../components/home/Archives.astro';
@@ -24,12 +27,15 @@ const faqs = FAQS.slice(0, 5);
   <Statement />
   <WorkRows />
   <Proof />
-  <Build />
+  <Platforms />
   <Systems />
-  <Promises />
-  <Steps />
+  <Build />
+  <Pillars />
+  <Playbook />
+  <Philosophies />
   <Quiz />
   <Archives />
+  <Steps />
   <Faq items={faqs} title={H.faqTitle} />
   <CtaBig title={H.contact.heading} sub={H.contact.sub} about="Home page" />
 </Base>

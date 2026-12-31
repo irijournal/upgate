@@ -24,60 +24,86 @@
     "link": "See all concept websites",
     "linkSystems": "See all systems"
   },
+  "platforms": {
+    "heading": "We bring customers <span class=\"serif\">across platforms</span>",
+    "text": "Someone sees you on Instagram, checks you on Google and asks on WhatsApp. <b>We join it all on one website</b>, and <b>you don’t have to learn any of it.</b>"
+  },
   "build": {
     "heading": "What we <span class=\"serif\">build</span>",
     "text": "From the first Google search to the final bill,",
     "answer": "one small team designs and builds it all."
   },
   "systems": {
-    "heading": "<span class=\"serif\">Systems</span> you can try",
+    "heading": "<span class=\"serif\">Systems</span> by Upgate",
     "button": "Try it now"
   },
-  "promises": {
-    "heading": "Our <span class=\"serif\">3 promises</span>",
+  "pillars": {
+    "heading": "Our <span class=\"serif\">3 Pillars</span>",
     "cards": [
       {
-        "icon": "eye",
-        "title": "Demo first",
-        "text": "Paying for something you haven’t seen is stressful.",
-        "answer": "You see a demo first, free. Then you decide."
+        "icon": "strategy",
+        "title": "Strategy first",
+        "text": "Most websites start with colours and a template. Who it is for, and what that person should do next, gets decided last.",
+        "answer": "We start with your customer. One page, one question, one clear next step. The design comes after that."
       },
       {
-        "icon": "receipt",
-        "title": "One price, in writing",
-        "text": "Nobody likes a bill that grows halfway through.",
-        "answer": "You get one written quote, and a live link every week to watch the work grow."
+        "icon": "cube",
+        "title": "Built, not assembled",
+        "text": "Many sites are a theme with thirty plugins on top. They look fine on day one and get slower every month.",
+        "answer": "We write the code ourselves. Pages open fast, and there is nothing inside that you don’t need."
       },
       {
-        "icon": "key",
-        "title": "It’s all yours",
-        "text": "Domain, code, design files and logins are in your name.",
-        "answer": "If you ever leave, you take everything with you."
+        "icon": "hand-tap",
+        "title": "People, not pixels",
+        "text": "Plenty of studios talk about grids, animations and awards.",
+        "answer": "We think about the person in a queue with one free thumb. If they find the price, the place and the button, the design did its job."
+      }
+    ]
+  },
+  "playbook": {
+    "heading": "Our <span class=\"serif\">Website</span> Playbook",
+    "text": "We wrote down how we plan a website, step by step. <b>It’s free and needs no email</b>, because <b>a good website is not complicated. It is 12 small decisions in the right order.</b>",
+    "button": "Open the playbook",
+    "after": "Stuck on a chapter? Write to"
+  },
+  "philosophies": {
+    "heading": "Our Core <span class=\"serif\">Philosophies</span>",
+    "items": [
+      {
+        "title": "Easy wins",
+        "text": "We believe a website is not about effects. It is about answers.",
+        "more": "We believe in <b>replacing the word Traffic with the word People</b>, because behind every visit is someone with one question. Whoever answers it first gets the call."
+      },
+      {
+        "title": "See it, then pay",
+        "text": "We believe nobody should pay for something they haven’t seen.",
+        "more": "So <b>you get a demo first, free</b>, then one price in writing. While we build, a live link opens on your phone every Friday."
+      },
+      {
+        "title": "Yours to keep",
+        "text": "We believe a website you can’t take with you was never yours.",
+        "more": "<b>Domain, code, design files and logins stay in your name.</b> If you ever leave, you take everything with you."
       }
     ]
   },
   "steps": {
-    "heading": "How it <span class=\"serif\">works</span>",
+    "heading": "What happens <span class=\"serif\">next</span>",
     "items": [
       {
         "title": "We talk",
-        "text": "A free call of about 30 minutes. You tell us what slows your day down.",
-        "answer": "We listen more than we talk."
+        "text": "30 minutes, free. You tell us what slows your day down."
       },
       {
         "title": "You see",
-        "text": "We show you a demo that fits your business and send a quote in writing.",
-        "answer": "Nothing starts until you say yes."
+        "text": "A demo that fits your business, and one price in writing."
       },
       {
         "title": "We build",
-        "text": "Every Friday you get a live link to open on your own phone.",
-        "answer": "You always know where things stand."
+        "text": "Every Friday a live link opens on your own phone."
       },
       {
         "title": "It goes live",
-        "text": "We test on real phones, connect your domain and hand over every login.",
-        "answer": "Anything that breaks in the first 30 days, we fix for free."
+        "text": "You get every login. Anything that breaks in 30 days, we fix for free."
       }
     ],
     "link": "The same, week by week"
@@ -126,13 +152,13 @@
     "endButton": "Get a free demo"
   },
   "archives": {
-    "heading": "Upgate <span class=\"serif\">archives</span>",
+    "heading": "Upgate <span class=\"serif\">Archives</span>",
     "guides": [
       "what-decides-website-cost",
       "why-website-gets-no-enquiries",
-      "business-ki-website-kaise-banaye",
-      "instagram-vs-website",
-      "google-business-profile-kaise-banaye"
+      "ask-for-google-reviews",
+      "home-page-first-line",
+      "reply-to-enquiries-fast"
     ],
     "texts": [
       "whatsapp-messages-for-restaurants",

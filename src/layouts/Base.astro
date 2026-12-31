@@ -1,7 +1,7 @@
 ---
 import SecureOnly from '../components/SecureOnly.astro';
 import '../styles/global.css';
-import sansUrl from '../assets/fonts/host-grotesk.woff2?url';
+import sansUrl from '../assets/fonts/upgate-sans.woff2?url';
 import serifUrl from '../assets/fonts/instrument-serif-italic.woff2?url';
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
@@ -41,7 +41,7 @@ const ld = graph(orgGraph(Astro.site), ...schema);
     <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin />
     <Seo title={title} description={description} path={path} image={image} noindex={noindex} type={type} schema={ld} published={published} modified={modified} locale={lang.startsWith('hi') ? 'hi_IN' : 'en_IN'} />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline>{const c=document.documentElement.classList;c.add('js');try{sessionStorage.getItem('ug-logo')?c.add('logo-seen'):sessionStorage.setItem('ug-logo','1')}catch{}}</script>
     {
       SITE.ga4Id && (
         <>

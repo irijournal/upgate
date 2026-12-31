@@ -3,7 +3,7 @@
 The website of Upgate Creative, https://upgate.in: websites, online stores, software and AI assistants for small businesses.
 
 - **Stack:** Astro 7, static pages, no framework in the browser. The systems at `/projects/` run on a real SQLite database inside the page (sql.js).
-- **Look:** black with one soft blue light, Host Grotesk and Instrument Serif (`src/styles/global.css`). No paintings, no strips. The design before December 2026 is in the branch `original-website`.
+- **Look:** black with one soft blue light, Upgate Sans (made from Mona Sans) and Instrument Serif (`src/styles/global.css`). No paintings, no strips. The design before December 2026 is in the branch `original-website`.
 - **Enquiries:** a form with two boxes on every page, the project planner and the free audit go to a Google Apps Script backend (`backend/`), a Google Sheet and Gmail.
 
 ## Everyday commands

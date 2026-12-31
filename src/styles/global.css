@@ -1,13 +1,12 @@
 /* ───────────────────────── UPGATE DESIGN SYSTEM ─────────────────────────
    Night blue: a black page, navy light at the edges, one blue for what can be
-   pressed. Host Grotesk for words, Instrument Serif italic for the one word in
+   pressed. Upgate Sans for words, Instrument Serif italic for the one word in
    a heading that matters.
    House rules: one main action per screen. Grey text, the key phrase in white.
    Nothing moves for long unless the visitor can stop it. Text never below 14px. */
 
-/* Both fonts are free (OFL, licences beside the files). The rupee sign sits in its own tiny file. */
-@font-face { font-family: 'Host Grotesk'; font-style: normal; font-weight: 300 800; font-display: swap; src: url('../assets/fonts/host-grotesk.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
-@font-face { font-family: 'Host Grotesk'; font-style: normal; font-weight: 300 800; font-display: swap; src: url('../assets/fonts/host-grotesk-rupee.woff2') format('woff2'); unicode-range: U+20B9; }
+/* Both fonts are free (OFL, licences beside the files). Upgate Sans is Mona Sans at width 98 with its two-storey a. */
+@font-face { font-family: 'Upgate Sans'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../assets/fonts/upgate-sans.woff2') format('woff2'); }
 @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('../assets/fonts/instrument-serif-italic.woff2') format('woff2'); }
 
 :root {
@@ -47,7 +46,7 @@
   --good: #62d493;
   --glow: 0 0 3px 1px rgba(44, 134, 246, 0.55), 0 0 46px -6px rgba(44, 134, 246, 0.6);
 
-  --f-sans: 'Host Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-sans: 'Upgate Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-display: var(--f-sans);
   --f-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --f-mono: var(--f-sans);
@@ -79,7 +78,7 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 20px); background: var(--paper); }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--f-sans); font-size: clamp(17px, 0.2vw + 16px, 19px); line-height: 1.6; letter-spacing: 0.005em;
+  font-family: var(--f-sans); font-size: clamp(17px, 0.2vw + 16px, 19px); line-height: 1.55; letter-spacing: -0.008em;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden;
 }
 img, svg, video, canvas { display: block; max-width: 100%; }
@@ -116,12 +115,12 @@ main { position: relative; display: block; }
 .head { display: grid; justify-items: center; gap: 16px; margin: 0 auto clamp(36px, 4.6vw, 64px); max-width: 820px; text-align: center; }
 
 /* ───────── typography ───────── */
-.display { font-weight: 500; font-size: clamp(38px, 5vw, 74px); line-height: 1.1; letter-spacing: 0; }
+.display { font-weight: 500; font-size: clamp(38px, 5vw, 74px); line-height: 1.1; letter-spacing: -0.012em; }
 .display--md { font-size: clamp(32px, 4vw, 56px); }
 .display--sm { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.15; }
-.h1 { font-weight: 500; font-size: clamp(35px, 4.3vw, 62px); line-height: 1.12; letter-spacing: 0; }
-.h2 { font-weight: 500; font-size: clamp(29px, 3.2vw, 46px); line-height: 1.16; letter-spacing: 0.002em; }
-.h3 { font-weight: 500; font-size: clamp(21px, 1.7vw, 26px); line-height: 1.25; letter-spacing: 0.002em; }
+.h1 { font-weight: 500; font-size: clamp(35px, 4.3vw, 62px); line-height: 1.12; letter-spacing: -0.012em; }
+.h2 { font-weight: 500; font-size: clamp(29px, 3.2vw, 46px); line-height: 1.16; letter-spacing: -0.012em; }
+.h3 { font-weight: 500; font-size: clamp(21px, 1.7vw, 26px); line-height: 1.25; letter-spacing: -0.012em; }
 .serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
 .h1 .serif, .h2 .serif, .h3 .serif, .display .serif { font-size: 1.13em; line-height: 0.95; }
 .blue { color: var(--p); }
@@ -239,11 +238,11 @@ textarea.input { min-height: 116px; resize: vertical; line-height: 1.5; }
 form.is-sent [type='submit'] { display: none; }
 
 /* ───────── tabs in plain words ───────── */
-.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 10px; margin: 20px 0 clamp(26px, 3vw, 42px); }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 4px; margin: 20px 0 clamp(26px, 3vw, 42px); }
 .tabs--left { justify-content: flex-start; margin-left: -12px; }
 .tabs [role='tab'] { min-height: 48px; padding: 8px 14px; font-size: clamp(19px, 1.5vw, 22px); color: var(--ink); border-radius: 10px; transition: color 0.2s; }
 .tabs [role='tab']:hover { color: var(--p2); }
-.tabs [aria-selected='true'] { color: var(--p); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 10px; }
+.tabs [aria-selected='true'] { color: var(--p); }
 
 /* ───────── breadcrumb ───────── */
 .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 15px; color: var(--muted); }

@@ -337,4 +337,31 @@ if (root) {
   root.querySelector('[data-chat-reset]')?.addEventListener('click', () => { if (!busy) reset(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('is-open')) open(false); });
   form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; send(v); });
+
+  /* ---------- the plane on the button: its eyes follow the cursor, and it leans when the page moves ---------- */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const plane = toggle.querySelector<SVGSVGElement>('.udaan')!;
+    const body = plane.querySelector<SVGGElement>('.udaan__body')!;
+    const pupils = root.querySelectorAll<SVGGElement>('.udaan__pupils');
+    const look = (dx: number, dy: number) => {
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) * 1.6;
+      pupils.forEach((p) => (p.style.transform = `translate(${((dx / d) * k).toFixed(2)}px, ${((dy / d) * k).toFixed(2)}px)`));
+    };
+    let raf = 0;
+    addEventListener('pointermove', (e) => {
+      if (raf || e.pointerType === 'touch') return;
+      raf = requestAnimationFrame(() => { raf = 0; const r = toggle.getBoundingClientRect(); look(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); });
+    }, { passive: true });
+    body.style.transformBox = 'fill-box'; body.style.transformOrigin = 'center';
+    let y = scrollY, lean = 0, run = 0;
+    const step = () => {
+      const v = scrollY - y; y = scrollY;
+      lean += (Math.max(-30, Math.min(30, v)) - lean) * 0.16;
+      const still = !v && Math.abs(lean) < 0.3;
+      body.style.transform = still ? '' : `translateY(${(-Math.abs(lean) * 0.35).toFixed(2)}px) rotate(${lean.toFixed(2)}deg)`;
+      run = still ? 0 : requestAnimationFrame(step);
+      if (v) look(0, v * 12);
+    };
+    addEventListener('scroll', () => { run ||= requestAnimationFrame(step); }, { passive: true });
+  }
 }

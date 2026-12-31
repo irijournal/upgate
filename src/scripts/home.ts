@@ -35,19 +35,68 @@ all('[data-moving-rows]').forEach((box) => {
   });
 });
 
-/* ───────── slider: it only moves when somebody asks ───────── */
+/* ───────── slider ─────────
+   The systems change by themselves while you can see them: a line fills, then the next one comes. It waits while a
+   cursor, a finger or the keyboard is on it, one button stops it for good, and with “less motion” it never starts. */
 all('[data-slider]').forEach((box) => {
   const track = box.querySelector<HTMLElement>('[data-slide-track]')!;
-  const n = box.querySelector<HTMLElement>('[data-slide-n]')!;
   const count = track.children.length;
   const step = () => (track.children[1] as HTMLElement).offsetLeft - (track.children[0] as HTMLElement).offsetLeft;
   const at = () => Math.round(track.scrollLeft / step());
+  const go = (by: number) => track.scrollTo({ left: ((at() + by + count) % count) * step(), behavior: calm ? 'auto' : 'smooth' });
+  const plain = box.dataset.plain !== undefined;
+  const per = () => (plain ? Math.max(1, Math.floor(track.clientWidth / step()) - 1) : 1);
+  let spent = 0;
   all<HTMLButtonElement>('[data-slide]', box).forEach((b) => b.addEventListener('click', () => {
-    track.scrollTo({ left: ((at() + Number(b.dataset.slide) + count) % count) * step(), behavior: calm ? 'auto' : 'smooth' });
+    spent = 0;
+    const end = track.scrollLeft + track.clientWidth > track.scrollWidth - 8, by = Number(b.dataset.slide) * per();
+    if (plain) track.scrollTo({ left: by > 0 && end ? 0 : by < 0 && track.scrollLeft < 8 ? track.scrollWidth : track.scrollLeft + by * step(), behavior: calm ? 'auto' : 'smooth' });
+    else go(by);
   }));
+  if (plain) return;
+
+  const n = box.querySelector<HTMLElement>('[data-slide-n]')!;
+  const say = box.querySelector<HTMLElement>('[data-slide-say]')!;
+  const line = box.querySelector<HTMLElement>('[data-slide-line]')!;
+  const play = box.querySelector<HTMLButtonElement>('[data-slide-play]')!;
   let timer = 0;
-  track.addEventListener('scroll', () => { clearTimeout(timer); timer = window.setTimeout(() => { const now = String(at() + 1); if (n.textContent !== now) n.textContent = now; }, 90); }, { passive: true });
+  track.addEventListener('scroll', () => { clearTimeout(timer); timer = window.setTimeout(() => { const now = String(at() + 1); if (n.textContent !== now) { n.textContent = now; spent = 0; } }, 90); }, { passive: true });
+  if (calm) return say.setAttribute('aria-live', 'polite');
+
+  const SPAN = 7000;
+  let on = true, seen = false, held = false, last = 0, raf = 0;
+  const tick = (t: number) => {
+    raf = 0;
+    if (!on || !seen) return;
+    if (last && !held) spent += Math.min(100, t - last);
+    last = t;
+    if (spent > SPAN) { spent = 0; go(1); }
+    line.style.setProperty('--k', (spent / SPAN).toFixed(4));
+    raf = requestAnimationFrame(tick);
+  };
+  const run = () => { last = 0; if (on && seen && !raf) raf = requestAnimationFrame(tick); };
+  play.hidden = false;
+  play.addEventListener('click', () => {
+    on = !on;
+    play.setAttribute('aria-pressed', String(!on));
+    say.setAttribute('aria-live', on ? 'off' : 'polite');
+    if (!on) line.style.setProperty('--k', '1'); else { spent = 0; run(); }
+  });
+  const hold = (h: boolean) => () => { held = h; };
+  track.addEventListener('pointerenter', hold(true));
+  track.addEventListener('pointerleave', hold(false));
+  track.addEventListener('touchstart', hold(true), { passive: true });
+  track.addEventListener('touchend', hold(false), { passive: true });
+  box.addEventListener('focusin', (e) => { held = (e.target as Element).matches(':focus-visible'); });
+  box.addEventListener('focusout', hold(false));
+  new IntersectionObserver((es) => { seen = es[0].isIntersecting; run(); }, { threshold: 0.45 }).observe(track);
 });
+
+/* ───────── the icons wave each time they come into view ───────── */
+if (!calm) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-in', e.isIntersecting)), { threshold: 0.9 });
+  all('[data-wave]').forEach((b) => io.observe(b));
+}
 
 /* ───────── myth or fact ───────── */
 const quiz = document.querySelector<HTMLElement>('[data-quiz]');

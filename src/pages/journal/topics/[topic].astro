@@ -16,8 +16,8 @@ export async function getStaticPaths() {
 const { t, list } = Astro.props;
 const path = `journal/topics/${t.slug}/`;
 const ld = { '@type': 'CollectionPage', name: t.seo.title, description: t.seo.description, url: absolute(path, Astro.site), inLanguage: t.lang || 'en-IN', mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.data.title, url: absolute(`journal/${p.id}/`, Astro.site) })) } };
-/** The first six get a card, the others one line each: a hundred cards would be too much to read. */
-const [cards, rest] = [list.slice(0, 6), list.slice(6)];
+/** The first ten get a card, the others one line each: a hundred cards would be too much to read. */
+const [cards, rest] = [list.slice(0, 10), list.slice(10)];
 const others = TOPICS.filter((o) => o.slug !== t.slug);
 ---
 
@@ -26,7 +26,7 @@ const others = TOPICS.filter((o) => o.slug !== t.slug);
     <Do href={t.try.href} label={t.try.label} />
   </PageHero>
   <section class="section--tight">
-    <div class="wrap"><div class="cols">{cards.map((p) => <PostCard post={p} />)}</div></div>
+    <div class="wrap"><div class="bcs">{cards.map((p) => <PostCard post={p} level="h2" kind={t.lang ? undefined : 'Guide'} />)}</div></div>
   </section>
   {rest.length > 0 && (
     <section class="section--tight">

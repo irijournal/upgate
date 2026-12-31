@@ -134,7 +134,7 @@ function start(root: HTMLElement) {
     const d = now && 'link' in now ? now : null;
     const example = !d;
     const show = d ?? { link: 'https://upgate.in/tools/', name: 'Your business', file: '', ...EXAMPLE[kind] };
-    await Promise.all([document.fonts.load('italic 400 90px "Instrument Serif"'), document.fonts.load('500 60px "Host Grotesk"')]).catch(() => {});
+    await Promise.all([document.fonts.load('italic 400 90px "Instrument Serif"'), document.fonts.load('500 60px "Upgate Sans"')]).catch(() => {});
     if (mine !== turn) return;
     const m = look ? 84 : 44;
     g.fillStyle = '#ffffff';
@@ -156,7 +156,7 @@ function start(root: HTMLElement) {
     g.textAlign = 'center';
     g.fillStyle = INK;
     words(show.heading, m + 205, (p) => `italic 400 ${p}px "Instrument Serif", Georgia, serif`, 154, max);
-    if (show.name) words(show.name, m + 305, (p) => `500 ${p}px "Host Grotesk", system-ui, sans-serif`, 58, max);
+    if (show.name) words(show.name, m + 305, (p) => `500 ${p}px "Upgate Sans", system-ui, sans-serif`, 58, max);
     const q = encode(show.link, { ecc: 'M', border: 0 });
     const box = 860;
     const cell = Math.floor(box / (q.size + 4));
@@ -167,12 +167,12 @@ function start(root: HTMLElement) {
     g.globalAlpha = example ? 0.22 : 1;
     q.data.forEach((row, y) => row.forEach((on, x) => on && g.fillRect(x0 + x * cell, y0 + y * cell, cell, cell)));
     g.globalAlpha = 1;
-    if (example) words('your code appears here', y0 + size / 2 + 20, (p) => `500 ${p}px "Host Grotesk", system-ui, sans-serif`, 54, size);
+    if (example) words('your code appears here', y0 + size / 2 + 20, (p) => `500 ${p}px "Upgate Sans", system-ui, sans-serif`, 54, size);
     g.fillStyle = INK;
-    words(show.sub, m + 372 + box + 92, (p) => `500 ${p}px "Host Grotesk", system-ui, sans-serif`, 52, max);
+    words(show.sub, m + 372 + box + 92, (p) => `500 ${p}px "Upgate Sans", system-ui, sans-serif`, 52, max);
     if (ticked('credit')) {
       g.fillStyle = '#5a6373';
-      words('made free at upgate.in/tools', H - m - 54, (p) => `400 ${p}px "Host Grotesk", system-ui, sans-serif`, 32, max);
+      words('made free at upgate.in/tools', H - m - 54, (p) => `400 ${p}px "Upgate Sans", system-ui, sans-serif`, 32, max);
     }
   };
 

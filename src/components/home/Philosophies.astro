@@ -1,0 +1,37 @@
+---
+import H from '../../data/home.json';
+---
+
+<section class="ph section" aria-labelledby="ph-t">
+  <div class="wrap ph__in">
+    <h2 id="ph-t" class="h2" set:html={H.philosophies.heading} />
+    <ol class="ph__l" role="list">
+      {H.philosophies.items.map((s, i) => (
+        <li>
+          <span class="ph__n serif" aria-hidden="true">#{i + 1}</span>
+          <h3 class="serif">{s.title}</h3>
+          <p>{s.text}</p>
+          <p set:html={s.more} />
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .ph { background: radial-gradient(110% 50% at 50% 50%, var(--dusk)); }
+  .ph__in { max-width: calc(980px + 2 * var(--pad)); }
+  .ph h2 { text-align: center; }
+  .ph__l { display: grid; gap: clamp(54px, 6vw, 84px); margin-top: clamp(38px, 4.4vw, 64px); }
+  .ph__l li { width: min(100%, 520px); }
+  .ph__l li:nth-child(even) { margin-left: auto; }
+  .ph__n { display: block; font-size: clamp(68px, 9vw, 136px); line-height: 0.92; color: #3065ac; }
+  .ph h3 { font-size: clamp(33px, 3.2vw, 46px); line-height: 1.1; margin: 8px 0 16px; }
+  .ph p { font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .ph p + p { margin-top: 10px; }
+  .ph p :global(b) { font-weight: 400; color: #fff; }
+  @media (max-width: 700px) {
+    .ph__l li { width: calc(100% - 46px); }
+    .ph__l li:nth-child(even) .ph__n { margin-left: 52%; }
+  }
+</style>

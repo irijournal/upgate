@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
 const cols: { h: string; links: [string, string][] }[] = [
   { h: 'Services', links: [...SERVICES, ...FOCUS].map((s) => [s.name, `services/${s.slug}/`]) },
   { h: 'Websites for', links: [...MAIN_INDUSTRIES.map((x) => [x.name, `for/${x.slug}/`] as [string, string]), ['All kinds of business', 'for/']] },
-  { h: 'Free to use', links: [...TOOLS.map((x) => [x.name, `tools/${x.slug}/`] as [string, string]), ['Website audit', 'audit/'], ['Project planner', 'plan/'], ['Business texts to copy', 'texts/'], ['Guides', 'journal/']] },
+  { h: 'Free to use', links: [...TOOLS.map((x) => [x.name, `tools/${x.slug}/`] as [string, string]), ['Website audit', 'audit/'], ['Website playbook', 'playbook/'], ['Project planner', 'plan/'], ['Business texts to copy', 'texts/'], ['Guides', 'journal/']] },
   { h: 'Upgate', links: [['Contact us', 'contact/'], ['Concept websites', 'work/'], ['Systems to try', 'projects/'], ['About us', 'about/'], ['How we work', 'how-we-work/'], ['Questions', 'faq/']] },
 ];
 const social: Record<string, string> = { instagram: 'Instagram', linkedin: 'LinkedIn', behance: 'Behance', dribbble: 'Dribbble', x: 'X' };
@@ -43,7 +43,7 @@ const socials = Object.entries(SITE.socials).filter(([, v]) => v);
       </ul>
     </div>
   </div>
-  <div class="ftr__word" aria-hidden="true"><Logo sub={false} id="fw" /></div>
+  <div class="ftr__word" aria-hidden="true"><Logo sub={false} id="fw" autofly /></div>
 </footer>
 
 <script>

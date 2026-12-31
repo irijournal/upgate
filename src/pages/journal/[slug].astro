@@ -86,7 +86,7 @@ const ld = {
     <section class="section--tight">
       <div class="wrap jp__next">
         <h2 class="h3">{hi ? 'Ye bhi padhiye' : 'Read next'}</h2>
-        <div class="cols">{more.map((p) => <PostCard post={p} level="h3" />)}</div>
+        <div class="bcs jp__more">{more.map((p) => <PostCard post={p} level="h3" />)}</div>
         <p><a class="link-u" href={url(topicPath)}>{hi ? `${topic.name} ke saare guides` : `All guides on ${topic.name.replace(/^(?!SEO|AI)[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`}</a></p>
       </div>
     </section>
@@ -119,6 +119,8 @@ const ld = {
 </script>
 
 <style>
+  .jp__more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 700px) { .jp__more { grid-template-columns: minmax(0, 1fr); } }
   .jp-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120; pointer-events: none; }
   .jp-progress i { display: block; height: 100%; background: var(--p); transform-origin: 0 50%; transform: scaleX(0); }
   .jp__head { position: relative; isolation: isolate; padding: calc(var(--header-h) + clamp(36px, 5.4vw, 84px)) 0 clamp(20px, 3vw, 40px); }

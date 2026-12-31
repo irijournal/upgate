@@ -1,0 +1,24 @@
+---
+/** One card of the archives: what it is called and what kind of thing it is. Used for guides, texts and tools. */
+import { url } from '../lib/url';
+interface Props { href: string; title: string; kind: string; lang?: string; level?: 'h2' | 'h3' | 'span' }
+const { href, title, kind, lang, level: H = 'h3' } = Astro.props;
+---
+
+<a class="bc" href={url(href)} lang={lang}><H class="bc__t">{title}</H><small lang="en">{kind}</small></a>
+
+<style>
+  /* the light sweeps round the card once and stops where it began. White words sit on the deeper half: 4.5:1 and more */
+  .bc { display: flex; flex-direction: column; justify-content: space-between; gap: 26px; height: 100%; min-height: 264px; padding: 24px 20px 22px; border-radius: 5px; color: #fff; background: conic-gradient(from 90deg at 50% 58%, #3e82db 0deg, #1c54a0 360deg); transition: filter 0.2s; }
+  .bc:hover { filter: brightness(1.13); }
+  .bc:hover .bc__t { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .bc__t { display: block; font-size: 19px; font-weight: 500; line-height: 1.32; text-wrap: pretty; }
+  .bc small { font-size: 14px; line-height: 1.3; letter-spacing: 0.2em; text-transform: uppercase; }
+  @media (max-width: 700px) { .bc { min-height: 134px; } }
+</style>
+
+<style is:global>
+  .bcs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 1100px) { .bcs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .bcs { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+</style>
