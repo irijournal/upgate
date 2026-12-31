@@ -348,6 +348,180 @@
       ]
     },
     {
+      "slug": "padaav",
+      "concept": true,
+      "name": "Padaav",
+      "tagline": "Every long road needs a place to stop.",
+      "seoTitle": "Home Decor Website Design: Padaav (Live Demo)",
+      "seoDescription": "A home and tableware store concept in royal blue and sand: engraved pots, a wheel you turn through a week, and a camel that walks your parcel to your city.",
+      "industry": "D2C · home & table",
+      "place": "Near Bikaner (fictional)",
+      "year": "2026",
+      "services": [
+        "ecommerce-online-stores",
+        "3d-animated-websites",
+        "branding-identity"
+      ],
+      "icon": "amphora",
+      "palette": [
+        {
+          "name": "Night blue",
+          "hex": "#0B3A8C"
+        },
+        {
+          "name": "Sand",
+          "hex": "#FBEACB"
+        },
+        {
+          "name": "Old ink",
+          "hex": "#0E3E92"
+        },
+        {
+          "name": "Star",
+          "hex": "#FFF6E2"
+        },
+        {
+          "name": "Shade",
+          "hex": "#D8C9AC"
+        }
+      ],
+      "ink": "#0b3a8c",
+      "bg": "#fbeacb",
+      "accent": "#0b3a8c",
+      "fonts": {
+        "display": "EB Garamond",
+        "text": "EB Garamond"
+      },
+      "summary": "Eight things for the table and the shelf, sold like a story about caravans. Everything on the page is one of two colours, and the last screen is a whole engraved desert.",
+      "challenge": "Handmade pots all look alike in small square photos. The shop needed one strong picture of the world they come from, and an honest answer to “when will it reach me?”",
+      "approach": [
+        "Wrote a small program that shades shapes with lines, the way old banknotes are engraved. It drew the desert and all eight pots.",
+        "Kept to two colours, so eight different objects look like one family.",
+        "Made the order page a road with flags, not a bar with percentages.",
+        "Let the footer be the best part of the page. Most footers are an afterthought."
+      ],
+      "direction": "An old travel book at night: royal blue with a fine grain, sand-coloured paper, EB Garamond in roman and italic, and four-pointed stars for every small mark.",
+      "experience": [
+        {
+          "title": "Turn the wheel",
+          "text": "Drag the star from Monday to Sunday. A lump of clay becomes a painted pot."
+        },
+        {
+          "title": "Send the camel",
+          "text": "Pick Pune or Kochi and it walks there, day by day."
+        },
+        {
+          "title": "Hover over a pot",
+          "text": "The square turns to night and the pot stays lit."
+        }
+      ],
+      "build": [
+        "Astro",
+        "Engravings computed in Python",
+        "Hand-drawn SVG camel",
+        "No tracking"
+      ],
+      "deliverables": [
+        "Name and star mark",
+        "Eight engraved products",
+        "Desert panorama",
+        "Store front page",
+        "Order tracking idea"
+      ],
+      "measure": [
+        "Orders with two or more pieces",
+        "“Where is my parcel?” messages",
+        "Newsletter sign-ups"
+      ]
+    },
+    {
+      "slug": "paidal",
+      "concept": true,
+      "name": "Paidal",
+      "tagline": "Don’t take just any tour.",
+      "seoTitle": "Tour Company Website Design: Paidal (Live Demo)",
+      "seoDescription": "A walking tour website concept: a palace in a circle that lights up at night, a route in footprints, five highlights and a booking form with one total.",
+      "industry": "Travel · heritage walks",
+      "place": "Gulabgarh (invented)",
+      "year": "2026",
+      "services": [
+        "website-design-development",
+        "online-booking-system",
+        "3d-animated-websites"
+      ],
+      "icon": "compass",
+      "palette": [
+        {
+          "name": "Brick",
+          "hex": "#9A3321"
+        },
+        {
+          "name": "Palace red",
+          "hex": "#A5432F"
+        },
+        {
+          "name": "Paper",
+          "hex": "#FFFCF0"
+        },
+        {
+          "name": "Powder",
+          "hex": "#FDF3EC"
+        },
+        {
+          "name": "Night plum",
+          "hex": "#2B1533"
+        }
+      ],
+      "ink": "#9a3321",
+      "bg": "#fffcf0",
+      "accent": "#a5432f",
+      "fonts": {
+        "display": "Cormorant",
+        "text": "Cormorant"
+      },
+      "summary": "Three-hour walks through an old town, for people who would rather get lost than sit on a bus. The page is one tour, told from the first gate to the last window.",
+      "challenge": "Tour pages tend to list everything and show nothing. This one had to make a single morning feel worth getting up for, then let you book it without an account.",
+      "approach": [
+        "Modelled the palace, the gate and the stepwell in 3D, then turned the same models into ink drawings.",
+        "Put the palace in one big circle, with morning and night as the two buttons beside it.",
+        "Drew the route as footprints that appear while you scroll.",
+        "Kept booking to a date, a number of people and one total."
+      ],
+      "direction": "Brick red on warm paper, tall serif letters with one or two wild script capitals, and frames with bitten corners like old theatre tickets.",
+      "experience": [
+        {
+          "title": "Press “8 at night”",
+          "text": "The sky turns plum and every window lights up."
+        },
+        {
+          "title": "Follow the footprints",
+          "text": "They walk from stop to stop as you scroll."
+        },
+        {
+          "title": "Book three people",
+          "text": "Pick a morning and a number. The total is right there."
+        }
+      ],
+      "build": [
+        "Astro",
+        "3D models rendered in Blender",
+        "Ink lines traced from the models",
+        "No tracking"
+      ],
+      "deliverables": [
+        "Name and shoe emblem",
+        "3D palace, gate and stepwell",
+        "Tour page",
+        "Route design",
+        "Booking form"
+      ],
+      "measure": [
+        "Bookings from phones",
+        "Questions before booking",
+        "Full groups per week"
+      ]
+    },
+    {
       "slug": "kesar-and-kettle",
       "concept": true,
       "name": "Kesar & Kettle",
