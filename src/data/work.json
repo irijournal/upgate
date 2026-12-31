@@ -522,6 +522,267 @@
       ]
     },
     {
+      "slug": "ulta-seedha",
+      "concept": true,
+      "name": "Ulta Seedha",
+      "tagline": "A museum for the back of the cloth.",
+      "seoTitle": "Museum Website Design: Ulta Seedha (Live Demo)",
+      "seoDescription": "A museum website concept where the visitor is made of eleven cloths. Tap a piece and it turns over to show the stitches behind. Built by Upgate.",
+      "industry": "Culture · textile museum",
+      "place": "Sootpur (invented)",
+      "year": "2026",
+      "services": [
+        "website-design-development",
+        "3d-animated-websites",
+        "branding-identity"
+      ],
+      "icon": "thread",
+      "palette": [
+        {
+          "name": "Paper white",
+          "hex": "#F2F3F3"
+        },
+        {
+          "name": "Ink",
+          "hex": "#111111"
+        },
+        {
+          "name": "Turmeric",
+          "hex": "#F2C230"
+        },
+        {
+          "name": "Dusty mauve",
+          "hex": "#D7C9C8"
+        },
+        {
+          "name": "Indigo",
+          "hex": "#16264F"
+        }
+      ],
+      "ink": "#111111",
+      "bg": "#f2f3f3",
+      "accent": "#f2c230",
+      "fonts": {
+        "display": "Mukta",
+        "text": "Mukta"
+      },
+      "summary": "A small museum about the side of the cloth nobody shows: the knots, the floats, the loose ends. The whole website turns over when you touch it.",
+      "challenge": "Textile museums usually show a flat photo and a paragraph. We wanted a visitor to feel the one thing you can’t feel through a glass case: what the back looks like.",
+      "approach": [
+        "Drew eleven Indian cloths twice each, once from the front and once from behind.",
+        "Cut a visitor out of those cloths, so the first screen is a person and a collection at once.",
+        "Gave every piece one job: tap it, it turns, and one line tells you what you’re looking at.",
+        "Set the rest like slides of a lecture, one idea per slide, with a lot of white around it."
+      ],
+      "direction": "White slides on dusty mauve, one heavy sans, yellow rules like a tailor’s tape. All the colour comes from the cloth.",
+      "experience": [
+        {
+          "title": "Tap the visitor",
+          "text": "Any of the eleven pieces flips from ajrakh to its underside, with its name and its place."
+        },
+        {
+          "title": "Turn the phulkari",
+          "text": "A slider from 0 to 180 degrees. The number counts while the cloth turns."
+        },
+        {
+          "title": "Turn the visit card",
+          "text": "The opening hours have a back too. It says something about tea."
+        }
+      ],
+      "build": [
+        "Astro",
+        "22 cloth patterns drawn as code",
+        "Still lifes and portrait rendered in 3D",
+        "No tracking"
+      ],
+      "deliverables": [
+        "Name and voice",
+        "Cloth pattern set, front and back",
+        "Museum page",
+        "3D still lifes",
+        "Visit card"
+      ],
+      "measure": [
+        "Time on the first screen",
+        "Pieces turned per visit",
+        "Clicks on “Visit”"
+      ]
+    },
+    {
+      "slug": "mizaaj",
+      "concept": true,
+      "name": "Mizaaj",
+      "tagline": "Moods move. So can you.",
+      "seoTitle": "Mood Diary App Design: Mizaaj (Live Demo)",
+      "seoDescription": "A mood diary app concept with twelve screens. Tap one of twelve faces and the wave, the hair and the week chart change with it. Drawn by Upgate.",
+      "industry": "App · mood diary",
+      "place": "Remote (fictional)",
+      "year": "2026",
+      "services": [
+        "ui-ux-app-design",
+        "branding-identity",
+        "web-apps-saas"
+      ],
+      "icon": "brain",
+      "palette": [
+        {
+          "name": "Coral",
+          "hex": "#F4644E"
+        },
+        {
+          "name": "Morning blue",
+          "hex": "#A9C4EE"
+        },
+        {
+          "name": "Ink",
+          "hex": "#15121C"
+        },
+        {
+          "name": "Butter",
+          "hex": "#FBDF5C"
+        },
+        {
+          "name": "Violet edge",
+          "hex": "#4637C4"
+        }
+      ],
+      "ink": "#15121c",
+      "bg": "#a9c4ee",
+      "accent": "#f4644e",
+      "fonts": {
+        "display": "Archivo",
+        "text": "Archivo"
+      },
+      "summary": "A diary that asks one question a day and never gives you marks for the answer. All twelve screens live on one long poster, and most of them work.",
+      "challenge": "Mood apps can turn into one more thing to be good at: streaks, scores, badges. This one had to be quick on a bad day and quiet on a good one.",
+      "approach": [
+        "Started with the faces, because on a bad day nobody wants to type.",
+        "Let the colour carry the mood: pick “Tired” and the whole poster cools down.",
+        "Wrote every line the way a kind friend would text it, and cut anything that sounded like a coach.",
+        "Kept a real helpline two taps away, on two of the twelve screens."
+      ],
+      "direction": "A sunset across the whole page, black outlines, white figures and one head of hair that holds all the colour. Leaning screens with violet edges, like cards on a table.",
+      "experience": [
+        {
+          "title": "Pick a mood",
+          "text": "Twelve faces. The hair, the wave and Saturday’s bar follow."
+        },
+        {
+          "title": "Stand a screen up",
+          "text": "Tap any leaning screen and it comes to the front so you can read it."
+        },
+        {
+          "title": "Compare three nights",
+          "text": "Last night, exam week, Sunday. The rings and bars move."
+        }
+      ],
+      "build": [
+        "Astro",
+        "Hand-drawn vector people and faces",
+        "Isometric screens in plain CSS",
+        "No tracking"
+      ],
+      "deliverables": [
+        "Name, logo and voice",
+        "Twelve app screens",
+        "Mood faces",
+        "Interactive prototype",
+        "Poster page"
+      ],
+      "measure": [
+        "Days written per month",
+        "Time to finish an entry",
+        "Helpline taps"
+      ]
+    },
+    {
+      "slug": "thehraav",
+      "concept": true,
+      "name": "Thehraav",
+      "tagline": "A pause you can keep.",
+      "seoTitle": "Meditation App Website: Thehraav (Live Demo)",
+      "seoDescription": "A meditation app concept with three working phones: pick a feeling, press play and breathe with a flower that opens and closes. Made by Upgate.",
+      "industry": "App · meditation",
+      "place": "Remote (fictional)",
+      "year": "2026",
+      "services": [
+        "ui-ux-app-design",
+        "web-apps-saas",
+        "branding-identity"
+      ],
+      "icon": "lotus",
+      "palette": [
+        {
+          "name": "Raspberry",
+          "hex": "#D63A5E"
+        },
+        {
+          "name": "Cream",
+          "hex": "#FFFDF0"
+        },
+        {
+          "name": "Dusk blue",
+          "hex": "#5F73BE"
+        },
+        {
+          "name": "Marigold",
+          "hex": "#F6C744"
+        },
+        {
+          "name": "Plum",
+          "hex": "#3A0F1D"
+        }
+      ],
+      "ink": "#3a0f1d",
+      "bg": "#f9d5dc",
+      "accent": "#d63a5e",
+      "fonts": {
+        "display": "Figtree",
+        "text": "Figtree"
+      },
+      "summary": "A meditation app for people who think they’re bad at meditating. Three phones stand next to each other, and all three do what they show.",
+      "challenge": "Most app websites show screenshots. A pause is hard to screenshot. So the page had to give you one: press play and the flower breathes with you.",
+      "approach": [
+        "Built the player for real, with a timer, five moods and fifteen short sessions.",
+        "Timed the flower to the breath: four in, four held, six out, with two other rhythms behind the gear.",
+        "Turned “my mind wanders” into a tiny game about a dot that drifts off.",
+        "Said plainly what the app is not, with the number of a free helpline."
+      ],
+      "direction": "Raspberry, cream and dusk blue with soft hills and round corners. One person, a few flowers, and nothing that blinks.",
+      "experience": [
+        {
+          "title": "Breathe with the flower",
+          "text": "It opens while you breathe in and closes while you breathe out. A soft tone, only if you want it."
+        },
+        {
+          "title": "Bring the dot home",
+          "text": "It wanders. You bring it back. That’s the whole exercise."
+        },
+        {
+          "title": "Three small gaps",
+          "text": "Tap a time of day and the right session starts."
+        }
+      ],
+      "build": [
+        "Astro",
+        "Vector drawings by hand",
+        "A tone made in the browser, no audio files",
+        "No tracking"
+      ],
+      "deliverables": [
+        "Name and lotus mark",
+        "Three app screens",
+        "Working session player",
+        "Session texts",
+        "App page"
+      ],
+      "measure": [
+        "Sessions finished",
+        "People who come back within a week",
+        "Time to first play"
+      ]
+    },
+    {
       "slug": "kesar-and-kettle",
       "concept": true,
       "name": "Kesar & Kettle",
