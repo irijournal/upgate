@@ -29,7 +29,7 @@
         { "title": "An editor your team can use", "text": "Text, photos, prices and posts, with a short training video." },
         { "title": "A calm launch day", "text": "Forms tested, analytics counting, the new sitemap sent to Google, and 30 days of free fixes." }
       ],
-      "demos": ["work/hisaab", "work/hara"],
+      "demos": ["work/lakeer", "work/safed-deewar"],
       "time": "Most redesigns take three to six weeks, like a new website. Moving a lot of old pages adds time, and you will see that in the proposal before you say yes.",
       "others": ["Domain and hosting, in your own name", "Paid plugins or fonts, if you choose any", "A photographer, if you need new pictures"],
       "faqs": [
@@ -70,7 +70,7 @@
         { "title": "Light enough for mobile data", "text": "No sliders and no heavy video at the top. People see the promise before they lose patience." },
         { "title": "A thank-you page", "text": "It says what happens next and when. It is also how the ad platform learns what worked." }
       ],
-      "demos": ["work/monsoon-run-club", "work/saathi"],
+      "demos": ["work/paidal", "work/thehraav"],
       "time": "One page is a smaller job than a website. How long it takes depends mostly on photos and on who approves the words. You get a date in the proposal.",
       "others": ["The ad budget, paid straight to Google or Meta", "Whoever runs the ads. We don’t manage campaigns", "The domain, in your own name"],
       "faqs": [
@@ -191,7 +191,7 @@
         { "title": "Low-stock alerts", "text": "A purchase list is ready before the shelf is empty." },
         { "title": "Export for your accountant", "text": "Sales, purchases and returns in the format they ask for." }
       ],
-      "demos": ["projects/ecommerce-inventory-order-management", "work/hisaab"],
+      "demos": ["projects/ecommerce-inventory-order-management", "projects/saas-dashboard-subscription-billing"],
       "time": "Our sample store and stock system is planned at eight to ten weeks. A first version for one process, such as stock only, is shorter. We run it next to your sheet for two weeks before you switch.",
       "others": ["Hosting, in your own account", "Barcode printer and scanner", "Fees of the marketplace, courier or payment gateway"],
       "faqs": [

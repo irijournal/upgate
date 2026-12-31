@@ -48,17 +48,18 @@ export const industriesNear = (slug: string) => {
 
 /** Where the visitor of a concept brand or a live system goes next: the page for that business, or the service behind it. */
 const FITS: Record<string, string> = {
-  'kesar-and-kettle': 'restaurants', saathi: 'clinics', 'kora-threads': 'fashion', kadam: 'fashion', 'monsoon-run-club': 'gyms-salons', 'vidya-loop': 'coaching',
+  paidal: 'travel-agents', lakeer: 'interior-designers', 'safed-deewar': 'photographers',
   'clinic-appointment-booking-system': 'clinics', 'restaurant-qr-ordering-kitchen-display': 'restaurants', 'school-fees-attendance-portal': 'schools', 'real-estate-lead-crm': 'real-estate',
 };
 const SERVICE_FIT: Record<string, { ask: string; label: string; href: string }> = {
+  site: { ask: 'Got a place people should visit?', label: 'How we design websites', href: 'services/website-design-development/' },
   store: { ask: 'Selling something of your own?', label: 'How we build online stores', href: 'services/ecommerce-online-stores/' },
   product: { ask: 'Building a product of your own?', label: 'How we build web apps', href: 'services/web-apps-saas/' },
   assistant: { ask: 'Answering the same questions all day?', label: 'How we build assistants', href: 'services/ai-assistants-automation/' },
 };
 const SERVICE_OF: Record<string, keyof typeof SERVICE_FIT> = {
-  'mitti-and-co': 'store', hara: 'store', 'ecommerce-inventory-order-management': 'store',
-  hisaab: 'product', 'saas-dashboard-subscription-billing': 'product', 'ai-support-assistant-knowledge-base': 'assistant',
+  'neeli-haandi': 'store', tinka: 'store', padaav: 'store', 'ulta-seedha': 'site', 'ecommerce-inventory-order-management': 'store',
+  mizaaj: 'product', thehraav: 'product', 'saas-dashboard-subscription-billing': 'product', 'ai-support-assistant-knowledge-base': 'assistant',
 };
 export function nextFor(slug: string): { ask: string; label: string; href: string } | undefined {
   const x = INDUSTRIES.find((i) => i.slug === FITS[slug]);

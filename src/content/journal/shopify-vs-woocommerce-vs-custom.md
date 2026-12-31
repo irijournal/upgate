@@ -42,4 +42,4 @@ Pricing for plans, apps and gateways changes often, so check the current rates b
 
 For most first launches: **Shopify with a custom theme** that looks premium. When the business outgrows it, we move the slowest or most custom parts to a headless front end. WooCommerce when content and blogging are central. Fully custom when the business model simply does not fit a template.
 
-Want to see what a considered store looks like? Browse our [Mitti & Co. concept](../../work/mitti-and-co/), read about our [online store service](../../services/ecommerce-online-stores/), or [ask us which platform fits](../../contact/).
+Want to see what a considered store looks like? Browse our [Neeli Haandi concept](../../work/neeli-haandi/), read about our [online store service](../../services/ecommerce-online-stores/), or [ask us which platform fits](../../contact/).

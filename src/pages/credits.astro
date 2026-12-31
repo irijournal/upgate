@@ -1,12 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import museum from '../data/museum.json';
 import { breadcrumbs } from '../lib/schema';
-type Obj = { title: string; date: string; culture?: string; url: string };
-const groups = [['ceramics', 'Ceramics, in the Mitti & Co. demo'], ['tea', 'Teapots and cups, in the Kesar & Kettle demo'], ['textiles', 'Textiles, in the Kora Threads demo'], ['shoes', 'Shoes, in the Kadam demo']]
-  .map(([k, name]) => ({ name, items: Object.entries(museum as unknown as Record<string, Obj>).filter(([id]) => id.startsWith(`${k}-`)).map(([, v]) => v) }))
-  .filter((g) => g.items.length);
+import { url } from '../lib/url';
 const tools = [
   ['Astro', 'https://astro.build', 'puts the pages together'],
   ['sql.js', 'https://sql.js.org', 'the real database inside the live systems'],
@@ -15,11 +11,13 @@ const tools = [
   ['Fluent Emoji', 'https://github.com/microsoft/fluentui-emoji', 'the icons in the concept demos, by Microsoft, MIT licence'],
   ['Mona Sans', 'https://github.com/github/mona-sans', 'the font you are reading, by GitHub and Degarism, SIL Open Font License. Ours is a small version called Upgate Sans, with a different letter a'],
   ['Instrument Serif', 'https://github.com/Instrument/instrument-serif', 'the italic in our headings, by Instrument, SIL Open Font License'],
+  ['Blender', 'https://www.blender.org', 'renders our own 3D models for the concept websites'],
+  ['Fontsource', 'https://fontsource.org', 'the other fonts in the concept websites: Josefin Sans, Marcellus, Jost, WindSong, Newsreader, Instrument Sans, EB Garamond, Cormorant, Inter Tight, Monsieur La Doulaise, Mukta, Archivo and Figtree, all under the SIL Open Font License'],
 ];
 ---
 
-<Base title="Credits: Fonts, Icons & Pictures We Use | Upgate" description="The open-source tools, fonts, icons and museum photographs behind the Upgate website and its concept demos, with their makers, sources and licences." path="credits/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Credits', path: 'credits/' }], Astro.site)]}>
-  <PageHero title={`Made with the work of <span class="serif">generous people.</span>`} lead="The open-source tools, fonts and icons this website is built with, and the museum photographs in our concept demos." crumbs={[{ name: 'Credits', path: 'credits/' }]} />
+<Base title="Credits: Fonts, Icons & Pictures We Use | Upgate" description="The open-source tools, fonts and icons behind the Upgate website and its nine concept websites, with their makers, their sources and their licences." path="credits/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Credits', path: 'credits/' }], Astro.site)]}>
+  <PageHero title={`Made with the work of <span class="serif">generous people.</span>`} lead="The open-source tools, fonts and icons this website is built with, and where our concept websites come from." crumbs={[{ name: 'Credits', path: 'credits/' }]} />
   <section class="section--tight">
     <div class="wrap cr">
       <div>
@@ -27,14 +25,9 @@ const tools = [
         <ul class="lines" role="list">{tools.map(([name, href, what]) => <li><a class="link-u" href={href} target="_blank" rel="noopener">{name}</a>, {what}</li>)}</ul>
       </div>
       <div>
-        <h2 class="h3">Photographs in the concept demos</h2>
-        <p>These are real objects from <a class="link-u" href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener">The Cleveland Museum of Art, Open Access (CC0)</a>. They stand in for the products of brands we made up.</p>
-        {groups.map((g) => (
-          <details>
-            <summary>{g.name} ({g.items.length})</summary>
-            <ul role="list">{g.items.map((o) => <li><a class="link-u" href={o.url} target="_blank" rel="noopener">{o.title}</a>, {[o.culture, o.date].filter(Boolean).join(', ')}</li>)}</ul>
-          </details>
-        ))}
+        <h2 class="h3">The nine concept websites</h2>
+        <p>Every brand is made up. We wrote the words, drew the drawings, built the 3D models and rendered the pictures ourselves.</p>
+        <p>The layouts follow design studies by other people that we admire. We redrew them from zero to learn from them, as students copy a master. If one of those studies is yours, <a class="link-u" href={url('contact/')}>tell us</a>, and we’ll put your name here or change the page.</p>
       </div>
     </div>
   </section>
@@ -44,8 +37,4 @@ const tools = [
   .cr { max-width: calc(860px + 2 * var(--pad)); display: grid; gap: clamp(48px, 6vw, 84px); }
   .cr > div { display: grid; gap: 16px; }
   .cr p, .cr li { color: var(--muted-2); }
-  .cr details { border-bottom: 1px solid var(--line-2); }
-  .cr summary { min-height: 56px; display: flex; align-items: center; cursor: pointer; font-weight: 500; }
-  .cr summary:hover { color: var(--p2); }
-  .cr details ul { display: grid; gap: 8px; padding: 4px 0 24px; }
 </style>

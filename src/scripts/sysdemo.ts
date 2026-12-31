@@ -167,7 +167,7 @@ const chat: Make = (b, body, say) => {
   };
   body.querySelector('.sd-chips')!.innerHTML = ['What is your return policy?', 'Do you offer cash on delivery?', 'Where is my order?', 'Can I get a bulk discount?'].map((c) => `<button type="button" class="sd-chip">${c}</button>`).join('');
   form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); input.value = ''; });
-  bubble('bot', 'Hi! I’m the help assistant of Mitti & Co., a sample store. Ask me about returns, delivery, payments or washing up.');
+  bubble('bot', 'Hi! I’m the help assistant of Neeli Haandi, a sample pottery. Ask me about returns, delivery, payments or washing up.');
   return { draw() {}, click(el) { if (el.classList.contains('sd-chip')) ask(el.textContent || ''); } };
 };
 

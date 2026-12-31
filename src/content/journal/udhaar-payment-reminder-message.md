@@ -78,4 +78,4 @@ Aakhri wala tabhi, jab sach mein karenge. Badi rakam ho to vakeel ya CA se pehle
 3. Bill usi din, mahine ke ant mein nahi.
 4. Bill par hi UPI link.
 
-Jab 20 se zyada logon ka hisaab ho, to diary mein reminder chhoot jate hain. Tab chhota billing software kaam aata hai jo ye message khud bhejta hai. [Hamare demo](/work/hisaab/) mein dekhiye ki ek bill kaise "paid" hota hai.
+Jab 20 se zyada logon ka hisaab ho, to diary mein reminder chhoot jate hain. Tab chhota billing software kaam aata hai jo ye message khud bhejta hai. [Hamare demo](/projects/saas-dashboard-subscription-billing/) mein dekhiye ki ek bill kaise "paid" hota hai.

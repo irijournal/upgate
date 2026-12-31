@@ -61,4 +61,4 @@ Samay: 9 din, baarish mein 2 din zyada
 
 ## Agar roz paanch banate hain
 
-Tab Word file mein copy-paste karte karte purane customer ka naam reh jata hai. Us waqt chhota sa software kaam aata hai: list se cheez chuniye, PDF aur WhatsApp link ban jaye, aur pata chale kisne khola. [Hamara GST invoice wala demo](/work/hisaab/) chala kar dekhiye, idea aa jayega.
+Tab Word file mein copy-paste karte karte purane customer ka naam reh jata hai. Us waqt chhota sa software kaam aata hai: list se cheez chuniye, PDF aur WhatsApp link ban jaye, aur pata chale kisne khola. [Hamara GST invoice wala demo](/projects/ecommerce-inventory-order-management/) chala kar dekhiye, idea aa jayega.

@@ -77,8 +77,8 @@
         }
       ],
       "related": [
-        "hisaab",
-        "vidya-loop"
+        "mizaaj",
+        "thehraav"
       ]
     },
     {
@@ -161,10 +161,7 @@
           "a": "Usually a small usage-based AI cost plus messaging fees. We estimate it with you before we build."
         }
       ],
-      "related": [
-        "saathi",
-        "hisaab"
-      ]
+      "related": []
     },
     {
       "slug": "ecommerce-online-stores",
@@ -174,7 +171,7 @@
       "timeline": "4–8 weeks",
       "next": {
         "label": "Walk through a sample store",
-        "href": "demos/kora-threads/"
+        "href": "demos/neeli-haandi/"
       },
       "seo": {
         "title": "Shopify & E-commerce Website Development in India",
@@ -248,9 +245,9 @@
         }
       ],
       "related": [
-        "mitti-and-co",
-        "kora-threads",
-        "hara"
+        "neeli-haandi",
+        "tinka",
+        "padaav"
       ]
     },
     {
@@ -340,8 +337,8 @@
         }
       ],
       "related": [
-        "kesar-and-kettle",
-        "mitti-and-co"
+        "paidal",
+        "safed-deewar"
       ]
     },
     {
@@ -352,7 +349,7 @@
       "timeline": "3–8 weeks",
       "next": {
         "label": "Click through a sample app",
-        "href": "demos/vidya-loop/"
+        "href": "demos/mizaaj/"
       },
       "seo": {
         "title": "UI/UX & Mobile App Design Agency in India",
@@ -421,8 +418,8 @@
         }
       ],
       "related": [
-        "vidya-loop",
-        "hisaab"
+        "mizaaj",
+        "thehraav"
       ]
     },
     {
@@ -433,7 +430,7 @@
       "timeline": "2–5 weeks",
       "next": {
         "label": "See a brand we made up",
-        "href": "work/kesar-and-kettle/"
+        "href": "work/neeli-haandi/"
       },
       "seo": {
         "title": "Logo & Brand Identity Design for Small Business",
@@ -506,9 +503,9 @@
         }
       ],
       "related": [
-        "kesar-and-kettle",
-        "hara",
-        "kora-threads"
+        "neeli-haandi",
+        "lakeer",
+        "ulta-seedha"
       ]
     },
     {
@@ -519,7 +516,7 @@
       "timeline": "4–8 weeks",
       "next": {
         "label": "Step inside a sample",
-        "href": "demos/monsoon-run-club/"
+        "href": "demos/paidal/"
       },
       "seo": {
         "title": "3D & Animated Website Design (GSAP, Three.js)",
@@ -592,8 +589,8 @@
         }
       ],
       "related": [
-        "monsoon-run-club",
-        "kora-threads"
+        "paidal",
+        "ulta-seedha"
       ]
     },
     {
@@ -672,8 +669,8 @@
         }
       ],
       "related": [
-        "kesar-and-kettle",
-        "mitti-and-co"
+        "padaav",
+        "lakeer"
       ]
     }
   ]
