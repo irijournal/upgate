@@ -2,6 +2,7 @@
 /** Neeli Haandi: a shop for hand-painted blue pottery. Everything drawn is SVG with a crayon filter; the pots are our own 3D pictures. */
 import '@fontsource-variable/josefin-sans';
 import '@fontsource/marcellus';
+import './small-fonts.css';
 import Icon from '../Icon.astro';
 import { url } from '../../lib/url';
 const pic = (n: string) => url(`demos/neeli-haandi/${n}.webp`);
@@ -166,7 +167,7 @@ const ring = (n: number) => Array.from({ length: n }, (_, i) => (360 / n) * i);
 </script>
 
 <style is:global>
-  .demo--neeli-haandi { --bg: #fcf6df; --b: #1230a4; --h: 'Josefin Sans Variable', 'Futura', sans-serif; font-family: 'Marcellus', 'Optima', serif; color: var(--b); background: var(--bg); font-size: 18px; }
+  .demo--neeli-haandi { --bg: #fcf6df; --b: #1230a4; --h: 'Rupee Josefin', 'Josefin Sans Variable', 'Futura', sans-serif; font-family: 'Marcellus', 'Optima', serif; color: var(--b); background: var(--bg); font-size: 18px; }
   .nh-defs { position: absolute; }
   .nh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .nh-nav, .nh-hero, .nh-story, .nh-more { width: min(1185px, 100% - 48px); margin-inline: auto; }

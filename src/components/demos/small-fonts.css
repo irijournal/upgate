@@ -1,0 +1,8 @@
+/* One sign or one word per file, cut from the full fonts (SIL Open Font License, see LICENSE.txt next to the files),
+   so that a phone does not load 100 KB for a single rupee sign. Always put these first in the font stack. */
+@font-face { font-family: 'Rupee Garamond'; src: url('../../assets/fonts/small/rupee-eb-garamond.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Rupee Cormorant'; src: url('../../assets/fonts/small/rupee-cormorant.woff2') format('woff2'); font-weight: 300 700; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Rupee Inter'; src: url('../../assets/fonts/small/rupee-inter-tight.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Rupee Newsreader'; src: url('../../assets/fonts/small/rupee-newsreader.woff2') format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Rupee Josefin'; src: url('../../assets/fonts/small/rupee-josefin-sans.woff2') format('woff2'); font-weight: 100 700; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Ulta Word'; src: url('../../assets/fonts/small/ulta-mukta-800.woff2') format('woff2'); font-weight: 800; font-display: swap; unicode-range: U+900-97F, U+200C-200D; }
