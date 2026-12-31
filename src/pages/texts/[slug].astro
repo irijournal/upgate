@@ -5,7 +5,7 @@ import Fits from '../../components/Fits.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import { KINDS, TEXTS, kindOf, plain, titleCase, type TextPage } from '../../data/texts';
 import { INDUSTRIES, industriesNear } from '../../data/industries';
-import { breadcrumbs } from '../../lib/schema';
+import { AT, under } from '../../lib/crumbs';
 import { url } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -38,7 +38,7 @@ const page = {
     description: fit((n) => `Google Business Profile texts for ${x.name}: descriptions, service texts and a post to copy${n > 1 ? ', plus categories and photos' : ''}${n > 3 ? '. In English and Hinglish' : ''}.`),
     before: 'Before you publish',
     cta: { title: 'Found on the map. <span class="serif">And then?</span>', sub: 'People tap from your profile to your website. Leave a number or an email, and we’ll tell you what they see there today.', about: `Google profile and website for ${x.name}` },
-    links: [{ name: 'Set up the profile', href: 'journal/google-business-profile-kaise-banaye/' }, { name: 'Ten photos to take', href: 'journal/dukaan-ki-photo-google-ke-liye/' }],
+    links: [{ name: 'How to set up a Google Business Profile', href: 'journal/google-business-profile-setup/' }, { name: 'Ten photos to take', href: 'journal/google-business-profile-photos/' }],
   },
   reviews: {
     title: `Review Replies for ${Name}: 5 Examples`,
@@ -50,14 +50,14 @@ const page = {
   },
 }[x.kind];
 
-const crumbs = [{ name: 'Ready texts', path: 'texts/' }, { name: k.name, path: k.hub }, { name: Name, path }];
+const crumbs = [AT.texts, { name: k.name, path: k.hub }, { name: Name, path }];
 /** Escapes the text and marks the [parts] people have to fill in. */
 const show = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[[^\]]+\]/g, '<mark>$&</mark>');
 /** How much of Google’s limit a profile text uses. */
 const count = (m: { when: string; text: string }) => x.kind !== 'google' || m.when.startsWith('Post') ? '' : `${m.text.length} of ${m.when.startsWith('Service') ? 300 : 750} characters`;
 ---
 
-<Base title={page.title} description={page.description} path={path} image={k.image} schema={[breadcrumbs([{ name: 'Home', path: '' }, ...crumbs], Astro.site)]}>
+<Base title={page.title} description={page.description} path={path} image={k.image} trails={[crumbs, ...(business ? [[...under.industry(business.slug), { name: k.name, path }]] : [])]}>
   <PageHero title={page.h1} lead={x.intro} crumbs={crumbs} />
 
   <section class="section--tight">

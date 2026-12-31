@@ -9,7 +9,6 @@ import CtaBig from '../components/CtaBig.astro';
 import H from '../data/home.json';
 import { SERVICES } from '../data/services';
 import { FAQS } from '../data/faqs';
-import { breadcrumbs } from '../lib/schema';
 import { url } from '../lib/url';
 
 /* The steps, promises and answers are the same ones the home and FAQ pages use, so they are edited in one place (Pages CMS). */
@@ -33,7 +32,7 @@ const need = [
   title="How We Work: Website Process, Timeline & Payments | Upgate"
   description="From the first call to launch: five steps, how many weeks each project takes, when you pay, and what we need from you. Everything is agreed in writing."
   path="how-we-work/"
-  schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'How we work', path: 'how-we-work/' }], Astro.site)]}
+  trails={[[{ name: 'How we work', path: 'how-we-work/' }]]}
 >
   <PageHero title={'Our website process, <span class="serif">start to launch</span>'} lead="What happens in which week, when you pay, and what we need from you. Nothing is built until you have said yes to a written proposal." crumbs={[{ name: 'How we work', path: 'how-we-work/' }]}>
     <Do also={{ href: 'plan/', label: 'Write your brief first' }} />

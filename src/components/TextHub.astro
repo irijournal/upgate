@@ -3,10 +3,12 @@
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
 import Fits from './Fits.astro';
+import Reading from './Reading.astro';
+import { READ_PAGE } from '../data/reading';
 import CtaBig from './CtaBig.astro';
 import { KINDS, TEXTS, kindOf, plain, titleCase, type TextKind } from '../data/texts';
 import { INDUSTRY_GROUPS } from '../data/industries';
-import { breadcrumbs } from '../lib/schema';
+import { AT } from '../lib/crumbs';
 import { absolute, url } from '../lib/url';
 
 interface Props {
@@ -18,11 +20,11 @@ const k = kindOf(kind);
 const pages = TEXTS.filter((t) => t.kind === kind);
 const groups = INDUSTRY_GROUPS.map((g) => ({ name: g.name, pages: g.items.map((i) => pages.find((t) => t.for === i.slug)).filter((t) => !!t) })).filter((g) => g.pages.length);
 const list = { '@type': 'ItemList', name: `${k.name} by kind of business`, itemListElement: pages.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: k.of(t.name), url: absolute(`texts/${t.slug}/`, Astro.site) })) };
-const crumbs = [{ name: 'Ready texts', path: 'texts/' }, { name: k.name, path: k.hub }];
+const crumbs = [AT.texts, { name: k.name, path: k.hub }];
 const sample = (t: (typeof pages)[number]) => t.items.slice(0, kind === 'google' ? 5 : 3).map((i) => plain(i.when)).filter((w) => kind !== 'google' || !w.startsWith('Description') && !w.startsWith('Short')).join(', ');
 ---
 
-<Base title={title} description={description} path={k.hub} image={k.image} schema={[list, breadcrumbs([{ name: 'Home', path: '' }, ...crumbs], Astro.site)]}>
+<Base title={title} description={description} path={k.hub} image={k.image} schema={[list]} trails={[crumbs]}>
   <PageHero title={h1} lead={lead} crumbs={crumbs} />
   <section class="section--tight">
     <div class="wrap ti">
@@ -38,6 +40,7 @@ const sample = (t: (typeof pages)[number]) => t.items.slice(0, kind === 'google'
     <div class="wrap"><div class="panel panel--blue ti__r"><h2>{rules.h}</h2><ul class="ticks" role="list">{rules.list.map((r) => <li>{r}</li>)}</ul></div></div>
   </section>
   <Fits title="Goes well with this" links={[...KINDS.filter((x) => x.kind !== kind).map((x) => ({ name: x.link, href: x.hub })), ...links]} />
+  <Reading ids={READ_PAGE[k.hub]} title={`Guides: ${k.name}`} />
   <CtaBig title={cta} about={about} />
 </Base>
 

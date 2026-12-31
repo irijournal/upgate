@@ -1,13 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import Reading from '../../components/Reading.astro';
+import { READ_TOOL } from '../../data/reading';
 import CtaBig from '../../components/CtaBig.astro';
 import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import Mark from '../../components/Mark.astro';
 import Share from '../../components/Share.astro';
 import { TOOLS, MORE_TOOLS } from '../../data/tools';
-import { breadcrumbs, faqSchema } from '../../lib/schema';
+import { AT } from '../../lib/crumbs';
+import { faqSchema } from '../../lib/schema';
 import { BASE, url, absolute } from '../../lib/url';
 
 export const getStaticPaths = () => TOOLS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
@@ -32,8 +35,8 @@ const app = {
 };
 ---
 
-<Base title={t.seo.title} description={t.seo.description} path={path} schema={[app, faqSchema(t.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free tools', path: 'tools/' }, { name: t.name, path }], Astro.site)]}>
-  <PageHero title={t.h1} lead={t.lead} crumbs={[{ name: 'Free tools', path: 'tools/' }, { name: t.name, path }]} />
+<Base title={t.seo.title} description={t.seo.description} path={path} schema={[app, faqSchema(t.faqs)]} trails={[[AT.tools, { name: t.name, path }]]}>
+  <PageHero title={t.h1} lead={t.lead} crumbs={[AT.tools, { name: t.name, path }]} />
 
   <section class="tl" data-tool={t.slug} data-base={BASE}>
     <div class="wrap tl__grid">
@@ -170,6 +173,7 @@ const app = {
       <ul class="cols cols--4" role="list">{others.map((o) => <li><a class="panel tl__o" href={url(o.href)}><Mark of={o.href} size={28} /><h3>{o.name}</h3><p>{o.short}</p></a></li>)}</ul>
     </div>
   </section>
+  <Reading ids={READ_TOOL[t.slug]} title={`Guides: ${t.name}`} />
   <CtaBig title={'Need more than <span class="serif">a free tool?</span>'} about={`Free tool: ${t.name}`} />
 </Base>
 

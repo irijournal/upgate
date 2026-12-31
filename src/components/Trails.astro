@@ -1,0 +1,20 @@
+---
+/** The end of every page: the way back up. A page that belongs to two places shows both ways. */
+import Crumbs from './Crumbs.astro';
+import type { Trail } from '../lib/crumbs';
+interface Props { trails: Trail[] }
+const { trails } = Astro.props;
+---
+
+<div class="trails">
+  <div class="wrap">
+    {trails.map((t, i) => <div class:list={{ far: t.length > 1 }}><Crumbs trail={t} label={i ? `Another way here, ${i}` : 'You are here'} /></div>)}
+  </div>
+</div>
+
+<style>
+  .trails { background: #000; padding: 22px 0 0; }
+  .trails .wrap { display: grid; gap: 8px; }
+  /* on a phone only the way up: the name of this page would take two more lines, so it stays for screen readers */
+  @media (max-width: 760px) { .far :global(li:last-child) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+</style>

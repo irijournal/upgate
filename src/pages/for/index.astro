@@ -5,7 +5,7 @@ import Mark from '../../components/Mark.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import Fits from '../../components/Fits.astro';
 import { INDUSTRIES, INDUSTRY_GROUPS } from '../../data/industries';
-import { breadcrumbs } from '../../lib/schema';
+import { AT } from '../../lib/crumbs';
 import { absolute, url } from '../../lib/url';
 const list = { '@type': 'ItemList', itemListElement: INDUSTRIES.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: absolute(`for/${x.slug}/`, Astro.site) })) };
 ---
@@ -14,9 +14,9 @@ const list = { '@type': 'ItemList', itemListElement: INDUSTRIES.map((x, i) => ({
   title="Website Design by Industry: Clinics, Cafés, Schools & More"
   description="A clinic, a café and a factory need very different websites. Pick your kind of business and see what yours should have, with live samples you can try."
   path="for/"
-  schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Websites for', path: 'for/' }], Astro.site)]}
+  schema={[list]} trails={[[AT.industries]]}
 >
-  <PageHero title={'Website design by industry, <span class="serif">not by template</span>'} lead="A patient, a diner and a factory buyer look for different things. Pick yours and see what your website should answer." crumbs={[{ name: 'Websites for', path: 'for/' }]} />
+  <PageHero title={'Website design by industry, <span class="serif">not by template</span>'} lead="A patient, a diner and a factory buyer look for different things. Pick yours and see what your website should answer." crumbs={[AT.industries]} />
 
   <section class="section--tight">
     <div class="wrap fx">

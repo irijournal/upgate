@@ -1,26 +1,16 @@
 ---
 /** The top of every inner page: where you are, what this is, one line about it. Everything else can wait. */
 import Gate from './Gate.astro';
-import { url } from '../lib/url';
-interface Props { title: string; lead?: string; crumbs?: { name: string; path: string }[] }
+import Crumbs from './Crumbs.astro';
+import type { Trail } from '../lib/crumbs';
+interface Props { title: string; lead?: string; crumbs?: Trail }
 const { title, lead, crumbs = [] } = Astro.props;
 ---
 
 <section class="phero">
   <Gate soft />
   <div class="wrap phero__in">
-    {
-      crumbs.length > 0 && (
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><a href={url('')}>Home</a></li>
-            {crumbs.map((c, i) => (
-              <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={url(c.path)}>{c.name}</a>}</li>
-            ))}
-          </ol>
-        </nav>
-      )
-    }
+    {crumbs.length > 0 && <Crumbs trail={crumbs} />}
     <h1 class="h1" set:html={title} />
     {lead && <p class="lead">{lead}</p>}
     <div class="phero__extra"><slot /></div>
@@ -34,5 +24,5 @@ const { title, lead, crumbs = [] } = Astro.props;
   .phero .lead { max-width: 58ch; }
   .phero__extra { width: 100%; display: grid; justify-items: center; }
   .phero__extra:empty { display: none; }
-  .phero .crumbs ol { justify-content: center; }
+  .phero :global(.crumbs ol) { justify-content: center; }
 </style>

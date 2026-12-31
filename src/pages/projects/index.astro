@@ -6,7 +6,7 @@ import Sample from '../../components/Sample.astro';
 import EngineRoom from '../../components/EngineRoom.astro';
 import Fits from '../../components/Fits.astro';
 import CtaBig from '../../components/CtaBig.astro';
-import { breadcrumbs } from '../../lib/schema';
+import { AT } from '../../lib/crumbs';
 import { absolute } from '../../lib/url';
 
 const items = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
@@ -22,12 +22,12 @@ const list = {
   title="Booking System, CRM & SaaS Project Examples (Live Demos)"
   description="Seven working systems you can use and try to break: clinic booking, inventory, real estate CRM, QR ordering, school fees, SaaS billing, AI support."
   path="projects/"
-  schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Systems to try', path: 'projects/' }], Astro.site)]}
+  schema={[list]} trails={[[AT.projects]]}
 >
   <PageHero
     title='Booking systems, CRMs & billing <span class="serif">you can try.</span>'
     lead="Open one and use it like your own. Everything works inside the page, on sample data, and nothing you do is saved or sent."
-    crumbs={[{ name: 'Systems to try', path: 'projects/' }]}
+    crumbs={[AT.projects]}
   />
   <section class="section--tight">
     <div class="wrap">

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
 import QuickLead from '../../components/QuickLead.astro';
 import Gate from '../../components/Gate.astro';
 import Sample from '../../components/Sample.astro';
@@ -14,7 +15,8 @@ import { PROJECTS } from '../../data/work';
 import { FOCUS_FOR, READ_INDUSTRY, SERVICES_FOR } from '../../data/reading';
 import { FOCUS } from '../../data/focus';
 import { TEXTS, kindOf } from '../../data/texts';
-import { breadcrumbs, faqSchema } from '../../lib/schema';
+import { AT } from '../../lib/crumbs';
+import { faqSchema } from '../../lib/schema';
 import { absolute, url } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -22,6 +24,7 @@ export function getStaticPaths() {
 }
 interface Props { x: Industry }
 const { x } = Astro.props;
+const trail = [AT.industries, { name: x.name, path: `for/${x.slug}/` }];
 const systems = await getCollection('projects', (p) => !p.data.draft);
 const demos = x.links
   .map((path) => {
@@ -68,15 +71,13 @@ const GUIDES: Record<string, [string, string]> = {
   title={x.seo.title}
   description={x.seo.description}
   path={`for/${x.slug}/`}
-  schema={[ld, faqSchema(x.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Websites for', path: 'for/' }, { name: x.name, path: `for/${x.slug}/` }], Astro.site)]}
+  schema={[ld, faqSchema(x.faqs)]} trails={[trail]}
 >
   <section class="fi">
     <Gate soft />
     <div class="wrap fi__in">
       <div class="fi__copy">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <ol><li><a href={url('')}>Home</a></li><li><a href={url('for/')}>Websites for</a></li><li><span aria-current="page">{x.name}</span></li></ol>
-        </nav>
+        <Crumbs trail={trail} />
         <h1 class="h1" set:html={x.h1} />
         <p class="lead">{x.lead}</p>
         <ul class="ticks" role="list">

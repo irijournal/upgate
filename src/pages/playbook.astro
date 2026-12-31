@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Reading from '../components/Reading.astro';
+import { READ_PAGE } from '../data/reading';
 import CtaBig from '../components/CtaBig.astro';
 import Icon from '../components/Icon.astro';
 import { PLAYBOOK } from '../data/playbook';
 import { getPosts } from '../lib/posts';
-import { breadcrumbs } from '../lib/schema';
 import { url, absolute } from '../lib/url';
 
 const posts = await getPosts();
@@ -19,7 +20,7 @@ const ld = {
 };
 ---
 
-<Base title={title} description={description} path="playbook/" schema={[ld, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Playbook', path: 'playbook/' }], Astro.site)]}>
+<Base title={title} description={description} path="playbook/" schema={[ld]} trails={[[{ name: 'Playbook', path: 'playbook/' }]]}>
   <PageHero title={`The Website <span class="serif">Playbook</span>`} lead="Twelve decisions, in the order we take them. Read one a day, do the small task at the end, and in two weeks your website is planned." crumbs={[{ name: 'Playbook', path: 'playbook/' }]}>
     <button type="button" class="btn btn--soft pk__print" data-print hidden><Icon name="printer" size={20} />Print it, or save it as a PDF</button>
   </PageHero>
@@ -36,6 +37,7 @@ const ld = {
       ))}
     </ol>
   </section>
+  <Reading ids={READ_PAGE['playbook/']} title="Guides for the next steps" />
   <CtaBig title={'Done with the list? <span class="serif">Show us.</span>'} sub="Send what you wrote down, even if it’s half finished. We turn it into a demo you can open on your phone, free." about="Playbook" />
 </Base>
 

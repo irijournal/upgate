@@ -5,7 +5,7 @@ import Sample from '../../components/Sample.astro';
 import Fits from '../../components/Fits.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import { PROJECTS } from '../../data/work';
-import { breadcrumbs } from '../../lib/schema';
+import { AT } from '../../lib/crumbs';
 import { absolute } from '../../lib/url';
 
 const list = {
@@ -20,12 +20,12 @@ const list = {
   title={`Website Design Examples: ${PROJECTS.length} Concept Brands, Live Demos`}
   description={`${PROJECTS.length} concept brands, designed and built: a pottery shop, an art gallery, a cloth museum, a walking tour, a mood diary and more. Open every demo.`}
   path="work/"
-  schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Work', path: 'work/' }], Astro.site)]}
+  schema={[list]} trails={[[AT.work]]}
 >
   <PageHero
     title='Concept websites, <span class="serif">built for real.</span>'
     lead="We’re a new studio, so instead of borrowed logos we made our own brands from scratch and built their websites. Open any of them and judge for yourself."
-    crumbs={[{ name: 'Work', path: 'work/' }]}
+    crumbs={[AT.work]}
   />
 
   <section class="section--tight">

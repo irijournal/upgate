@@ -4,7 +4,7 @@ import PageHero from '../../../components/PageHero.astro';
 import PostCard from '../../../components/PostCard.astro';
 import Do from '../../../components/Do.astro';
 import CtaBig from '../../../components/CtaBig.astro';
-import { breadcrumbs } from '../../../lib/schema';
+import { AT } from '../../../lib/crumbs';
 import { getPosts } from '../../../lib/posts';
 import { TOPICS, inTopic } from '../../../data/topics';
 import { url, absolute } from '../../../lib/url';
@@ -21,8 +21,8 @@ const [cards, rest] = [list.slice(0, 10), list.slice(10)];
 const others = TOPICS.filter((o) => o.slug !== t.slug);
 ---
 
-<Base title={t.seo.title} description={t.seo.description} path={path} lang={t.lang} schema={[ld, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }, { name: t.name, path }], Astro.site)]}>
-  <PageHero title={t.h1} lead={t.lead} crumbs={[{ name: 'Journal', path: 'journal/' }, { name: t.name, path }]}>
+<Base title={t.seo.title} description={t.seo.description} path={path} lang={t.lang} schema={[ld]} trails={[[AT.guides, { name: t.name, path }]]}>
+  <PageHero title={t.h1} lead={t.lead} crumbs={[AT.guides, { name: t.name, path }]}>
     <Do href={t.try.href} label={t.try.label} />
   </PageHero>
   <section class="section--tight">

@@ -1,6 +1,7 @@
 ---
 import '../../styles/brand-fonts.css';
 import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
 import Gate from '../../components/Gate.astro';
 import Do from '../../components/Do.astro';
 import Fits from '../../components/Fits.astro';
@@ -10,7 +11,7 @@ import Reading from '../../components/Reading.astro';
 import { READ_SERVICE } from '../../data/reading';
 import { PROJECTS, type Project } from '../../data/work';
 import { SERVICES } from '../../data/services';
-import { breadcrumbs } from '../../lib/schema';
+import { AT, wayFor } from '../../lib/crumbs';
 import { fontStack } from '../../lib/brand-fonts';
 import { url, absolute } from '../../lib/url';
 
@@ -35,21 +36,20 @@ const cw = {
   isFamilyFriendly: true,
   keywords: [p.industry, ...svc.map((s) => s.name), 'concept project'].join(', '),
 };
+const trails = [[AT.work, { name: p.name, path: `work/${p.slug}/` }], ...wayFor({ name: p.name, path: `work/${p.slug}/` })];
 ---
 
 <Base
   title={p.seoTitle || `${p.name}: ${p.industry} concept`}
   description={p.seoDescription || p.summary}
   path={`work/${p.slug}/`}
-  schema={[cw, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Work', path: 'work/' }, { name: p.name, path: `work/${p.slug}/` }], Astro.site)]}
+  schema={[cw]} trails={trails}
 >
   <article style={`--b-bg:${p.bg};--b-ink:${p.ink};--b-accent:${p.accent};--b-font:${display}`}>
     <header class="cs-hero">
       <Gate soft />
       <div class="wrap cs-hero__in">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <ol><li><a href={url('')}>Home</a></li><li><a href={url('work/')}>Work</a></li><li><span aria-current="page">{p.name}</span></li></ol>
-        </nav>
+        <Crumbs trail={trails[0]} />
         <h1 class="cs-title">{p.name}{' '}{p.seoTitle && <span class="cs-title__what">{p.seoTitle.split(':')[0]}</span>}</h1>
         <p class="lead">{p.summary}</p>
         <Do href={`demos/${p.slug}/`} label="Open the live demo" also={{ href: 'contact/', label: 'I want one like this' }} note="A brand we invented and built ourselves, not a client project." />

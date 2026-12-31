@@ -9,7 +9,8 @@ import CtaBig from '../../components/CtaBig.astro';
 import { FOCUS } from '../../data/focus';
 import { SERVICES } from '../../data/services';
 import { FAQS } from '../../data/faqs';
-import { breadcrumbs, faqSchema } from '../../lib/schema';
+import { AT } from '../../lib/crumbs';
+import { faqSchema } from '../../lib/schema';
 import { url, absolute } from '../../lib/url';
 
 const faqs = FAQS.filter((f) => /price|long|pay|own|outside|who|demo/i.test(f.q));
@@ -24,12 +25,12 @@ const itemList = {
   title="Web Design, E-commerce, Branding & AI Services in India"
   description="Websites, 3D sites, online stores, branding, app design, web apps and AI assistants. A free demo call first, a live link every week, all in writing."
   path="services/"
-  schema={[itemList, faqSchema(faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Services', path: 'services/' }], Astro.site)]}
+  schema={[itemList, faqSchema(faqs)]} trails={[[AT.services]]}
 >
   <PageHero
     title='Web design, software & AI <span class="serif">to help you go up.</span>'
     lead="Pick one thing, or let us run the whole of it. Every project starts with a free demo call and a written proposal."
-    crumbs={[{ name: 'Services', path: 'services/' }]}
+    crumbs={[AT.services]}
   >
     <Do also={{ href: 'plan/', label: 'Not sure? Plan it in 2 minutes' }} />
   </PageHero>

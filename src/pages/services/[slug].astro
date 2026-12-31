@@ -13,7 +13,8 @@ import { SERVICES, type Service } from '../../data/services';
 import { PROJECTS } from '../../data/work';
 import { READ_SERVICE } from '../../data/reading';
 import { MAIN_INDUSTRIES } from '../../data/industries';
-import { breadcrumbs, faqSchema } from '../../lib/schema';
+import { AT } from '../../lib/crumbs';
+import { faqSchema } from '../../lib/schema';
 import { url, absolute } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -23,7 +24,7 @@ interface Props { service: Service }
 const { service: s } = Astro.props;
 const related = PROJECTS.filter((p) => s.related.includes(p.slug) || p.services.includes(s.slug)).slice(0, 2);
 const others = SERVICES.filter((x) => x.slug !== s.slug);
-const crumbs = [{ name: 'Services', path: 'services/' }, { name: s.name, path: `services/${s.slug}/` }];
+const crumbs = [AT.services, { name: s.name, path: `services/${s.slug}/` }];
 const home = absolute('', Astro.site);
 const serviceLd = {
   '@type': 'Service',
@@ -50,7 +51,7 @@ const systems = (REL[s.slug] ?? []).map((id) => allSystems.find((p) => p.id === 
   title={s.seo.title}
   description={s.seo.description}
   path={`services/${s.slug}/`}
-  schema={[serviceLd, faqSchema(s.faqs), breadcrumbs([{ name: 'Home', path: '' }, ...crumbs], Astro.site)]}
+  schema={[serviceLd, faqSchema(s.faqs)]} trails={[crumbs]}
 >
   <PageHero title={s.seo.h1} lead={s.intro} crumbs={crumbs}>
     <Do href={`contact/?service=${s.slug}`} also={s.next} note={/week/.test(s.timeline) ? `Usually ready in ${s.timeline}. For businesses in India and worldwide.` : `${s.timeline}. For businesses in India and worldwide.`} />

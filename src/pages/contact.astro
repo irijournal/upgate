@@ -1,6 +1,7 @@
 ---
 import { formAction } from '../lib/form';
 import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
 import Gate from '../components/Gate.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
@@ -9,23 +10,23 @@ import Talk from '../components/Talk.astro';
 import { SERVICES } from '../data/services';
 import { FAQS } from '../data/faqs';
 import { SITE } from '../config/site';
-import { breadcrumbs } from '../lib/schema';
 import { absolute, url } from '../lib/url';
 
 const faqs = FAQS.filter((f) => /after I send|how long|actually work with|payments work/i.test(f.q));
+const trail = [{ name: 'Contact us', path: 'contact/' }];
 ---
 
 <Base
   title="Start a Project: Book a Free Website Demo Call | Upgate"
   description="Tell us what you need in one minute: a website, store, app or AI assistant. We reply within one working day with next steps and a free demo call."
   path="contact/"
-  schema={[{ '@type': 'ContactPage', name: 'Start a project', url: absolute('contact/', Astro.site), about: { '@id': `${absolute('', Astro.site)}#studio` } }, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Start a project', path: 'contact/' }], Astro.site)]}
+  schema={[{ '@type': 'ContactPage', name: 'Start a project', url: absolute('contact/', Astro.site), about: { '@id': `${absolute('', Astro.site)}#studio` } }]} trails={[trail]}
 >
   <section class="ct">
     <Gate soft />
     <div class="wrap ct__wrap">
       <div class="ct__top">
-        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href={url('')}>Home</a></li><li><span aria-current="page">Start a project</span></li></ol></nav>
+        <Crumbs trail={trail} />
         <h1 class="h1">Start a project. <span class="serif">What’s on your mind?</span></h1>
         <p class="lead">Your name and a number or an email are enough. The first step is a free demo call, and nothing starts until you say yes.</p>
         <Talk />

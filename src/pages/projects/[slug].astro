@@ -8,7 +8,8 @@ import MatchStrip from '../../components/MatchStrip.astro';
 import Reading from '../../components/Reading.astro';
 import Icon from '../../components/Icon.astro';
 import { READ_PROJECT } from '../../data/reading';
-import { breadcrumbs, faqSchema } from '../../lib/schema';
+import { AT, wayFor } from '../../lib/crumbs';
+import { faqSchema } from '../../lib/schema';
 import { absolute, url } from '../../lib/url';
 import { SYSTEMS } from '../../systems/all';
 import '../../styles/sysdemo.css';
@@ -28,14 +29,14 @@ const work = {
   about: d.sector,
   keywords: d.stack.join(', '),
 };
-const crumbs = [{ name: 'Systems to try', path: 'projects/' }, { name: d.title, path: `projects/${p.id}/` }];
+const crumbs = [AT.projects, { name: d.title, path: `projects/${p.id}/` }];
 ---
 
 <Base
   title={d.seoTitle}
   description={d.seoDescription}
   path={`projects/${p.id}/`}
-  schema={[work, faqSchema(d.faqs), breadcrumbs([{ name: 'Home', path: '' }, ...crumbs], Astro.site)]}
+  schema={[work, faqSchema(d.faqs)]} trails={[crumbs, ...wayFor(crumbs[1])]}
 >
   <PageHero title={d.title} lead={d.summary} crumbs={crumbs}>
     <p class="pd-meta">A sample system by Upgate. One like it usually takes {d.timeline}.</p>

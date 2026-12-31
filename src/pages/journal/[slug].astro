@@ -8,7 +8,9 @@ import Faq from '../../components/Faq.astro';
 import PostCard from '../../components/PostCard.astro';
 import Share from '../../components/Share.astro';
 import { serviceBySlug } from '../../data/services';
-import { breadcrumbs, faqSchema } from '../../lib/schema';
+import { AT, waysTo } from '../../lib/crumbs';
+import Crumbs from '../../components/Crumbs.astro';
+import { faqSchema } from '../../lib/schema';
 import { getPosts } from '../../lib/posts';
 import { topicBySlug } from '../../data/topics';
 import { ogFor } from '../../lib/og';
@@ -27,6 +29,8 @@ export async function getStaticPaths() {
 const { post, more } = Astro.props;
 const topic = topicBySlug(post.data.topic)!;
 const topicPath = `journal/topics/${topic.slug}/`;
+const here = { name: post.data.title, path: `journal/${post.id}/` };
+const trails = [[AT.guides, { name: topic.name, path: topicPath }, here], ...waysTo(post.id).map((t) => [...t, here])];
 const { headings } = await render(post);
 // Root-relative links and images in a post (e.g. /media/… uploaded through the CMS) get the site's base path.
 const html = (post.rendered?.html ?? '').replace(/(src|href)="\/(?!\/)/g, (_m, attr) => `${attr}="${import.meta.env.BASE_URL}`);
@@ -52,13 +56,13 @@ const ld = {
 };
 ---
 
-<Base title={post.data.seoTitle || post.data.title} description={post.data.description} path={`journal/${post.id}/`} type="article" published={post.data.date.toISOString()} modified={(post.data.updated || post.data.date).toISOString()} lang={post.data.lang} schema={[ld, ...(post.data.faqs.length ? [faqSchema(post.data.faqs)] : []), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }, { name: topic.name, path: topicPath }, { name: post.data.title, path: `journal/${post.id}/` }], Astro.site)]}>
+<Base title={post.data.seoTitle || post.data.title} description={post.data.description} path={`journal/${post.id}/`} type="article" published={post.data.date.toISOString()} modified={(post.data.updated || post.data.date).toISOString()} lang={post.data.lang} schema={[ld, ...(post.data.faqs.length ? [faqSchema(post.data.faqs)] : [])]} trails={trails}>
   <div class="jp-progress" aria-hidden="true"><i data-jp-bar></i></div>
   <article class="jp">
     <header class="jp__head">
       <Gate soft />
       <div class="wrap">
-        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href={url('journal/')}>Journal</a></li><li><a href={url(topicPath)}>{topic.name}</a></li></ol></nav>
+        <Crumbs trail={trails[0].slice(0, -1)} open />
         <h1 class="h1">{post.data.title}</h1>
         <p class="lead">{post.data.description}</p>
         <p class="jp__meta"><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmt(post.data.date)}</time>, {mins} min read</p>
@@ -87,7 +91,7 @@ const ld = {
       <div class="wrap jp__next">
         <h2 class="h3">{hi ? 'Ye bhi padhiye' : 'Read next'}</h2>
         <div class="bcs jp__more">{more.map((p) => <PostCard post={p} level="h3" />)}</div>
-        <p><a class="link-u" href={url(topicPath)}>{hi ? `${topic.name} ke saare guides` : `All guides on ${topic.name.replace(/^(?!SEO|AI)[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`}</a></p>
+        <p><a class="link-u" href={url(topicPath)}>{hi ? `Saare guides: ${topic.name}` : `All guides: ${topic.name}`}</a></p>
       </div>
     </section>
   </article>

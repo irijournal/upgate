@@ -6,7 +6,7 @@ import Fits from '../../components/Fits.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import { KINDS, TEXTS, titleCase } from '../../data/texts';
 import { INDUSTRY_GROUPS } from '../../data/industries';
-import { breadcrumbs } from '../../lib/schema';
+import { AT } from '../../lib/crumbs';
 import { absolute, url } from '../../lib/url';
 const total = TEXTS.reduce((n, t) => n + t.items.length, 0);
 const businesses = new Set(TEXTS.map((t) => t.for)).size;
@@ -15,8 +15,8 @@ const about = { whatsapp: 'Bookings, reminders, delays, thank-yous. Six for each
 const list = { '@type': 'ItemList', name: 'Ready texts for small businesses', itemListElement: KINDS.map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: k.name, url: absolute(k.hub, Astro.site) })) };
 ---
 
-<Base title="Ready Business Texts: WhatsApp, Google and Reviews" description={`${total} texts for ${businesses} kinds of business: WhatsApp messages, Google profile descriptions and review replies, in English and Hinglish. Free to copy.`} path="texts/" image="og/texts.jpg" schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Ready texts', path: 'texts/' }], Astro.site)]}>
-  <PageHero title={'Business texts <span class="serif">to copy</span>'} lead={`${total} short texts for WhatsApp, your Google profile and your reviews. Find your business, copy, change the names. Free, no sign-up.`} crumbs={[{ name: 'Ready texts', path: 'texts/' }]} />
+<Base title="Ready Business Texts: WhatsApp, Google and Reviews" description={`${total} texts for ${businesses} kinds of business: WhatsApp messages, Google profile descriptions and review replies, in English and Hinglish. Free to copy.`} path="texts/" image="og/texts.jpg" schema={[list]} trails={[[AT.texts]]}>
+  <PageHero title={'Business texts <span class="serif">to copy</span>'} lead={`${total} short texts for WhatsApp, your Google profile and your reviews. Find your business, copy, change the names. Free, no sign-up.`} crumbs={[AT.texts]} />
   <section class="section--tight">
     <div class="wrap"><ul class="cols" role="list">{KINDS.map((k) => <li><a class="panel tk" href={url(k.hub)}><Mark of={{ whatsapp: 'whatsapp-link-generator', google: 'google-title-preview', reviews: 'google-review-qr-code' }[k.kind]} size={32} /><h2>{k.name}</h2><p>{about[k.kind]}</p></a></li>)}</ul></div>
   </section>

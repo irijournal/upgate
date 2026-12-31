@@ -1,0 +1,14 @@
+---
+/** Where you are: Home / section / page. The last step is this page, so it is not a link. With “open”, the page itself is left out and every step is a link. */
+import { url } from '../lib/url';
+import type { Trail } from '../lib/crumbs';
+interface Props { trail: Trail; label?: string; open?: boolean }
+const { trail, label = 'Breadcrumb', open = false } = Astro.props;
+---
+
+<nav class="crumbs" aria-label={label}>
+  <ol>
+    <li><a href={url('')}>Home</a></li>
+    {trail.map((c, i) => <li>{!open && i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={url(c.path)}>{c.name}</a>}</li>)}
+  </ol>
+</nav>

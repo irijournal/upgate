@@ -62,7 +62,7 @@ export const SITE = {
 export const NAV: { label: string; href: string; main?: boolean }[] = [
   { label: 'Services', href: 'services/', main: true },
   { label: 'Work', href: 'work/', main: true },
-  { label: 'Systems to try', href: 'projects/' },
+  { label: 'Software demos', href: 'projects/' },
   { label: 'Guides', href: 'journal/', main: true },
   { label: 'Free tools', href: 'tools/' },
   { label: 'About us', href: 'about/', main: true },

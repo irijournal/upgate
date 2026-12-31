@@ -130,14 +130,14 @@
         "say": "Paying for Google Ads lifts your free ranking.",
         "fact": false,
         "why": "Ads and free results are separate. Buying one does nothing for the other.",
-        "guide": "google-ads-ya-seo",
+        "guide": "google-ads-or-seo",
         "link": "Ads or SEO: which one first"
       },
       {
         "say": "One photo from a phone can be heavier than a whole web page.",
         "fact": true,
         "why": "Phone photos are often 3 to 5 MB. Make them smaller first and the page opens much faster.",
-        "guide": "photo-size-kam-kaise-kare",
+        "guide": "reduce-image-size-for-website",
         "link": "How to shrink a photo"
       },
       {

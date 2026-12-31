@@ -1,9 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
 import PostCard from '../../components/PostCard.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import Icon from '../../components/Icon.astro';
-import { breadcrumbs } from '../../lib/schema';
+import { AT } from '../../lib/crumbs';
 import { getPosts } from '../../lib/posts';
 import { TOPICS, inTopic } from '../../data/topics';
 import { url, absolute } from '../../lib/url';
@@ -19,11 +20,12 @@ const panels = [{ id: 'popular', label: 'Popular', name: '', all: 0, list: popul
 const listLd = { '@type': 'Blog', name: 'Upgate Archives', url: absolute('journal/', Astro.site), blogPost: posts.slice(0, 40).map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: absolute(`journal/${p.id}/`, Astro.site), datePublished: p.data.date.toISOString() })) };
 ---
 
-<Base title="Website, SEO, WhatsApp & Online Store Guides" description={`${posts.length} short guides for business owners and builders: websites, speed, Google, online stores, software, AI and WhatsApp. Examples and code to copy.`} path="journal/" schema={[listLd, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Journal', path: 'journal/' }], Astro.site)]}>
+<Base title="Website, SEO, WhatsApp & Online Store Guides" description={`${posts.length} short guides for business owners and builders: websites, speed, Google, online stores, software, AI and WhatsApp. Examples and code to copy.`} path="journal/" schema={[listLd]} trails={[[AT.guides]]}>
   <section class="jh" data-tabs>
     <div class="wrap">
       <div class="jh__top">
         <div>
+          <Crumbs trail={[AT.guides]} />
           <h1 id="jh-t" class="h1">Upgate <span class="serif">Archives</span></h1>
           <p class="lead">{posts.length} short guides on websites, Google, online stores and WhatsApp. Each one answers a single question.</p>
         </div>
@@ -84,6 +86,7 @@ const listLd = { '@type': 'Blog', name: 'Upgate Archives', url: absolute('journa
 </script>
 
 <style>
+  .jh__top :global(.crumbs) { margin-bottom: 14px; }
   .jh { padding: calc(var(--header-h) + clamp(36px, 5vw, 76px)) 0 clamp(40px, 5vw, 80px); }
   .jh__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px); align-items: end; gap: 22px 60px; padding-bottom: 28px; border-bottom: 1px dashed rgba(255, 255, 255, 0.3); }
   .jh .lead { margin-top: 14px; max-width: 44ch; color: var(--muted); }

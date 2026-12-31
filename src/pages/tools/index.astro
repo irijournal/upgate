@@ -4,14 +4,14 @@ import PageHero from '../../components/PageHero.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import Mark from '../../components/Mark.astro';
 import { TOOLS, MORE_TOOLS } from '../../data/tools';
-import { breadcrumbs } from '../../lib/schema';
+import { AT } from '../../lib/crumbs';
 import { url, absolute } from '../../lib/url';
 const all = [...TOOLS.map((t) => ({ name: t.name, short: t.short, href: `tools/${t.slug}/` })), ...MORE_TOOLS];
 const list = { '@type': 'ItemList', name: 'Free tools for small businesses', itemListElement: all.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: absolute(t.href, Astro.site) })) };
 ---
 
-<Base title="Free Tools for Small Business: QR Codes, Links, Audit" description="Eight free tools: QR codes for WhatsApp, UPI, Wi-Fi, Google reviews and visiting cards, a Google title preview, website audit and planner. No sign-up." path="tools/" schema={[list, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free tools', path: 'tools/' }], Astro.site)]}>
-  <PageHero title={'Free tools <span class="serif">for small jobs.</span>'} lead="The little things a shop, clinic or café needs every week. They run in your browser: no sign-up, and we never see what you type." crumbs={[{ name: 'Free tools', path: 'tools/' }]} />
+<Base title="Free Tools for Small Business: QR Codes, Links, Audit" description="Eight free tools: QR codes for WhatsApp, UPI, Wi-Fi, Google reviews and visiting cards, a Google title preview, website audit and planner. No sign-up." path="tools/" schema={[list]} trails={[[AT.tools]]}>
+  <PageHero title={'Free tools <span class="serif">for small jobs.</span>'} lead="The little things a shop, clinic or café needs every week. They run in your browser: no sign-up, and we never see what you type." crumbs={[AT.tools]} />
   <section class="section--tight">
     <div class="wrap"><ul class="cols cols--4" role="list">
       {all.map((t) => (

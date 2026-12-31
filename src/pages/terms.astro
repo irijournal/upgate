@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
 import { SITE } from '../config/site';
 import { url } from '../lib/url';
+const trail = [{ name: 'Terms', path: 'terms/' }];
 ---
 
-<Base title="Website Terms | Upgate Creative" description="The terms for using the Upgate website: its free tools, the concept projects and live demos, the automated audit, and how proposals work." path="terms/">
+<Base title="Website Terms | Upgate Creative" description="The terms for using the Upgate website: its free tools, the concept projects and live demos, the automated audit, and how proposals work." path="terms/" trails={[trail]}>
   <article class="legal wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href={url('')}>Home</a></li><li><span aria-current="page">Terms</span></li></ol></nav>
+    <Crumbs trail={trail} />
     <h1 class="h1">Website <span class="serif">terms.</span></h1>
     <p class="muted">Last updated 30 December 2026</p>
     <h2 class="h3">Using this site</h2>

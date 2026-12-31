@@ -1,58 +1,79 @@
 /**
- * Which journal posts a service or industry page suggests, by file name in src/content/journal.
+ * Which journal posts a service, industry or tool page suggests, by file name in src/content/journal.
  * A post that doesn't exist (or is a draft) is simply left out.
+ * The guide shows the same way back in its breadcrumbs (lib/crumbs.ts), so list the best ones first.
  */
 export const READ_SERVICE: Record<string, string[]> = {
-  'web-apps-saas': ['mvp-scope', 'excel-to-software', 'prevent-double-booking', 'roles-and-permissions'],
-  'ai-assistants-automation': ['what-ai-chatbots-can-do', 'what-to-automate-first', 'whatsapp-app-vs-api', 'appointment-reminders-no-shows'],
-  'ecommerce-online-stores': ['product-page-checklist', 'upi-cod-checkout', 'reduce-rto-returns', 'ecommerce-rules-india'],
-  'website-design-development': ['what-decides-website-cost', 'pages-a-business-website-needs', 'website-brief-template', 'contact-form-fields'],
-  'ui-ux-app-design': ['mvp-scope', 'accessibility-checks', 'colour-contrast', 'call-to-action-examples'],
-  'branding-identity': ['one-page-brand-guide', 'logo-file-formats', 'hindi-english-fonts', 'logo-kaise-banwaye'],
-  '3d-animated-websites': ['when-3d-website-helps', 'video-on-website', 'lcp-fix-largest-contentful-paint', 'website-speed-lighthouse-report-explained'],
-  'care-seo-growth': ['google-search-console-guide', 'google-maps-ranking', 'title-tag-examples', 'website-backup-321'],
+  'web-apps-saas': ['mvp-scope', 'excel-to-software', 'website-or-web-app', 'roles-and-permissions', 'multi-tenant-database', 'subscription-billing-states', 'app-on-play-store-cost', 'sqlite-vs-postgresql'],
+  'ai-assistants-automation': ['what-ai-chatbots-can-do', 'what-to-automate-first', 'whatsapp-api-price-2027', 'whatsapp-app-vs-api', 'whatsapp-template-approval', 'whatsapp-business-ai', 'stop-chatbot-making-things-up', 'gemini-chatgpt-or-claude'],
+  'ecommerce-online-stores': ['how-to-start-an-online-store', 'shopify-vs-woocommerce-vs-custom', 'product-page-checklist', 'upi-cod-checkout', 'reduce-rto-returns', 'abandoned-cart-messages', 'ecommerce-rules-india', 'take-a-grocery-store-online'],
+  'website-design-development': ['how-to-make-a-business-website', 'what-decides-website-cost', 'how-long-does-a-website-take', 'pages-a-business-website-needs', 'freelancer-or-agency', 'website-contract-points', 'wordpress-vs-custom-website', 'website-brief-template'],
+  'ui-ux-app-design': ['mvp-scope', 'accessibility-checks', 'colour-contrast', 'call-to-action-examples', 'website-menu-items', 'app-on-play-store-cost'],
+  'branding-identity': ['logo-brief-for-designer', 'choose-brand-colours', 'how-to-name-a-business', 'one-page-brand-guide', 'logo-file-formats', 'check-brand-name-trademark', 'shop-sign-design', 'hindi-english-fonts'],
+  '3d-animated-websites': ['when-3d-website-helps', 'video-on-website', 'lcp-fix-largest-contentful-paint', 'third-party-scripts-cost', 'website-speed-lighthouse-report-explained'],
+  'care-seo-growth': ['what-is-website-maintenance', 'what-is-seo', 'website-not-showing-on-google', 'google-search-console-guide', 'google-maps-ranking', 'title-tag-examples', 'website-backup-321', 'hacked-website-first-hour'],
 };
 
 export const READ_INDUSTRY: Record<string, string[]> = {
-  clinics: ['appointment-reminders-no-shows', 'prevent-double-booking', 'google-business-profile-category', 'reply-to-bad-google-review'],
-  restaurants: ['restaurant-menu-not-pdf', 'qr-code-size-placement', 'google-maps-ranking', 'ask-for-google-reviews', 'whatsapp-business-app-kaise-use-kare'],
-  schools: ['hindi-english-fonts', 'accessibility-checks', 'roles-and-permissions', 'dpdp-act-website-checklist'],
-  coaching: ['coaching-admission-page', 'landing-page-structure', 'reply-to-enquiries-fast', 'appointment-reminders-no-shows', 'call-to-action-examples'],
-  'real-estate': ['rera-project-page', 'crm-kya-hota-hai', 'reply-to-enquiries-fast', 'landing-page-structure', 'when-3d-website-helps'],
-  fashion: ['product-page-checklist', 'product-photos-phone', 'reduce-rto-returns', 'shopify-vs-woocommerce-vs-custom'],
-  hotels: ['hotel-direct-bookings', 'ask-for-google-reviews', 'google-maps-ranking', 'call-to-action-examples', 'reply-to-bad-google-review'],
-  'ca-law-firms': ['ca-lawyer-website-rules', 'spf-dkim-dmarc', 'found-in-ai-answers', 'dpdp-act-website-checklist', 'google-maps-ranking'],
-  'gyms-salons': ['appointment-reminders-no-shows', 'google-business-profile-category', 'whatsapp-business-app-kaise-use-kare', 'instagram-vs-website'],
-  manufacturers: ['exporter-catalogue-rfq', 'spf-dkim-dmarc', 'excel-to-software', 'found-in-ai-answers', 'keyword-research-free'],
-  'dentists': ['appointment-reminders-no-shows', 'google-business-profile-category', 'reply-to-bad-google-review', 'prevent-double-booking'],
-  'physiotherapists': ['appointment-reminders-no-shows', 'found-in-ai-answers', 'google-maps-ranking', 'video-on-website'],
-  'diagnostic-labs': ['dpdp-act-website-checklist', 'roles-and-permissions', 'whatsapp-template-approval', 'website-or-web-app'],
-  'veterinary-clinics': ['google-maps-ranking', 'appointment-reminders-no-shows', 'ask-for-google-reviews', 'what-ai-chatbots-can-do'],
-  'interior-designers': ['avif-vs-webp-vs-jpeg', 'alt-text-examples', 'contact-form-fields', 'instagram-vs-website'],
-  'architects': ['srcset-and-sizes-explained', 'alt-text-examples', 'one-page-vs-multi-page-website', 'found-in-ai-answers'],
-  'home-services': ['location-pages', 'reply-to-enquiries-fast', 'google-maps-ranking', 'track-whatsapp-clicks-ga4'],
-  'packers-movers': ['reply-to-enquiries-fast', 'fake-seo-emails', 'contact-form-fields', 'crm-kya-hota-hai'],
-  'photographers': ['avif-vs-webp-vs-jpeg', 'instagram-vs-website', 'lcp-fix-largest-contentful-paint', 'domain-aur-hosting-kya-hai'],
-  'wedding-planners': ['contact-form-fields', 'instagram-vs-website', 'dpdp-act-website-checklist', 'reply-to-enquiries-fast'],
-  'bakeries': ['product-photos-phone', 'whatsapp-business-app-kaise-use-kare', 'upi-cod-checkout', 'google-business-profile-kaise-banaye'],
-  'travel-agents': ['landing-page-structure', 'reply-to-enquiries-fast', 'payment-gateway-kaise-kaam-karta-hai', 'utm-links'],
-  'preschools': ['dpdp-act-website-checklist', 'google-maps-ranking', 'call-to-action-examples', 'hindi-english-fonts'],
-  'driving-schools': ['prevent-double-booking', 'appointment-reminders-no-shows', 'google-business-profile-kaise-banaye', 'one-page-vs-multi-page-website'],
-  'music-academies': ['coaching-admission-page', 'video-on-website', 'landing-page-structure', 'whatsapp-business-app-kaise-use-kare'],
-  'jewellers': ['product-page-checklist', 'product-photos-phone', 'ecommerce-rules-india', 'prices-on-website-or-not'],
-  'furniture-stores': ['product-page-checklist', 'reduce-rto-returns', 'shipping-returns-page', 'online-store-kaise-khole'],
-  'car-workshops': ['appointment-reminders-no-shows', 'excel-to-software', 'google-maps-ranking', 'ask-for-google-reviews'],
-  'recruitment-agencies': ['dpdp-act-website-checklist', 'contact-form-spam', 'crm-kya-hota-hai', 'spf-dkim-dmarc'],
-  'ngos': ['payment-gateway-kaise-kaam-karta-hai', 'accessibility-checks', 'who-owns-your-website', 'website-brief-template'],
+  clinics: ['get-more-patients-clinic', 'appointment-reminders-no-shows', 'patient-registration-form', 'prevent-double-booking', 'google-business-profile-category', 'reply-to-bad-google-review', 'dpdp-act-website-checklist'],
+  restaurants: ['increase-restaurant-sales', 'restaurant-menu-not-pdf', 'food-apps-or-own-ordering', 'start-a-cloud-kitchen', 'get-more-catering-orders', 'menu-price-when-gas-rises', 'ipl-2027-offers-for-cafes', 'qr-code-size-placement'],
+  schools: ['admission-form-format', 'cbse-mandatory-public-disclosure-website', 'hindi-english-fonts', 'accessibility-checks', 'roles-and-permissions', 'dpdp-act-website-checklist'],
+  coaching: ['get-more-coaching-admissions', 'board-exams-2027-coaching', 'coaching-admission-page', 'upi-autopay-for-fees', 'admission-form-format', 'landing-page-structure', 'reply-to-enquiries-fast'],
+  'real-estate': ['rera-project-page', 'what-is-a-crm', 'reply-to-enquiries-fast', 'landing-page-structure', 'when-3d-website-helps', 'clean-customer-list-excel'],
+  fashion: ['get-more-boutique-customers', 'gemini-product-photo-prompts', 'product-photos-phone', 'instagram-live-for-shops', 'product-page-checklist', 'reduce-rto-returns', 'ecommerce-rules-india'],
+  hotels: ['hotel-direct-bookings', 'increase-homestay-bookings', 'booking-advance-policy', 'ask-for-google-reviews', 'google-maps-ranking', 'reply-to-bad-google-review'],
+  'ca-law-firms': ['ca-lawyer-website-rules', 'gst-changes-january-2027', 'epf-charge-500-small-employers', 'linkedin-company-page', 'found-in-ai-answers', 'spf-dkim-dmarc'],
+  'gyms-salons': ['get-more-gym-members', 'get-more-salon-customers', 'gym-membership-form', 'upi-autopay-for-fees', 'appointment-reminders-no-shows', 'duty-roster-format', 'google-business-profile-category'],
+  manufacturers: ['exporter-catalogue-rfq', 'purchase-order-format', 'proforma-invoice-format', 'delivery-challan-format', 'justdial-indiamart-or-website', 'linkedin-company-page', 'excel-to-software'],
+  dentists: ['get-more-patients-clinic', 'appointment-reminders-no-shows', 'google-business-profile-category', 'reply-to-bad-google-review', 'prevent-double-booking', 'patient-registration-form'],
+  physiotherapists: ['appointment-reminders-no-shows', 'get-more-patients-clinic', 'booking-advance-policy', 'found-in-ai-answers', 'google-maps-ranking', 'video-on-website'],
+  'diagnostic-labs': ['dpdp-act-website-checklist', 'whatsapp-template-approval', 'roles-and-permissions', 'holiday-hours-google', 'website-or-web-app', 'google-maps-ranking'],
+  'veterinary-clinics': ['google-maps-ranking', 'appointment-reminders-no-shows', 'ask-for-google-reviews', 'missed-call-text-message', 'what-ai-chatbots-can-do'],
+  'interior-designers': ['get-more-interior-design-clients', 'quotation-format', 'alt-text-examples', 'avif-vs-webp-vs-jpeg', 'contact-form-fields', 'instagram-vs-website'],
+  architects: ['srcset-and-sizes-explained', 'alt-text-examples', 'one-page-vs-multi-page-website', 'linkedin-company-page', 'found-in-ai-answers'],
+  'home-services': ['service-report-format', 'location-pages', 'near-me-searches', 'justdial-indiamart-or-website', 'reply-to-enquiries-fast', 'track-whatsapp-clicks-ga4', 'cnap-business-name-on-calls'],
+  'packers-movers': ['quotation-format', 'reply-to-enquiries-fast', 'justdial-indiamart-or-website', 'contact-form-fields', 'what-is-a-crm', 'google-reviews-disappeared'],
+  photographers: ['get-more-photography-clients', 'wedding-dates-2027-for-vendors', 'booking-advance-policy', 'avif-vs-webp-vs-jpeg', 'instagram-vs-website', 'lcp-fix-largest-contentful-paint'],
+  'wedding-planners': ['wedding-dates-2027-for-vendors', 'booking-advance-policy', 'contact-form-fields', 'instagram-vs-website', 'reply-to-enquiries-fast'],
+  bakeries: ['home-bakery-online-orders', 'get-more-home-bakery-orders', 'sweet-shop-online-orders', 'whatsapp-order-message-format', 'valentines-day-offer-ideas', 'product-photos-phone'],
+  'travel-agents': ['get-more-travel-agency-customers', 'weather-delay-messages', 'booking-advance-policy', 'landing-page-structure', 'what-is-a-payment-gateway', 'utm-links'],
+  preschools: ['admission-form-format', 'how-to-ask-for-testimonials', 'dpdp-act-website-checklist', 'google-maps-ranking', 'hindi-english-fonts'],
+  'driving-schools': ['near-me-searches', 'prevent-double-booking', 'appointment-reminders-no-shows', 'google-business-profile-setup', 'one-page-vs-multi-page-website'],
+  'music-academies': ['upi-autopay-for-fees', 'coaching-admission-page', 'video-on-website', 'landing-page-structure', 'how-to-use-whatsapp-business-app'],
+  jewellers: ['gold-rate-on-jewellery-website', 'prices-on-website-or-not', 'product-page-checklist', 'product-photos-phone', 'ecommerce-rules-india'],
+  'furniture-stores': ['warranty-card-format', 'delivery-challan-format', 'shipping-returns-page', 'product-page-checklist', 'reduce-rto-returns', 'how-to-start-an-online-store'],
+  'car-workshops': ['garage-job-card-format', 'service-report-format', 'appointment-reminders-no-shows', 'warranty-card-format', 'excel-to-software', 'ask-for-google-reviews'],
+  'recruitment-agencies': ['linkedin-company-page', 'what-is-a-crm', 'clean-customer-list-excel', 'dpdp-act-website-checklist', 'contact-form-spam', 'spf-dkim-dmarc'],
+  ngos: ['payment-receipt-format', 'what-is-a-payment-gateway', 'youtube-channel-for-business', 'accessibility-checks', 'who-owns-your-website', 'website-brief-template'],
+};
+
+/** Guides under each free tool. */
+export const READ_TOOL: Record<string, string[]> = {
+  'whatsapp-link-generator': ['whatsapp-link-for-business', 'how-to-use-whatsapp-business-app', 'whatsapp-greeting-message', 'whatsapp-quick-replies', 'track-whatsapp-clicks-ga4', 'whatsapp-link-preview-not-showing'],
+  'upi-qr-code-generator': ['upi-qr-payment-link-or-gateway', 'fake-upi-payment-screenshots', 'upi-charges-above-2000', 'upi-down-backup-plan', 'static-or-dynamic-qr-code', 'qr-code-size-placement'],
+  'google-review-qr-code': ['google-review-link', 'ask-for-google-reviews', 'reply-to-bad-google-review', 'remove-fake-google-review', 'google-reviews-disappeared'],
+  'google-title-preview': ['title-tag-examples', 'keyword-research-free', 'what-is-seo', 'internal-linking-for-small-sites', 'crawled-currently-not-indexed'],
+  'wifi-qr-code-generator': ['qr-code-size-placement', 'static-or-dynamic-qr-code', 'increase-homestay-bookings', 'spot-phishing-emails'],
+  'visiting-card-qr-code-generator': ['what-to-write-on-visiting-card', 'business-email-address', 'static-or-dynamic-qr-code', 'qr-code-size-placement'],
+};
+
+/** Guides under other pages, by address. */
+export const READ_PAGE: Record<string, string[]> = {
+  'audit/': ['why-is-my-website-slow', 'website-speed-lighthouse-report-explained', 'why-website-gets-no-enquiries', 'small-business-website-mistakes', 'cls-layout-shift-fix', 'inp-fix-slow-taps'],
+  'plan/': ['website-brief-template', 'what-to-prepare-before-a-website', 'before-you-hire-a-web-designer', 'website-contract-points', 'how-long-does-a-website-take'],
+  'playbook/': ['website-launch-checklist', 'pages-a-business-website-needs', 'home-page-first-line', 'write-your-own-website-text', 'contact-form-fields'],
+  'texts/whatsapp-messages/': ['payment-reminder-message', 'missed-call-text-message', 'price-increase-message', 'whatsapp-away-message', 'whatsapp-greeting-message', 'birthday-messages-for-customers', 'diwali-messages-for-customers', 'abandoned-cart-messages'],
+  'texts/google-business-descriptions/': ['google-business-profile-setup', 'google-business-profile-post-ideas', 'google-business-profile-photos', 'google-business-profile-category', 'google-business-profile-home-business', 'google-business-profile-suspended'],
+  'texts/review-replies/': ['reply-to-bad-google-review', 'reply-to-angry-customer', 'ask-for-google-reviews', 'remove-fake-google-review', 'how-to-ask-for-testimonials'],
 };
 
 /** Guides under each sample system in src/content/projects. */
 export const READ_PROJECT: Record<string, string[]> = {
   'clinic-appointment-booking-system': ['prevent-double-booking', 'appointment-reminders-no-shows', 'whatsapp-template-approval', 'dpdp-act-website-checklist'],
   'ecommerce-inventory-order-management': ['stock-sync-overselling', 'gst-invoice-online-store', 'reduce-rto-returns', 'webhooks-explained'],
-  'real-estate-lead-crm': ['crm-kya-hota-hai', 'reply-to-enquiries-fast', 'roles-and-permissions', 'rera-project-page'],
+  'real-estate-lead-crm': ['what-is-a-crm', 'reply-to-enquiries-fast', 'roles-and-permissions', 'rera-project-page'],
   'restaurant-qr-ordering-kitchen-display': ['restaurant-menu-not-pdf', 'qr-code-size-placement', 'upi-cod-checkout', 'webhooks-explained'],
-  'school-fees-attendance-portal': ['cbse-mandatory-public-disclosure-website', 'roles-and-permissions', 'payment-gateway-kaise-kaam-karta-hai', 'excel-to-software'],
+  'school-fees-attendance-portal': ['cbse-mandatory-public-disclosure-website', 'roles-and-permissions', 'what-is-a-payment-gateway', 'excel-to-software'],
   'saas-dashboard-subscription-billing': ['multi-tenant-database', 'subscription-billing-states', 'roles-and-permissions', 'mvp-scope'],
   'ai-support-assistant-knowledge-base': ['rag-explained', 'stop-chatbot-making-things-up', 'prompt-injection-explained', 'what-ai-chatbots-can-do'],
 };

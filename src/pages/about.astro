@@ -7,7 +7,6 @@ import Proof from '../components/Proof.astro';
 import CtaBig from '../components/CtaBig.astro';
 import Fits from '../components/Fits.astro';
 import { SITE } from '../config/site';
-import { breadcrumbs } from '../lib/schema';
 import { absolute } from '../lib/url';
 
 const beliefs = [
@@ -26,9 +25,9 @@ const notFor = ['You need the cheapest possible template by Friday.', 'You want 
   title="About Upgate Creative: Design & Technology Studio, India"
   description="The design and technology studio of Upgate, working remotely from India for clients everywhere. How we work, what we promise and who we are right for."
   path="about/"
-  schema={[{ '@type': 'AboutPage', name: 'About Upgate Creative', url: absolute('about/', Astro.site), about: { '@id': `${absolute('', Astro.site)}#studio` } }, breadcrumbs([{ name: 'Home', path: '' }, { name: 'Studio', path: 'about/' }], Astro.site)]}
+  schema={[{ '@type': 'AboutPage', name: 'About Upgate Creative', url: absolute('about/', Astro.site), about: { '@id': `${absolute('', Astro.site)}#studio` } }]} trails={[[{ name: 'About us', path: 'about/' }]]}
 >
-  <PageHero title={`Upgate Creative: <span class="serif">a step up for your business.</span>`} lead="We design and build websites, stores, software, brands and AI tools for businesses that would rather be remembered than blend in." crumbs={[{ name: 'Studio', path: 'about/' }]}>
+  <PageHero title={`Upgate Creative: <span class="serif">a step up for your business.</span>`} lead="We design and build websites, stores, software, brands and AI tools for businesses that would rather be remembered than blend in." crumbs={[{ name: 'About us', path: 'about/' }]}>
     <Do also={{ href: 'work/', label: 'See our work' }} />
   </PageHero>
 

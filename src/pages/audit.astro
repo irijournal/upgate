@@ -2,15 +2,17 @@
 import { formAction } from '../lib/form';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Reading from '../components/Reading.astro';
+import { READ_PAGE } from '../data/reading';
 import { SITE } from '../config/site';
 import Faq from '../components/Faq.astro';
 import A from '../data/audit.json';
-import { breadcrumbs, faqSchema } from '../lib/schema';
+import { faqSchema } from '../lib/schema';
 import { url } from '../lib/url';
 const goals = ['More enquiries', 'More sales', 'Faster site', 'Better Google ranking', 'A complete redesign', 'Just curious'];
 ---
 
-<Base title="Free Website Audit: Speed, SEO & Enquiry Check" description="Check your website two ways: Google’s speed and SEO test, and eight quick questions about what stops people from contacting you. Free, and no sign-up." path="audit/" schema={[faqSchema(A.faqs), breadcrumbs([{ name: 'Home', path: '' }, { name: 'Free website audit', path: 'audit/' }], Astro.site)]}>
+<Base title="Free Website Audit: Speed, SEO & Enquiry Check" description="Check your website two ways: Google’s speed and SEO test, and eight quick questions about what stops people from contacting you. Free, and no sign-up." path="audit/" schema={[faqSchema(A.faqs)]} trails={[[{ name: 'Free website audit', path: 'audit/' }]]}>
   <PageHero title={`Free website audit: <span class="serif">how healthy is yours?</span>`} lead="First Google’s own speed and SEO test, explained in plain words. Then eight quick questions about what stops people from contacting you. No sign-up." crumbs={[{ name: 'Free website audit', path: 'audit/' }]}>
     <form class="au-form" data-audit-form>
       <label for="au-url">Your website address</label>
@@ -90,6 +92,7 @@ const goals = ['More enquiries', 'More sales', 'Faster site', 'Better Google ran
   </section>
 
   <Faq items={A.faqs} title={'About the <span class="serif">audit</span>'} id="audit-faq" />
+  <Reading ids={READ_PAGE['audit/']} title="Guides: fix what the audit finds" />
 </Base>
 
 <script>

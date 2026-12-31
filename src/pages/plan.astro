@@ -2,19 +2,20 @@
 import { formAction } from '../lib/form';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Reading from '../components/Reading.astro';
+import { READ_PAGE } from '../data/reading';
 import Mark from '../components/Mark.astro';
 import CtaBig from '../components/CtaBig.astro';
 import { SERVICES } from '../data/services';
 import { PROJECTS } from '../data/work';
 import { SITE } from '../config/site';
 import { GOALS, SCOPES, FEATURES, TIMINGS, TEMPLATE, GROUP_OF } from '../data/planner';
-import { breadcrumbs } from '../lib/schema';
 import { url } from '../lib/url';
 const svc = SERVICES.map((s) => ({ slug: s.slug, name: s.name, timeline: s.timeline, group: GROUP_OF[s.slug] }));
 const demos = PROJECTS.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagline, services: p.services, href: url(`work/${p.slug}/`) }));
 ---
 
-<Base title="Website Brief Template & Planner: Ready in 2 Minutes" description="Answer five quick questions and get a clear brief for your website, store, app or AI assistant, or copy our plain template and send it to any studio. Free." path="plan/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Project planner', path: 'plan/' }], Astro.site)]}>
+<Base title="Website Brief Template & Planner: Ready in 2 Minutes" description="Answer five quick questions and get a clear brief for your website, store, app or AI assistant, or copy our plain template and send it to any studio. Free." path="plan/" trails={[[{ name: 'Project planner', path: 'plan/' }]]}>
   <PageHero title={`Your website brief, <span class="serif">planned in two minutes.</span>`} lead="Pick what you need and the brief writes itself. Send it to us, or copy it and send it to anyone you like." crumbs={[{ name: 'Project planner', path: 'plan/' }]} />
 
   <section class="pl" data-planner data-scopes={JSON.stringify(SCOPES)} data-svc={JSON.stringify(svc)} data-demos={JSON.stringify(demos)}>
@@ -98,6 +99,7 @@ const demos = PROJECTS.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagl
       <p class="pl-tpl__tip">Two lines matter more than the rest: the one thing visitors should do, and how you will know it worked. They decide what goes on the first screen.</p>
     </div>
   </section>
+  <Reading ids={READ_PAGE['plan/']} title="Guides: before you start a website" />
   <CtaBig about="Project planner" title={'Rather <span class="serif">just talk?</span>'} sub="Leave a number or an email. We’ll ask the right questions on the call." />
 </Base>
 

@@ -66,7 +66,7 @@
     },
     {
       "slug": "local",
-      "name": "Google Maps & local",
+      "name": "Google Maps & local SEO",
       "short": "Google Maps",
       "h1": "Google Maps & local SEO <span class=\"serif\">for customers nearby.</span>",
       "seo": {
@@ -130,7 +130,7 @@
     },
     {
       "slug": "design",
-      "name": "Design & brand",
+      "name": "Logo & brand design",
       "short": "Design",
       "h1": "Logo, colour & fonts: <span class=\"serif\">looking like yourself.</span>",
       "seo": {
@@ -146,7 +146,7 @@
     },
     {
       "slug": "enquiries",
-      "name": "Enquiries & numbers",
+      "name": "More customers & enquiries",
       "short": "Enquiries",
       "h1": "More enquiries <span class=\"serif\">from the visitors you have.</span>",
       "seo": {
@@ -162,7 +162,7 @@
     },
     {
       "slug": "security",
-      "name": "Security & access",
+      "name": "Website security",
       "short": "Security",
       "h1": "Website security, <span class=\"serif\">dull until you need it.</span>",
       "seo": {
@@ -178,7 +178,7 @@
     },
     {
       "slug": "by-business",
-      "name": "By kind of business",
+      "name": "Industry guides",
       "short": "By business",
       "h1": "Website rules <span class=\"serif\">only your trade has.</span>",
       "seo": {
@@ -194,7 +194,7 @@
     },
     {
       "slug": "hinglish",
-      "name": "Hinglish mein",
+      "name": "Hinglish guides",
       "short": "Hinglish",
       "h1": "Website aur SEO guides, <span class=\"serif\">apni bhasha mein.</span>",
       "seo": {

@@ -6,12 +6,12 @@ import CtaBig from '../components/CtaBig.astro';
 import Fits from '../components/Fits.astro';
 import { FAQS } from '../data/faqs';
 import { SERVICES } from '../data/services';
-import { breadcrumbs, faqSchema } from '../lib/schema';
+import { faqSchema } from '../lib/schema';
 const serviceFaqs = SERVICES.flatMap((s) => s.faqs.slice(0, 2));
 const all = [...FAQS, ...serviceFaqs];
 ---
 
-<Base title="Website Design FAQ: Time, Payment, Ownership & SEO" description="How long a website takes, how payment works, who owns it, what happens after launch and how SEO is handled. Straight answers from the Upgate team." path="faq/" schema={[faqSchema(all), breadcrumbs([{ name: 'Home', path: '' }, { name: 'FAQ', path: 'faq/' }], Astro.site)]}>
+<Base title="Website Design FAQ: Time, Payment, Ownership & SEO" description="How long a website takes, how payment works, who owns it, what happens after launch and how SEO is handled. Straight answers from the Upgate team." path="faq/" schema={[faqSchema(all)]} trails={[[{ name: 'FAQ', path: 'faq/' }]]}>
   <PageHero title={`Website design FAQ: <span class="serif">what people ask us</span>`} lead="Demos, timelines, ownership and how we work. Can’t find yours? Email us." crumbs={[{ name: 'FAQ', path: 'faq/' }]} />
   <Faq items={FAQS} title={`Working <span class="serif">with us</span>`} id="faq-studio" />
   <Faq items={serviceFaqs} title={`About the <span class="serif">services</span>`} id="faq-services" />

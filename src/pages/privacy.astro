@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
 import { SITE } from '../config/site';
-import { url } from '../lib/url';
 const updated = '31 December 2026';
+const trail = [{ name: 'Privacy', path: 'privacy/' }];
 ---
 
-<Base title="Privacy Policy | Upgate Creative" description="How Upgate handles the information you share through this website: what we collect, why, where it is stored and how to delete it." path="privacy/">
+<Base title="Privacy Policy | Upgate Creative" description="How Upgate handles the information you share through this website: what we collect, why, where it is stored and how to delete it." path="privacy/" trails={[trail]}>
   <article class="legal wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href={url('')}>Home</a></li><li><span aria-current="page">Privacy</span></li></ol></nav>
+    <Crumbs trail={trail} />
     <h1 class="h1">Privacy, <span class="serif">in plain words.</span></h1>
     <p class="muted">Last updated {updated}</p>
     <h2 class="h3">What we collect</h2>

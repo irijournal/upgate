@@ -10,7 +10,8 @@ import Reading from '../../components/Reading.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import { FOCUS, type Focus } from '../../data/focus';
 import { PROJECTS } from '../../data/work';
-import { breadcrumbs, faqSchema } from '../../lib/schema';
+import { AT } from '../../lib/crumbs';
+import { faqSchema } from '../../lib/schema';
 import { absolute, url } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -32,10 +33,10 @@ const ld = {
   '@type': 'Service', '@id': `${absolute(path, Astro.site)}#service`, name: x.title, serviceType: x.name, description: x.description, url: absolute(path, Astro.site),
   provider: { '@id': `${absolute('', Astro.site)}#studio` }, areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
 };
-const crumbs = [{ name: 'Services', path: 'services/' }, { name: x.name, path }];
+const crumbs = [AT.services, { name: x.name, path }];
 ---
 
-<Base title={x.title} description={x.description} path={path} schema={[ld, faqSchema(x.faqs), breadcrumbs([{ name: 'Home', path: '' }, ...crumbs], Astro.site)]}>
+<Base title={x.title} description={x.description} path={path} schema={[ld, faqSchema(x.faqs)]} trails={[crumbs]}>
   <PageHero title={x.h1} lead={x.lead} crumbs={crumbs}>
     <Do also={x.button.href !== 'contact/' ? x.button : undefined} />
   </PageHero>

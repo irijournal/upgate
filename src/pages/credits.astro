@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { breadcrumbs } from '../lib/schema';
 import { url } from '../lib/url';
 const tools = [
   ['Astro', 'https://astro.build', 'puts the pages together'],
@@ -16,7 +15,7 @@ const tools = [
 ];
 ---
 
-<Base title="Credits: Fonts, Icons & Pictures We Use | Upgate" description="The open-source tools, fonts and icons behind the Upgate website and its nine concept websites, with their makers, their sources and their licences." path="credits/" schema={[breadcrumbs([{ name: 'Home', path: '' }, { name: 'Credits', path: 'credits/' }], Astro.site)]}>
+<Base title="Credits: Fonts, Icons & Pictures We Use | Upgate" description="The open-source tools, fonts and icons behind the Upgate website and its nine concept websites, with their makers, their sources and their licences." path="credits/" trails={[[{ name: 'Credits', path: 'credits/' }]]}>
   <PageHero title={`Made with the work of <span class="serif">generous people.</span>`} lead="The open-source tools, fonts and icons this website is built with, and where our concept websites come from." crumbs={[{ name: 'Credits', path: 'credits/' }]} />
   <section class="section--tight">
     <div class="wrap cr">
