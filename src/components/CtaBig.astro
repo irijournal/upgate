@@ -1,12 +1,12 @@
 ---
-/** The last thing on every page: one question, two boxes, one button. */
+/** The last thing on every page: one question, two boxes, one button. And for those who would rather talk: WhatsApp, a call, a Google Meet. */
 import QuickLead from './QuickLead.astro';
 import Gate from './Gate.astro';
 import Icon from './Icon.astro';
+import Talk from './Talk.astro';
 import { SITE } from '../config/site';
 interface Props { title?: string; sub?: string; about?: string }
 const { title = 'Tell us what <span class="serif">you need.</span>', sub = 'Leave a number or an email. We look at your business and show you a demo that fits it, free.', about = 'General enquiry' } = Astro.props;
-const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hi Upgate! I’d like to talk about a project.')}` : '';
 ---
 
 <section class="cta" aria-labelledby="cta-title">
@@ -15,9 +15,10 @@ const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}?te
     <h2 id="cta-title" class="h1" set:html={title} />
     <p class="lead">{sub}</p>
     <QuickLead look="strip" about={about} />
-    <p class="cta__or">Prefer to write?
+    <p class="cta__talk">Prefer to talk?</p>
+    <Talk />
+    <p class="cta__or">Or write to us:
       <a href={`mailto:${SITE.email}`}><Icon name="envelope-simple" size={20} weight="regular" />{SITE.email}</a>
-      {wa && <a href={wa} target="_blank" rel="noopener"><Icon name="whatsapp-logo" size={20} weight="regular" />WhatsApp</a>}
       {SITE.socials.instagram && <a href={SITE.socials.instagram} target="_blank" rel="noopener"><Icon name="instagram-logo" size={20} weight="regular" />Instagram</a>}
     </p>
   </div>
@@ -27,6 +28,7 @@ const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}?te
   .cta { position: relative; isolation: isolate; padding: clamp(84px, 10vw, 150px) 0 clamp(76px, 9vw, 130px); }
   .cta__in { display: grid; justify-items: center; gap: 20px; text-align: center; }
   .cta .lead { max-width: 46ch; margin-bottom: 14px; }
+  .cta__talk { margin: 14px 0 -8px; }
   .cta__or { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 22px; color: var(--muted-2); }
   .cta__or a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: #fff; }
   .cta__or a:hover { text-decoration: underline; text-underline-offset: 4px; }

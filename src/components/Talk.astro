@@ -1,0 +1,28 @@
+---
+/** Talk to a person: WhatsApp, a call, or a Google Meet. Three tiles next to each other on a phone, three buttons in a row on a larger screen. */
+import Icon from './Icon.astro';
+import { SITE } from '../config/site';
+import { CALL, MEET, MEET_WINDOW, WHATSAPP } from '../lib/talk';
+---
+
+<ul class="talk" role="list" aria-label="Talk to us directly">
+  {WHATSAPP && <li><a href={WHATSAPP} target="_blank" rel="noopener"><Icon name="whatsapp-logo" size={26} weight="regular" /><span>WhatsApp</span></a></li>}
+  {CALL && <li><a href={CALL}><Icon name="phone" size={26} weight="regular" /><span>Call <span class="talk__more">{SITE.phone}</span></span></a></li>}
+  <li><a href={MEET} target="_blank" rel="noopener" {...(MEET_WINDOW ? { 'data-meet-open': '', 'aria-haspopup': 'dialog' } : {})}><Icon name="video-camera" size={26} weight="regular" /><span><span class="talk__more">Schedule a </span>Google Meet</span></a></li>
+</ul>
+
+<style>
+  .talk { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .talk a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; padding: 11px 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 18px; line-height: 1.25; color: #fff; transition: background 0.2s, color 0.2s; }
+  .talk a :global(svg) { flex: none; color: var(--p2); transition: color 0.2s; }
+  .talk a:hover { background: #fff; color: #000; }
+  .talk a:hover :global(svg) { color: #0d5abb; }
+  @media (max-width: 700px) {
+    .talk { flex-wrap: nowrap; gap: 8px; width: 100%; max-width: 460px; }
+    .talk li { flex: 1 1 0; min-width: 0; }
+    .talk a { flex-direction: column; gap: 6px; height: 100%; min-height: 78px; padding: 12px 4px; border-radius: 18px; font-size: 16px; text-align: center; }
+    /* the number and “Schedule a” stay for screen readers */
+    .talk__more { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  @media (forced-colors: active) { .talk a { border: 1px solid; } }
+</style>

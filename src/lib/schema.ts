@@ -29,7 +29,7 @@ export function orgGraph(site?: URL): Json[] {
       description: SITE.description,
       slogan: SITE.tagline,
       address: { '@type': 'PostalAddress', addressCountry: 'IN' },
-      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, availableLanguage: ['English', 'Hindi'] },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, ...(SITE.phone ? { telephone: SITE.phone } : {}), availableLanguage: ['English', 'Hindi'] },
       knowsLanguage: ['en', 'hi'],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',

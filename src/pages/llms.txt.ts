@@ -17,7 +17,7 @@ export const GET: APIRoute = async ({ site }) => {
   const lines = [
     `# ${SITE.name}`,
     '',
-    `> ${SITE.description} Contact: ${SITE.email}. We reply ${SITE.replyPromise}. No price lists: every project starts with a free demo call, then a fixed written proposal.`,
+    `> ${SITE.description} Contact: ${[SITE.email, SITE.phone && `${SITE.phone} (calls and WhatsApp)`].filter(Boolean).join(', ')}. We reply ${SITE.replyPromise}. No price lists: every project starts with a free demo call, then a fixed written proposal.`,
     '',
     '## Services',
     ...SERVICES.map((s) => `- [${s.name}](${u(`services/${s.slug}/`)}): ${s.short} Typical timeline: ${s.timeline}.`),

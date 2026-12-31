@@ -5,6 +5,7 @@ import Gate from '../components/Gate.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import Fits from '../components/Fits.astro';
+import Talk from '../components/Talk.astro';
 import { SERVICES } from '../data/services';
 import { FAQS } from '../data/faqs';
 import { SITE } from '../config/site';
@@ -12,7 +13,6 @@ import { breadcrumbs } from '../lib/schema';
 import { absolute, url } from '../lib/url';
 
 const faqs = FAQS.filter((f) => /after I send|how long|actually work with|payments work/i.test(f.q));
-const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hi Upgate! I’d like to talk about a project.')}` : '';
 ---
 
 <Base
@@ -28,6 +28,7 @@ const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}?te
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href={url('')}>Home</a></li><li><span aria-current="page">Start a project</span></li></ol></nav>
         <h1 class="h1">Start a project. <span class="serif">What’s on your mind?</span></h1>
         <p class="lead">Your name and a number or an email are enough. The first step is a free demo call, and nothing starts until you say yes.</p>
+        <Talk />
       </div>
 
       <form class="ct-form" data-form="enquiry" action={formAction} method="post">
@@ -68,7 +69,6 @@ const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}?te
         </ol>
         <h2 class="h3">Prefer to write?</h2>
         <ul class="ct-ways" role="list">
-          {wa && <li><a href={wa} target="_blank" rel="noopener"><Icon name="whatsapp-logo" size={24} weight="regular" />WhatsApp us</a></li>}
           <li><a href={`mailto:${SITE.email}`}><Icon name="envelope-simple" size={24} weight="regular" />{SITE.email}</a></li>
           {SITE.socials.instagram && <li><a href={SITE.socials.instagram} target="_blank" rel="noopener"><Icon name="instagram-logo" size={24} weight="regular" />Message us on Instagram</a></li>}
         </ul>

@@ -24,6 +24,18 @@ if (menu && openBtn) {
   matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches && menu.open) menu.close(); });
 }
 
+/* ───────── “Google Meet” opens the window with days and times. If that fails, the link itself still leads to Google Calendar ───────── */
+if ($('[data-meet]')) {
+  const load = () => import('./meet');
+  whenCalm(() => load().catch(() => {}));
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('[data-meet-open]');
+    if (!a || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    load().then((m) => m.open()).catch(() => { location.href = a.href; });
+  });
+}
+
 /* ───────── what people press ───────── */
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest('a');
@@ -31,6 +43,8 @@ document.addEventListener('click', (e) => {
   const href = a.getAttribute('href') || '';
   if (href.startsWith('mailto:')) track('email_click', { location: location.pathname });
   if (href.includes('wa.me')) track('whatsapp_click', { location: location.pathname });
+  if (href.startsWith('tel:')) track('call_click', { location: location.pathname });
+  if (href.includes('calendar.google.com') || href.includes('calendar.app.google')) track('meet_click', { location: location.pathname });
   if (href.includes('/demos/')) track('demo_open', { demo: href.split('/demos/')[1].split('/')[0] });
   if (href.includes('/contact/')) track('cta_click', { label: a.textContent?.trim().slice(0, 40) });
 });

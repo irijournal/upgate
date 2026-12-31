@@ -18,6 +18,10 @@ export const SITE = {
   /** Optional — leave '' to hide. Format for WhatsApp: country code + number, digits only, e.g. '919876543210' */
   whatsapp: S.whatsapp,
   phone: S.phone,
+  /** When a Google Meet can start, India time, '15:00'. Monday to Saturday. */
+  meetTimes: S.meetTimes,
+  /** Optional: a Google Calendar booking page (https://calendar.app.google/…). The Google Meet button then opens it. */
+  meetLink: S.meetLink,
 
   /** Optional social profiles — leave '' to hide a link. */
   socials: S.socials,

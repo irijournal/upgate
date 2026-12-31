@@ -6,6 +6,7 @@ import { MAIN_INDUSTRIES } from '../data/industries';
 import { FOCUS } from '../data/focus';
 import { TOOLS } from '../data/tools';
 import { url } from '../lib/url';
+import { CALL } from '../lib/talk';
 
 const year = new Date().getFullYear();
 const cols: { h: string; links: [string, string][] }[] = [
@@ -31,6 +32,7 @@ const socials = Object.entries(SITE.socials).filter(([, v]) => v);
     <div class="ftr__word" aria-hidden="true"><Logo sub={false} id="fw" autofly /></div>
     <div class="ftr__line">
       <p>Write to us at <a class="link-u" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      {CALL && <p>Call or WhatsApp <a class="link-u" href={CALL}>{SITE.phone}</a></p>}
       {socials.map(([k, v]) => <a href={v} target="_blank" rel="noopener">{social[k] ?? k}</a>)}
     </div>
     <div class="ftr__small">

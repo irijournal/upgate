@@ -2,6 +2,7 @@
 import H from '../../data/home.json';
 import Gate from '../Gate.astro';
 import Do from '../Do.astro';
+import Talk from '../Talk.astro';
 import { SITE } from '../../config/site';
 ---
 
@@ -10,7 +11,11 @@ import { SITE } from '../../config/site';
   <div class="wrap hero__in">
     <h1 id="hero-t" class="display" set:html={H.hero.heading} />
     <p class="hero__sub">{H.hero.sub}</p>
-    <div class="hero__do"><Do label={H.hero.cta} also={{ href: 'work/', label: H.hero.cta2 }} note={`We reply ${SITE.replyPromise}`} /></div>
+    <div class="hero__do">
+      <Do label={H.hero.cta} also={{ href: 'work/', label: H.hero.cta2 }} />
+      <Talk />
+      <p class="hero__note">We reply {SITE.replyPromise}</p>
+    </div>
   </div>
 </section>
 
@@ -18,5 +23,8 @@ import { SITE } from '../../config/site';
   .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: min(92svh, 920px); padding: calc(var(--header-h) + 24px) 0 clamp(40px, 7vh, 90px); }
   .hero__in { display: grid; justify-items: center; text-align: center; }
   .hero__sub { max-width: 38em; margin-top: 24px; font-size: clamp(19px, 1.65vw, 24px); line-height: 1.45; color: #dfe6f0; text-wrap: balance; }
-  .hero__do { margin-top: 36px; }
+  .hero__do { display: grid; justify-items: center; gap: 18px; width: 100%; margin-top: 36px; }
+  .hero__note { font-size: 16px; color: var(--muted-2); }
+  /* a little narrower on a phone, so the button and the link share a line */
+  @media (max-width: 480px) { .hero__do :global(.do .btn--lg) { padding-inline: 26px; } .hero__do :global(.do__also) { padding-inline: 10px; } }
 </style>

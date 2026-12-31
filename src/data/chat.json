@@ -461,12 +461,12 @@
         "trial",
         "mockup",
         "meeting",
-        "call",
+        "google meet",
         "video call",
         "zoom"
       ],
-      "en": "Sure. Pick a time through the [contact form](contact/) and we’ll show you what your site could look like before you decide anything.",
-      "hi": "Bilkul. [Contact form](contact/) bhar dijiye, hum call pe dikha denge ki aapki site kaisi dikh sakti hai."
+      "en": "Sure. Tap “Google Meet” on the [contact page](contact/), choose a day and a time, and we’ll show you what your site could look like before you decide anything.",
+      "hi": "Bilkul. [Contact page](contact/) pe “Google Meet” dabaiye, din aur time chuniye. Hum call pe dikha denge ki aapki site kaisi dikh sakti hai."
     },
     {
       "id": "contact",
@@ -476,6 +476,10 @@
         "email",
         "mail",
         "phone",
+        "call",
+        "call karna",
+        "phone number",
+        "whatsapp number",
         "whatsapp",
         "talk",
         "reach",
@@ -487,8 +491,8 @@
         "baat",
         "talk to the team"
       ],
-      "en": "Easiest is the [contact form](contact/), it takes a minute. Or write to {email}. We reply {reply}.",
-      "hi": "Sabse aasaan: [contact form](contact/), ek minute lagta hai. Ya {email} pe mail kar dijiye. Jawab {reply} aata hai."
+      "en": "Fastest: [WhatsApp us]({whatsapp}) or [call {phone}]({call}). You can also [schedule a Google Meet](contact/), or write to {email}. We reply {reply}.",
+      "hi": "Sabse jaldi: [WhatsApp kijiye]({whatsapp}) ya [{phone} pe call]({call}). [Google Meet](contact/) bhi rakh sakte hain, ya {email} pe mail. Jawab {reply} aata hai."
     },
     {
       "id": "where",
@@ -777,6 +781,9 @@
         "gpt",
         "llm",
         "whatsapp bot",
+        "whatsapp bots",
+        "whatsapp automation",
+        "whatsapp chatbot",
         "automate"
       ]
     },

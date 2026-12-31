@@ -665,6 +665,16 @@ content:
         type: string
       - name: phone
         label: Phone
+        description: "The number behind the Call button, with country code (e.g. +91 98765 43210). Leave empty to hide."
+        type: string
+      - name: meetTimes
+        label: Google Meet times
+        description: "Start times people can choose, India time, 24 hours (e.g. 15:00). Monday to Saturday."
+        type: string
+        list: true
+      - name: meetLink
+        label: Google Calendar booking page (optional)
+        description: "If you make a booking page in Google Calendar, paste its link here (https://calendar.app.google/…). The Google Meet button then opens it."
         type: string
       - name: socials
         label: Social profiles

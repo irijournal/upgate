@@ -188,7 +188,7 @@ if (root) {
 
   /* ---------- rendering ---------- */
   function rich(el: HTMLElement, text: string, external: boolean) {
-    const re = /\[([^\]]{1,80})\]\(([^)\s]{1,800})\)|([\w.+-]+@[\w-]+\.[\w.]+)/g;
+    const re = /\[([^\]]{1,80})\]\(([^)\s]{1,800})\)|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
     let last = 0, m: RegExpExecArray | null;
     while ((m = re.exec(text))) {
       el.append(text.slice(last, m.index));
@@ -197,7 +197,7 @@ if (root) {
       if (m[3]) { a.href = `mailto:${m[3]}`; a.textContent = m[3]; el.append(a); continue; }
       const href = m[2];
       if (/^mailto:/i.test(href)) a.href = href;
-      else if (/^https?:/i.test(href)) { if (!external) { el.append(m[1]); continue; } a.href = href; a.target = '_blank'; a.rel = 'noopener'; }
+      else if (/^(https?|tel):/i.test(href)) { if (!external) { el.append(m[1]); continue; } a.href = href; if (!/^tel:/i.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } }
       else if (/^[a-z0-9/]/i.test(href) && !/^[a-z][a-z0-9+.-]*:/i.test(href)) a.href = BASE + href.replace(/^\//, '');
       else { el.append(m[1]); continue; }
       a.textContent = m[1];

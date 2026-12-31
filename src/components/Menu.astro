@@ -1,6 +1,7 @@
 ---
 /** The phone menu: a real <dialog>, so the browser keeps the keyboard inside, closes on Esc and hands the focus back. */
 import Icon from './Icon.astro';
+import Talk from './Talk.astro';
 import { NAV, SITE } from '../config/site';
 import { url } from '../lib/url';
 const path = Astro.url.pathname;
@@ -14,6 +15,7 @@ const path = Astro.url.pathname;
     </nav>
     <div class="menu__talk">
       <a class="btn btn--lg" href={url('contact/')}>Contact us</a>
+      <Talk />
       <p>or write to <a class="link-u" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
     </div>
   </div>

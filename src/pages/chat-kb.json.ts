@@ -6,6 +6,7 @@ import { FAQS } from '../data/faqs';
 import { PROJECTS } from '../data/work';
 import { INDUSTRIES } from '../data/industries';
 import { TOOLS } from '../data/tools';
+import { CALL, WHATSAPP } from '../lib/talk';
 import { INTENTS, FAQ_INTENTS, SERVICE_KEYS, SERVICE_CHIPS, START_CHIPS, PAGE_HELLO, HINGLISH } from '../data/chat-kb';
 
 /**
@@ -13,7 +14,8 @@ import { INTENTS, FAQ_INTENTS, SERVICE_KEYS, SERVICE_CHIPS, START_CHIPS, PAGE_HE
  * Fetched once, the first time someone opens the chat, so it adds nothing to page weight.
  */
 export const GET: APIRoute = async () => {
-  const fill = (s: string) => s.replaceAll('{reply}', SITE.replyPromise).replaceAll('{email}', SITE.email);
+  const words = { reply: SITE.replyPromise, email: SITE.email, phone: SITE.phone || 'us', call: CALL || 'contact/', whatsapp: WHATSAPP || 'contact/' };
+  const fill = (s: string) => Object.entries(words).reduce((t, [k, v]) => t.replaceAll(`{${k}}`, v), s);
   const posts = await getCollection('journal', (p) => !p.data.draft);
   const systems = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
 
