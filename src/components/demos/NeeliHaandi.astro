@@ -1,0 +1,215 @@
+---
+/** Neeli Haandi: a shop for hand-painted blue pottery. Everything drawn is SVG with a crayon filter; the pots are our own 3D pictures. */
+import '@fontsource-variable/josefin-sans';
+import '@fontsource/marcellus';
+import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
+const pic = (n: string) => url(`demos/neeli-haandi/${n}.webp`);
+const plates = [
+  { id: 'flower', name: 'Phool plate', img: 'plate-flower' },
+  { id: 'star', name: 'Tara plate', img: 'plate-star' },
+  { id: 'sun', name: 'Suraj plate', img: 'plate-sun' },
+];
+const shop = [
+  { name: 'Plates', img: 'set-plates', price: 1450, text: 'Set of four, 26 cm' },
+  { name: 'Fish set', img: 'set-fish', price: 2900, text: 'Two plates, jug and cup' },
+  { name: 'Vases', img: 'set-pots', price: 1950, text: 'From ₹1,950 each' },
+];
+const more = [
+  { name: 'Striped pottery', img: 'stripes', bg: 'lines', price: 1650 },
+  { name: 'Home plates', img: 'home', bg: 'sprigs', price: 1200 },
+  { name: 'Checked cups', img: 'cups', bg: 'grid', price: 640 },
+];
+const ring = (n: number) => Array.from({ length: n }, (_, i) => (360 / n) * i);
+---
+
+<svg width="0" height="0" class="nh-defs" aria-hidden="true">
+  <filter id="nh-cr" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".032" numOctaves="3" seed="3" result="n"><animate attributeName="seed" values="3;7;12;5" dur="1s" calcMode="discrete" repeatCount="indefinite" class="nh-boil" /></feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" result="d" />
+    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="9" result="g" />
+    <feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.1" result="m" /><feComposite in="d" in2="m" operator="in" />
+  </filter>
+  <filter id="nh-soft" x="-4%" y="-10%" width="108%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="2" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" /></filter>
+</svg>
+
+<header class="nh-nav">
+  <nav aria-label="Main"><a href="#delivery" class="nh-truck"><svg viewBox="0 0 64 44" width="42" aria-hidden="true"><g filter="url(#nh-soft)" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 34V10h34v24M38 18h12l9 9v7h-6M4 34h5M23 34h20" /><circle cx="16" cy="35" r="6" /><circle cx="48" cy="35" r="6" /><path d="M10 17h20M10 23h14" /></g></svg>Delivery</a><a href="#top">Home</a><a href="#contact">Contact</a></nav>
+  <a class="nh-logo" href="#top" aria-label="Neeli Haandi, home"><span>NEELI</span> <span>HAANDI</span></a>
+  <nav aria-label="Shop"><a href="#shop">Shop</a><a href="#shop" class="nh-bag"><svg viewBox="0 0 48 44" width="34" aria-hidden="true"><g filter="url(#nh-soft)" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 18h36l-4 22H10zM12 18C14 6 34 6 36 18M12 26h24M13 33h22M18 18l2 22M30 18l-2 22" /></g></svg><b data-count>0</b><span class="nh-sr">pieces in the basket</span></a><a href="#story">About us</a></nav>
+</header>
+
+<main id="top">
+  <section class="nh-hero">
+    <div class="nh-hero__l">
+      <h1>HANDMADE</h1>
+      <p>Neeli Haandi is a small pottery with one colour. Every piece is thrown on the wheel, painted by one person from start to finish, and fired twice. No two leaves lean the same way. The fish on your jug has a cousin somewhere, but not a twin. We make bowls for dal, cups that hold a proper chai, and vases that look good even when nobody bought flowers.</p>
+      <div class="nh-plates" role="group" aria-label="Choose a pattern for the big vase">
+        {plates.map((p, i) => <button type="button" data-paint={p.id} aria-pressed={i === 2 ? 'true' : 'false'} style={`--i:${i}`}><img src={pic(p.img)} width="420" height="420" alt="" /><span class="nh-sr">Paint the vase like the {p.name}</span></button>)}
+      </div>
+      <p class="nh-tip">Tap a plate. We’ll paint the vase to match.</p>
+      <a class="nh-btn" href="#shop">SEE MORE</a>
+    </div>
+
+    <div class="nh-frame">
+      <svg viewBox="0 0 560 530" role="img" aria-label="Crayon drawing of a large blue and cream vase on a checked plate" data-vase data-now="sun">
+        <defs>
+          <clipPath id="nh-belly"><path d="M216 130C150 152 138 218 142 254c6 82 40 146 56 206h164c16-60 50-124 56-206 4-36-8-102-74-124Z" /></clipPath>
+          <clipPath id="nh-neck"><path d="M190 52c4 40 14 64 26 78h128c12-14 22-38 26-78Z" /></clipPath>
+        </defs>
+        <g filter="url(#nh-cr)">
+          <g class="nh-base"><path d="M20 462h38M486 462h40" class="s4" /><ellipse cx="280" cy="462" rx="206" ry="50" class="s4" /><ellipse cx="280" cy="462" rx="190" ry="40" class="dash" /><ellipse cx="280" cy="462" rx="166" ry="31" class="s4 paper" /></g>
+          <g class="nh-ears"><path d="M206 116C196 60 128 50 116 106c-8 42 18 72 44 72" class="s26" /><path d="M354 116c10-56 78-66 90-10 8 42-18 72-44 72" class="s26" /></g>
+          <path d="M216 130C150 152 138 218 142 254c6 82 40 146 56 206h164c16-60 50-124 56-206 4-36-8-102-74-124Z" class="s4 paper" />
+          <path d="M190 52c4 40 14 64 26 78h128c12-14 22-38 26-78Z" class="s4 paper" /><ellipse cx="280" cy="50" rx="90" ry="15" class="s4 paper" />
+
+          <g data-p="flower">
+            <g clip-path="url(#nh-neck)">{[200, 224, 248, 272, 296, 320, 344].map((x) => <path d={`M${x} 60v70`} class="s10" />)}</g>
+            <g clip-path="url(#nh-belly)">
+              <path d="M130 168q19 22 38 0t38 0 38 0 38 0 38 0 38 0 38 0 38 0" class="s10" />
+              <path d="M280 460V300M280 420C230 410 208 380 200 340M280 400C330 392 356 366 362 320" class="s7" />
+              <g transform="translate(280 268)">{ring(9).map((a) => <ellipse transform={`rotate(${a})`} cy="-38" rx="12" ry="26" />)}<circle r="13" class="paper s4" /></g>
+              <g transform="translate(198 318) scale(.62)">{ring(8).map((a) => <ellipse transform={`rotate(${a})`} cy="-36" rx="12" ry="24" />)}<circle r="13" class="paper s4" /></g>
+              <g transform="translate(364 300) scale(.62)">{ring(8).map((a) => <ellipse transform={`rotate(${a})`} cy="-36" rx="12" ry="24" />)}<circle r="13" class="paper s4" /></g>
+              {[[252, 392, 210], [310, 372, -30], [262, 440, 200], [300, 436, -20], [226, 384, 250]].map(([x, y, r]) => <path transform={`translate(${x} ${y}) rotate(${r})`} d="M0 0C10-14 30-14 42 0 30 14 10 14 0 0Z" />)}
+            </g>
+          </g>
+
+          <g data-p="star">
+            <g clip-path="url(#nh-neck)">{[0, 1, 2, 3, 4, 5].map((i) => <path d={`M${188 + i * 31} 132l15.5-62 15.500 62z`} />)}</g>
+            <g clip-path="url(#nh-belly)">
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path d={`M${132 + i * 38} 150l19 46 19-46z`} />)}<path d="M120 208h320" class="s7" />
+              <g transform="translate(280 312)">{ring(8).map((a) => <path transform={`rotate(${a})`} d="M0-94L20-40 0-20-20-40Z" />)}{ring(8).map((a) => <path transform={`rotate(${a + 22.5})`} d="M0-74L7-52 0-40-7-52Z" />)}<circle r="13" /></g>
+              {[[160, 300], [402, 300], [176, 368], [386, 368]].map(([x, y]) => <path d={`M${x} ${y - 24}l14 24-14 24-14-24z`} />)}
+              <path d="M150 420h270" class="s7" />{[0, 1, 2, 3, 4, 5, 6].map((i) => <path d={`M${170 + i * 32} 464l16-34 16 34z`} />)}
+            </g>
+          </g>
+
+          <g data-p="sun">
+            <g clip-path="url(#nh-neck)">{[208, 244, 280, 316, 352].map((x) => <g><path d={`M${x - 13} 60v24a13 22 0 0 0 26 0v-24`} class="s7" /><path d={`M${x} 62v20`} class="s10" /></g>)}</g>
+            <g clip-path="url(#nh-belly)">
+              {[[186, 206], [280, 212], [374, 206]].map(([x, y]) => <g><ellipse cx={x} cy={y} rx="25" ry="34" class="s13" /><ellipse cx={x} cy={y} rx="7" ry="13" /></g>)}{[[233, 180], [327, 180], [233, 246], [327, 246]].map(([x, y]) => <circle cx={x} cy={y} r="6" />)}
+              <path d="M130 262h112q18 0 18 18v36q0 20 18 26t18 26q0 20-14 30v80" class="s16" /><path d="M150 300q70-8 70 46t-60 60" class="s13" /><path d="M158 338q26 0 26 22t-22 26" class="s10" />
+              <path d="M430 268H338q-16 0-16 18t16 18h90" class="s16" /><path d="M430 344q-84-14-88 36 0 46 68 44" class="s13" /><circle cx="392" cy="382" r="15" /><path d="M306 420v60M338 440v40" class="s13" /><circle cx="296" cy="300" r="7" /><circle cx="252" cy="440" r="8" />
+            </g>
+          </g>
+        </g>
+      </svg>
+      <p class="nh-frame__cap" aria-live="polite" data-cap>Suraj vase, 34 cm, ₹3,200</p>
+    </div>
+  </section>
+
+  <section class="nh-band" id="shop">
+    <svg class="nh-pot nh-pot--a" viewBox="0 0 230 90" aria-hidden="true"><path d="M58 12h118c4 24-6 38 6 48 20 14 48 14 48 40H0c2-24 34-26 50-42 10-10 4-26 8-46Z" fill="currentColor" /><ellipse cx="117" cy="13" rx="59" ry="10" fill="var(--bg)" stroke="currentColor" stroke-width="5" /></svg>
+    <h2>SEE MORE <br />COLLECTION</h2>
+    <ul>{shop.map((s) => <li><img src={pic(s.img)} width="760" height="760" loading="lazy" alt={`${s.name}: ${s.text}`} /><h3>{s.name}</h3><p>{s.text}</p><button type="button" data-add={s.name}>Add <span>₹{s.price.toLocaleString('en-IN')}</span></button></li>)}</ul>
+    <svg class="nh-pot nh-pot--b" viewBox="0 0 300 56" aria-hidden="true"><path d="M0 0h300v52H70C36 52 10 34 0 0Z" fill="currentColor" /></svg>
+  </section>
+
+  <section class="nh-story" id="story">
+    <svg viewBox="0 0 520 400" class="nh-wheel" role="img" aria-label="Drawing of two hands shaping a pot on a turning wheel">
+      <g filter="url(#nh-cr)">
+        <path d="M70 60C120 10 180 60 230 24S330 0 360 60s-30 70 20 100 130 20 128 80-90 30-130 70-60 80-150 74S130 350 80 340 0 290 20 220 10 120 70 60Z" class="s7" /><path d="M46 96C10 130 0 180 2 230M480 330c-30 20-60 10-90 34M60 358c40 14 90 30 140 30" class="s4" />
+        <ellipse cx="248" cy="312" rx="188" ry="52" /><g class="nh-rings"><ellipse cx="248" cy="310" rx="164" ry="42" class="c4 d1" /><ellipse cx="248" cy="308" rx="136" ry="32" class="c4 d2" /></g>
+        <g class="nh-wob"><path d="M196 118c-4 22 6 34-2 48-34 16-52 44-48 80 4 34 34 56 58 66h92c24-10 54-32 58-66 4-36-14-64-48-80-8-14 2-26-2-48Z" class="s4 paper" /><ellipse cx="250" cy="118" rx="54" ry="11" class="s4" />{[202, 218, 234, 250, 266, 282, 298].map((x) => <path d={`M${x} 128v32`} class="s7" />)}<path d="M168 184q12 14 24 0t24 0 24 0 24 0 24 0 24 0 24 0" class="s7" /><path d="M246 290c-6-30 10-60 34-80M262 252c20-4 34-16 40-34M254 270c-20-2-34-14-40-32" class="s4" />{[[280, 208, -50], [300, 216, -20], [212, 236, 210], [226, 214, 240]].map(([x, y, r]) => <path transform={`translate(${x} ${y}) rotate(${r})`} d="M0 0C8-9 22-9 32 0 22 9 8 9 0 0Z" />)}{[178, 214, 250, 286, 322].map((x) => <path d={`M${x - 14} 312q14-34 28 0z`} />)}</g>
+        {[1, -1].map((s) => <g transform={s === 1 ? undefined : 'translate(500 0) scale(-1 1)'}>
+          <path d="M486 40C450 60 430 92 402 122" class="arm" /><path d="M486 40C450 60 430 92 402 122" class="arm in" /><path d="M508 24C486 38 470 52 458 66" class="cuff" />
+          {[['404 118', '356 126 330 140'], ['404 130', '360 148 330 164'], ['402 142', '362 168 336 188'], ['396 152', '364 182 346 206']].map(([a, b]) => <g><path d={`M${a}Q${b}`} class="fing" /><path d={`M${a}Q${b}`} class="fing in" /></g>)}
+        </g>)}
+      </g>
+    </svg>
+    <div class="nh-story__t">
+      <h2>OUR STORY</h2>
+      <div class="nh-cols"><p>It began with a cracked water pot and an aunt who refused to throw it away. She painted a blue fish over the crack. The pot leaked for eleven more years, and everybody who came to the house asked where they could buy one.</p><p>Today there are six of us and two wheels. The clay rests for a month before anyone touches it. The blue is mixed on Mondays. Each pot is signed underneath by the person who painted it, so you know whom to thank, or to blame.</p></div>
+      <a class="nh-btn" href="#more">LEARN MORE</a>
+    </div>
+  </section>
+
+  <section class="nh-more" id="more">
+    <h2>MORE <br />PROJECTS</h2>
+    {more.map((m) => <figure class={`nh-m nh-m--${m.bg}`}>
+      <svg viewBox="0 0 260 230" aria-hidden="true"><g filter="url(#nh-cr)">
+        {m.bg === 'lines' && [0, 1, 2, 3, 4, 5, 6].map((i) => <path d={`M${-40 + i * 52} ${120 + i * 8}L${70 + i * 46} ${-6 + (i % 2) * 6}M${20 + i * 40} 226l${60 - i * 2}-74`} class="s10" />)}
+        {m.bg === 'grid' && [0, 1, 2, 3, 4].map((i) => <><path d={`M${22 + i * 54} 8v216`} class="s7" /><path d={`M4 ${24 + i * 46}h252`} class="s7" /></>)}
+        {m.bg === 'sprigs' && <><path d="M20 210C10 150 20 90 46 30M244 200c6-60 0-110-30-160M214 40c-2-14-10-20-20-26" class="s4" />{[[22, 160, 200], [26, 130, -10], [30, 100, 200], [38, 70, -20], [246, 160, -10], [240, 130, 200], [234, 100, -20], [226, 70, 200]].map(([x, y, r]) => <path transform={`translate(${x} ${y}) rotate(${r})`} d="M0 0C10-12 26-12 38 0 26 12 10 12 0 0Z" class="s4" />)}<path d="M178 26q8-26 22-10 18-10 14 12-6 18-20 16-16-2-16-18Z" class="s4" /></>}
+      </g></svg>
+      <img src={pic(m.img)} width="760" height="760" loading="lazy" alt="" />
+      <figcaption>{m.name}<button type="button" data-add={m.name}>Add <span>₹{m.price.toLocaleString('en-IN')}</span></button></figcaption>
+    </figure>)}
+  </section>
+</main>
+
+<footer class="nh-foot" id="contact">
+  <div><a class="nh-logo" href="#top"><span>NEELI</span> <span>HAANDI</span></a><p>Welcome in. Mind the wet clay. We hope you find a cup that becomes your cup.</p><p class="nh-soc">{['instagram-logo', 'map-pin', 'gift', 'envelope-simple'].map((i) => <span><Icon name={i} weight="fill" size={24} /></span>)}</p></div>
+  <nav aria-label="Home page"><h3>HOME PAGE</h3><a href="#story">About us</a><a href="#shop">Collection</a><a href="#more">Projects</a><a href="#shop">Seconds sale</a></nav>
+  <nav aria-label="Help"><h3>HELP</h3><a href="#delivery">Packing and delivery</a><a href="#delivery">What if it breaks?</a><a href="#delivery">Can it go in a microwave?</a><a href="#delivery">Workshops</a></nav>
+  <div id="delivery"><h3>GOOD TO KNOW</h3><p>Packed in straw and paper. If it arrives broken, send a photo and we paint a new one.</p><p>hello@neelihaandi.example<br />Studio open Tue to Sat, 10 to 5</p></div>
+  <p class="nh-foot__end">A concept shop designed and built by Upgate. The pots exist only in our computer.</p>
+</footer>
+<p class="nh-toast" role="status" data-toast></p>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-vase]')!, cap = document.querySelector('[data-cap]')!;
+  const NAMES: Record<string, string> = { flower: 'Phool vase, 34 cm, ₹3,400', star: 'Tara vase, 34 cm, ₹3,300', sun: 'Suraj vase, 34 cm, ₹3,200' };
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-paint]')];
+  let touched = false, k = 2;
+  const paint = (id: string) => { root.dataset.now = id; cap.textContent = NAMES[id]; btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.paint === id))); };
+  btns.forEach((b) => b.addEventListener('click', () => { touched = true; paint(b.dataset.paint!); }));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The vase repaints itself every few seconds until somebody chooses a plate.
+  if (!still) setInterval(() => { if (!touched && !document.hidden && scrollY < innerHeight) { k = (k + 1) % 3; paint(btns[k].dataset.paint!); } }, 4600);
+  if (still) document.querySelectorAll('.nh-boil').forEach((a) => a.remove());
+  let n = 0, t = 0; const toast = document.querySelector<HTMLElement>('[data-toast]')!, count = document.querySelector('[data-count]')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-add]').forEach((b) => b.addEventListener('click', () => { n++; count.textContent = String(n); toast.textContent = `${b.dataset.add} is in your basket.`; toast.classList.add('on'); clearTimeout(t); t = window.setTimeout(() => toast.classList.remove('on'), 2200); }));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.18 });
+  document.querySelectorAll('.nh-band, .nh-story, .nh-more').forEach((s) => io.observe(s));
+</script>
+
+<style is:global>
+  .demo--neeli-haandi { --bg: #fcf6df; --b: #1230a4; --h: 'Josefin Sans Variable', 'Futura', sans-serif; font-family: 'Marcellus', 'Optima', serif; color: var(--b); background: var(--bg); font-size: 18px; }
+  .nh-defs { position: absolute; }
+  .nh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nh-nav, .nh-hero, .nh-story, .nh-more { width: min(1185px, 100% - 48px); margin-inline: auto; }
+  .nh-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 22px 0; font: 600 18px/1 var(--h); }
+  .nh-nav nav { display: flex; align-items: center; gap: 34px; } .nh-nav nav:last-child { justify-content: flex-end; }
+  .nh-nav nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-top: 4px; } .nh-nav nav a:hover { text-decoration: underline 2px; text-underline-offset: 6px; }
+  .nh-bag { position: relative; } .nh-bag b { position: absolute; top: 2px; right: -8px; min-width: 20px; padding: 5px 4px 2px; border-radius: 10px; background: var(--b); color: #fff; font-size: 13px; line-height: 1; text-align: center; }
+  .nh-logo { font: 700 36px/1 var(--h); letter-spacing: .01em; filter: url(#nh-soft); white-space: nowrap; -webkit-text-stroke: 1.6px currentColor; }
+  .nh-hero { display: grid; grid-template-columns: 1fr 1.24fr; gap: 72px; align-items: center; padding: 0 0 26px; }
+  .nh-hero h1, .nh-band h2, .nh-story h2, .nh-more h2 { font-family: var(--h); font-weight: 700; line-height: 1; letter-spacing: .005em; filter: url(#nh-soft); -webkit-text-stroke: 1.8px currentColor; }
+  .nh-hero h1 { font-size: clamp(44px, 4.7vw, 58px); } .nh-hero__l > p:first-of-type { margin: 12px 0 18px; text-align: justify; line-height: 1.42; hyphens: auto; }
+  .nh-plates { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 -8px; }
+  .nh-plates button { position: relative; padding: 0; animation: nh-roll 1.1s cubic-bezier(.2, .8, .25, 1) both; animation-delay: calc(.15s * (2 - var(--i))); }
+  .nh-plates button::before { content: ''; position: absolute; left: -36%; bottom: 3%; width: 100%; height: 48%; border-radius: 50%; background: var(--b); transform: rotate(-4deg); }
+  .nh-plates img { position: relative; width: 126%; max-width: none; margin: -13%; transition: transform .8s cubic-bezier(.2, .8, .25, 1); }
+  .nh-plates button:hover img { transform: rotate(50deg); } .nh-plates button[aria-pressed='true'] img { transform: rotate(18deg) scale(1.05); }
+  .nh-plates button:focus-visible, .nh-btn:focus-visible, .nh-nav a:focus-visible, [data-add]:focus-visible { outline: 3px solid var(--b); outline-offset: 5px; border-radius: 18px; }
+  .nh-tip { margin: 10px 0 14px; font-size: 17px; }
+  .nh-btn { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 6px 28px 2px; font: 700 18px/1 var(--h); isolation: isolate; transition: color .2s; }
+  .nh-btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border: 3px solid var(--b); border-radius: 26px; filter: url(#nh-soft); transition: background .2s; } .nh-btn:hover { color: var(--bg); } .nh-btn:hover::before { background: var(--b); }
+  .nh-frame { position: relative; padding: 16px 18px 6px; } .nh-frame::before { content: ''; position: absolute; inset: 0; border: 7px solid #9da8d8; border-radius: 22px; filter: url(#nh-cr); }
+  .nh-frame svg, .nh-wheel, .nh-m svg { display: block; width: 100%; height: auto; overflow: visible; fill: var(--b); }
+  .nh-frame svg { position: relative; } .nh-frame__cap { position: relative; text-align: center; font: 600 17px/1.3 var(--h); padding-bottom: 8px; }
+  .demo--neeli-haandi :is(.s4, .s7, .s10, .s13, .s16, .s26, .dash, .c4) { fill: none; stroke: var(--b); stroke-linecap: round; stroke-linejoin: round; } .s4 { stroke-width: 4.5; } .s7 { stroke-width: 7; } .s10 { stroke-width: 10; } .s13 { stroke-width: 13; } .s16 { stroke-width: 17; } .s26 { stroke-width: 28; } .dash { stroke-width: 19; stroke-dasharray: 26 20; stroke-linecap: butt !important; } .demo--neeli-haandi .paper { fill: var(--bg); } .demo--neeli-haandi .c4 { stroke: var(--bg); stroke-width: 4; }
+  [data-vase] [data-p] { clip-path: inset(0 0 100% 0); opacity: 0; transition: opacity .25s; }
+  [data-vase][data-now='flower'] [data-p='flower'], [data-vase][data-now='star'] [data-p='star'], [data-vase][data-now='sun'] [data-p='sun'] { opacity: 1; clip-path: none; animation: nh-paint 1.3s steps(16) both; }
+  .nh-base { animation: nh-in .6s .1s both; } .nh-ears { animation: nh-in .6s .5s both; }
+  .nh-band { position: relative; display: grid; grid-template-columns: minmax(220px, .9fr) 3fr; gap: 30px; align-items: center; margin-top: 62px; padding: 36px max(24px, (100% - 1100px) / 2) 30px; background: var(--b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke='%236c84e0' stroke-opacity='.42' stroke-width='2'%3E%3Cg id='a'%3E%3Cpath d='M90 90C60 50 66 20 90 4c24 16 30 46 0 86ZM90 90c30 40 24 70 0 86-24-16-30-46 0-86ZM90 90C50 120 20 114 4 90c16-24 46-30 86 0ZM90 90c40-30 70-24 86 0-16 24-46 30-86 0Z'/%3E%3Cpath d='M90 90L150 30M90 90L30 150M90 90L30 30M90 90l60 60M0 0c20 6 30 16 34 34M180 0c-20 6-30 16-34 34M0 180c20-6 30-16 34-34M180 180c-20-6-30-16-34-34'/%3E%3C/g%3E%3C/svg%3E"); color: #fff; animation: nh-drift 40s linear infinite; }
+  .nh-pot { position: absolute; color: var(--b); } .nh-pot--a { left: 0; bottom: calc(100% - 1px); width: 190px; } .nh-pot--b { right: 0; top: calc(100% - 1px); width: 230px; }
+  .nh-band h2 { font-size: clamp(30px, 2.8vw, 36px); line-height: 1.16; } .nh-band ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 6vw, 78px); list-style: none; padding: 0; }
+  .nh-band li { text-align: center; } .nh-band li img { width: 100%; background: #f2f1ee; transition: transform .5s; } .nh-band li:nth-child(1) img, .nh-band li:nth-child(3) img { background: #fff; } .nh-band li:hover img { transform: rotate(-1.6deg) scale(1.03); }
+  .nh-band h3 { margin-top: 18px; font: 700 27px/1 var(--h); text-transform: uppercase; -webkit-text-stroke: .8px currentColor; } .nh-band li p { font-size: 17px; }
+  [data-add] { min-height: 44px; margin-top: 8px; padding: 5px 18px 0; border: 2px solid currentColor; border-radius: 24px; font: 700 17px/1 var(--h); } [data-add] span { font-weight: 500; } .nh-band [data-add]:hover { background: #fff; color: var(--b); } .nh-m [data-add]:hover { background: var(--b); color: #fff; }
+  .nh-story { display: grid; grid-template-columns: 1fr 1.32fr; gap: 44px; align-items: center; padding: 68px 0 44px; } .nh-story h2 { font-size: clamp(40px, 4.8vw, 58px); } .nh-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 24px 0 18px; font-size: 19px; line-height: 1.3; } .nh-story__t { display: grid; justify-items: start; } .nh-story .nh-btn { justify-self: end; }
+  .nh-rings .d1 { stroke-dasharray: 150 26; animation: nh-spin 1.5s linear infinite; } .nh-rings .d2 { stroke-dasharray: 90 34; animation: nh-spin 1.2s linear infinite; } .nh-wob { transform-box: fill-box; transform-origin: 50% 100%; animation: nh-wob 1.5s ease-in-out infinite; }
+  .arm, .fing, .cuff { fill: none; stroke: var(--b); stroke-linecap: round; } .arm { stroke-width: 54; } .arm.in { stroke: var(--bg); stroke-width: 45; } .cuff { stroke-width: 74; stroke-linecap: butt; } .fing { stroke-width: 24; } .fing.in { stroke: var(--bg); stroke-width: 15.5; }
+  .nh-more { display: grid; grid-template-columns: 1fr repeat(3, .92fr); gap: 34px; align-items: center; padding: 20px 0 76px; } .nh-more h2 { font-size: clamp(38px, 4.4vw, 54px); line-height: 1.02; }
+  .nh-m { position: relative; } .nh-m img { position: relative; margin-top: -80%; width: 104%; max-width: none; transition: transform .6s; } .nh-m--lines img { margin-left: 2%; } .nh-m:hover img { transform: translateY(-8px); } .nh-m figcaption { display: grid; justify-items: center; margin-top: 10px; font: 700 21px/1.1 var(--h); text-transform: uppercase; } .nh-m [data-add] { text-transform: none; }
+  .nh-foot { display: grid; grid-template-columns: 1.4fr .8fr 1.1fr 1.2fr; gap: 26px 48px; padding: 26px max(24px, (100% - 1100px) / 2) 24px; background: var(--b); color: #fdf8e6; } .nh-foot .nh-logo { font-size: 44px; } .nh-foot h3 { margin-bottom: 14px; font: 600 21px/1 var(--h); } .nh-foot nav a { display: flex; align-items: center; min-height: 44px; font: 400 19px/1.2 var(--h); } .nh-foot nav a:hover { text-decoration: underline; } .nh-foot div p + p { margin-top: 14px; } .nh-soc { display: flex; gap: 12px; } .nh-soc span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: #fdf8e6; color: var(--b); } .nh-foot__end { grid-column: 1 / -1; font-size: 16px; }
+  .nh-toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; padding: 14px 22px 10px; border-radius: 26px; background: var(--b); color: #fff; border: 2px solid #fff; font: 600 18px/1 var(--h); transform: translate(-50%, 90px); visibility: hidden; transition: transform .35s, visibility .35s; } .nh-toast.on { transform: translate(-50%, 0); visibility: visible; }
+  .nh-band li, .nh-m { opacity: 0; transform: translateY(40px) rotate(3deg); transition: opacity .6s, transform .7s cubic-bezier(.2, .8, .25, 1); } .nh-band.in li, .nh-more.in .nh-m { opacity: 1; transform: none; } :is(.nh-band li, .nh-m):nth-child(2) { transition-delay: .12s; } :is(.nh-band li, .nh-m):nth-child(3) { transition-delay: .24s; }
+  @keyframes nh-paint { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } } @keyframes nh-in { from { opacity: 0; } } @keyframes nh-roll { from { transform: translateX(-120%) rotate(-360deg); opacity: 0; } } @keyframes nh-spin { to { stroke-dashoffset: -176; } } @keyframes nh-wob { 50% { transform: scaleX(1.018) rotate(.5deg); } } @keyframes nh-drift { to { background-position: 180px 180px; } }
+  @media (max-width: 1000px) { .nh-nav { grid-template-columns: 1fr auto; } .nh-nav nav:first-child { display: none; } .nh-logo { font-size: 30px; } .nh-hero { grid-template-columns: 1fr; gap: 34px; } .nh-hero__l > p:first-of-type { text-align: left; } .nh-frame { order: -1; } .nh-hero { display: flex; flex-direction: column; } .nh-hero__l { width: 100%; } .nh-band { grid-template-columns: 1fr; } .nh-story { grid-template-columns: 1fr; } .nh-more { grid-template-columns: 1fr 1fr; } .nh-more h2 br { display: none; } .nh-more h2 { grid-column: 1 / -1; } .nh-foot { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .demo--neeli-haandi { font-size: 17px; } .nh-nav, .nh-hero, .nh-story, .nh-more { width: calc(100% - 36px); } .nh-nav nav { gap: 14px; } .nh-nav nav a[href='#story'], .nh-nav nav a[href='#shop']:not(.nh-bag) { display: none; } .nh-logo { font-size: 27px; } .nh-hero h1 { font-size: 46px; } .nh-plates { gap: 14px; margin: 0 0 0 10px; } .nh-band { padding-inline: 18px; } .nh-band ul { grid-template-columns: 1fr; gap: 34px; } .nh-band li img { width: 82%; margin: 0 auto; } .nh-cols { grid-template-columns: 1fr; gap: 14px; font-size: 18px; } .nh-story .nh-btn { justify-self: start; } .nh-more { grid-template-columns: 1fr; } .nh-m { width: min(300px, 100%); margin: 0 auto; } .nh-foot { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .nh-band li, .nh-m { opacity: 1; transform: none; } }
+</style>

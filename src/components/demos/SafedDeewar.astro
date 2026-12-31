@@ -1,0 +1,181 @@
+---
+/** Safed Deewar: a small gallery. The paintings are made with code, so nobody else's art is used. */
+import '@fontsource-variable/jost';
+import '@fontsource/windsong/500.css';
+import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
+const pic = (n: string) => url(`demos/safed-deewar/${n}.webp`);
+const works = [
+  { id: 'night-heron', name: 'Keeper of the Pond', by: 'Nilima, Ranchi', alt: 'A golden heron under a full moon, on hills of gold, teal and grey', size: '60 × 96 cm', price: 28000 },
+  { id: 'three-on-a-lane', name: 'Last One Buys the Kulfi', by: 'Joseph, Kottayam', alt: 'Three children run down a bright lane under strings of flags', size: '60 × 96 cm', price: 24000 },
+  { id: 'blue-falls', name: 'What the Water Said at Night', by: 'Tenzin, Gangtok', alt: 'A waterfall in blue moonlight', size: '60 × 96 cm', price: 26000 },
+  { id: 'tea-hills', name: 'Forty Minutes Above Munnar', by: 'Anju, Kochi', alt: 'Green tea hills with tiny pickers between the rows', size: '75 × 100 cm', price: 31000 },
+  { id: 'house-at-fort-kochi', name: 'The Pink House Nobody Sells', by: 'Joseph, Kottayam', alt: 'A pink house with yellow window frames under a lime sky', size: '80 × 98 cm', price: 35000 },
+  { id: 'umbrellas-july', name: 'Two Under One, July', by: 'Ruhi, Kolkata', alt: 'Two people share one umbrella on a wet street', size: '60 × 96 cm', price: 24000 },
+  { id: 'palash-march', name: 'Palash, Late March', by: 'Nilima, Ranchi', alt: 'A flame tree in flower beside a pond and a mud house', size: '60 × 96 cm', price: 28000 },
+];
+const featured = [
+  { id: 'house-at-fort-kochi', name: 'The Pink House Nobody Sells', r: '1 / 1.2', top: 60 },
+  { id: 'forty-six-kites', name: 'Forty-Six Kites', r: '1.22 / 1', top: 170 },
+  { id: 'tiger', name: 'Good Morning, Tiger', r: '1 / 1.12', top: 0 },
+  { id: 'tea-hills', name: 'Forty Minutes Above Munnar', r: '1 / 1.3', top: 90 },
+  { id: 'umbrellas-july', name: 'Two Under One, July', r: '1 / 1.4', top: 20 },
+  { id: 'palash-march', name: 'Palash, Late March', r: '1 / 1.3', top: 130 },
+];
+const about = ['Safed Deewar began as one white wall in an old flour mill. Somebody hung one painting on it, and people went quiet when they walked in.', 'So we kept the wall white, the labels short and the chairs comfortable. Come on a weekday, sit as long as you like, and ask us anything. Nobody here will use the word “juxtaposition”.'];
+const walls = [['White', '#f4f2ee'], ['Haldi', '#e2b04a'], ['Neem', '#6f8a68'], ['Brick', '#a85a42'], ['Midnight', '#25284d']];
+const events = [
+  { d: 'Every Tuesday', t: 'Free day', p: 'No ticket, no booking. Bring a sketchbook, pencils only.' },
+  { d: 'First Saturday', t: 'Draw in the dark', p: 'Lights off, crayons out. Nobody sees your drawing till the end, including you.' },
+  { d: 'Last Friday', t: 'Ask the painter', p: 'One painter, one painting, thirty chairs and a kettle.' },
+];
+---
+
+<header class="sd-nav">
+  <a class="sd-logo" href="#top"><svg viewBox="0 0 40 46" width="28" aria-hidden="true"><path d="M20 3 6 17h28Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" /><rect x="4" y="17" width="32" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="4" /><path d="M8 39 18 27l6 7 4-4 5 9Z" fill="#ff9130" /></svg>Safed Deewar</a>
+  <nav aria-label="Main"><a href="#top">Home</a><a href="#about">About us</a><a href="#works">Collections</a><a href="#events">Events</a></nav>
+  <div><a href="#wall">Try a painting</a><a class="sd-btn" href="#visit">Visit us</a></div>
+</header>
+
+<main id="top">
+  <section class="sd-hero">
+    <h1><span>Walk through</span> <span>a whole year in our</span> <em>season collection</em></h1>
+    <div><p>One white room, nine paintings and a chair in front of each. We change the walls with the weather: kites in January, palash in March, umbrellas in July.</p><a class="sd-btn" href="#works">Explore collection</a></div>
+  </section>
+
+  <section class="sd-ring" aria-roledescription="carousel" aria-label="Seven paintings from the season collection" data-ring>
+    <div class="sd-ring__cap" aria-live="polite"><h2 data-name>{works[0].name}</h2><p data-by>{works[0].by}</p></div>
+    <ul data-stage>{works.map((w, i) => <li data-n={w.name} data-b={w.by}><button type="button" aria-label={`Show ${w.name}`}><img src={pic(w.id)} width="680" height="1088" alt={w.alt} draggable="false" loading={i < 3 || i > 4 ? 'eager' : 'lazy'} /></button></li>)}</ul>
+    <div class="sd-arrows"><button type="button" data-prev aria-label="Previous painting"><Icon name="arrow-left" size={24} weight="regular" /></button><button type="button" data-next aria-label="Next painting"><Icon name="arrow-right" size={24} weight="regular" /></button></div>
+  </section>
+
+  <section class="sd-about" id="about">
+    <h2>About the <em>gallery</em></h2>
+    <p data-words>{about.map((t) => t.split(' ').map((w) => <Fragment><span>{w}</span>{' '}</Fragment>))}</p>
+  </section>
+
+  <section class="sd-feat" id="works">
+    <div class="sd-feat__top"><h2>Featured <em>artworks</em></h2><p class="sd-slide"><Icon name="arrow-right" size={20} weight="regular" />Slide to see more</p></div>
+    <div class="sd-strip" data-strip data-wide tabindex="0" role="region" aria-label="Featured artworks, scroll sideways">
+      <p class="sd-ghost" aria-hidden="true" data-ghost>Every season has a wall</p>
+      <ul>{featured.map((f) => <li style={`--top:${f.top}px;--r:${f.r}`}><button type="button" data-hang={f.id} aria-label={`Try it on a wall: ${f.name}`}><img src={pic(f.id)} width="820" height="900" alt="" loading="lazy" draggable="false" /><span>Try it on a wall</span></button><h3>{f.name}</h3></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sd-wall" id="wall">
+    <div class="sd-wall__t">
+      <h2>Try it on <em>your wall</em></h2>
+      <p>Pick a painting, then the colour of the wall at home. The sofa is 210 cm wide, so the sizes are honest.</p>
+      <fieldset><legend>Wall</legend><div>{walls.map(([n, c], i) => <label style={`--c:${c}`}><input type="radio" name="wall" value={c} checked={i === 2} /><span>{n}</span></label>)}</div></fieldset>
+      <fieldset class="sd-pick"><legend>Painting</legend><div>{works.map((w, i) => <label><input type="radio" name="art" value={w.id} data-size={w.size} data-name={w.name} data-price={w.price} checked={i === 4} /><img src={pic(w.id)} width="120" height="160" alt={w.name} loading="lazy" /></label>)}</div></fieldset>
+      <p class="sd-price" aria-live="polite" data-price>The Pink House Nobody Sells, 80 × 98 cm, ₹35,000 framed</p>
+    </div>
+    <div class="sd-room" data-room style="--wall:#6f8a68">
+      <img class="sd-room__art" src={pic('house-at-fort-kochi')} width="600" height="730" alt="The chosen painting on the chosen wall" data-art />
+      <svg viewBox="0 0 700 300" aria-hidden="true"><path d="M0 222h700v78H0z" fill="#c9a27a" /><path d="M0 222h700v8H0z" fill="#fff" opacity=".7" /><path d="M0 252h700M0 280h700M90 230v22M280 230v22M500 230v22M180 252v28M400 252v28M620 252v28" stroke="#a8835e" stroke-width="2" /><path d="M150 232v28M548 232v28" stroke="#3a2a22" stroke-width="10" stroke-linecap="round" /><rect x="128" y="96" width="444" height="96" rx="26" fill="#efe9df" /><rect x="112" y="150" width="476" height="84" rx="22" fill="#f8f4ec" /><rect x="96" y="128" width="54" height="106" rx="24" fill="#e6dfd2" /><rect x="550" y="128" width="54" height="106" rx="24" fill="#e6dfd2" /><path d="M350 156v72" stroke="#ded6c7" stroke-width="3" /><rect x="168" y="104" width="78" height="66" rx="14" transform="rotate(-8 207 137)" fill="#ff9130" /><rect x="470" y="108" width="68" height="60" rx="14" transform="rotate(9 504 138)" fill="#221c55" /><path d="M648 250c-6-60 2-120-4-180M646 140c-20-10-40-40-34-70 26 10 36 40 34 70ZM646 110c14-26 40-34 48-30-4 26-24 44-48 46ZM644 78c-10-24-2-50 12-62 12 20 6 46-10 64Z" stroke="#2f5a3a" stroke-width="4" fill="#3f7a4c" /><path d="M622 226h54l-8 52h-38Z" fill="#a5432f" /></svg>
+    </div>
+  </section>
+
+  <section class="sd-events" id="events">
+    <h2>What’s <em>on</em></h2>
+    <ul>{events.map((e) => <li><p>{e.d}</p><h3>{e.t}</h3><p>{e.p}</p></li>)}</ul>
+  </section>
+</main>
+
+<footer class="sd-foot" id="visit">
+  <div><h2>Come and <em>sit with one</em></h2><p>Tuesday to Sunday, 11 am to 7 pm. Closed on Mondays, when we paint the walls white again.</p><a class="sd-btn" href="mailto:hello@safeddeewar.example">Write to us</a></div>
+  <dl><div><dt>Where</dt><dd>The Old Flour Mill, first floor. The stairs creak, there is also a lift.</dd></div><div><dt>Tickets</dt><dd>₹150. Free on Tuesdays, and always free for students and anyone over sixty.</dd></div><div><dt>Quiet hour</dt><dd>11 to 12 every day: no music, no groups, softer light.</dd></div></dl>
+  <p class="sd-foot__end">Safed Deewar is a concept gallery, designed and built by Upgate. All the paintings were made with code.</p>
+</footer>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const money = (n: number) => '₹' + n.toLocaleString('en-IN');
+
+  /* ── the curved carousel: every picture knows how far it is from the middle ── */
+  const ring = document.querySelector<HTMLElement>('[data-ring]')!, stage = ring.querySelector<HTMLElement>('[data-stage]')!;
+  const items = [...stage.children] as HTMLElement[], n = items.length, half = n / 2;
+  const nameEl = ring.querySelector('[data-name]')!, byEl = ring.querySelector('[data-by]')!;
+  let pos = 0, goal = 0, shown = 0, raf = 0;
+  const AT = [0, 1, 2, 3, 4], X = [0, 0.93, 1.7, 2.34, 2.8], S = [1, 0.905, 0.776, 0.66, 0.6], R = [0, 32, 32, 34, 34];
+  const mix = (T: number[], d: number) => { const i = Math.min(3, Math.floor(d)), f = Math.min(1, d - i); return T[i] + (T[i + 1] - T[i]) * f; };
+  const place = () => {
+    const w = items[0].offsetWidth;
+    items.forEach((el, i) => {
+      let d = ((i - pos) % n + n) % n; if (d > half) d -= n;
+      const a = Math.abs(d), s = Math.sign(d);
+      el.style.transform = `translateX(${s * mix(X, a) * w}px) scale(${mix(S, a)}) perspective(${w * 4.8}px) rotateY(${-s * mix(R, a)}deg)`;
+      el.style.opacity = String(Math.max(0, Math.min(1, 3.1 - a))); el.style.zIndex = String(10 - Math.round(a)); el.style.visibility = a > 3 ? 'hidden' : 'visible';
+      el.querySelector('button')!.tabIndex = a < 2.5 ? 0 : -1;
+    });
+    const m = ((Math.round(pos) % n) + n) % n;
+    if (m !== shown) { shown = m; nameEl.textContent = items[m].dataset.n!; byEl.textContent = items[m].dataset.b!; if (!still) { nameEl.parentElement!.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], 420); } }
+  };
+  const run = () => { pos += (goal - pos) * 0.12; if (Math.abs(goal - pos) < 0.002) { pos = goal; raf = 0; place(); return; } place(); raf = requestAnimationFrame(run); };
+  const go = (g: number) => { goal = g; if (still) { pos = g; place(); } else if (!raf) raf = requestAnimationFrame(run); };
+  let hands = false;
+  ring.querySelector('[data-next]')!.addEventListener('click', () => { hands = true; go(Math.round(goal) + 1); });
+  ring.querySelector('[data-prev]')!.addEventListener('click', () => { hands = true; go(Math.round(goal) - 1); });
+  ring.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { hands = true; go(Math.round(goal) + (e.key === 'ArrowRight' ? 1 : -1)); e.preventDefault(); } });
+  let sx = 0, sp = 0, drag = false, moved = false;
+  stage.addEventListener('pointerdown', (e) => { drag = true; moved = false; sx = e.clientX; sp = goal; });
+  addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - sx; if (Math.abs(dx) > 6) { moved = true; hands = true; } if (moved) go(sp - dx / (items[0].offsetWidth * 0.9)); });
+  const up = () => { if (drag) { drag = false; if (moved) go(Math.round(goal)); } }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  items.forEach((el, i) => el.addEventListener('click', () => { if (moved) return; hands = true; let d = ((i - goal) % n + n) % n; if (d > half) d -= n; go(Math.round(goal + d)); }));
+  addEventListener('resize', place); place(); ring.classList.add('ready');
+  if (!still) setInterval(() => { const r = ring.getBoundingClientRect(); if (!hands && !document.hidden && r.top < innerHeight && r.bottom > 0) go(Math.round(goal) + 1); }, 3600);
+
+  /* ── the paragraph lights up word by word as you read ── */
+  const words = [...document.querySelectorAll<HTMLElement>('[data-words] span')];
+  const read = () => { const p = words[0].parentElement!.getBoundingClientRect(), k = still ? 1 : (innerHeight * 0.92 - p.top) / (p.height + innerHeight * 0.32); words.forEach((w, i) => w.classList.toggle('on', i / words.length < k)); const g = document.querySelector<HTMLElement>('[data-ghost]')!; if (!still) g.style.translate = `${-strip.scrollLeft * 0.35 + (strip.getBoundingClientRect().top - innerHeight / 2) * 0.25}px 0`; };
+
+  /* ── the strip can be pulled with the mouse as well ── */
+  const strip = document.querySelector<HTMLElement>('[data-strip]')!; let down = false, x0 = 0, l0 = 0, pulled = false;
+  strip.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; pulled = false; x0 = e.clientX; l0 = strip.scrollLeft; });
+  addEventListener('pointermove', (e) => { if (down) { const d = e.clientX - x0; if (Math.abs(d) > 5) pulled = true; strip.scrollLeft = l0 - d; } }); addEventListener('pointerup', () => (down = false));
+  strip.addEventListener('scroll', read, { passive: true }); addEventListener('scroll', read, { passive: true }); read();
+
+  /* ── hang a painting ── */
+  const room = document.querySelector<HTMLElement>('[data-room]')!, art = room.querySelector<HTMLImageElement>('[data-art]')!, price = document.querySelector('[data-price][aria-live]')!;
+  const hang = () => {
+    const a = document.querySelector<HTMLInputElement>('input[name=art]:checked')!; room.style.setProperty('--wall', document.querySelector<HTMLInputElement>('input[name=wall]:checked')!.value);
+    const src = (a.nextElementSibling as HTMLImageElement).src, cm = parseInt(a.dataset.size!); room.style.setProperty('--w', String((cm / 210) * 68) + '%');
+    if (art.src !== src) { art.src = src; if (!still) art.animate([{ transform: 'translate(-50%, -140%) rotate(4deg)' }, { transform: 'translate(-50%, 0) rotate(-2.4deg)', offset: 0.6 }, { transform: 'translate(-50%, 0) rotate(1deg)', offset: 0.8 }, { transform: 'translate(-50%, 0)' }], { duration: 800, easing: 'cubic-bezier(.2,.8,.3,1)' }); }
+    price.textContent = `${a.dataset.name}, ${a.dataset.size}, ${money(+a.dataset.price!)} framed`;
+  };
+  document.querySelectorAll('.sd-wall input').forEach((i) => i.addEventListener('change', hang)); hang();
+  document.querySelectorAll<HTMLButtonElement>('[data-hang]').forEach((b) => b.addEventListener('click', () => { if (pulled) return; const i = document.querySelector<HTMLInputElement>(`input[name=art][value="${b.dataset.hang}"]`); if (i) { i.checked = true; hang(); } else { art.src = b.querySelector('img')!.src; room.style.setProperty('--w', '34%'); price.textContent = `${b.parentElement!.querySelector('h3')!.textContent}, ask us for the price`; } document.getElementById('wall')!.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); }));
+</script>
+
+<style is:global>
+  .demo--safed-deewar { --n: #221c55; --o: #ff9130; --od: #b04a00; font-family: 'Jost Variable', 'Futura', sans-serif; color: var(--n); background: #eeeeee; font-size: 18px; }
+  .demo--safed-deewar em { font-family: 'WindSong', cursive; font-weight: 500; font-style: normal; color: var(--od); }
+  .demo--safed-deewar :is(a, button, input, [tabindex]):focus-visible { outline: 3px solid var(--od); outline-offset: 4px; border-radius: 10px; }
+  .sd-nav, .sd-hero, .sd-about, .sd-wall, .sd-events { width: min(1320px, 100% - 80px); margin-inline: auto; }
+  .sd-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 30px 0; } .sd-nav nav { display: flex; gap: 44px; } .sd-nav a { display: inline-flex; align-items: center; min-height: 44px; } .sd-nav nav a:hover { color: var(--od); } .sd-nav > div { display: flex; justify-content: flex-end; align-items: center; gap: 28px; font-weight: 500; }
+  .sd-logo { gap: 10px; font-size: 27px; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }
+  .sd-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px !important; padding: 4px 30px; border-radius: 26px; background: var(--o); color: var(--n) !important; font-weight: 500; transition: background .2s, transform .2s; } .sd-btn:hover { background: #ffad63; transform: translateY(-2px); }
+  .sd-hero { display: grid; grid-template-columns: 1.24fr 1fr; gap: 60px; padding: 70px 0 60px; align-items: start; }
+  .sd-hero h1 { position: relative; padding-bottom: 56px; font-size: clamp(38px, 5.1vw, 72px); font-weight: 400; line-height: 1.06; letter-spacing: -.015em; } .sd-hero h1 span { display: block; } .sd-hero h1 span + span { padding-left: 1em; white-space: nowrap; } .sd-hero h1 em { position: absolute; left: 21%; bottom: -8px; font-size: .84em; line-height: 1.3; letter-spacing: 0; white-space: nowrap; clip-path: inset(-40% 100% -40% -10%); animation: sd-write 2.2s .5s cubic-bezier(.5, 0, .3, 1) forwards; }
+  .sd-hero > div { padding-top: 10px; } .sd-hero > div p { max-width: 34em; margin-bottom: 30px; line-height: 1.6; }
+  .sd-ring { overflow: hidden; padding: 26px 0 60px; } .sd-ring__cap { text-align: center; min-height: 82px; } .sd-ring__cap h2 { font-size: 30px; font-weight: 500; line-height: 1.2; } .sd-ring__cap p { color: #5f5c78; }
+  .sd-ring ul { position: relative; height: calc(var(--w) * 1.6); margin: 0; padding: 0; list-style: none; touch-action: pan-y; cursor: grab; --w: clamp(220px, 23.4vw, 338px); } .sd-ring ul:active { cursor: grabbing; }
+  .sd-ring li { position: absolute; left: calc(50% - var(--w) / 2); top: 0; width: var(--w); will-change: transform; } .sd-ring li button { display: block; width: 100%; padding: 0; border-radius: 30px; cursor: inherit; } .sd-ring li img { width: 100%; height: calc(var(--w) * 1.6); object-fit: cover; border-radius: 30px; user-select: none; }
+  .sd-arrows { display: flex; justify-content: center; margin-top: 58px; } .sd-arrows button { display: grid; place-items: center; height: 52px; width: 52px; border: 1.5px solid #8d8aa3; border-radius: 26px; } .sd-arrows [data-next] { width: 88px; border: 0; background: var(--o); } .sd-arrows button:hover { background: #ffad63; }
+  .sd-about { display: grid; grid-template-columns: 1fr 1.72fr; gap: 40px; padding: 80px 0 130px; }
+  .demo--safed-deewar h2 { font-weight: 400; letter-spacing: -.01em; } .sd-about h2, .sd-feat h2, .sd-wall h2, .sd-events h2, .sd-foot h2 { position: relative; align-self: start; font-size: clamp(38px, 3.9vw, 54px); line-height: 1.1; padding-bottom: .55em; } :is(.sd-about, .sd-feat, .sd-wall, .sd-events, .sd-foot) h2 em { position: absolute; left: 1.35em; bottom: -.02em; font-size: .92em; line-height: 1.2; white-space: nowrap; }
+  .sd-about p { font-size: clamp(21px, 2vw, 27px); font-weight: 600; line-height: 1.58; } .sd-about p span { color: #74718c; transition: color .35s; } .sd-about p span.on { color: var(--n); }
+  .sd-feat { padding: 120px 0 90px; background: var(--n) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.16'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); color: #fff; overflow: hidden; } .sd-feat em, .sd-foot em { color: var(--o); }
+  .sd-feat__top { width: min(1320px, 100% - 80px); margin: 0 auto; display: flex; justify-content: space-between; align-items: start; gap: 20px; } .sd-slide { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 4px 26px; border: 1.5px solid #7f7ab8; border-radius: 26px; color: #d9d6f5; } .sd-slide svg { animation: sd-nudge 1.6s ease-in-out infinite; }
+  .sd-strip { position: relative; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #7f7ab8 transparent; padding: 40px 0 30px; cursor: grab; } .sd-strip ul { position: relative; display: flex; align-items: flex-start; gap: 46px; width: max-content; margin: 0; padding: 0 max(40px, (100vw - 1320px) / 2); list-style: none; } .sd-strip li { width: clamp(240px, 26vw, 370px); padding-top: var(--top); } .sd-strip li button { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border-radius: 28px; } .sd-strip li img { width: 100%; aspect-ratio: var(--r); object-fit: cover; transition: transform .7s cubic-bezier(.2, .8, .25, 1); } .sd-strip li button:hover img { transform: scale(1.06); } .sd-strip li span { position: absolute; left: 14px; bottom: 14px; padding: 8px 18px; border-radius: 20px; background: var(--o); color: var(--n); font-weight: 500; font-size: 16px; } .sd-strip h3 { margin-top: 14px; font-size: 21px; font-weight: 400; }
+  .sd-ghost { position: absolute; left: 24vw; top: 26px; font: 500 150px/1.2 'WindSong', cursive; color: #fff; opacity: .1; white-space: nowrap; rotate: -6deg; }
+  .sd-wall { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: center; padding: 120px 0 100px; } .sd-wall p { max-width: 30em; margin-top: 14px; } .sd-wall fieldset { margin: 24px 0 0; padding: 0; border: 0; } .sd-wall legend { margin-bottom: 10px; font-weight: 600; } .sd-wall fieldset > div { display: flex; flex-wrap: wrap; gap: 10px; } .sd-wall label { position: relative; cursor: pointer; } .sd-wall input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
+  .sd-wall label span { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px 4px 8px; border: 1.5px solid #8d8aa3; border-radius: 24px; } .sd-wall label span::before { content: ''; width: 28px; height: 28px; border-radius: 50%; background: var(--c); border: 1px solid rgba(34, 28, 85, .25); } .sd-wall input:checked + span { border: 2px solid var(--n); background: #fff; font-weight: 600; } .sd-pick img { width: 58px; height: 78px; object-fit: cover; border-radius: 10px; transition: transform .2s; } .sd-pick input:checked + img { outline: 3px solid var(--od); outline-offset: 3px; } .sd-pick label:hover img { transform: translateY(-4px); } .sd-wall input:focus-visible + * { outline: 3px solid var(--od); outline-offset: 4px; } .sd-price { font-size: 21px; font-weight: 600; margin-top: 22px !important; }
+  .sd-room { position: relative; overflow: hidden; border-radius: 30px; background: linear-gradient(rgba(255, 255, 255, .14), rgba(0, 0, 0, .06)), var(--wall); transition: background-color .5s; aspect-ratio: 1 / .92; } .sd-room svg { position: absolute; left: 0; bottom: 0; width: 100%; } .sd-room__art { position: absolute; left: 50%; bottom: 42%; width: var(--w, 26%); border: 6px solid #2a1f1a; outline: 1px solid #c9a86a; outline-offset: -8px; box-shadow: 0 14px 24px rgba(0, 0, 0, .35); transform: translate(-50%, 0); transition: width .4s; }
+  .sd-events { padding: 30px 0 120px; } .sd-events ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 30px 0 0; padding: 0; list-style: none; } .sd-events li { padding: 8px 40px 8px 0; } .sd-events li + li { padding-left: 40px; border-left: 1.5px solid #b9b7c9; } .sd-events li p:first-child { color: var(--od); font-weight: 600; } .sd-events h3 { margin: 4px 0 8px; font-size: 32px; font-weight: 400; line-height: 1.15; }
+  .sd-foot { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px 80px; padding: 100px max(40px, (100% - 1320px) / 2) 34px; background: var(--n); color: #fff; } .sd-foot h2 + p { max-width: 26em; margin: 14px 0 26px; } .sd-foot dl { display: grid; gap: 22px; margin: 0; } .sd-foot dl div { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid #5a55a0; } .sd-foot dt { color: var(--o); font-weight: 500; } .sd-foot dd { margin: 0; } .sd-foot__end { grid-column: 1 / -1; color: #c9c6ea; font-size: 16px; }
+  @keyframes sd-write { to { clip-path: inset(-40% -10% -40% -10%); } } @keyframes sd-nudge { 50% { transform: translateX(8px); } }
+  @media (max-width: 1080px) { .sd-nav { grid-template-columns: 1fr auto; } .sd-nav nav { display: none; } .sd-hero, .sd-about, .sd-wall, .sd-foot { grid-template-columns: 1fr; gap: 34px; } .sd-hero h1 span + span { white-space: normal; } .sd-events ul { grid-template-columns: 1fr; gap: 26px; } .sd-events li, .sd-events li + li { padding: 0; border: 0; } }
+  @media (max-width: 640px) { .demo--safed-deewar { font-size: 17px; } .sd-nav, .sd-hero, .sd-about, .sd-wall, .sd-events, .sd-feat__top { width: calc(100% - 40px); } .sd-nav { padding: 16px 0; } .sd-nav > div a:first-child { display: none; } .sd-logo { font-size: 23px; } .sd-hero { padding: 34px 0 30px; } .sd-hero h1 { font-size: 41px; padding-bottom: 60px; } .sd-hero h1 em { left: 12%; font-size: 40px; } .sd-ring ul { --w: 58vw; } .sd-ring li button, .sd-ring li img { border-radius: 22px; } .sd-arrows { margin-top: 34px; } .sd-about { padding: 40px 0 70px; } .sd-feat { padding: 70px 0 50px; } .sd-feat__top { flex-direction: column; } .sd-strip ul { gap: 22px; padding: 0 20px; } .sd-strip li { width: 66vw; padding-top: calc(var(--top) * .5); } .sd-ghost { font-size: 96px; } .sd-wall { padding: 70px 0 60px; } .sd-room { border-radius: 22px; } .sd-events { padding: 10px 0 70px; } .sd-foot { padding: 60px 20px 26px; } .sd-foot dl div { grid-template-columns: 1fr; gap: 4px; } }
+  @media (prefers-reduced-motion: reduce) { .sd-hero h1 em { clip-path: none; } }
+</style>

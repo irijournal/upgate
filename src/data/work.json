@@ -1,6 +1,266 @@
 {
   "items": [
     {
+      "slug": "neeli-haandi",
+      "concept": true,
+      "name": "Neeli Haandi",
+      "tagline": "A pottery that only owns one colour.",
+      "seoTitle": "Pottery Online Store Design: Neeli Haandi (Live Demo)",
+      "seoDescription": "An online store concept for hand-painted blue pottery. Tap a plate and the big vase paints itself to match. Drawn, modelled and built by Upgate.",
+      "industry": "D2C · hand-painted pottery",
+      "place": "Studio on a hill (fictional)",
+      "year": "2026",
+      "services": [
+        "ecommerce-online-stores",
+        "branding-identity",
+        "3d-animated-websites"
+      ],
+      "icon": "amphora",
+      "palette": [
+        {
+          "name": "Kiln blue",
+          "hex": "#1230A4"
+        },
+        {
+          "name": "Milk clay",
+          "hex": "#FCF6DF"
+        },
+        {
+          "name": "Pencil blue",
+          "hex": "#9DA8D8"
+        },
+        {
+          "name": "Glaze white",
+          "hex": "#F2F1EE"
+        },
+        {
+          "name": "Ink",
+          "hex": "#0A1C66"
+        }
+      ],
+      "ink": "#1230a4",
+      "bg": "#fcf6df",
+      "accent": "#1230a4",
+      "fonts": {
+        "display": "Josefin Sans",
+        "text": "Josefin Sans"
+      },
+      "summary": "A shop for hand-painted pottery that looks as if it was drawn with a wax crayon. There is one colour on the whole page, and a vase that repaints itself when you tap a plate.",
+      "challenge": "Handmade pots all look the same in a neat grid of product photos. The page had to feel like the potter’s hand before you read a single word, and still let you buy a cup in two taps.",
+      "approach": [
+        "Kept one blue and one cream for everything: type, drawings, buttons and pots.",
+        "Drew the big vase in three patterns, so the visitor decorates it instead of only looking at it.",
+        "Let every line wobble a little, because a straight line would look like a machine made it.",
+        "Put price and size next to the button, and the rest of the story further down."
+      ],
+      "direction": "Cobalt on cream, wax crayon edges, letters that look cut by hand. The pots stand in front of loose drawings, the way they would stand in front of the painter’s sketchbook.",
+      "experience": [
+        {
+          "title": "The vase that paints itself",
+          "text": "Tap one of the three plates and the pattern grows over the vase, from the rim down."
+        },
+        {
+          "title": "Pots with their sketches",
+          "text": "Stripes, sprigs and a grid are drawn behind the pots they belong to."
+        },
+        {
+          "title": "A basket that answers",
+          "text": "Every “Add” counts up in the drawn basket and tells you what went in."
+        }
+      ],
+      "build": [
+        "Astro",
+        "SVG drawings with a crayon filter",
+        "Our own 3D pottery",
+        "No tracking"
+      ],
+      "deliverables": [
+        "Logo and lettering",
+        "Three vase patterns",
+        "Nine product pictures",
+        "Store front page",
+        "Mobile layout"
+      ],
+      "measure": [
+        "Add-to-basket rate",
+        "How many visitors paint the vase",
+        "Orders per visitor"
+      ]
+    },
+    {
+      "slug": "safed-deewar",
+      "concept": true,
+      "name": "Safed Deewar",
+      "tagline": "One white room, nine paintings, a chair each.",
+      "seoTitle": "Art Gallery Website Design: Safed Deewar (Live Demo)",
+      "seoDescription": "A website concept for a small art gallery: a curved carousel, a sideways exhibition, and a room where you hang a painting on your own wall colour.",
+      "industry": "Culture · art gallery",
+      "place": "Old flour mill (fictional)",
+      "year": "2026",
+      "services": [
+        "website-design-development",
+        "ui-ux-app-design"
+      ],
+      "icon": "palette",
+      "palette": [
+        {
+          "name": "Night navy",
+          "hex": "#221C55"
+        },
+        {
+          "name": "Marigold",
+          "hex": "#FF9130"
+        },
+        {
+          "name": "Wall grey",
+          "hex": "#EEEEEE"
+        },
+        {
+          "name": "Burnt orange",
+          "hex": "#B04A00"
+        },
+        {
+          "name": "Paper",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "ink": "#221c55",
+      "bg": "#eeeeee",
+      "accent": "#ff9130",
+      "fonts": {
+        "display": "Jost",
+        "text": "Jost"
+      },
+      "summary": "A gallery site that behaves like the gallery: pictures on a curved wall, short labels, and lots of quiet. You can also try a painting above a sofa before you ask for the price.",
+      "challenge": "Most people like a painting and then stop, because they can’t picture it at home. The site had to show the art large, and answer “how big is that really?” without a phone call.",
+      "approach": [
+        "Bent the pictures into a curved wall that turns with a swipe, the arrow keys or a click.",
+        "Let the “about” text light up word by word as you read, so nobody skips it.",
+        "Built a room with a 210 cm sofa, so every painting shows at its honest size.",
+        "Painted all nine pictures with our own code, so no artist’s work was borrowed."
+      ],
+      "direction": "Light grey walls, deep navy, and one marigold script that signs every headline like a painter signs a canvas. Everything else stays out of the way.",
+      "experience": [
+        {
+          "title": "The curved wall",
+          "text": "Swipe, click or use the arrow keys. The title changes with the picture in the middle."
+        },
+        {
+          "title": "Try it on your wall",
+          "text": "Five wall colours, seven paintings, true sizes."
+        },
+        {
+          "title": "The sideways show",
+          "text": "Pull the strip with your mouse or finger. The big script behind it moves slower than the pictures."
+        }
+      ],
+      "build": [
+        "Astro",
+        "CSS 3D",
+        "Paintings made with code",
+        "No image library"
+      ],
+      "deliverables": [
+        "Logo",
+        "Nine paintings",
+        "Exhibition page",
+        "Try-on-your-wall tool",
+        "Visit and ticket section"
+      ],
+      "measure": [
+        "Time on the page",
+        "Paintings tried on a wall",
+        "Visit requests"
+      ]
+    },
+    {
+      "slug": "lakeer",
+      "concept": true,
+      "name": "Lakeer",
+      "tagline": "A design studio that starts with one line.",
+      "seoTitle": "Design Studio Portfolio Website: Lakeer (Live Demo)",
+      "seoDescription": "A portfolio website concept for a design studio: an old TV with five channels, stamps you can turn over, and one yellow line drawn as you scroll.",
+      "industry": "Design studio · portfolio",
+      "place": "One room, four people (fictional)",
+      "year": "2026",
+      "services": [
+        "website-design-development",
+        "branding-identity",
+        "3d-animated-websites"
+      ],
+      "icon": "pencil",
+      "palette": [
+        {
+          "name": "Studio blue",
+          "hex": "#2B5EA9"
+        },
+        {
+          "name": "Pencil yellow",
+          "hex": "#F7C948"
+        },
+        {
+          "name": "Paper",
+          "hex": "#FFFCF3"
+        },
+        {
+          "name": "Sky",
+          "hex": "#7FA9D2"
+        },
+        {
+          "name": "Red ink",
+          "hex": "#E8412A"
+        }
+      ],
+      "ink": "#2b5ea9",
+      "bg": "#fffcf3",
+      "accent": "#f7c948",
+      "fonts": {
+        "display": "Newsreader",
+        "text": "Newsreader"
+      },
+      "summary": "A portfolio for a small design studio. One yellow line begins under the headline, runs past a television and five stamps, and ends under the last word on the page.",
+      "challenge": "Studio websites often show forty projects and say nothing. This one had to show how the studio thinks, with five projects and a toy that lets you do the same thing yourself.",
+      "approach": [
+        "Set the headline very large and kept the menu very small.",
+        "Turned the five projects into postage stamps with a letter on the back.",
+        "Gave the visitor a sheet of paper: draw one line and it becomes a pattern on a poster, a bag and a cup.",
+        "Drew the yellow line fresh for every screen size, so it always reaches the button."
+      ],
+      "direction": "Blue ink on warm paper, a big soft serif, one yellow pencil. The only heavy object is a wooden television, because every studio has one thing nobody will throw away.",
+      "experience": [
+        {
+          "title": "Five channels",
+          "text": "Press the panel on the television. The knob really turns."
+        },
+        {
+          "title": "Stamps with a back",
+          "text": "Turn one over to read what the project was about."
+        },
+        {
+          "title": "Draw one line",
+          "text": "Your line is repeated into a pattern and printed on three things straight away."
+        }
+      ],
+      "build": [
+        "Astro",
+        "Canvas drawing",
+        "SVG path drawn on scroll",
+        "Our own 3D objects"
+      ],
+      "deliverables": [
+        "Wordmark",
+        "Five project stamps",
+        "Television with five channels",
+        "Pattern maker",
+        "Portfolio page"
+      ],
+      "measure": [
+        "Enquiries started",
+        "Lines drawn",
+        "Stamps turned over"
+      ]
+    },
+    {
       "slug": "kesar-and-kettle",
       "concept": true,
       "name": "Kesar & Kettle",

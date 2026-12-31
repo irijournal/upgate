@@ -1,0 +1,7 @@
+---
+import Demo from '../../layouts/Demo.astro';
+import Body from '../../components/demos/Lakeer.astro';
+import { PROJECTS } from '../../data/work';
+const project = PROJECTS.find((p) => p.slug === 'lakeer')!;
+---
+<Demo project={project}><Body /></Demo>
