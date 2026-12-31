@@ -36,7 +36,7 @@ Bakery        Main  #8A3B12 (crust)      Dark  #2B1A12
               Light #FFF7EC (flour)      Accent #E2A100
 
 Clinic        Main  #0B6E69 (deep teal)  Dark  #0E2624
-              Light #F2F8F7              Accent #E4572E
+              Light #F2F8F7              Accent #F2784B
 
 Hardware      Main  #1F4E9E (enamel)     Dark  #14181F
               Light #F4F6F9              Accent #FFB400
