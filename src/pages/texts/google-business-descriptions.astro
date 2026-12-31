@@ -7,5 +7,11 @@ const pages = TEXTS.filter((t) => t.kind === 'google');
 <TextHub kind="google" title="Google Business Description Examples for 30 Businesses" description={`Google Business Profile texts for ${pages.length} kinds of business: descriptions, service texts and posts, with categories and a photo list. Free to copy.`}
   h1={'Google business descriptions <span class="serif">to copy</span>'} lead="A short description, one with a story, two service texts and a post for each kind of business. With the categories to look for and the photos to take."
   rules={{ h: 'What Google allows in the description', list: ['Up to 750 characters. People see the first 250 or so before they tap “more”, so the facts go first.', 'No links, no phone numbers in the description, and no offers or prices as advertising. Offers belong in a post.', 'Use your real business name, without extra keywords. Added keywords can get a profile suspended.', 'Write what’s true today. Change it when the hours, the team or the services change.'] }}
+  faqs={[
+    { q: 'How long can a Google business description be?', a: 'Up to 750 characters. Only about the first 250 can be seen before “more”, so your area, your service and what makes you different go first.' },
+    { q: 'Does the description help me rank on Google Maps?', a: 'Hardly. Google names relevance, distance and how well known you are. Your main category and your reviews do more. The description helps people decide whom to call.' },
+    { q: 'Why does Google reject a business description?', a: 'Often because of links, prices, offers, or words in capital letters. Take them out and save it again. A review by Google can take a few days.' },
+    { q: 'Where do I add the description to my profile?', a: 'Search your business name on Google while you’re signed in, open “Edit profile” and then “Description”. Service texts are under “Edit services”, posts under “Add update”.' },
+  ]}
   links={[{ name: 'Set up the profile, step by step', href: 'journal/google-business-profile-setup/' }, { name: 'Choose the right category', href: 'journal/google-business-profile-category/' }, { name: 'Ten photos for the profile', href: 'journal/google-business-profile-photos/' }]}
   cta={'Want to be found <span class="serif">on the map?</span>'} about="Google Business Profile" />

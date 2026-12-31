@@ -3,20 +3,27 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Mark from '../../components/Mark.astro';
 import Fits from '../../components/Fits.astro';
+import Faq from '../../components/Faq.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import { KINDS, TEXTS, titleCase } from '../../data/texts';
 import { INDUSTRY_GROUPS } from '../../data/industries';
 import { AT } from '../../lib/crumbs';
+import { faqSchema } from '../../lib/schema';
 import { absolute, url } from '../../lib/url';
 const total = TEXTS.reduce((n, t) => n + t.items.length, 0);
 const businesses = new Set(TEXTS.map((t) => t.for)).size;
 const groups = INDUSTRY_GROUPS.map((g) => ({ name: g.name, rows: g.items.map((i) => TEXTS.filter((t) => t.for === i.slug)).filter((r) => r.length) })).filter((g) => g.rows.length);
 const about = { whatsapp: 'Bookings, reminders, delays, thank-yous. Six for each business.', google: 'Descriptions, service texts and posts, with categories and photos.', reviews: 'Answers to one star and to five, the way each trade gets them.' };
-const list = { '@type': 'ItemList', name: 'Ready texts for small businesses', itemListElement: KINDS.map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: k.name, url: absolute(k.hub, Astro.site) })) };
+const faqs = [
+  { q: 'Are these message templates really free?', a: 'Yes. Copy them, change them and use them for your business or for a client’s. No sign-up, and you don’t have to mention us.' },
+  { q: 'Do you have templates in Hindi?', a: 'Each page has one text in Hinglish, so Hindi in Roman letters, the way many people type on WhatsApp. The others are in simple English.' },
+  { q: 'Can the messages be sent automatically?', a: 'Yes, with software connected to WhatsApp, for example after a booking or a day before an appointment. WhatsApp approves the text once, then the reminders go out by themselves.' },
+];
+const list = { '@type': 'ItemList', name: 'Message templates for small businesses', itemListElement: KINDS.map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: k.name, url: absolute(k.hub, Astro.site) })) };
 ---
 
-<Base title="Ready Business Texts: WhatsApp, Google and Reviews" description={`${total} texts for ${businesses} kinds of business: WhatsApp messages, Google profile descriptions and review replies, in English and Hinglish. Free to copy.`} path="texts/" image="og/texts.jpg" schema={[list]} trails={[[AT.texts]]}>
-  <PageHero title={'Business texts <span class="serif">to copy</span>'} lead={`${total} short texts for WhatsApp, your Google profile and your reviews. Find your business, copy, change the names. Free, no sign-up.`} crumbs={[AT.texts]} />
+<Base title="Business Message Templates: WhatsApp, Google & Reviews" description={`${total} templates for ${businesses} kinds of business: WhatsApp messages, Google business descriptions and review replies, in English and Hinglish. Free to copy.`} path="texts/" image="og/texts.jpg" schema={[list, faqSchema(faqs)]} trails={[[AT.texts]]}>
+  <PageHero title={'Business message templates <span class="serif">to copy</span>'} lead={`${total} short texts for WhatsApp, your Google profile and your reviews. Find your business, copy, change the names. Free, no sign-up.`} crumbs={[AT.texts]} />
   <section class="section--tight">
     <div class="wrap"><ul class="cols" role="list">{KINDS.map((k) => <li><a class="panel tk" href={url(k.hub)}><Mark of={{ whatsapp: 'whatsapp-link-generator', google: 'google-title-preview', reviews: 'google-review-qr-code' }[k.kind]} size={32} /><h2>{k.name}</h2><p>{about[k.kind]}</p></a></li>)}</ul></div>
   </section>
@@ -31,6 +38,7 @@ const list = { '@type': 'ItemList', name: 'Ready texts for small businesses', it
       ))}
     </div>
   </section>
+  <Faq items={faqs} title={'Questions about <span class="serif">the templates</span>'} />
   <Fits title="More for the counter" links={[{ name: 'All free tools', href: 'tools/' }, { name: 'WhatsApp link & QR code', href: 'tools/whatsapp-link-generator/' }, { name: 'Google review QR code', href: 'tools/google-review-qr-code/' }, { name: 'Websites by kind of business', href: 'for/' }]} />
   <CtaBig title={'Rather have them <span class="serif">send themselves?</span>'} about="WhatsApp automation" />
 </Base>

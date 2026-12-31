@@ -11,12 +11,18 @@ export interface TextPage {
   for: string;
   /** As it reads in “WhatsApp messages for …”. */
   name: string;
+  /** Title in Google, up to 60 characters. */
+  title: string;
+  /** What the page contains, in a few words. */
+  covers: string;
   intro: string; tip: string;
   /** Shown when the messages contain advice that depends on the case, such as aftercare. */
   note?: string;
   /** Google profile only: categories to look for, and photos to take. */
   cats?: string[]; photos?: string[];
-  items: { when: string; text: string }[];
+  /** `when` is the moment (or the review), `h` the heading in the words people search for. */
+  items: { when: string; h: string; text: string }[];
+  faqs: { q: string; a: string }[];
 }
 
 /** The three collections: where their overview lives and what they are called. */

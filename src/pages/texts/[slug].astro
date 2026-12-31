@@ -2,10 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Fits from '../../components/Fits.astro';
+import Faq from '../../components/Faq.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import { KINDS, TEXTS, kindOf, plain, titleCase, type TextPage } from '../../data/texts';
 import { INDUSTRIES, industriesNear } from '../../data/industries';
 import { AT, under } from '../../lib/crumbs';
+import { faqSchema } from '../../lib/schema';
 import { url } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -19,31 +21,30 @@ const Name = titleCase(x.name);
 const business = INDUSTRIES.find((i) => i.slug === x.for);
 const near = industriesNear(x.for).map((i) => TEXTS.find((t) => t.for === i.slug && t.kind === x.kind)).filter((t) => !!t).slice(0, 6);
 const others = KINDS.filter((o) => o.kind !== x.kind).flatMap((o) => TEXTS.filter((t) => t.kind === o.kind && t.for === x.for).map((t) => ({ name: o.link, href: `texts/${t.slug}/` })));
-const topics = x.items.map((i) => plain(i.when));
 
-/** The longest version that fits into a search result. */
-const fit = (make: (n: number) => string) => [4, 3, 2, 1, 0].map(make).find((s) => s.length <= 155)!;
+/** The first version that fits into a search result. */
+const fit = (...s: string[]) => s.find((d) => d.length <= 155)!;
 const page = {
   whatsapp: {
-    title: `WhatsApp Messages for ${Name}: 6 to Copy`,
     h1: `WhatsApp messages <span class="serif">for ${x.name}</span>`,
-    description: fit((n) => `${k.of(x.name)}: ${topics.slice(0, n).map((t) => t.toLowerCase()).join(', ')} and more. Copy, change the names, send.`),
+    description: fit(`${k.of(x.name)} to copy: ${x.covers}. Change the names and send.`, `${k.of(x.name)}: ${x.covers}. Copy, change, send.`, `${k.of(x.name)}: ${x.covers}.`),
+    faq: 'Questions about <span class="serif">WhatsApp messages</span>',
     before: 'Before you send',
     cta: { title: 'Tired of <span class="serif">typing it again?</span>', sub: 'Reminders and answers can go out by themselves, and a person takes over when it matters. Leave a number or an email, and we’ll show you a demo.', about: `WhatsApp automation for ${x.name}` },
     links: [{ name: 'WhatsApp link & QR code', href: 'tools/whatsapp-link-generator/' }, { name: 'Send them automatically', href: 'services/ai-assistants-automation/' }],
   },
   google: {
-    title: `Google Business Description for ${Name}`,
     h1: `Google business description <span class="serif">for ${x.name}</span>`,
-    description: fit((n) => `Google Business Profile texts for ${x.name}: descriptions, service texts and a post to copy${n > 1 ? ', plus categories and photos' : ''}${n > 3 ? '. In English and Hinglish' : ''}.`),
+    description: fit(`Google Business Profile examples for ${x.name}: description, service texts (${x.covers}), a post, the right category and photos to take.`, `Google Business Profile examples for ${x.name}: description, services (${x.covers}), a post, category and photos.`, `Google Business Profile examples for ${x.name}: description, service texts, a post, the right category and photos to take.`),
+    faq: 'Questions about <span class="serif">the Google profile</span>',
     before: 'Before you publish',
     cta: { title: 'Found on the map. <span class="serif">And then?</span>', sub: 'People tap from your profile to your website. Leave a number or an email, and we’ll tell you what they see there today.', about: `Google profile and website for ${x.name}` },
     links: [{ name: 'How to set up a Google Business Profile', href: 'journal/google-business-profile-setup/' }, { name: 'Ten photos to take', href: 'journal/google-business-profile-photos/' }],
   },
   reviews: {
-    title: `Review Replies for ${Name}: 5 Examples`,
-    h1: `Replies to reviews <span class="serif">for ${x.name}</span>`,
-    description: fit((n) => `Google review replies for ${x.name}${n ? `: ${topics.slice(0, Math.min(n, 2)).join(', ')}` : ''}${n ? ' and more' : ''}. Copy, change the details, answer calmly.`),
+    h1: `Google review replies <span class="serif">for ${x.name}</span>`,
+    description: fit(`Google review replies for ${x.name} to copy: ${x.covers}. Change the details and answer calmly.`, `Google review replies for ${x.name}: ${x.covers}. Copy and change the details.`, `Google review replies for ${x.name}: ${x.covers}.`),
+    faq: 'Questions about <span class="serif">review replies</span>',
     before: 'Before you answer',
     cta: { title: 'Good reviews, <span class="serif">but no calls?</span>', sub: 'Then the next step after the review is the problem. Leave a number or an email, and we’ll look at your website with you.', about: `Reviews and enquiries for ${x.name}` },
     links: [{ name: 'How to answer a bad review', href: 'journal/reply-to-bad-google-review/' }, { name: 'Google review QR code', href: 'tools/google-review-qr-code/' }],
@@ -54,10 +55,10 @@ const crumbs = [AT.texts, { name: k.name, path: k.hub }, { name: Name, path }];
 /** Escapes the text and marks the [parts] people have to fill in. */
 const show = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[[^\]]+\]/g, '<mark>$&</mark>');
 /** How much of Google’s limit a profile text uses. */
-const count = (m: { when: string; text: string }) => x.kind !== 'google' || m.when.startsWith('Post') ? '' : `${m.text.length} of ${m.when.startsWith('Service') ? 300 : 750} characters`;
+const count = (m: { when: string; h: string; text: string }) => x.kind !== 'google' || m.when.startsWith('Post') ? '' : `${m.text.length} of ${m.when.startsWith('Service') ? 300 : 750} characters`;
 ---
 
-<Base title={page.title} description={page.description} path={path} image={k.image} trails={[crumbs, ...(business ? [[...under.industry(business.slug), { name: k.name, path }]] : [])]}>
+<Base title={x.title} description={page.description} path={path} image={k.image} schema={[faqSchema(x.faqs)]} trails={[crumbs, ...(business ? [[...under.industry(business.slug), { name: k.name, path }]] : [])]}>
   <PageHero title={page.h1} lead={x.intro} crumbs={crumbs} />
 
   <section class="section--tight">
@@ -67,11 +68,12 @@ const count = (m: { when: string; text: string }) => x.kind !== 'google' || m.wh
           const hinglish = m.when.endsWith('(Hinglish)');
           return (
             <li id={`m${i + 1}`}>
-              <h2>{m.when}</h2>
+              <h2 set:html={m.h.replace('5-star', '<span class="nb">5-star</span>')} />
+              {m.when.includes('“') && <p class="tx__q">{plain(m.when)}</p>}
               <p class="tx__b" lang={hinglish ? 'hi-Latn' : undefined} data-text set:html={show(m.text)} />
               <p class="tx__a">
-                <button type="button" class="btn btn--sm" data-copy>Copy<span class="sr-only">: {m.when}</span></button>
-                {x.kind === 'whatsapp' && <a href={`https://wa.me/?text=${encodeURIComponent(m.text)}`} target="_blank" rel="noopener nofollow">Open in WhatsApp<span class="sr-only">: {m.when}</span></a>}
+                <button type="button" class="btn btn--sm" data-copy>Copy<span class="sr-only">: {m.h}</span></button>
+                {x.kind === 'whatsapp' && <a href={`https://wa.me/?text=${encodeURIComponent(m.text)}`} target="_blank" rel="noopener nofollow">Open in WhatsApp<span class="sr-only">: {m.h}</span></a>}
                 {count(m) && <small>{count(m)}</small>}
               </p>
             </li>
@@ -94,6 +96,7 @@ const count = (m: { when: string; text: string }) => x.kind !== 'google' || m.wh
     </div>
   </section>
 
+  <Faq items={x.faqs} title={page.faq} />
   <Fits title="Goes well with this" links={[...others, ...(business ? [{ name: `Websites for ${business.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`, href: `for/${business.slug}/` }] : []), ...page.links]} />
   <Fits title={`${k.name} for others`} links={[...near.map((t) => ({ name: titleCase(t.name), href: `texts/${t.slug}/` })), { name: 'See all', href: k.hub }]} />
   <CtaBig about={page.cta.about} title={page.cta.title} sub={page.cta.sub} />
@@ -117,6 +120,8 @@ const count = (m: { when: string; text: string }) => x.kind !== 'google' || m.wh
   .tx__l { display: grid; gap: clamp(34px, 3.6vw, 50px); }
   .tx__l li { scroll-margin-top: 110px; }
   .tx__l h2 { font-size: 21px; line-height: 1.3; }
+  .tx__q { margin-top: 4px; color: var(--muted-2); }
+  .tx__l :global(.nb) { white-space: nowrap; }
   .tx__b { margin-top: 12px; padding: 20px 24px; background: linear-gradient(180deg, #14171d, #0e1014); border-radius: 4px 18px 18px 18px; font-size: 18px; line-height: 1.55; max-width: 62ch; overflow-wrap: anywhere; }
   .tx :global(mark) { background: #0d2f5c; color: #d5e8ff; border-radius: 4px; padding: 1px 4px; }
   .tx__a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 14px; }

@@ -4,32 +4,50 @@
       "slug": "whatsapp-messages-for-clinics",
       "for": "clinics",
       "name": "clinics",
+      "title": "WhatsApp Messages for Clinics: Appointment Reminder & More",
+      "covers": "appointment confirmation, reminder, late doctor, missed visit, report ready, clinic closed",
       "intro": "A clinic sends the same few messages all day. Write them once, keep them short, and never put a diagnosis in a chat.",
       "tip": "Leave out the reason for the visit. A phone lies on the table, and other people read the screen.",
       "items": [
         {
           "when": "Appointment confirmed",
+          "h": "Appointment confirmation message for patients",
           "text": "Hello [name], your visit with Dr. [name] is on [day], [time]. Please bring old reports and your medicines. Map: [link]"
         },
         {
           "when": "The day before",
+          "h": "Appointment reminder message, one day before",
           "text": "Reminder: tomorrow, [time], Dr. [name]. Reply 1 to confirm, 2 to change the time."
         },
         {
           "when": "The doctor is running late",
+          "h": "Message when the doctor is running late",
           "text": "The doctor is about 40 minutes behind today. Please come at [new time] instead of [old time]. Sorry for the wait, and thank you."
         },
         {
           "when": "After a missed visit",
+          "h": "Missed appointment message",
           "text": "We missed you today. If you still need the visit, these times are free: [time], [time]. If not, no reply needed."
         },
         {
           "when": "Reports are here (Hinglish)",
+          "h": "Report ready message for patients (Hinglish)",
           "text": "Namaste [naam] ji, aapki reports aa gayi hain. Doctor se milne ka samay yahan chuniye: [link]. Report yahan khulegi, OTP ke saath: [link]"
         },
         {
           "when": "Clinic closed",
+          "h": "Clinic closed message for holidays",
           "text": "The clinic is closed on [date]. In an emergency please go to [hospital], [number]. We are back on [day] at [time]."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do you write an appointment reminder message for patients?",
+          "a": "Day, time and doctor, then one easy reply: 1 to confirm, 2 to change. Send it the day before. Leave out the reason for the visit, because other people may see the screen."
+        },
+        {
+          "q": "Can a clinic send medical reports on WhatsApp?",
+          "a": "Send a link that opens with a code instead of the file itself, and only to the number the patient gave you. A report is private, so ask first."
         }
       ]
     },
@@ -37,168 +55,258 @@
       "slug": "whatsapp-messages-for-dentists",
       "for": "dentists",
       "name": "dentists",
+      "title": "Dental Clinic WhatsApp Messages: Reminders & Aftercare",
+      "covers": "first visit, extraction aftercare, root canal, braces reminder and six-month check-up",
       "intro": "People worry before a dental visit and forget the advice after it. These six messages cover both.",
       "tip": "Send aftercare within the hour. That is when the numbness goes and the questions start.",
       "items": [
         {
           "when": "Before the first visit",
+          "h": "First dental appointment message",
           "text": "Hello [name], see you on [day] at [time]. The first visit is a check and an X-ray. Nothing is done without asking you."
         },
         {
           "when": "After an extraction",
+          "h": "Tooth extraction aftercare message",
           "text": "Bite on the cotton for 45 minutes. No straw, no smoking, no hot tea today. Cold, soft food is fine. Still bleeding after [x] hours? Call [number]."
         },
         {
           "when": "Between root canal visits",
+          "h": "Message between two root canal visits",
           "text": "Your tooth has a temporary filling. Please chew on the other side until [date]. If it breaks or hurts at night, write to me here."
         },
         {
           "when": "Braces check due (Hinglish)",
+          "h": "Braces appointment reminder message (Hinglish)",
           "text": "Namaste, [naam] ke braces ki tightening ka samay aa gaya hai. School ke baad ke slots: [time], [time]. Kaunsa theek hai?"
         },
         {
           "when": "Six months later",
+          "h": "Six-month dental check-up reminder message",
           "text": "It’s been six months since your cleaning. A check takes 20 minutes. Want a slot next week? Reply YES, or STOP if you’d rather not get reminders."
         },
         {
           "when": "Someone writes about pain at night",
+          "h": "Reply to a tooth pain message at night",
           "text": "I’m sorry, that sounds painful. Is there swelling or fever? If yes, please go to [hospital] tonight. If not, come at [time] tomorrow, I’ve kept a slot."
         }
       ],
-      "note": "The care advice is an example. Send what your dentist really tells this patient."
+      "note": "The care advice is an example. Send what your dentist really tells this patient.",
+      "faqs": [
+        {
+          "q": "What should a dental appointment reminder message say?",
+          "a": "The day, the time, what will happen and how long it takes. For a first visit, add that nothing is done without asking. Fear keeps many people away."
+        },
+        {
+          "q": "How often can a dentist send check-up reminders on WhatsApp?",
+          "a": "Once when the six months are over, and once more two weeks later at most. Add a word that stops the messages, such as STOP, and respect it at once."
+        }
+      ]
     },
     {
       "slug": "whatsapp-messages-for-physiotherapists",
       "for": "physiotherapists",
       "name": "physiotherapists",
+      "title": "Physiotherapy WhatsApp Messages: Exercise & Home Visits",
+      "covers": "home exercises, pain check, home visits, packages and a note to the doctor",
       "intro": "Progress in physio happens between the sessions. A short message keeps people going.",
       "tip": "Ask for a number from 0 to 10. It’s easy to answer, and you can see the trend.",
       "items": [
         {
           "when": "Exercises after the session",
+          "h": "Home exercise message after a physiotherapy session",
           "text": "Today’s three exercises: [link]. Twice a day, stop if the pain goes above 4 out of 10. See you on [day]."
         },
         {
           "when": "Checking in",
+          "h": "Pain check message between sessions",
           "text": "Hello [name], how is the knee today, from 0 to 10? A number is enough."
         },
         {
           "when": "Home visit on the way",
+          "h": "Physiotherapist on the way message for home visits",
           "text": "I’m on my way and will reach you around [time]. Please keep a chair without arms and a small towel ready."
         },
         {
           "when": "Package nearly finished",
+          "h": "Message when the session package is nearly finished",
           "text": "You’ve done 8 of 10 sessions. Let’s use the ninth to see what you can now do alone. You may not need more."
         },
         {
           "when": "Exercise chhoot gayi (Hinglish)",
+          "h": "Missed exercise message for patients (Hinglish)",
           "text": "Koi baat nahi agar do din exercise nahi hui. Aaj sirf pehli wali kijiye, 5 minute. Kal se phir normal."
         },
         {
           "when": "For the doctor who referred",
+          "h": "Progress message to the doctor who referred the patient",
           "text": "Dr. [name], thank you for sending [initials]. Six sessions done, bending improved from [x] to [y] degrees. Full note: [link]"
         }
       ],
-      "note": "Numbers of exercises and pain limits are examples. Use your own for each patient."
+      "note": "Numbers of exercises and pain limits are examples. Use your own for each patient.",
+      "faqs": [
+        {
+          "q": "How do I remind patients to do their physiotherapy exercises?",
+          "a": "Send a link to the exercises right after the session, then one short question the next day. A pain score from 0 to 10 is easier to answer than “How are you?”."
+        },
+        {
+          "q": "What do I write to a doctor who sends me patients?",
+          "a": "Thank them, give the number of sessions and one measured change. Use initials, not the full name, and only if the patient has agreed."
+        }
+      ]
     },
     {
       "slug": "whatsapp-messages-for-diagnostic-labs",
       "for": "diagnostic-labs",
       "name": "diagnostic labs",
+      "title": "Lab WhatsApp Messages: Report Ready, Fasting & Pickup",
+      "covers": "fasting rules, home sample pickup, report ready and repeat sample",
       "intro": "“Do I have to fast?” and “is it ready?” make up most calls to a lab. Answer both before they ask.",
       "tip": "Never send a report as an open file in a chat. Send a link that asks for a code.",
       "items": [
         {
           "when": "Fasting test booked",
+          "h": "Fasting blood test message for patients",
           "text": "Your sample pickup is on [day], 7 to 8 am. Please don’t eat for [x] hours before. Water is fine. Take medicines as your doctor told you."
         },
         {
           "when": "The collector is coming",
+          "h": "Home sample collection message",
           "text": "[Name] will reach you by [time] to take the sample. ID number [x], photo: [link]. Please keep the prescription ready."
         },
         {
           "when": "Sample received",
+          "h": "Sample received message",
           "text": "We have your sample. The report will be ready on [day] by [time]. You’ll get a message, no need to call."
         },
         {
           "when": "Report ready",
+          "h": "Lab report ready message",
           "text": "Your report is ready: [link]. It opens with the code we sent by SMS. Please discuss it with your doctor before changing anything."
         },
         {
           "when": "Sample again (Hinglish)",
+          "h": "Repeat sample message (Hinglish)",
           "text": "Namaste, aapka sample test ke liye theek nahi nikla, isliye dobara lena hoga. Iska koi charge nahi. Kal subah 7 ya 8 baje?"
         },
         {
           "when": "For clinics nearby",
+          "h": "Message to clinics that send patients to your lab",
           "text": "Hello Dr. [name], your patients’ reports are now in one place: [link]. Urgent results still come by phone, as always."
         }
       ],
-      "note": "Fasting hours differ by test. Fill in what your lab asks for."
+      "note": "Fasting hours differ by test. Fill in what your lab asks for.",
+      "faqs": [
+        {
+          "q": "What should a report ready message from a lab include?",
+          "a": "A link that opens with a code, and one line asking the patient to talk to a doctor before changing anything. Keep results and test names out of the chat."
+        },
+        {
+          "q": "How do I tell a patient that the sample must be taken again?",
+          "a": "Say it plainly: the sample wasn’t good enough for the test, it costs nothing, and here are two times. Without a reason, people start to worry about the result."
+        }
+      ]
     },
     {
       "slug": "whatsapp-messages-for-veterinary-clinics",
       "for": "veterinary-clinics",
       "name": "vets",
+      "title": "Vet Clinic WhatsApp Messages: Vaccine Reminder & Surgery",
+      "covers": "vaccine due, before and after surgery, grooming and a kind goodbye",
       "intro": "Pet owners write in a panic or not at all. Clear, warm lines help in both cases.",
       "tip": "Use the animal’s name. It takes a second, and everyone notices.",
       "items": [
         {
           "when": "Vaccine due",
+          "h": "Pet vaccination reminder message",
           "text": "Bruno’s rabies shot is due on [date]. Slots this week: [time], [time]. Please bring his card."
         },
         {
           "when": "Before surgery",
+          "h": "Message before a pet’s surgery",
           "text": "Simba’s surgery is tomorrow at [time]. No food after 10 pm, water until 6 am. Bring his blanket, it helps him wake up calmly."
         },
         {
           "when": "After surgery",
+          "h": "Message after a pet’s surgery",
           "text": "Simba is awake and doing fine. You can pick him up from [time]. Keep the cone on, even if he looks at you like that."
         },
         {
           "when": "Something was eaten (Hinglish)",
+          "h": "Reply when a pet has eaten something (Hinglish)",
           "text": "Ghabraiye mat. Kya khaya, kitna, aur kab? Packet ki photo bhejiye. Khud se ulti mat karwaiye. Hum yahan hain: [map]"
         },
         {
           "when": "A grooming slot",
+          "h": "Pet grooming appointment message",
           "text": "Coco’s bath and nail trim: [day], [time], about 90 minutes. We’ll write when she’s ready."
         },
         {
           "when": "After a goodbye",
+          "h": "Condolence message when a pet has died",
           "text": "We’re so sorry about Rocky. He was a lovely, stubborn fellow. There is nothing you need to do now. Call us whenever you like."
         }
       ],
-      "note": "Fasting and care times are examples. Your vet decides for each animal."
+      "note": "Fasting and care times are examples. Your vet decides for each animal.",
+      "faqs": [
+        {
+          "q": "What should a pet vaccination reminder message say?",
+          "a": "The pet’s name, which vaccine, the date and two free slots. The name matters: “Bruno’s shot is due” gets read, “Dear customer” doesn’t."
+        },
+        {
+          "q": "What can a vet write when a pet has died?",
+          "a": "Use the pet’s name, say you’re sorry, and ask for nothing. Take the animal off every reminder list on the same day, so that no vaccine message follows."
+        }
+      ]
     },
     {
       "slug": "whatsapp-messages-for-restaurants",
       "for": "restaurants",
       "name": "cafés and restaurants",
+      "title": "Restaurant WhatsApp Messages: Booking, Order & Thank-You",
+      "covers": "table booking, full house, order received, missing item, party orders, thank-you",
       "intro": "Tables, orders, and the one review you’d like to have. Six messages for a busy counter.",
       "tip": "Write to regulars once a month at most. People block a restaurant faster than a relative.",
       "items": [
         {
           "when": "Table confirmed",
+          "h": "Table booking confirmation message",
           "text": "Table for 4, [day], [time], in the name of [name]. We keep it for 15 minutes. Running late? Just write here."
         },
         {
           "when": "Everything is full",
+          "h": "Restaurant fully booked message",
           "text": "We’re full at 8, sorry. 7:15 or 9:30 is free, and the terrace has no bookings. Which one?"
         },
         {
           "when": "Order received",
+          "h": "Food order confirmation message",
           "text": "Got it: 2 masala dosa, 1 filter coffee. Ready in 20 minutes. You’ll get a message when it’s packed."
         },
         {
           "when": "Something was missing",
+          "h": "Apology message for a missing item",
           "text": "You’re right, the chutney wasn’t in the bag. I’m sorry. Shall I send it now, or take it off the bill?"
         },
         {
           "when": "Big order (Hinglish)",
+          "h": "Reply to a bulk or party order (Hinglish)",
           "text": "30 logon ka khana ho jayega. Date, samay aur veg/non-veg bata dijiye. Menu aur rate ek ghante mein bhejta hoon."
         },
         {
           "when": "Thank-you after a visit",
+          "h": "Thank-you message to customers after dinner",
           "text": "Thanks for coming tonight. If you liked it, a line on Google helps a small place a lot: [link]. If not, tell me here. I read everything."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I confirm a table booking on WhatsApp?",
+          "a": "Number of people, day, time and name, then how long you keep the table. Fifteen minutes is common. Ask guests to write if they’re late, so you don’t have to call."
+        },
+        {
+          "q": "How do I ask restaurant customers for a Google review?",
+          "a": "On the same evening, with one line and your review link. Ask every guest the same way, and don’t offer a free dessert for it: Google doesn’t allow rewards for reviews."
         }
       ]
     },
@@ -206,32 +314,50 @@
       "slug": "whatsapp-messages-for-bakeries",
       "for": "bakeries",
       "name": "bakeries and home bakers",
+      "title": "Bakery WhatsApp Messages: Cake Order, Advance & Pickup",
+      "covers": "cake order questions, confirmation, advance, full day, pickup and follow-up",
       "intro": "A cake order has eight details, and the ninth is the spelling. Put them all in one message.",
       "tip": "Repeat the name on the cake in capital letters and ask for a YES. It saves the birthday.",
       "items": [
         {
           "when": "Order questions",
+          "h": "Cake order form message: what to ask",
           "text": "Lovely! Please tell me: 1. date and time 2. how many people 3. eggless or egg 4. flavour 5. message on the cake 6. pickup or delivery"
         },
         {
           "when": "Before you bake",
+          "h": "Cake order confirmation message",
           "text": "Please check: 1 kg, chocolate, EGGLESS, Saturday 5 pm. On the cake: HAPPY BIRTHDAY AARAV. All correct? Reply YES and I’ll start."
         },
         {
           "when": "Advance",
+          "h": "Cake advance payment message",
           "text": "Total ₹[x]. An advance of ₹[y] confirms the date: [UPI link]. The rest at pickup."
         },
         {
           "when": "Day is full (Hinglish)",
+          "h": "Order book full message (Hinglish)",
           "text": "Saturday ke saare order full hain, sorry. Friday shaam ko bana sakti hoon, fridge mein cake agle din bhi achha rehta hai. Chalega?"
         },
         {
           "when": "Ready for pickup",
+          "h": "Cake ready for pickup message",
           "text": "Your cake is ready. Keep it flat, on the floor of the car, not on the seat. Out of the fridge 30 minutes before cutting."
         },
         {
           "when": "The day after",
+          "h": "Follow-up message after a cake order",
           "text": "How was the cake? If you took a photo, I’d love to see it. May I share it on my page, without faces?"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What should I ask a customer before I take a cake order?",
+          "a": "Date and time, number of people, egg or eggless, flavour, the text on the cake and a photo of the design. Send the list as one message and copy the answers into your order book."
+        },
+        {
+          "q": "How much advance should a home baker take?",
+          "a": "Half is common, because the ingredients are bought for that one cake. Write the amount and the last day for cancelling in the same message."
         }
       ]
     },
@@ -239,32 +365,50 @@
       "slug": "whatsapp-messages-for-hotels",
       "for": "hotels",
       "name": "hotels and homestays",
+      "title": "Hotel WhatsApp Messages: Booking Confirmation & Check-in",
+      "covers": "booking confirmed, directions, early check-in, during the stay, direct booking, review",
       "intro": "A good message before arrival saves ten calls from a lost taxi.",
       "tip": "Send the route as a sentence as well as a link. Drivers ask for landmarks, not pins.",
       "items": [
         {
           "when": "Booking confirmed",
+          "h": "Hotel booking confirmation message",
           "text": "Your room is booked: [date] to [date], 2 adults, breakfast included. Check-in from 1 pm. What time will you arrive?"
         },
         {
           "when": "The day before",
+          "h": "Pre-arrival message with directions",
           "text": "See you tomorrow. Map: [link]. Tell the driver: past the old water tank, blue gate on the left. Night arrivals: call [number]."
         },
         {
           "when": "Early check-in",
+          "h": "Early check-in message",
           "text": "The room will be ready by [time]. You can leave your bags and have breakfast on the roof until then."
         },
         {
           "when": "During the stay",
+          "h": "Message to guests during the stay",
           "text": "Good morning! Everything all right with the room? For towels, tea or a taxi, just write here."
         },
         {
           "when": "Direct booking (Hinglish)",
+          "h": "Direct booking message to past guests (Hinglish)",
           "text": "Namaste [naam] ji, agli baar seedha yahin message kijiye. Room aap khud chun sakte hain, aur beech mein koi commission nahi."
         },
         {
           "when": "After checkout",
+          "h": "Thank-you and review message after checkout",
           "text": "Thank you for staying with us. You left a grey charger, shall we send it? And if you have two minutes, a review helps: [link]"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What should a hotel booking confirmation message include?",
+          "a": "Dates, number of guests, what’s included, the check-in time and one question: “What time will you arrive?”. The answer tells you when to have the room ready."
+        },
+        {
+          "q": "How can a hotel get direct bookings through WhatsApp?",
+          "a": "Write to guests who have stayed with you, after they leave, and say what they get by booking directly: their choice of room, and no commission in between."
         }
       ]
     },
@@ -272,32 +416,50 @@
       "slug": "whatsapp-messages-for-travel-agents",
       "for": "travel-agents",
       "name": "travel agents",
+      "title": "Travel Agency WhatsApp Messages: Quote, Follow-Up & Trip",
+      "covers": "first questions, quote, follow-up, the evening before and a changed plan",
       "intro": "A traveller reads messages at an airport with 9% battery. Put the important thing first.",
       "tip": "Send one message for each day of the trip, the evening before. Nobody opens a 14-page PDF on a bus.",
       "items": [
         {
           "when": "First questions",
+          "h": "First reply to a travel enquiry",
           "text": "Happy to plan this. Where from, which dates, how many people (any children or parents?), and a rough budget. Then I’ll send two options, not ten."
         },
         {
           "when": "Quote sent",
+          "h": "Tour quotation message",
           "text": "Here’s your plan: [link]. Included: hotels, breakfast, car. Not included: lunch, entry tickets, flights. Valid until [date]."
         },
         {
           "when": "A quiet nudge",
+          "h": "Follow-up message after a quote",
           "text": "Did you get to look at the Kerala plan? The houseboat has 2 cabins left for your dates. No hurry, I just didn’t want you to miss it."
         },
         {
           "when": "Evening before travel",
+          "h": "Message the evening before travel",
           "text": "Tomorrow: driver Ramesh, 98xxx, white Innova, 6:30 am at the lobby. 4 hours drive, breakfast on the way. Carry a jacket."
         },
         {
           "when": "Plan badla (Hinglish)",
+          "h": "Itinerary change message (Hinglish)",
           "text": "Kal baarish ki wajah se rasta band hai. Isliye kal local ghoomna, aur lake parson. Hotel wahi rahega, koi extra charge nahi."
         },
         {
           "when": "Back home",
+          "h": "Welcome back message after a trip",
           "text": "Welcome back! What was the best part, and what should we change? Two lines are plenty."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I follow up with a travel customer without being pushy?",
+          "a": "Give a reason to write: cabins left for their dates, or the day the price ends. Ask one question, and stop after the second message."
+        },
+        {
+          "q": "What should a tour quotation message say?",
+          "a": "What’s included, what isn’t, and until when the price is valid. The “not included” line saves the arguments later: lunch, entry tickets, flights."
         }
       ]
     },
@@ -305,32 +467,50 @@
       "slug": "whatsapp-messages-for-schools",
       "for": "schools",
       "name": "schools",
+      "title": "School WhatsApp Messages to Parents: Fees, Holiday & PTM",
+      "covers": "holiday, fees due, absent today, parent meeting, admission and late bus",
       "intro": "Parents get forty messages a day from class groups. Yours should be the one they trust.",
       "tip": "One topic per message, with the date in the first line. “Dear Parents, as you are aware” can go.",
       "items": [
         {
           "when": "Holiday",
+          "h": "School holiday message to parents",
           "text": "School is closed on [date] because of [reason]. Classes start again on [day], usual time."
         },
         {
           "when": "Fees due",
+          "h": "School fees reminder message to parents",
           "text": "The fee for [term] is due by [date]. Pay here: [link]. Paid already? Then please ignore this. Questions: [number], 9 am to 1 pm."
         },
         {
           "when": "Child absent today",
+          "h": "Absent student message to parents",
           "text": "[Name], class 5B, was marked absent this morning. If you know about it, no reply is needed. If not, please call [number] now."
         },
         {
           "when": "Parent meeting",
+          "h": "Parent-teacher meeting (PTM) message",
           "text": "Parent-teacher meeting on Saturday. Pick a 10-minute slot: [link]. Then nobody waits in the corridor."
         },
         {
           "when": "Admission (Hinglish)",
+          "h": "Admission message to parents (Hinglish)",
           "text": "Admission ke liye dhanyavaad. Agla kadam: school dekhne aaiye, [din] ko 10 se 12. Birth certificate aur pichhla report card le aaiye."
         },
         {
           "when": "Bus late",
+          "h": "School bus late message to parents",
           "text": "Bus 7 is about 25 minutes late because of traffic at [place]. All children are on board and fine."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I write a school fees reminder message to parents?",
+          "a": "Term, due date, payment link and a number for questions. Add “Paid already? Then please ignore this.” Never send names of late payers to a group."
+        },
+        {
+          "q": "Should a school use a WhatsApp group or broadcast for parents?",
+          "a": "A broadcast, or a group where only admins can write. Parents get the notice, and the chat doesn’t fill up at 11 pm."
         }
       ]
     },
@@ -338,32 +518,50 @@
       "slug": "whatsapp-messages-for-coaching",
       "for": "coaching",
       "name": "coaching institutes",
+      "title": "Coaching Class WhatsApp Messages: Enquiry, Fees & Results",
+      "covers": "first enquiry, demo class, test results, fees and exam week",
       "intro": "Between the first call and the demo class, most students go quiet. These lines bring them back without pressure.",
       "tip": "Don’t promise ranks or results in a message. A screenshot lives longer than a batch.",
       "items": [
         {
           "when": "After the first enquiry",
+          "h": "First reply to a coaching enquiry",
           "text": "Hi [name], the class 12 physics batch meets Mon, Wed, Fri, 5 to 6:30. Sit in on one class for free. Is Wednesday okay?"
         },
         {
           "when": "Reminder for the demo class",
+          "h": "Demo class reminder message",
           "text": "Demo class today, 5 pm, room 3, Mr. [name]. Topic: current electricity. Bring a notebook, that’s all."
         },
         {
           "when": "After the demo",
+          "h": "Follow-up message after a demo class",
           "text": "How was it? Honest answer please. If the speed was too fast, we also have a Saturday batch that goes slower."
         },
         {
           "when": "Test result to parents",
+          "h": "Test result message to parents",
           "text": "[Name] scored 31/50 today. Strong in optics, needs work in numericals. Extra practice on Saturday, 4 pm."
         },
         {
           "when": "Fees (Hinglish)",
+          "h": "Coaching fees reminder message (Hinglish)",
           "text": "Namaste, [naam] ki is mahine ki fees [date] tak hai. Link: [link]. Do hisson mein dena ho to bata dijiye."
         },
         {
           "when": "Exam week",
+          "h": "Exam week message to students",
           "text": "No classes this week, only doubts. Send a photo of the question here between 6 and 9 pm. Sleep before midnight, seriously."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What should I write after a student attends a demo class?",
+          "a": "One honest question on the same evening: “How was it?”. Offer an answer to the usual problem, such as a slower batch. Talk about fees only when they ask."
+        },
+        {
+          "q": "How do I send a test result to parents on WhatsApp?",
+          "a": "Marks, one strength, one weak topic and what happens next. Send it to that child’s parents only, never as a list in the group."
         }
       ]
     },
@@ -371,32 +569,50 @@
       "slug": "whatsapp-messages-for-preschools",
       "for": "preschools",
       "name": "preschools and daycares",
+      "title": "Preschool WhatsApp Messages to Parents: 6 Daily Examples",
+      "covers": "first day, daily report, small injury, fever, pickup and visits",
       "intro": "New parents read every message three times. Say what happened, and that all is well, in that order.",
       "tip": "Never write a child’s full name together with a photo in a group.",
       "items": [
         {
           "when": "After the first drop-off",
+          "h": "First day at preschool message to parents",
           "text": "[First name] cried for four minutes, then found the red truck. All fine now. We’ll send another line at noon."
         },
         {
           "when": "Daily note",
+          "h": "Daily report message from daycare",
           "text": "Today: ate all the khichdi, slept from 1 to 2:15, painted a purple cow. Please send a spare pair of trousers."
         },
         {
           "when": "A small bump",
+          "h": "Small accident message to parents",
           "text": "[First name] bumped their knee on the slide at 11. We washed and cooled it, and they’re playing again. Tell us if anything looks different tonight."
         },
         {
           "when": "Fever",
+          "h": "Child has a fever message to parents",
           "text": "[First name] has a temperature of [x]. Please pick them up as soon as you can. They’re resting with Ms. [name]."
         },
         {
           "when": "Someone else picks up (Hinglish)",
+          "h": "Pickup by another person message (Hinglish)",
           "text": "Aaj pickup ke liye koi aur aa raha hai? Unka naam aur photo bhej dijiye. Bina iske hum bachche ko nahi bhejte."
         },
         {
           "when": "Visit booked",
+          "h": "Preschool visit confirmation message",
           "text": "See you on [day] at 10. Come with your child, wear something that may get paint on it, and ask everything you want."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What should a daycare daily report message include?",
+          "a": "Food, sleep, one thing the child did, and anything you need from home. Four short facts are enough. Parents read it at work, between two meetings."
+        },
+        {
+          "q": "How do I tell parents about a small injury at preschool?",
+          "a": "Within the hour, not at pickup. What happened, what you did, how the child is now. A bump that parents first hear about from you costs no trust."
         }
       ]
     },
@@ -404,32 +620,50 @@
       "slug": "whatsapp-messages-for-music-academies",
       "for": "music-academies",
       "name": "music and art teachers",
+      "title": "Music Class WhatsApp Messages: Trial, Fees & Practice",
+      "covers": "trial lesson, practice, missed class, monthly fee and concert",
       "intro": "A lesson once a week needs a small push in between.",
       "tip": "Send recordings, not only text. Twelve seconds of the right rhythm explains more than a paragraph.",
       "items": [
         {
           "when": "Trial lesson",
+          "h": "Trial music lesson message",
           "text": "The trial is on [day] at [time], 30 minutes. No instrument needed. We’ll find out if the guitar and [name] like each other."
         },
         {
           "when": "Homework",
+          "h": "Practice homework message",
           "text": "This week: the first four bars, slowly, 10 minutes a day. Here’s how it should sound: [recording]."
         },
         {
           "when": "Missed class (Hinglish)",
+          "h": "Missed class and makeup class message (Hinglish)",
           "text": "Aaj ki class miss ho gayi. Is mahine ek makeup class mil sakti hai: Saturday 11 ya Sunday 5. Kaunsi?"
         },
         {
           "when": "Monthly fee",
+          "h": "Monthly music class fee message",
           "text": "New month, new raga. The fee for [month]: [link]. Thank you!"
         },
         {
           "when": "Concert",
+          "h": "Student concert invitation message",
           "text": "Our little concert is on [date], 6 pm. [Name] plays third. Please be there by 5:30, and bring the grandparents."
         },
         {
           "when": "When practice has stopped",
+          "h": "Message when a student has stopped practising",
           "text": "No practice for two weeks happens to everybody. Come anyway. We’ll play something easy and start again from there."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I remind students about monthly music class fees?",
+          "a": "On the same date each month, with the month and a payment link. One light line is enough. If it’s late, write to the parent alone, not in the group."
+        },
+        {
+          "q": "What can I send to a student who has stopped coming?",
+          "a": "Take away the guilt: two weeks without practice happens to everyone. Offer an easy piece for the next lesson. That works better than a reminder about the fee."
         }
       ]
     },
@@ -437,32 +671,50 @@
       "slug": "whatsapp-messages-for-driving-schools",
       "for": "driving-schools",
       "name": "driving schools",
+      "title": "Driving School WhatsApp Messages: Lesson Reminder & More",
+      "covers": "lesson reminder, feedback, new time, licence slot and refresher drives",
       "intro": "A learner is nervous the night before. A driver’s name and a meeting point take half of that away.",
       "tip": "Don’t message while the lesson is running. The next learner can wait ten minutes.",
       "items": [
         {
           "when": "Lesson tomorrow",
+          "h": "Driving lesson reminder message",
           "text": "Lesson 3 is tomorrow, 7 am. Pooja picks you up at the main gate in a white Swift. Flat shoes, and your learner’s licence please."
         },
         {
           "when": "After the lesson",
+          "h": "Feedback message after a driving lesson",
           "text": "Good today: clutch, left turns. Next time: reverse and slope. You’re doing better than you think."
         },
         {
           "when": "Change of plan",
+          "h": "Driving lesson rescheduled message",
           "text": "The car is at the workshop, so tomorrow moves to [time]. Does that work, or shall we take Sunday?"
         },
         {
           "when": "Learner’s licence step",
+          "h": "Learner’s licence slot booking message",
           "text": "For the licence, book your slot on the official site and keep your ID and address proof ready. I’ll check the form with you before you submit."
         },
         {
           "when": "Bahut din ho gaye (Hinglish)",
+          "h": "Inactive learner message (Hinglish)",
           "text": "4 lesson baaki hain aur do hafte ho gaye. Dar lagna normal hai. Subah 6:30 khaali sadak par chalein?"
         },
         {
           "when": "For licence holders",
+          "h": "Refresher driving lesson message for licence holders",
           "text": "You have a licence and avoid the highway? We do practice drives in your own car. Two hours, wherever it feels hard."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What should a driving lesson reminder message include?",
+          "a": "Time, pickup point, the car, the instructor’s name and “bring your learner’s licence”. Send it the evening before, when people plan the morning."
+        },
+        {
+          "q": "How do I bring back learners who stopped halfway?",
+          "a": "Say how many lessons are left and that being nervous is normal. Then offer one easy step: an empty road early in the morning."
         }
       ]
     },
@@ -470,32 +722,50 @@
       "slug": "whatsapp-messages-for-real-estate",
       "for": "real-estate",
       "name": "real estate agents",
+      "title": "Real Estate WhatsApp Messages to Clients: 6 Samples",
+      "covers": "first reply, site visit, price question, follow-up and sold",
       "intro": "A lead goes cold in an afternoon. First answer the question, then ask yours.",
       "tip": "Send a price range and the exact location early. People leave when they have to beg for both.",
       "items": [
         {
           "when": "First reply",
+          "h": "First reply to a property enquiry",
           "text": "Hello, the 2BHK in Baner is still free. ₹[x], 780 sq ft carpet, 4th floor, lift. Photos and map: [link]. Would Saturday or Sunday suit you for a visit?"
         },
         {
           "when": "Visit confirmed",
+          "h": "Site visit confirmation message",
           "text": "Site visit: Saturday, 11 am, gate 2. I’ll be there in person, [name], [number]. Allow 40 minutes."
         },
         {
           "when": "After the visit",
+          "h": "Follow-up message after a site visit",
           "text": "Thanks for coming. What did you like, and what bothered you? If it’s the road noise, I have a quieter one two streets away."
         },
         {
           "when": "Price question",
+          "h": "Reply to a flat price question",
           "text": "The price includes parking. Stamp duty, registration and society deposit come on top. Here’s the full sum on one page: [link]"
         },
         {
           "when": "Follow-up (Hinglish)",
+          "h": "Property follow-up message (Hinglish)",
           "text": "Namaste ji, flat abhi khaali hai. Faisla ho gaya ho to bata dijiye, haan ya na, dono theek hai. Phir main baar baar message nahi karunga."
         },
         {
           "when": "It’s gone",
+          "h": "Property sold message to other buyers",
           "text": "The flat you saw was sold yesterday. Something similar comes free in March. Shall I write to you then, or not at all?"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I follow up with a real estate client on WhatsApp?",
+          "a": "Ask what they liked and what bothered them, then offer one flat that fixes the problem. After two messages without an answer, ask for a simple yes or no."
+        },
+        {
+          "q": "What should the first message to a property lead say?",
+          "a": "Answer the question they asked, with price, carpet area and floor, a photo link and one visit time. “Kindly share your requirement” sends them to the next agent."
         }
       ]
     },
@@ -503,32 +773,50 @@
       "slug": "whatsapp-messages-for-interior-designers",
       "for": "interior-designers",
       "name": "interior designers",
+      "title": "Interior Designer WhatsApp Messages to Clients: 6 Samples",
+      "covers": "new enquiry, site visit, decisions, weekly update and budget changes",
       "intro": "Clients send a hundred saved pictures and no measurements. Guide them gently.",
       "tip": "Send decisions, not options. “A or B by Thursday” gets an answer.",
       "items": [
         {
           "when": "After the first enquiry",
+          "h": "First message to a new interior design client",
           "text": "Thank you! Please send: a photo of the floor plan, the city, possession date, and three pictures you love. Then we’ll talk for 20 minutes."
         },
         {
           "when": "Before the site visit",
+          "h": "Site measurement visit message",
           "text": "I’m coming on [day] at [time] to measure. It takes two hours. Please keep the keys for the balcony and the electric box ready."
         },
         {
           "when": "A decision is needed",
+          "h": "Message asking a client for a decision",
           "text": "Wardrobe finish: A (matt, warm grey) or B (oak). Photos: [link]. If you decide by Thursday, the carpenter keeps his date."
         },
         {
           "when": "Weekly update",
+          "h": "Weekly project update message to clients",
           "text": "Week 5: kitchen carcass done, tiles in the bathroom start on Monday. Three photos attached. Nothing needed from you."
         },
         {
           "when": "Budget badh raha hai (Hinglish)",
+          "h": "Budget increase message to a client (Hinglish)",
           "text": "Island ke saath kharcha lagbhag [x] badhega. Do raaste hain: island chhota karein, ya bedroom ka panelling baad mein. Kal baat karein?"
         },
         {
           "when": "One month after handover",
+          "h": "Follow-up message one month after handover",
           "text": "How is it, living there? Any drawer that sticks? We come once for small fixes, that’s part of the job."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What should I ask a new interior design client first?",
+          "a": "A photo of the floor plan, the city, the possession date and three pictures they love. With these four you can say whether you fit, before anyone spends an afternoon."
+        },
+        {
+          "q": "How do I tell a client that the interior budget is going up?",
+          "a": "Early, with the amount and two ways out: make something smaller or do a part later. Get the answer in writing before the work goes on."
         }
       ]
     },
@@ -536,32 +824,50 @@
       "slug": "whatsapp-messages-for-architects",
       "for": "architects",
       "name": "architects",
+      "title": "Architect WhatsApp Messages to Clients: 6 Samples",
+      "covers": "first meeting, agreed changes, drawings, approval, site report and samples",
       "intro": "Building a house takes a year, and silence is what worries clients most.",
       "tip": "Confirm every decision from a phone call in writing, on the same day.",
       "items": [
         {
           "when": "First meeting",
+          "h": "Message before the first meeting with an architect",
           "text": "Before we meet: plot size, a photo from the road, and a list of who will live there. Dreams are welcome too, in any order."
         },
         {
           "when": "After a call",
+          "h": "Message confirming what was agreed on a call",
           "text": "To confirm what we agreed: staircase moves to the north side, kitchen stays open. I’ll change the drawing by [date]. Correct?"
         },
         {
           "when": "Drawings ready",
+          "h": "Drawings ready message to a client",
           "text": "The new plan is here: [link]. Please walk through it in your mind from the gate to the bed. Then tell me where you got stuck."
         },
         {
           "when": "Waiting for approval",
+          "h": "Building plan approval status message",
           "text": "The file is with the authority since [date]. There’s nothing for you to do. I check every Monday and write to you if anything moves."
         },
         {
           "when": "Site visit report",
+          "h": "Site visit report message",
           "text": "Site today: columns fine, one beam needs correction before Friday’s concrete. The contractor has it in writing. Photos: [link]"
         },
         {
           "when": "Client ko sample chahiye (Hinglish)",
+          "h": "Material sample message to a client (Hinglish)",
           "text": "Pathar ke teen sample site par rakhe hain. Subah ki dhoop mein dekhiye, phone par rang alag lagta hai. Sunday tak bata dijiye."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Should an architect confirm decisions on WhatsApp?",
+          "a": "Yes, in two lines after every call: what changes, and by when. Keep drawings and contracts in email, where they’re easy to find a year later."
+        },
+        {
+          "q": "How often should I update a client while approval is pending?",
+          "a": "Once a week on a fixed day, even when nothing has moved. Silence worries people more than “no news yet”."
         }
       ]
     },
@@ -569,32 +875,50 @@
       "slug": "whatsapp-messages-for-furniture-stores",
       "for": "furniture-stores",
       "name": "furniture shops and makers",
+      "title": "Furniture Shop WhatsApp Messages: Order to Delivery",
+      "covers": "measurements, order confirmation, photos, delivery, delay and care",
       "intro": "Before the sofa comes the staircase. Ask early.",
       "tip": "Get the measurement of the door and the lift in writing before you cut the wood.",
       "items": [
         {
           "when": "Before the order",
+          "h": "Furniture measurement message before an order",
           "text": "Please send me the width of your door, the lift, and the wall where it will stand. A photo with a tape in it is perfect."
         },
         {
           "when": "Order confirmed",
+          "h": "Furniture order confirmation message",
           "text": "Confirmed: 3-seater, 82 inches, sheesham, fabric no. 14. Ready around [date]. Until [date] you can still change the fabric."
         },
         {
           "when": "Halfway",
+          "h": "Work in progress photo message",
           "text": "Your bed is glued and waiting for polish. Photo attached. This is the last moment to choose a darker shade."
         },
         {
           "when": "Delivery day",
+          "h": "Furniture delivery day message",
           "text": "We deliver tomorrow between 11 and 2. Two people, 40 minutes to assemble. Please clear the way from the door to the room."
         },
         {
           "when": "Der ho rahi hai (Hinglish)",
+          "h": "Delivery delay message for furniture (Hinglish)",
           "text": "Seedhi baat: lakdi late aayi, isliye delivery [date] ko hogi, 6 din baad. Maaf kijiye. Side table hum apni taraf se jaldi bhej dete hain?"
         },
         {
           "when": "Care",
+          "h": "Furniture care message after delivery",
           "text": "Welcome home, table! Wipe with a dry cloth, no spray. A white ring from a cup? Write to me, there’s a trick."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What should a furniture order confirmation message include?",
+          "a": "Size in inches, wood, fabric number, the date, and the last day for changes. Ask for a YES. Custom furniture can’t go back on the shelf."
+        },
+        {
+          "q": "How do I tell a customer that furniture delivery is late?",
+          "a": "As soon as you know, with the reason in a few words and a new date you’re sure about. A second delay hurts more than the first one."
         }
       ]
     },
@@ -602,32 +926,50 @@
       "slug": "whatsapp-messages-for-home-services",
       "for": "home-services",
       "name": "home repair teams",
+      "title": "Home Service WhatsApp Messages: Quote, Visit & AC Service",
+      "covers": "first reply, technician on the way, price, repair done and AC service due",
       "intro": "The customer wants three facts: who, when, how much. Everything else can wait.",
       "tip": "Send the technician’s photo before the visit. For many families that decides who opens the door.",
       "items": [
         {
           "when": "First reply",
+          "h": "First reply to a repair request",
           "text": "We can come today between 4 and 6. The visit is ₹[x], and it’s part of the bill if we do the job. Please send a photo of the problem."
         },
         {
           "when": "Technician on the way",
+          "h": "Technician on the way message",
           "text": "Irfan is on his way and will be with you in 25 minutes. Photo: [link]. He’ll show his ID at the door."
         },
         {
           "when": "Price before work",
+          "h": "Repair cost approval message",
           "text": "It’s the capacitor. Part ₹[x], labour ₹[y], total ₹[z]. Shall we do it now? Nothing starts without your yes."
         },
         {
           "when": "Repair ho gaya (Hinglish)",
+          "h": "Repair completed message with bill (Hinglish)",
           "text": "Kaam ho gaya. Bill yahan hai: [link]. 30 din mein wahi dikkat aaye to dobara aayenge, bina visit charge ke."
         },
         {
           "when": "Not today",
+          "h": "Message when no technician is free today",
           "text": "I can’t reach you today, honestly. Tomorrow 9 am is the first slot. Until then please close the valve under the sink, turn it to the right."
         },
         {
           "when": "Yearly service",
+          "h": "Yearly AC service reminder message",
           "text": "Your AC was serviced last April. Summer slots fill up fast. Want one in the first week? Reply YES or STOP."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I write an AC service reminder message to customers?",
+          "a": "Say when the last service was and offer a week, before the summer rush. Let people answer YES or STOP. Old customers need no sales talk."
+        },
+        {
+          "q": "Should I tell the visit charge on WhatsApp before coming?",
+          "a": "Yes, in the first reply, and say whether it’s part of the bill. Many arguments begin with a charge nobody mentioned."
         }
       ]
     },
@@ -635,32 +977,50 @@
       "slug": "whatsapp-messages-for-packers-movers",
       "for": "packers-movers",
       "name": "packers and movers",
+      "title": "Packers and Movers WhatsApp Messages: Quote to Delivery",
+      "covers": "enquiry, fixed quote, checklist, truck details and damage",
       "intro": "Moving day is stressful enough. Tell people what happens next before they wonder.",
       "tip": "Put the final amount in writing before the truck is loaded, and never after.",
       "items": [
         {
           "when": "First reply",
+          "h": "First reply to a house shifting enquiry",
           "text": "Hello, I can help. From where to where, which floors, lift or stairs, and the date? A video walk through the house takes 10 minutes and gives you a fixed price."
         },
         {
           "when": "Quote",
+          "h": "Packers and movers quotation message",
           "text": "Fixed price for the list we made: ₹[x], packing and unpacking included. It changes only if you add things. Valid until [date]."
         },
         {
           "when": "Three days before",
+          "h": "House shifting checklist message, three days before",
           "text": "Please empty the fridge the night before, keep papers and jewellery with you, and tell the society about the truck on [date]."
         },
         {
           "when": "Loaded",
+          "h": "Goods loaded message with driver details",
           "text": "Everything is loaded: 41 boxes, 12 pieces. Truck MH12 xx 4521, driver Sanjay, [number]. Arrival [date], between 9 and 1."
         },
         {
           "when": "Kuch toot gaya (Hinglish)",
+          "h": "Damaged item reply (Hinglish)",
           "text": "Mujhe afsos hai. Photo aur box number bhejiye. 3 din mein bata denge ki repair hoga ya paisa milega. Aapse baat main khud karunga, [naam]."
         },
         {
           "when": "A week later",
+          "h": "Follow-up message a week after moving",
           "text": "Settled in? If you find an empty box you don’t need, we collect them for free on [day]."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What should a packers and movers quotation message say?",
+          "a": "The fixed price, the list it is based on, what’s included and what would change it. A price without a list is what customers are afraid of."
+        },
+        {
+          "q": "What do I send to the customer on moving day?",
+          "a": "The number of boxes, truck number, driver’s name and phone, and a window for arrival. Then one message if the time slips, before they have to ask."
         }
       ]
     },
@@ -668,32 +1028,50 @@
       "slug": "whatsapp-messages-for-photographers",
       "for": "photographers",
       "name": "photographers",
+      "title": "Photographer WhatsApp Messages to Clients: 6 Samples",
+      "covers": "wedding enquiry, date taken, shoot day, preview, album and permission",
       "intro": "The date first, the feelings second. Then the photos.",
       "tip": "Tell couples when the preview comes, then send it one day earlier.",
       "items": [
         {
           "when": "Is the date free?",
+          "h": "Reply to a wedding photography enquiry",
           "text": "Congratulations! 14 February is free. Where is it, and roughly how many hours? I’ll send you one complete wedding to look at, not only the best shots."
         },
         {
           "when": "Date taken",
+          "h": "Reply when your date is already booked",
           "text": "I’m already booked that day, I’m sorry. Two people whose work I’d trust with my own wedding: [name], [name]."
         },
         {
           "when": "Before the shoot",
+          "h": "Message before a photo shoot",
           "text": "Tomorrow, 4:30 pm at the lake gate. Bring comfortable shoes and something to eat. The first ten minutes feel silly for everyone."
         },
         {
           "when": "Preview",
+          "h": "Photo preview message to clients",
           "text": "Here are your first twelve pictures: [link]. The full album follows by [date]. Call your mother before you post them."
         },
         {
           "when": "Album selection (Hinglish)",
+          "h": "Wedding album selection message (Hinglish)",
           "text": "Album ke liye 80 photo chunni hain. Dil dabate jaiye, main ginta rahunga: [link]. Jaldi nahi hai, par [date] tak ho jaye to achha."
         },
         {
           "when": "Permission",
+          "h": "Permission message to use client photos",
           "text": "May I show three of these on my website? You choose which. If you’d rather not, that’s completely fine."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How should a photographer reply to a wedding enquiry?",
+          "a": "Say first if the date is free. Then ask for the place and the hours, and offer one full wedding to look at, not only the best thirty pictures."
+        },
+        {
+          "q": "Do I need permission to post client photos?",
+          "a": "Ask, and let the client choose which ones. Keep the answer in the chat. For pictures of children, ask the parents."
         }
       ]
     },
@@ -701,32 +1079,50 @@
       "slug": "whatsapp-messages-for-wedding-planners",
       "for": "wedding-planners",
       "name": "wedding planners",
+      "title": "Wedding Planner WhatsApp Messages: Clients, Guests, Vendors",
+      "covers": "new enquiry, decisions, vendors, guests and last-minute changes",
       "intro": "Three families, forty vendors, one phone. Keep every message about one thing.",
       "tip": "Make a separate chat for decisions and one for everything else. You’ll thank yourself in November.",
       "items": [
         {
           "when": "First reply",
+          "h": "First reply to a wedding planning enquiry",
           "text": "How lovely! Date, city, number of guests, and which functions? Then I’ll tell you honestly if we’re the right people for it."
         },
         {
           "when": "Decision",
+          "h": "Message asking a family for a decision",
           "text": "Please choose by Friday: lunch on the lawn or in the hall. Lawn is prettier, hall is safe from rain. My advice: hall, with the ceremony outside."
         },
         {
           "when": "To a vendor",
+          "h": "Vendor confirmation message",
           "text": "Confirming: 60 metres of marigold, 14 Feb, 6 am, gate 3. Contact on site: Neha, [number]. Please reply CONFIRMED."
         },
         {
           "when": "To guests",
+          "h": "Welcome message to wedding guests",
           "text": "Welcome! Your room: 214. Mehndi at 4 pm by the pool, dress in yellow if you like. Shuttle from the lobby every 20 minutes."
         },
         {
           "when": "Kuch badla hai (Hinglish)",
+          "h": "Last-minute change message (Hinglish)",
           "text": "Baarish ki wajah se pheron ki jagah badli hai: ab hall mein, samay wahi 7 baje. Decor ho raha hai. Aapko kuch nahi karna hai."
         },
         {
           "when": "The day after",
+          "h": "Message to the couple after the wedding",
           "text": "It’s done, and it was beautiful. Sleep. I’ll take care of the vendors and the lost earring. Photos in three weeks."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What should a wedding vendor confirmation message include?",
+          "a": "What, how much, the date, the hour, the gate and one contact on site. Ask for the word CONFIRMED. A thumbs-up isn’t a booking."
+        },
+        {
+          "q": "What do I write in a welcome message to wedding guests?",
+          "a": "Room number, the first function with time and place, the dress colour and the shuttle. Send it on arrival, when they’re standing at the reception."
         }
       ]
     },
@@ -734,32 +1130,50 @@
       "slug": "whatsapp-messages-for-fashion",
       "for": "fashion",
       "name": "boutiques",
+      "title": "Boutique WhatsApp Messages: Order, Size & New Arrivals",
+      "covers": "availability, size help, made to order, shipping, payment and new arrivals",
       "intro": "Size, colour, “can you make it in blue”. Six messages for a shop that lives in the chat.",
       "tip": "Send a photo in daylight, held by a hand. It answers fabric, colour and size at once.",
       "items": [
         {
           "when": "Is it available?",
+          "h": "Reply to “Is it available?”",
           "text": "Yes, the indigo kurta is here in M and L. Chest 40 and 42 inches. Shall I keep one for you until tomorrow evening?"
         },
         {
           "when": "Which size?",
+          "h": "Size help message for customers",
           "text": "Please measure a kurta you love, flat on the table: chest, shoulder, length. Send me the numbers, I’ll tell you the size."
         },
         {
           "when": "Made to order",
+          "h": "Made-to-order message with price and time",
           "text": "We can make it in blue. 10 days, ₹[x] more, and it can’t be returned because it’s cut for you. Okay?"
         },
         {
           "when": "Shipped",
+          "h": "Order shipped message",
           "text": "Your parcel is on its way: [link]. The colour looks deeper in person. If you don’t love it, write to me within 7 days."
         },
         {
           "when": "Order pakka karna (Hinglish)",
+          "h": "Order confirmation message with payment link (Hinglish)",
           "text": "Order note kar liya: 1 kurta, L, neela. ₹[x], is link par: [link]. Address aur pin code bhej dijiye. COD bhi hai."
         },
         {
           "when": "New pieces",
+          "h": "New arrival message to customers",
           "text": "Twelve new handloom pieces came in today: [link]. You asked me to tell you first, so here I am. Reply STOP and I won’t write again."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I reply to “price please” or “is it available”?",
+          "a": "With the size, the price, and a question: “Shall I keep one for you until tomorrow?”. Only saying yes leaves the next step to the customer."
+        },
+        {
+          "q": "How do I announce new arrivals on WhatsApp without annoying people?",
+          "a": "Only to those who asked for it, at most twice a month, with a link and a way to stop. Twelve photos in a row get a chat muted."
         }
       ]
     },
@@ -767,32 +1181,50 @@
       "slug": "whatsapp-messages-for-jewellers",
       "for": "jewellers",
       "name": "jewellers",
+      "title": "Jewellery Shop WhatsApp Messages: Price, Gold Rate & Repair",
+      "covers": "price breakup, gold rate, shop visit, repair ready, video call and cleaning",
       "intro": "Nobody spends that much without questions. Answer them with numbers.",
       "tip": "Never confirm a price without saying which day’s gold rate it uses.",
       "items": [
         {
           "when": "Price question",
+          "h": "Reply to a jewellery price question",
           "text": "This ring: 4.2 g, 18 carat, one diamond of 0.10 ct. Today it comes to ₹[x]: gold ₹[a], making ₹[b], stone ₹[c], GST ₹[d]."
         },
         {
           "when": "Rate changes",
+          "h": "Gold rate change message to customers",
           "text": "The price follows the gold rate of the day you pay. If you book today with ₹[x], today’s rate is kept for 7 days."
         },
         {
           "when": "Kept for your visit",
+          "h": "Shop visit confirmation message",
           "text": "Your five pieces are on a tray with your name, Saturday 4 pm. Ask for Farida. Tea is ready."
         },
         {
           "when": "Repair ready (Hinglish)",
+          "h": "Jewellery repair ready message (Hinglish)",
           "text": "Aapki chain theek ho gayi hai. Kaanta naya lagaya, wazan 0.1 g badha. Purana kaanta packet mein hai. Bill le aaiyega."
         },
         {
           "when": "Video visit",
+          "h": "Video call message for jewellery buyers",
           "text": "I’ll show you the necklace on video today at 6. In daylight, next to a ruler, and on a neck. Any question is fine."
         },
         {
           "when": "Yearly cleaning",
+          "h": "Yearly jewellery cleaning reminder",
           "text": "Your ring is a year old. Cleaning and a check of the claws are free, 15 minutes. Loose stones never announce themselves."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I send a jewellery price on WhatsApp?",
+          "a": "In parts: weight and purity, gold value, making charge, stones and GST, and the day the rate belongs to. A single number only starts a comparison."
+        },
+        {
+          "q": "Can I send the daily gold rate to customers on WhatsApp?",
+          "a": "To people who asked for it, yes. A WhatsApp Channel or your Status suits it better than a message every morning."
         }
       ]
     },
@@ -800,32 +1232,50 @@
       "slug": "whatsapp-messages-for-gyms-salons",
       "for": "gyms-salons",
       "name": "gyms and salons",
+      "title": "Gym & Salon WhatsApp Messages: Renewal, Reminder, Welcome",
+      "covers": "booking, welcome, inactive members, colour touch-up, renewal and no-show",
       "intro": "Two businesses with the same enemy: “I’ll come next week”.",
       "tip": "Write to people by what they did last, not to everybody at once. “Your colour is six weeks old” works better than “20% off”.",
       "items": [
         {
           "when": "Booked",
+          "h": "Appointment confirmation message for a salon or gym",
           "text": "See you on Friday, 5 pm, with Rina, 60 minutes. Can’t make it? Tap here to move it: [link]"
         },
         {
           "when": "First gym day",
+          "h": "Welcome message for new gym members",
           "text": "Tomorrow at 7 you’ll meet Kabir. No tests, no weighing in front of others. Shoes, water, that’s it."
         },
         {
           "when": "Not seen for two weeks",
+          "h": "Inactive gym member message",
           "text": "We haven’t seen you since the 3rd. Everything okay? Come for 20 minutes, that counts too."
         },
         {
           "when": "Time for a touch-up",
+          "h": "Hair colour touch-up reminder message",
           "text": "Your colour is six weeks old. Roots showing? Tuesday and Wednesday are quiet: [link]"
         },
         {
           "when": "Membership khatam (Hinglish)",
+          "h": "Gym membership renewal message (Hinglish)",
           "text": "Membership [date] ko khatam ho rahi hai. Aage badhana ho to: [link]. Break lena hai to wo bhi theek hai, data hum 6 mahine rakhte hain."
         },
         {
           "when": "No-show",
+          "h": "Salon no-show message",
           "text": "We kept the chair for you today. It happens. Next time please tell us a few hours before, then someone from the waiting list is happy."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What should a gym membership renewal message say?",
+          "a": "The end date, one link to renew, and an honest way to pause. Send it a week before. A member who may take a break comes back more easily than one who had to argue."
+        },
+        {
+          "q": "How do I message gym members who have stopped coming?",
+          "a": "After two weeks, one line that asks how they are and offers a small start: twenty minutes count too. Don’t count their missed days for them."
         }
       ]
     },
@@ -833,32 +1283,50 @@
       "slug": "whatsapp-messages-for-ca-law-firms",
       "for": "ca-law-firms",
       "name": "CA and law firms",
+      "title": "CA & Law Firm WhatsApp Messages to Clients: 6 Samples",
+      "covers": "ITR documents, due dates, meetings, return filed and tax notices",
       "intro": "Clients need dates and papers from you, not good-morning pictures.",
       "tip": "Stay with information. Don’t send offers or praise your firm: the rules of both professions are strict about soliciting.",
       "items": [
         {
           "when": "Documents needed",
+          "h": "Documents required message for ITR filing",
           "text": "For your return we need: Form 16, bank statement for the year, rent receipts, investment proofs. Upload here: [link]. By [date], please."
         },
         {
           "when": "Due date",
+          "h": "Due date reminder message to clients",
           "text": "Reminder for existing clients: [form] is due on [date]. If your papers are with us, there’s nothing to do."
         },
         {
           "when": "Meeting",
+          "h": "Client meeting message",
           "text": "Meeting on [day], [time], at our office. Please bring the original notice, not a photo. Parking behind the building."
         },
         {
           "when": "Work finished",
+          "h": "ITR filed message to clients",
           "text": "Your return was filed today. Acknowledgement: [link]. Please keep it. Refunds go to the account ending in [xxxx]."
         },
         {
           "when": "Notice aaya hai (Hinglish)",
+          "h": "Reply to a client who got a tax notice (Hinglish)",
           "text": "Notice mil gaya, dhanyavaad. Ghabraiye mat, jawab dene ki tareekh [date] hai. Tab tak kisi link par click mat kijiye, aur kuch bharna ho to pehle poochiye."
         },
         {
           "when": "Not in a chat",
+          "h": "Message when a question doesn’t belong in a chat",
           "text": "This needs a proper answer, and a chat isn’t the place for it. Can we speak today at 5? Please don’t send documents with ID numbers here, use the link."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I ask clients for ITR documents on WhatsApp?",
+          "a": "With a short list, an upload link and a date. Avoid photos of ID papers in the chat. A link keeps them in one place and out of everyone’s gallery."
+        },
+        {
+          "q": "Can a CA firm send offers on WhatsApp?",
+          "a": "Stay with information for existing clients, such as due dates. Both professions have strict rules about soliciting work, so check the current ICAI or Bar Council text first."
         }
       ]
     },
@@ -866,32 +1334,50 @@
       "slug": "whatsapp-messages-for-recruitment-agencies",
       "for": "recruitment-agencies",
       "name": "recruiters",
+      "title": "Recruiter WhatsApp Messages to Candidates: 6 Samples",
+      "covers": "job opening, CV received, interview, rejection and joining",
       "intro": "Candidates remember who answered, even when it was a no.",
       "tip": "Name the company only when both sides agreed. And never ask a candidate for money.",
       "items": [
         {
           "when": "Role that might fit",
+          "h": "Job opening message to a candidate",
           "text": "Hello [name], a role in Pune: accounts executive, 2 to 4 years, ₹[range], on site. Interesting? Reply YES, NO or LATER."
         },
         {
           "when": "Application received",
+          "h": "Application received message",
           "text": "We have your CV for [role]. You’ll hear from us by [date], also if it’s a no."
         },
         {
           "when": "Interview",
+          "h": "Interview invitation message",
           "text": "Interview: [day], 11 am, [address]. You’ll meet Ms. [name] and one engineer. 45 minutes. Bring one project you can explain."
         },
         {
           "when": "It’s a no",
+          "h": "Rejection message after an interview",
           "text": "The company chose someone with more [x] experience. Your interview was good, they said so. May I keep your CV for similar roles?"
         },
         {
           "when": "Joining se pehle (Hinglish)",
+          "h": "Message before joining a new job (Hinglish)",
           "text": "Offer letter aa gaya? Purani company mein resign tabhi kijiye jab letter haath mein ho. Kuch samajh na aaye to call kijiye."
         },
         {
           "when": "To the employer",
+          "h": "Candidate shortlist message to the employer",
           "text": "Three people for [role], notes attached. My favourite is number 2. She’s free from the 1st, and she has another offer until Friday."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I send a job opening to candidates on WhatsApp?",
+          "a": "Role, city, years of experience, salary range and office or remote, in three lines. Then YES, NO or LATER. Leave the salary out, and the first reply will be a question about it."
+        },
+        {
+          "q": "How do I reject a candidate politely?",
+          "a": "Soon, with the real reason in one line, and one true good thing. Ask whether you may keep the CV. No answer at all is what people remember."
         }
       ]
     },
@@ -899,32 +1385,50 @@
       "slug": "whatsapp-messages-for-manufacturers",
       "for": "manufacturers",
       "name": "manufacturers and exporters",
+      "title": "Manufacturer WhatsApp Messages: Quotation to Dispatch",
+      "covers": "enquiry, quotation, samples, production update, dispatch and delay",
       "intro": "A buyer with six open enquiries answers the clearest one.",
       "tip": "Repeat size, grade, quantity and place of delivery in every quotation message. It’s where most expensive mistakes are found.",
       "items": [
         {
           "when": "Enquiry received",
+          "h": "Reply to a business enquiry: details for a quote",
           "text": "Thank you. To quote exactly we need: drawing or size, grade, quantity, and where it goes. We answer within [x] working days."
         },
         {
           "when": "Quotation sent",
+          "h": "Quotation sent message",
           "text": "Quotation Q-114 is in your mail: 500 pcs, SS304, as per drawing rev. B, ex works Rajkot. Valid until [date]. Did it arrive?"
         },
         {
           "when": "Sample",
+          "h": "Sample dispatch message",
           "text": "Two samples were sent today: [tracking]. Please test and tell us the measured values. We adjust before the batch starts."
         },
         {
           "when": "Production update",
+          "h": "Production status update message",
           "text": "Order 2281: machining finished, inspection on Thursday, dispatch on the 18th as planned. Photos: [link]"
         },
         {
           "when": "Maal nikal gaya (Hinglish)",
+          "h": "Goods dispatched message with LR number (Hinglish)",
           "text": "Aapka maal aaj nikal gaya: 14 box, LR number [x], transport [naam]. Bill aur test certificate mail par hai."
         },
         {
           "when": "A delay",
+          "h": "Dispatch delay message to a buyer",
           "text": "Bad news early: the plating line is down, dispatch moves from the 18th to the 22nd. We can send half on the 18th. Which do you prefer?"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What should I ask before I send a manufacturing quotation?",
+          "a": "Drawing or size, grade, quantity and destination. With these four you can quote once. Each missing one costs another day of messages."
+        },
+        {
+          "q": "What goes into a dispatch message to a buyer?",
+          "a": "Number of boxes, LR number, transporter and where the bill and test certificate are. That’s what the store keeper needs when the truck arrives."
         }
       ]
     },
@@ -932,32 +1436,50 @@
       "slug": "whatsapp-messages-for-car-workshops",
       "for": "car-workshops",
       "name": "garages",
+      "title": "Car Service WhatsApp Messages: Reminder, Estimate & Ready",
+      "covers": "service booking, extra repairs, car ready, late parts and service due",
       "intro": "People fear the bill, not the repair. Show, then ask.",
       "tip": "Send the photo first and the price second. In that order, it reads as proof. The other way round, it reads as an excuse.",
       "items": [
         {
           "when": "Service booked",
+          "h": "Car service booking confirmation message",
           "text": "Service: [day], 9 am, [car, number]. Please leave the papers and the spare key. Anything you’ve noticed? A noise, a smell?"
         },
         {
           "when": "Found something",
+          "h": "Extra repair approval message with photo",
           "text": "Your front brake pads are at 2 mm, photo attached. New ones: ₹[x] with labour. Do it now, or in the next [x] km? Your decision."
         },
         {
           "when": "Ready",
+          "h": "Car ready for pickup message",
           "text": "Your car is ready. ₹[x], bill: [link]. The old parts are in the boot, so you can see them. Open until 8."
         },
         {
           "when": "Part late",
+          "h": "Spare part delay message",
           "text": "The part comes tomorrow at noon, not today. Need a cab home, or shall we drop you?"
         },
         {
           "when": "Service ka samay (Hinglish)",
+          "h": "Car service due reminder message (Hinglish)",
           "text": "Aakhri service ko 11 mahine ho gaye. Oil aur filter ka samay hai. Is hafte Wednesday khaali hai, subah pickup bhi kar lenge."
         },
         {
           "when": "Before a long trip",
+          "h": "Car check message before a long trip",
           "text": "Going on a long drive? Tyres, coolant, wipers, brakes: a 20-minute check. Come by before Friday."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What should a car service reminder message say?",
+          "a": "Months since the last service, what is due, and a free day with pickup. “Your car may need service” goes unread. “11 months, oil and filter” doesn’t."
+        },
+        {
+          "q": "How do I get approval for extra repairs on WhatsApp?",
+          "a": "A photo of the part, the price with labour, and what happens if they wait. Start only after a written yes. The photo does the explaining."
         }
       ]
     },
@@ -965,32 +1487,50 @@
       "slug": "whatsapp-messages-for-ngos",
       "for": "ngos",
       "name": "NGOs",
+      "title": "NGO WhatsApp Messages: Donation Thank-You & Volunteers",
+      "covers": "donation thank-you, impact update, volunteers, urgent appeal and renewal",
       "intro": "Thank first. Report second. Ask again much later.",
       "tip": "For every message that asks for something, send three that don’t.",
       "items": [
         {
           "when": "Thank-you for a donation",
+          "h": "Thank-you message for a donation",
           "text": "Thank you, [name]. Your ₹[x] arrived today. The receipt is in your mail. In March we’ll write to you about what happened with it."
         },
         {
           "when": "What it did",
+          "h": "Impact update message to donors",
           "text": "In March we promised to report. The well in [village] gives water since Tuesday. Here is Kamla, first in line: [link]"
         },
         {
           "when": "Volunteers",
+          "h": "Volunteer request message",
           "text": "Saturday, 8 to 11: sorting books at the centre. We need six people, four are in. Want to be the fifth?"
         },
         {
           "when": "Urgent need",
+          "h": "Urgent donation appeal message",
           "text": "Flood relief: today we need dry rations and tarpaulins, not clothes. Drop-off: [address], until 8 pm. We’ll write when we have enough."
         },
         {
           "when": "Volunteer reminder (Hinglish)",
+          "h": "Volunteer reminder message (Hinglish)",
           "text": "Kal subah 8 baje milte hain, centre ke gate par. Paani ki bottle aur topi le aaiye. Nahi aa pa rahe to aaj raat tak bata dijiye."
         },
         {
           "when": "Once a year",
+          "h": "Yearly donation renewal message",
           "text": "It’s been a year since you joined us. Would you like to continue? Yes, less, or a break: every answer is fine."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I write a thank-you message for a donation?",
+          "a": "Within a day: the name, the amount, where the receipt is, and when they’ll hear what became of it. Don’t ask for anything else in the same message."
+        },
+        {
+          "q": "How often can an NGO ask for donations on WhatsApp?",
+          "a": "For each message that asks, send about three that report. And make it easy to say “less” or “stop”. An easy way out keeps the trust."
         }
       ]
     }

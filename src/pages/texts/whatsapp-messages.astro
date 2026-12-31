@@ -5,8 +5,14 @@ const pages = TEXTS.filter((t) => t.kind === 'whatsapp');
 const n = pages.reduce((s, t) => s + t.items.length, 0);
 ---
 
-<TextHub kind="whatsapp" title="WhatsApp Business Messages to Copy, by Business" description={`${n} WhatsApp messages for ${pages.length} kinds of business: bookings, reminders, prices, delays and thank-yous, in English and Hinglish. Free to copy.`}
-  h1={'WhatsApp business messages <span class="serif">to copy</span>'} lead={`${n} messages, written for the moments that repeat every day. Pick your business, copy one, change the names. Free, no sign-up.`}
+<TextHub kind="whatsapp" title={`WhatsApp Business Message Templates: ${n} Samples to Copy`} description={`${n} WhatsApp message samples for ${pages.length} kinds of business: appointment and payment reminders, order confirmation, follow-up, thank-you. Free to copy.`}
+  h1={'WhatsApp business message templates <span class="serif">to copy</span>'} lead={`${n} messages, written for the moments that repeat every day. Pick your business, copy one, change the names. Free, no sign-up.`}
   rules={{ h: 'Three rules for every message', list: ['Say who you are and what it’s about in the first line. That’s all people see on the lock screen.', 'One message, one question. Two questions get half an answer.', 'Write only to people who contacted you or said yes, and stop when they ask.'] }}
+  faqs={[
+    { q: 'How do I write a professional WhatsApp message to a customer?', a: 'Your name first, then the reason, then one clear question or next step. Three lines are enough. No capitals, no row of emojis, and no “Dear customer” if you know the name.' },
+    { q: 'Do WhatsApp message templates need approval?', a: 'Not if you type or paste them in the WhatsApp Business app. They do if software sends them for you: then each template is checked before the first message goes out.' },
+    { q: 'Where can I save messages so that I don’t have to type them again?', a: 'In the WhatsApp Business app, under “Quick replies”. Give each one a short name such as /fees. Type a slash in any chat, and your saved messages appear.' },
+    { q: 'Can I send one message to all my customers at once?', a: 'With a broadcast list, yes, but only people who have saved your number receive it. Send it to those who agreed, and only when you have something worth reading.' },
+  ]}
   links={[{ name: 'WhatsApp link & QR code', href: 'tools/whatsapp-link-generator/' }, { name: 'App or API: which one?', href: 'journal/whatsapp-app-vs-api/' }, { name: 'Group, broadcast or channel?', href: 'journal/whatsapp-group-broadcast-or-channel/' }]}
   cta={'Rather have them <span class="serif">send themselves?</span>'} about="WhatsApp automation" />

@@ -5,8 +5,14 @@ const pages = TEXTS.filter((t) => t.kind === 'reviews');
 const n = pages.reduce((s, t) => s + t.items.length, 0);
 ---
 
-<TextHub kind="reviews" title="Review Reply Examples for 30 Kinds of Business" description={`${n} replies to Google reviews for ${pages.length} kinds of business: late, too expensive, rude, and five stars. In English and Hinglish, free to copy.`}
-  h1={'Replies to Google reviews <span class="serif">to copy</span>'} lead={`${n} answers to the complaints and compliments that each trade really gets. Short, human, and written for the person who reads them next.`}
+<TextHub kind="reviews" title={`${n} Google Review Reply Examples: Negative & 5-Star`} description={`${n} Google review replies for ${pages.length} kinds of business: negative reviews about delay, price or rude staff, and 5-star thank-yous. Free to copy.`}
+  h1={'Google review reply examples <span class="serif">to copy</span>'} lead={`${n} answers to the complaints and compliments that each trade really gets. Short, human, and written for the person who reads them next.`}
   rules={{ h: 'Before you reply', list: ['Wait an hour if you’re angry. Then write as if your next customer is reading, because they are.', 'Say what went wrong, what you do now, and whom to call. Three sentences are enough.', 'Keep names, bills, health and anything private out of it, even if the review mentions them.', 'Promise only what you’ll really do. A refund that never comes makes a second review.'] }}
+  faqs={[
+    { q: 'How do I reply to a negative Google review?', a: 'Say sorry for the exact thing, say what you’ve changed, and give a number or an email. Three sentences. No excuses, no private details, and never the same text twice.' },
+    { q: 'How do I reply to a 5-star review?', a: 'Thank the person and pick up one detail they wrote. One or two lines are enough. A short honest line beats “Thank you for your valuable feedback” under every review.' },
+    { q: 'Can I delete a bad Google review?', a: 'Not yourself. You can report a review that breaks the rules, such as spam, insults or a review for the wrong place, and Google decides. The rest you answer.' },
+    { q: 'How fast should I reply to a review?', a: 'Within a day or two. If you’re angry, wait until the next morning. People see the date of your answer as well as the words.' },
+  ]}
   links={[{ name: 'How to answer a bad review', href: 'journal/reply-to-bad-google-review/' }, { name: 'Ask for reviews the right way', href: 'journal/ask-for-google-reviews/' }, { name: 'Google review QR code', href: 'tools/google-review-qr-code/' }]}
   cta={'Good reviews, <span class="serif">but no calls?</span>'} about="Reviews and enquiries" />
