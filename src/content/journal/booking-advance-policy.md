@@ -32,7 +32,7 @@ You can mix. Many salons ask for it only on Saturdays, and nobody minds.
 
 Enough to be remembered, not enough to hurt. If you buy material, cover the material. If you sell time, a part of the price is enough. A reminder the day before often does more than a higher deposit. Here are [reminders that work](/journal/appointment-reminders-no-shows/).
 
-## The policy, in five lines
+## Booking deposit policy in five lines to copy
 
 ```text
 You pay ₹[amount] now. It's part of the price, not extra.

@@ -17,7 +17,7 @@ Twelve sarees go to a customer's house "on approval". She'll keep two. Until she
 
 The challan is that story, written down.
 
-## The format
+## Delivery challan format to copy
 
 ```text
 DELIVERY CHALLAN
@@ -37,7 +37,7 @@ Received in good order: ________    For us: ________
 
 If the goods will count as a supply to the person receiving them, the tax rate and amount belong on it as well. For another state, add the place of supply.
 
-## The rules in short
+## Delivery challan rules: numbers, copies, e-way bill
 
 - One running number series, up to 16 characters, starting fresh each financial year.
 - Three copies. Mark them "original", "duplicate" and "triplicate".

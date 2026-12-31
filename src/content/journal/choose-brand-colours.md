@@ -17,7 +17,7 @@ The partner wants gold. The cousin says red brings luck. The printer has "a very
 
 Blue means that there are already four banks in the street.
 
-## Five steps
+## How to choose brand colours in 5 steps
 
 **1. Stand in front of your competitors.** Really or on Google Maps. Write down their colours. That's the list of colours you don't take.
 
@@ -29,7 +29,7 @@ Blue means that there are already four banks in the street.
 
 **5. One accent, tiny.** For buttons and prices. If it's everywhere, it isn't an accent.
 
-## Three finished sets
+## 3 brand colour palettes with HEX codes
 
 ```text
 Bakery        Main  #8A3B12 (crust)      Dark  #2B1A12

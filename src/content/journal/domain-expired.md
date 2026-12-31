@@ -17,7 +17,7 @@ Monday, 9 am. The website shows adverts for shoes, and no mail has come since Sa
 
 First: don't panic, and don't buy a similar name. You most likely still have time.
 
-## The timeline
+## What happens after a domain expires
 
 | Days after expiry | What happens | What it costs you |
 |---|---|---|
@@ -29,7 +29,7 @@ First: don't panic, and don't buy a similar name. You most likely still have tim
 
 For `.in`, the whole journey takes roughly 60 to 75 days, depending on the registrar. For `.com` [ICANN describes the steps](https://www.icann.org/resources/pages/gtld-lifecycle-2012-02-25-en): up to 45 days of grace, 30 days of redemption, 5 days until it's deleted. Many registrars sell expired names at auction *before* that. So act in the first week.
 
-## Do this now
+## How to renew an expired domain
 
 ```bash
 whois example.in | grep -iE 'registrar:|expiry|status'

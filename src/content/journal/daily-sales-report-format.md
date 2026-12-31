@@ -20,7 +20,7 @@ faqs:
 
 This is the daily report in most shops. It's friendly, and it's useless in March when you want to know why February was bad.
 
-## Two minutes on WhatsApp
+## Daily sales report format for WhatsApp
 
 ```text
 9 Jan, Sat, shop 1

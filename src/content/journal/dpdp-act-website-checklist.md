@@ -29,7 +29,7 @@ This is a plain-words list for owners. **We build websites, we are not lawyers.*
 
 That is a few months away, and dates like these can still move, so check the official text. Most of this list is an afternoon of work, and it makes a better website in any case.
 
-## Ten things to do on your website
+## DPDP checklist: 10 things for your website
 
 1. **Make a list of every place that collects data.** Contact form, WhatsApp button, newsletter, job form, chat, analytics, the Excel sheet at reception.
 2. **Delete the fields you do not use.** Do you really need a date of birth to send a catalogue? What you never collect, you never have to protect.

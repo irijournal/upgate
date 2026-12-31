@@ -19,7 +19,7 @@ New software doesn't fix an old list. It imports the mess, only faster. One afte
 
 Save a copy: `customers-original.xlsx`. Don't touch it again. Work on the second file.
 
-## Seven steps
+## How to clean a customer list in 7 steps
 
 **1. One row, one person. One column, one fact.** If a cell says "Rakesh 98xxx Pune", split it with *Data, Text to Columns*.
 

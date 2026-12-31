@@ -19,7 +19,7 @@ faqs:
 
 So there are two people and three memories. The sheet has only one.
 
-## The grid
+## Monthly attendance sheet format
 
 ```text
 January 2027    1 2 3 4 5 6 7 8 9 10 ...  P    H   L   A
@@ -32,7 +32,7 @@ P present   H half day   L paid leave   A absent   W weekly off
 
 One page per month, on the wall or in Excel. Everybody can see it. That's not to shame anyone. When all can see it, mistakes get noticed on the 14th and not on the 31st.
 
-## The formula
+## Excel attendance formula: present, leave, absent
 
 Names in column A, days in B to AF. Then, for each row:
 

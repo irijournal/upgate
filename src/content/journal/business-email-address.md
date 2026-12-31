@@ -17,7 +17,7 @@ faqs:
 
 An address with your own name costs about as much per month as a few cups of tea. It works on every quotation you'll ever send.
 
-## Three steps
+## How to set up a business email in 3 steps
 
 **1. A domain.** Something like `sharmaelectricals.in`. If you've got a website, you've got one. [How domains work](/journal/domain-and-hosting-explained/).
 
@@ -25,7 +25,7 @@ An address with your own name costs about as much per month as a few cups of tea
 
 **3. The connection.** At your domain you enter a few lines, so that mail finds its way (MX) and nobody writes in your name (SPF, DKIM, DMARC). That's one hour for someone who's done it before. Don't skip the second part, or [your mails land in spam](/journal/spf-dkim-dmarc/).
 
-## Which addresses?
+## Business email address examples
 
 | Address | Who reads it |
 |---|---|

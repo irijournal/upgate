@@ -17,7 +17,7 @@ Mummy, Papa, two cousins, the neighbour, your accountant. That's six. You need t
 
 This is the step nobody mentions when they say "just make an app".
 
-## The way to the Play Store
+## Play Store steps, cost and requirements
 
 | Step | What you need |
 |---|---|
@@ -29,7 +29,7 @@ This is the step nobody mentions when they say "just make an app".
 
 The tester rule is for personal accounts created after 13 November 2023. A company account needs a D-U-N-S number instead, and guides say that the tester rule doesn't apply to it. Look at your Play Console before you count on that.
 
-## Recruiting your twelve
+## How to find 12 testers for the closed test
 
 ```text
 Hi ______, I need twelve patient people. Please install our

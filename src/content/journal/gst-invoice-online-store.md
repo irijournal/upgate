@@ -17,7 +17,7 @@ In a shop you write the bill and see your own mistake. Online, the software writ
 
 We build stores, we aren't tax advisers. The official text is [Rule 46](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html), and here is what it means for your settings.
 
-## On every tax invoice
+## What a GST invoice must show
 
 - your name, address and GSTIN;
 - a serial number, unique for the financial year, 16 characters at most;
@@ -29,7 +29,7 @@ We build stores, we aren't tax advisers. The official text is [Rule 46](https://
 - rate and amount of each tax on its own line;
 - signature or digital signature, unless the invoice is issued electronically under the IT Act.
 
-## Which tax?
+## CGST + SGST or IGST: which tax to charge
 
 | Parcel goes | Charge |
 |---|---|

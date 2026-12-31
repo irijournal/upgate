@@ -28,7 +28,7 @@ joke a little. Write simple English, short sentences, no
 "elevate", no "curated", at most one emoji.
 ```
 
-## Twelve to copy
+## 12 AI prompts for small business to copy
 
 ```text
 1. Reply to this message kindly and in 3 sentences. Offer

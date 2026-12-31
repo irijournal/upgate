@@ -17,7 +17,7 @@ An empty chair costs as much as a full one. The rent runs, the doctor waits, and
 
 People rarely mean harm. They forget, or something came up and calling felt awkward. Both can be solved with a message. Researchers looked at [eight trials with 6,615 patients](https://www.cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments): without a reminder about 68 of 100 came, with a text message about 79, with a phone call about 80. So the message does nearly the same as the call, at a fraction of the effort.
 
-## When
+## When to send appointment reminders
 
 | Moment | Purpose |
 |---|---|
@@ -27,7 +27,7 @@ People rarely mean harm. They forget, or something came up and calling felt awkw
 
 Late morning isn't a detail. A reminder at 9 pm gets a cancellation at 9 pm, when nobody can fill the gap.
 
-## What to write
+## Appointment reminder messages to copy
 
 ```text
 Hello Mrs. Sen, your visit at Asha Clinic is tomorrow, Tuesday, at 10:20.

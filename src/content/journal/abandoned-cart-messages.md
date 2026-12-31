@@ -17,7 +17,7 @@ The keys are in the door, the slippers are on the mat, and nobody is there. That
 
 So don't shout. Help.
 
-## Three messages
+## 3 abandoned cart messages to copy
 
 **After about an hour.** Assume a problem, not a lack of interest.
 
@@ -41,7 +41,7 @@ Hi Kavya, we'll clear your cart tonight so that others can order the last pieces
 
 Only say "last pieces" if it's true. Then stop. A fourth message earns blocks, and enough blocks can cost you the number.
 
-## The rules in the background
+## When to send a cart reminder, and when to stop
 
 - Send only to people who said yes.
 - Stop at once when they buy, or when they write "stop".

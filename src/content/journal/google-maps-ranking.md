@@ -39,7 +39,7 @@ Reviews (how many and how good), links and mentions elsewhere, and how you do in
 
 Open Maps, find your shop and zoom in. Does the pin sit on your entrance or in the drain behind the building? Move it. People who can't find the door don't call. They go to the next result.
 
-## A monthly half hour
+## Monthly Google Maps checklist: half an hour
 
 1. Check hours, and add holidays *before* they come. "Closed" on a day you are open costs more than any ranking.
 2. Add three photos taken this month: inside, outside, work.

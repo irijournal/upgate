@@ -17,7 +17,7 @@ On Diwali evening the phone hums like a transformer. 140 messages. 131 of them w
 
 Nobody reads message 87. So send yours on Wednesday, without a diya, with a name.
 
-## Sixteen to copy
+## 16 Diwali wishes for customers to copy
 
 **Before the rush**
 ```text

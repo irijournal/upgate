@@ -23,7 +23,7 @@ Every prompt below starts with the same guard.
 Keep the product exactly as it is: same shape, size, colour, material, text and logo. Do not add, remove or beautify anything on it. Change only what I ask for.
 ```
 
-## Nine prompts
+## 9 Gemini prompts for product photos
 
 **1. White background for a shop page**
 ```text

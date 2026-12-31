@@ -29,7 +29,7 @@ You wouldn't go there. Your patients wouldn't either. And your council would hav
 
 That's a summary, not legal advice. When in doubt, ask your association.
 
-## Seven things that work
+## 7 ethical ways to get more patients
 
 **1. Be found.** [Google profile](/journal/google-business-profile-setup/) with the right speciality, hours and entrance. Most first visits begin with "dentist near me".
 

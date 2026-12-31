@@ -31,7 +31,7 @@ Open your Business Profile, choose **Ask for reviews** and copy the short link. 
 
 A week later the feeling is gone and so is the review.
 
-## Four messages
+## 4 Google review request messages to copy
 
 ```text
 Hi Anita ji, hope the cooler is running well. If you have a minute, a Google review helps other people in Vaishali Nagar find us: [link]. Good or bad, please write it as it was.

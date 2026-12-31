@@ -17,7 +17,7 @@ She's found you. Three shops are open side by side on her phone. One of them say
 
 She calls one of the other two.
 
-## Twenty-five ideas
+## 25 Google post ideas for your business
 
 **New**
 1. This week's arrival, with a price

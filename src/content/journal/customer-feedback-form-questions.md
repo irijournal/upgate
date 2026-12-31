@@ -17,7 +17,7 @@ The form in the hotel room has 34 questions. "Rate the friendliness of the lift.
 
 People like giving an opinion. They don't like doing homework.
 
-## The five questions
+## 5 customer feedback questions to copy
 
 ```text
 1. How was it?                    1  2  3  4  5

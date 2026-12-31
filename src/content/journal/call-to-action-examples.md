@@ -17,7 +17,7 @@ A button is a tiny promise. "Submit" promises paperwork. "Show me free times" pr
 
 Try this test: put "I want to" in front of the text. *I want to submit.* Nobody ever said that. *I want to see the menu.* That works.
 
-## 24 you can use
+## 24 call to action examples by business
 
 | Business | Instead of "Contact us" | Lighter option |
 |---|---|---|

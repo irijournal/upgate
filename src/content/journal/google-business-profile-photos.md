@@ -17,7 +17,7 @@ Somebody's standing at the crossing, phone in hand, choosing between three shops
 
 The dog looks nice. The shop next door has eleven photos.
 
-## The ten
+## 10 photos for your Google Business Profile
 
 ```text
 [ ] 1. The shop from across the road, by day

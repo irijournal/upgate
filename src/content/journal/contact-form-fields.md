@@ -15,7 +15,7 @@ faqs:
 
 Imagine somebody walks into your shop and asks for the price of a sofa. You hand them a clipboard: first name, last name, company, designation, city, budget, "how did you hear about us". They'd put it down and leave. Online they do exactly that, and you never see it.
 
-## Three fields
+## The 3 contact form fields you need
 
 Name, phone (or email), and one open question. That's enough to call back, and calling back is the whole purpose.
 

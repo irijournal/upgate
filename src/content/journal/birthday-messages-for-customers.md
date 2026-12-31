@@ -17,7 +17,7 @@ On your birthday eleven companies write to you. The bank. The insurance. A shoe 
 
 And then there's the man from the corner shop: "Happy birthday! The good mangoes came today. Come by, one's on me." You go there.
 
-## Fifteen to copy
+## 15 birthday wishes for customers to copy
 
 **Short**
 ```text

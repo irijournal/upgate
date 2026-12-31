@@ -15,7 +15,7 @@ faqs:
 
 It's 10.40 pm. In the staff group somebody writes: "Who's opening tomorrow?" Six people have read it. Nobody answers. Good night.
 
-## The grid
+## Weekly duty roster format
 
 ```text
 WEEK 11 to 17 January 2027      M 9-5   E 1-9   O off

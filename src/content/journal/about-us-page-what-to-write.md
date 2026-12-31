@@ -17,7 +17,7 @@ faqs:
 
 Read it once more. Is that a bakery or a cement factory? Exactly. Nobody can tell, and that's why nobody remembers it.
 
-## Five short paragraphs
+## What to write on an About Us page: 5 paragraphs
 
 1. **What you do, for whom, where.** One sentence.
 2. **How it began.** The true version, with one detail.
@@ -25,7 +25,7 @@ Read it once more. Is that a bakery or a cement factory? Exactly. Nobody can tel
 4. **Who you are.** Names and faces.
 5. **What now?** Address, hours, WhatsApp.
 
-## A filled example
+## About Us example for a small shop
 
 Say it's a shop for school uniforms:
 

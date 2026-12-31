@@ -17,7 +17,7 @@ Green tick. "Paid successfully." Your shop's name, the right amount, even the li
 
 In September a jeweller in Kerala lost ₹16,000 worth of jewellery this way. The picture was perfect. The money never came.
 
-## There's only one check
+## The only safe check: your own UPI app
 
 **Look at your own phone.** Not at theirs. All the tips about fonts, time stamps and wrong logos are nice, but fake apps get better every month and your eyes don't.
 

@@ -17,7 +17,7 @@ The form asks for the father's income, the mother's qualification, blood group, 
 
 Some parents fill it in. Others say "we'll come back tomorrow", and tomorrow is another drawing class.
 
-## One page
+## Admission form format on one page
 
 ```text
 ADMISSION FORM                       Date: ___________
@@ -48,7 +48,7 @@ The photo permission has its own box, and "no" is a real answer. If it's hidden 
 
 Children's data deserves extra care, and India's data protection law sees it that way too. Lock the paper forms away. Don't put the list of birthdays into the parents' group. [The website part of the law](/journal/dpdp-act-website-checklist/) is a separate short read.
 
-## What to leave out
+## What to leave out of an admission form
 
 | Field | Do you need it? |
 |---|---|

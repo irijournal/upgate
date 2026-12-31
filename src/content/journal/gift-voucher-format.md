@@ -17,7 +17,7 @@ Somebody's standing in your shop, twenty minutes before a birthday party, and sa
 
 You have two answers. A scented candle or a voucher. Only one brings a new customer through the door.
 
-## The card
+## Gift voucher format and text to copy
 
 ```text
 A GIFT FOR   ________________________

@@ -17,7 +17,7 @@ A message on LinkedIn: "We'll list your business on 500+ sites for ₹2,999!" Im
 
 Do twelve yourself, on one rainy afternoon.
 
-## The twelve, in order
+## 12 free business listing sites in India
 
 | | Where | For whom |
 |---|---|---|

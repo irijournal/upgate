@@ -17,7 +17,7 @@ faqs:
 
 She wanted to. It was four steps too many.
 
-## The link
+## How to get your Google review link
 
 Search for your business name in Google while you're signed in with the shop's account. In the box that only you can see, there's a button for **asking for reviews**. Copy the link. If you open it on another phone, the stars appear at once.
 
@@ -37,7 +37,7 @@ went. Two sentences are plenty.
 
 "What you had done" brings words like "root canal" or "sofa cleaning" into the review. That's useful for the next person, and Google reads along.
 
-## Where the link belongs
+## Where to share your review link
 
 | Place | When |
 |---|---|

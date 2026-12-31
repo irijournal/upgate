@@ -17,7 +17,7 @@ faqs:
 
 He doesn't need a website first. He needs this.
 
-## Step by step
+## How to create a Google Business Profile
 
 1. Sign in with the **shop's** Google account, not your nephew's.
 2. Search for your business name on Google Maps first. Perhaps an entry already exists. Then claim it instead of making a second one.
@@ -28,7 +28,7 @@ He doesn't need a website first. He needs this.
 7. **Phone, website, opening hours.**
 8. **Verify.**
 
-## The video
+## How to pass video verification
 
 If Google asks for one, film without cuts, about a minute or two:
 

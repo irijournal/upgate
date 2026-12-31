@@ -28,7 +28,7 @@ It's kind. It's also thirty days early, and the picture is torture.
 
 Plan with "around". The moon hasn't read your posting schedule.
 
-## Messages to copy
+## Eid Mubarak messages for customers to copy
 
 ```text
 Ramadan Mubarak, ______! We're open until 11 pm this month,

@@ -35,7 +35,7 @@ when it's full, it's full.
 
 **Per person, not per kilo.** Nobody knows how many people a kilo feeds. **Six per weekend** isn't a weakness. "Full" makes people order earlier next time.
 
-## The sum per cake
+## How to price a homemade cake
 
 | Item | Example |
 |---|---|

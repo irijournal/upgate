@@ -17,7 +17,7 @@ The customer says: "There's some noise. Sometimes." In the evening the bill says
 
 Nobody lied. They just never agreed on what "have a look" means.
 
-## The card
+## Garage job card format to copy
 
 ```text
 JOB CARD 0318                    11 January 2027, 9.40
